@@ -1,0 +1,26 @@
+# Кэши и служебные файлы (09.10.2026)
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+# кэши компиляции torch/triton
+two_gpu_training_compile_cache/
+gpu_scaling_probe_cache_*/
+*.cubin
+*.ptx
+*.llir
+*.ttgir
+*.ttir
+*.best_config
+._*
+# Прогоны (каталоги расчётов с журналами, контрольными точками и результатами) в git не добавляются:
+# они лежат в рабочей копии и на cvh100
+/*_20[0-9][0-9][0-1][0-9][0-3][0-9]*/
+/results_*/
+/acceleration_probe/
+/paper_figures/
+/resume_capacity_evidence/
+/v13nb/
+/v13_*_bundle/
+*.log
+*.out
