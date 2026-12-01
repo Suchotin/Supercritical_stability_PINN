@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "case": "FK_K20_N1p5",
+    "regime_original_time_s": 1000.0,
+    "power_W": 85087.96800000001,
+    "q_star": 3.790303063162936,
+    "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K20_N1p5",
+    "friction_model": "filonenko_kirillov74_db_fast",
+    "eos_model": "IAPWS-95",
+    "viscosity_model": "IAPWS R12-08",
+    "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "thermal_sha256": "9dfbcfc9b925df00c0d895187ad78817168e78373e3a0fa196220000d1ba5a6c",
+    "L_m": 4.2672,
+    "Dh_m": 0.00836,
+    "A_m2": 5.4891163480582296e-05,
+    "property_pressure_Pa": 25000000.0,
+    "pressure_drop_Pa": 120000.0,
+    "dpi_star": 80.49000975037566,
+    "kin": 20.0,
+    "kout": 20.0,
+    "h_in_star": -1.4997517604991637,
+    "rho_in_star": 2.4199247304828884,
+    "h_in_J_kg": 1260388.6319999998,
+    "K_FLOW_kg_s": 0.03773770952612329,
+    "K_TIME_s": 1.9677813192744167,
+    "rho_pc_kg_m3": 317.0348,
+    "h_pc_J_kg": 2152539.0,
+    "enthalpy_scale_J_kg": 594865.358053032,
+    "eos_hstar_bounds": [
+      -3.5292416188378857,
+      3.621184256492754
+    ]
+  },
+  "checks": {
+    "donor": {
+      "mass": 5.684341886080802e-14,
+      "energy": 1.9214988670229048e-14,
+      "momentum": 5.551115123125783e-16,
+      "polynomial_reproduction_max": {
+        "0": 6.661338147750939e-16,
+        "1": 6.661338147750939e-16,
+        "2": 6.661338147750939e-16
+      },
+      "max_weighted_design_condition": 175.46686002741308
+    },
+    "mls": {
+      "mass": 8.526512829121202e-14,
+      "energy": 6.420618165418e-14,
+      "momentum": 2.220446049250313e-16,
+      "polynomial_reproduction_max": {
+        "0": 6.661338147750939e-16,
+        "1": 6.661338147750939e-16,
+        "2": 6.661338147750939e-16
+      },
+      "max_weighted_design_condition": 175.46686002741308
+    }
+  },
+  "N": 128,
+  "architecture": "4x60 SiLU, two outputs, float64",
+  "optimizer": "Adam lr=1e-3; checkpoint selected every 50 steps by training loss only",
+  "steps": 10000,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "lbfgs_iterations": 500,
+  "type_b": {
+    "re_over_dz": 3.1,
+    "rs_over_dz": 0.2,
+    "weight": "(1-r/re)^2",
+    "degree": 2
+  },
+  "boundary": "Gin=network G(0); inflow enthalpy in flux only; outlet from each scheme",
+  "pressure_quadrature": "same 128 midpoint values; outlet density from scheme outlet enthalpy",
+  "loss": "mean(r_mass^2)+mean((r_energy/q)^2)+(dp/dpi-1)^2+100*admissibility",
+  "errors": "same 128 centers; G normalized by continuous G; h by continuous enthalpy rise",
+  "scope": "stationary comparison of spatial residuals, not original transient architectures or exact author code",
+  "reference_used_for_training": false
+}

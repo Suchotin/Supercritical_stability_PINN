@@ -1,0 +1,220 @@
+{
+  "method": "donor",
+  "seed": 1,
+  "stages": {
+    "10000": {
+      "loss": 2.9060681964481774e-07,
+      "loss_terms": [
+        2.7791153649488916e-08,
+        2.626975972321925e-07,
+        1.180687631363111e-10,
+        0.0
+      ],
+      "error_to_continuous": {
+        "G": {
+          "rms": 0.0004417674924956631,
+          "max": 0.0004527921603074015,
+          "mean": 0.0004416795437076009
+        },
+        "h_over_rise": {
+          "rms": 0.0036856256748945613,
+          "max": 0.0039014673110733173,
+          "mean": 0.003683373229504997
+        }
+      },
+      "error_to_discrete": {
+        "G": {
+          "rms": 1.27160765392942e-05,
+          "max": 2.0277795616187633e-05,
+          "mean": 9.16517901623913e-06
+        },
+        "h_over_rise": {
+          "rms": 4.200610948672048e-05,
+          "max": 6.589759481040066e-05,
+          "mean": -5.024303737594611e-06
+        }
+      },
+      "residual_rms": {
+        "mass": 0.0001667067894522863,
+        "energy": 0.000512540337175712,
+        "momentum": 1.086594511012784e-05
+      },
+      "flow_mean_kg_s": 0.05224225799549766,
+      "mass_global_relative": 3.261766095959688e-06,
+      "energy_global_relative": 8.152682151756503e-06,
+      "energy_global_W": 0.6936951580428286,
+      "shifted_energy_global_relative": 3.843787723624275e-06,
+      "min_G_star": 1.3843250759755485,
+      "min_h_star": -1.4783650795025978,
+      "max_h_star": 1.2382168253918773,
+      "outlet_h_star": 1.2382168253918773,
+      "admissibility_penalty": 0.0,
+      "max_internal_mass_flux_mismatch": 0.0,
+      "max_internal_energy_flux_mismatch": 0.0,
+      "total_steps": 10000,
+      "selected_step": 10000,
+      "seconds": 15.521680249948986,
+      "reproduction_max_parameter_difference": 0.0,
+      "reproduction_loss_difference": 0.0
+    },
+    "20000": {
+      "loss": 5.1050907398319704e-08,
+      "loss_terms": [
+        1.1310708014539116e-08,
+        3.9408715440355996e-08,
+        3.314839434245937e-10,
+        0.0
+      ],
+      "error_to_continuous": {
+        "G": {
+          "rms": 0.00042941439260418254,
+          "max": 0.00043814033662155464,
+          "mean": 0.0004293857403668184
+        },
+        "h_over_rise": {
+          "rms": 0.0036882907586054,
+          "max": 0.0039043901174064272,
+          "mean": 0.003686105123652207
+        }
+      },
+      "error_to_discrete": {
+        "G": {
+          "rms": 5.864711026315851e-06,
+          "max": 1.3575376294862416e-05,
+          "mean": -3.12862432454334e-06
+        },
+        "h_over_rise": {
+          "rms": 1.6378762456908033e-05,
+          "max": 3.127079173606429e-05,
+          "mean": -2.292409590384185e-06
+        }
+      },
+      "residual_rms": {
+        "mass": 0.00010635181246475828,
+        "energy": 0.00019851628507595038,
+        "momentum": 1.8206700509004747e-05
+      },
+      "flow_mean_kg_s": 0.052241616022997914,
+      "mass_global_relative": -8.740556914994292e-06,
+      "energy_global_relative": -2.025361609617118e-05,
+      "energy_global_W": -1.7233390382752987,
+      "shifted_energy_global_relative": -8.707068648164935e-06,
+      "min_G_star": 1.3843201179397617,
+      "min_h_star": -1.4783570734331961,
+      "max_h_star": 1.2382169617265124,
+      "outlet_h_star": 1.2382169617265124,
+      "admissibility_penalty": 0.0,
+      "max_internal_mass_flux_mismatch": 0.0,
+      "max_internal_energy_flux_mismatch": 0.0,
+      "total_steps": 20000,
+      "selected_step": 15550,
+      "seconds": 31.46133566694334
+    },
+    "30000": {
+      "loss": 5.1050907398319704e-08,
+      "loss_terms": [
+        1.1310708014539116e-08,
+        3.9408715440355996e-08,
+        3.314839434245937e-10,
+        0.0
+      ],
+      "error_to_continuous": {
+        "G": {
+          "rms": 0.00042941439260418254,
+          "max": 0.00043814033662155464,
+          "mean": 0.0004293857403668184
+        },
+        "h_over_rise": {
+          "rms": 0.0036882907586054,
+          "max": 0.0039043901174064272,
+          "mean": 0.003686105123652207
+        }
+      },
+      "error_to_discrete": {
+        "G": {
+          "rms": 5.864711026315851e-06,
+          "max": 1.3575376294862416e-05,
+          "mean": -3.12862432454334e-06
+        },
+        "h_over_rise": {
+          "rms": 1.6378762456908033e-05,
+          "max": 3.127079173606429e-05,
+          "mean": -2.292409590384185e-06
+        }
+      },
+      "residual_rms": {
+        "mass": 0.00010635181246475828,
+        "energy": 0.00019851628507595038,
+        "momentum": 1.8206700509004747e-05
+      },
+      "flow_mean_kg_s": 0.052241616022997914,
+      "mass_global_relative": -8.740556914994292e-06,
+      "energy_global_relative": -2.025361609617118e-05,
+      "energy_global_W": -1.7233390382752987,
+      "shifted_energy_global_relative": -8.707068648164935e-06,
+      "min_G_star": 1.3843201179397617,
+      "min_h_star": -1.4783570734331961,
+      "max_h_star": 1.2382169617265124,
+      "outlet_h_star": 1.2382169617265124,
+      "admissibility_penalty": 0.0,
+      "max_internal_mass_flux_mismatch": 0.0,
+      "max_internal_energy_flux_mismatch": 0.0,
+      "total_steps": 30000,
+      "selected_step": 15550,
+      "seconds": 47.10952295793686
+    },
+    "50000": {
+      "loss": 2.0297386904322494e-08,
+      "loss_terms": [
+        3.900879615180327e-09,
+        1.597548136768784e-08,
+        4.210259214543252e-10,
+        0.0
+      ],
+      "error_to_continuous": {
+        "G": {
+          "rms": 0.00043003483865116315,
+          "max": 0.0004345529748247499,
+          "mean": 0.0004300235346496919
+        },
+        "h_over_rise": {
+          "rms": 0.003686742521487448,
+          "max": 0.003904052305420557,
+          "mean": 0.00368451399164048
+        }
+      },
+      "error_to_discrete": {
+        "G": {
+          "rms": 3.990781303620513e-06,
+          "max": 8.969090481646801e-06,
+          "mean": -2.4908300416699158e-06
+        },
+        "h_over_rise": {
+          "rms": 7.462898402190886e-06,
+          "max": 1.3852850889656217e-05,
+          "mean": -3.883541602111224e-06
+        }
+      },
+      "residual_rms": {
+        "mass": 6.245702214467423e-05,
+        "energy": 0.0001263941508444431,
+        "momentum": 2.051891618615187e-05
+      },
+      "flow_mean_kg_s": 0.0522416493281012,
+      "mass_global_relative": -7.106196235283031e-06,
+      "energy_global_relative": -2.1617176643226945e-05,
+      "energy_global_W": -1.8393616344692418,
+      "shifted_energy_global_relative": -1.222967046909281e-05,
+      "min_G_star": 1.3843264918436051,
+      "min_h_star": -1.4783579987583444,
+      "max_h_star": 1.2382072855918695,
+      "outlet_h_star": 1.2382072855918695,
+      "admissibility_penalty": 0.0,
+      "max_internal_mass_flux_mismatch": 0.0,
+      "max_internal_energy_flux_mismatch": 0.0,
+      "total_steps": 50000,
+      "selected_step": 46750,
+      "seconds": 78.73833637498319
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "case": "FK_K20_N1p5",
+    "regime_original_time_s": 1000.0,
+    "power_W": 85087.96800000001,
+    "q_star": 3.790303063162936,
+    "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K20_N1p5",
+    "friction_model": "filonenko_kirillov74_db_fast",
+    "eos_model": "IAPWS-95",
+    "viscosity_model": "IAPWS R12-08",
+    "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "thermal_sha256": "9dfbcfc9b925df00c0d895187ad78817168e78373e3a0fa196220000d1ba5a6c",
+    "L_m": 4.2672,
+    "Dh_m": 0.00836,
+    "A_m2": 5.4891163480582296e-05,
+    "property_pressure_Pa": 25000000.0,
+    "pressure_drop_Pa": 120000.0,
+    "dpi_star": 80.49000975037566,
+    "kin": 20.0,
+    "kout": 20.0,
+    "h_in_star": -1.4997517604991637,
+    "rho_in_star": 2.4199247304828884,
+    "h_in_J_kg": 1260388.6319999998,
+    "K_FLOW_kg_s": 0.03773770952612329,
+    "K_TIME_s": 1.9677813192744167,
+    "rho_pc_kg_m3": 317.0348,
+    "h_pc_J_kg": 2152539.0,
+    "enthalpy_scale_J_kg": 594865.358053032,
+    "eos_hstar_bounds": [
+      -3.5292416188378857,
+      3.621184256492754
+    ]
+  },
+  "reference_kind": "continuous steady PDE: constant G, affine h; scalar pressure root",
+  "continuous": {
+    "quadrature_order": 2048,
+    "g_star": 1.3837404151314276,
+    "mdot_kg_s": 0.052219193845787076,
+    "h_out_star": 1.2394202848609,
+    "h_out_J_kg": 2889827.19153197,
+    "pressure_residual_star": 9.947598300641403e-14,
+    "pressure_terms_star": {
+      "gravity": 11.169260823645256,
+      "friction": 6.782471455014955,
+      "local_in": 7.9123846801880315,
+      "local_out": 52.40144002432087,
+      "convection": 4.448905534413283,
+      "reversible_in": 0.3956192340094016,
+      "reversible_out": -2.6200720012160432,
+      "total": 80.49000975037576
+    },
+    "admissible_roots_g_star": [
+      1.3837404151314276
+    ]
+  },
+  "quadrature_refinement": [
+    {
+      "quadrature_order": 1024,
+      "g_star": 1.3837404151366655,
+      "mdot_kg_s": 0.05221919384598474,
+      "h_out_star": 1.2394202848505314,
+      "h_out_J_kg": 2889827.191525802,
+      "pressure_residual_star": 9.947598300641403e-14,
+      "pressure_terms_star": {
+        "gravity": 11.169260823675774,
+        "friction": 6.782471454860627,
+        "local_in": 7.912384680247934,
+        "local_out": 52.40144002438458,
+        "convection": 4.448905534413663,
+        "reversible_in": 0.39561923401239657,
+        "reversible_out": -2.6200720012192282,
+        "total": 80.49000975037576
+      },
+      "admissible_roots_g_star": [
+        1.3837404151366655
+      ]
+    },
+    {
+      "quadrature_order": 2048,
+      "g_star": 1.3837404151314276,
+      "mdot_kg_s": 0.052219193845787076,
+      "h_out_star": 1.2394202848609,
+      "h_out_J_kg": 2889827.19153197,
+      "pressure_residual_star": 9.947598300641403e-14,
+      "pressure_terms_star": {
+        "gravity": 11.169260823645256,
+        "friction": 6.782471455014955,
+        "local_in": 7.9123846801880315,
+        "local_out": 52.40144002432087,
+        "convection": 4.448905534413283,
+        "reversible_in": 0.3956192340094016,
+        "reversible_out": -2.6200720012160432,
+        "total": 80.49000975037576
+      },
+      "admissible_roots_g_star": [
+        1.3837404151314276
+      ]
+    }
+  ],
+  "quadrature_relative_flow_change": 3.785305402459471e-12,
+  "donor": {
+    "N": 128,
+    "g_star": 1.3843389027405175,
+    "mdot_kg_s": 0.05224177939733389,
+    "h_out_star": 1.238236065798416,
+    "q_star": 3.790303063162936,
+    "power_W": 85087.96800000001,
+    "max_rhs_before_newton": 5.2452264753810596e-11,
+    "max_rhs_after_newton": 7.408302799590065e-14,
+    "enthalpy_profile": "h_i=h_in+q/g*(z_i+Delta_z/2), up to donor weight regularization",
+    "relative_flow_difference_from_continuous": 0.0004325143665280251
+  },
+  "smoke_verification": {
+    "pressure_residual_star": -1.6470380614919122e-10,
+    "pressure_derivative_autograd": 31.459768718040205,
+    "pressure_derivative_central_difference": 31.459768720054623,
+    "derivative_relative_difference": 6.403155783374359e-11,
+    "quadrature_relative_flow_change": 3.785305402459471e-12,
+    "passed": true
+  }
+}

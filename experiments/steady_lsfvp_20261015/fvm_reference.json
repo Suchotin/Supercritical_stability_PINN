@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "case": "FK_K20_N1p5",
+    "regime_original_time_s": 1000.0,
+    "power_W": 85087.96800000001,
+    "q_star": 3.790303063162936,
+    "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K20_N1p5",
+    "friction_model": "filonenko_kirillov74_db_fast",
+    "eos_model": "IAPWS-95",
+    "viscosity_model": "IAPWS R12-08",
+    "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "thermal_sha256": "9dfbcfc9b925df00c0d895187ad78817168e78373e3a0fa196220000d1ba5a6c",
+    "L_m": 4.2672,
+    "Dh_m": 0.00836,
+    "A_m2": 5.4891163480582296e-05,
+    "property_pressure_Pa": 25000000.0,
+    "pressure_drop_Pa": 120000.0,
+    "dpi_star": 80.49000975037566,
+    "kin": 20.0,
+    "kout": 20.0,
+    "h_in_star": -1.4997517604991637,
+    "rho_in_star": 2.4199247304828884,
+    "h_in_J_kg": 1260388.6319999998,
+    "K_FLOW_kg_s": 0.03773770952612329,
+    "K_TIME_s": 1.9677813192744167,
+    "rho_pc_kg_m3": 317.0348,
+    "h_pc_J_kg": 2152539.0,
+    "enthalpy_scale_J_kg": 594865.358053032,
+    "eos_hstar_bounds": [
+      -3.5292416188378857,
+      3.621184256492754
+    ]
+  },
+  "solver": {
+    "method": "steady_profile: admissible scalar flow scan + Brent; RHS Newton refinement",
+    "uses_time_integrator": false,
+    "spatial_scheme": "original conservative donor finite volumes, positive-flow branch",
+    "N": 128,
+    "max_rhs_before_newton": 5.2452264753810596e-11,
+    "max_rhs_after_newton": 7.408302799590065e-14,
+    "max_enthalpy_time_derivative": 7.408302799590065e-14,
+    "normalized_residual_max": {
+      "mass": 2.3492492792176262e-14,
+      "energy": 1.847782158002087e-14,
+      "momentum": 5.29662802599015e-16
+    },
+    "raw_stationary_mass_residual_max": 5.684341886080802e-14,
+    "raw_stationary_energy_residual_max": 7.283063041541027e-14,
+    "raw_pressure_residual_star": -4.263256414560601e-14,
+    "jacobian_shape": [
+      129,
+      129
+    ]
+  },
+  "solution": {
+    "G_min_star": 1.3843389027379756,
+    "G_max_star": 1.3843389027379769,
+    "Gin_star": 1.3843389027365924,
+    "Gout_star": 1.3843389027365918,
+    "mdot_in_kg_s": 0.05224177939718577,
+    "mdot_out_kg_s": 0.052241779397185745,
+    "I_star": 1.384338902737976,
+    "h_last_cv_star": 1.238236065798416,
+    "h_last_cv_J_kg": 2889122.740635352,
+    "scalar_profile_g_before_newton": 1.3843389027405175,
+    "pressure_terms_star": {
+      "gravity": 11.10130120414191,
+      "friction": 6.836288140883373,
+      "local_in": 7.9192306003978175,
+      "local_out": 52.40871555711659,
+      "convection": 4.448948495671877,
+      "reversible_in": 0.3959615300198908,
+      "reversible_out": -2.620435777855829,
+      "total": 80.49000975037562
+    }
+  },
+  "continuous_reference": {
+    "G_star": 1.3837404151314276,
+    "mdot_kg_s": 0.052219193845787076,
+    "h_rise_star": 2.7391720453600636,
+    "h_rise_J_kg": 1629438.5595319702,
+    "quadrature_order": 2048
+  },
+  "errors_at_cv_centers": {
+    "G_star": {
+      "max_absolute": 0.0005984876065492362,
+      "rms_absolute": 0.0005984876065483306,
+      "max_relative_to_scale": 0.00043251436469201617,
+      "rms_relative_to_scale": 0.0004325143646913618,
+      "mean_signed_relative_to_scale": 0.0004325143646913618,
+      "normalization_scale": 1.3837404151314276
+    },
+    "mdot_kg_s": {
+      "max_absolute": 2.2585551450939838e-05,
+      "rms_absolute": 2.2585551450905665e-05,
+      "max_relative_to_scale": 0.00043251436469201617,
+      "rms_relative_to_scale": 0.00043251436469136174,
+      "mean_signed_relative_to_scale": 0.00043251436469136185,
+      "normalization_scale": 0.052219193845787076
+    },
+    "h_star_normalized_by_rise": {
+      "max_absolute": 0.010690639090761955,
+      "rms_absolute": 0.01010893697562557,
+      "max_relative_to_scale": 0.003902872442375803,
+      "rms_relative_to_scale": 0.003690508229575902,
+      "mean_signed_relative_to_scale": 0.003688397533242591,
+      "normalization_scale": 2.7391720453600636
+    },
+    "h_J_kg_normalized_by_rise": {
+      "max_absolute": 6359.490850541851,
+      "rms_absolute": 6013.456413541038,
+      "max_relative_to_scale": 0.003902872442375803,
+      "rms_relative_to_scale": 0.0036905082295759016,
+      "mean_signed_relative_to_scale": 0.0036883975332425915,
+      "normalization_scale": 1629438.5595319702
+    },
+    "Gin_relative": 0.0004325143636914053,
+    "Gout_relative": 0.0004325143636909612,
+    "location_convention": "z_i=(i+1/2)/N, same physical center for both solutions",
+    "enthalpy_normalization": "full continuous rise h(1)-h(0); not h itself",
+    "donor_shift_is_included_in_error": true
+  },
+  "timings_seconds": {
+    "physics_load": 1.320190249942243,
+    "continuous_reference_read_or_compute": 0.00021137495059520006,
+    "scalar_steady_profile_scan_and_brent": 0.050559959025122225,
+    "steady_state_total_including_newton_and_jacobian": 0.376724791014567,
+    "newton_and_jacobian_overhead": 0.3261648319894448,
+    "postprocess": 0.0007542080711573362
+  },
+  "limitations": [
+    "Single steady positive-flow case; no transient accuracy comparison.",
+    "Timings are one CPU run, not a performance benchmark.",
+    "The donor enthalpy half-cell shift is retained, not fitted to the continuous profile."
+  ],
+  "central_discrete": {
+    "definition": "constant G and affine h; full polynomial reproduction on shared faces; midpoint pressure integral",
+    "is_article_implementation": false,
+    "N": 128,
+    "g_star": 1.3837437925731972,
+    "Gin_star": 1.3837437925731972,
+    "Gout_star": 1.3837437925731972,
+    "mdot_kg_s": 0.05221932130270352,
+    "h_out_star": 1.2394135990899284,
+    "pressure_terms_star": {
+      "gravity": 11.169255467192983,
+      "friction": 6.7823969862666535,
+      "local_in": 7.912423305425595,
+      "local_out": 52.40148110167791,
+      "convection": 4.448905779625232,
+      "reversible_in": 0.3956211652712797,
+      "reversible_out": -2.6200740550838955,
+      "total": 80.49000975037576
+    },
+    "pressure_residual_star": 9.947598300641403e-14,
+    "mass_residual_raw_max": 0.0,
+    "energy_residual_raw_max": 6.927791673660977e-14,
+    "errors_at_cv_centers": {
+      "G_star": {
+        "max_absolute": 3.3774417695919823e-06,
+        "rms_absolute": 3.3774417695919823e-06,
+        "max_relative_to_scale": 2.4408059001956614e-06,
+        "rms_relative_to_scale": 2.4408059001956614e-06,
+        "mean_signed_relative_to_scale": 2.4408059001956614e-06,
+        "normalization_scale": 1.3837404151314276
+      },
+      "h_star_normalized_by_rise": {
+        "max_absolute": 6.659654678387028e-06,
+        "rms_absolute": 3.860002220310908e-06,
+        "max_relative_to_scale": 2.4312655678813404e-06,
+        "rms_relative_to_scale": 1.4091857526253015e-06,
+        "mean_signed_relative_to_scale": -1.2203999713750977e-06,
+        "normalization_scale": 2.7391720453600636
+      }
+    },
+    "timings_seconds": {
+      "scalar_scan_and_brent": 0.028012959053739905
+    },
+    "balance_evaluations": 104,
+    "admissible_roots_g_star": [
+      1.3837437925731972
+    ],
+    "note": "MLS roundoff or regularization is not folded into this analytic polynomial-reproduction control."
+  }
+}

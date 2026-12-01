@@ -1,0 +1,697 @@
+{
+  "protocol": {
+    "metadata": {
+      "case": "FK_K20_N1p5",
+      "regime_original_time_s": 1000.0,
+      "power_W": 85087.96800000001,
+      "q_star": 3.790303063162936,
+      "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K20_N1p5",
+      "friction_model": "filonenko_kirillov74_db_fast",
+      "eos_model": "IAPWS-95",
+      "viscosity_model": "IAPWS R12-08",
+      "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+      "thermal_sha256": "9dfbcfc9b925df00c0d895187ad78817168e78373e3a0fa196220000d1ba5a6c",
+      "L_m": 4.2672,
+      "Dh_m": 0.00836,
+      "A_m2": 5.4891163480582296e-05,
+      "property_pressure_Pa": 25000000.0,
+      "pressure_drop_Pa": 120000.0,
+      "dpi_star": 80.49000975037566,
+      "kin": 20.0,
+      "kout": 20.0,
+      "h_in_star": -1.4997517604991637,
+      "rho_in_star": 2.4199247304828884,
+      "h_in_J_kg": 1260388.6319999998,
+      "K_FLOW_kg_s": 0.03773770952612329,
+      "K_TIME_s": 1.9677813192744167,
+      "rho_pc_kg_m3": 317.0348,
+      "h_pc_J_kg": 2152539.0,
+      "enthalpy_scale_J_kg": 594865.358053032,
+      "eos_hstar_bounds": [
+        -3.5292416188378857,
+        3.621184256492754
+      ]
+    },
+    "checks": {
+      "donor": {
+        "mass": 5.684341886080802e-14,
+        "energy": 1.9214988670229048e-14,
+        "momentum": 5.551115123125783e-16,
+        "polynomial_reproduction_max": {
+          "0": 6.661338147750939e-16,
+          "1": 6.661338147750939e-16,
+          "2": 6.661338147750939e-16
+        },
+        "max_weighted_design_condition": 175.46686002741308
+      },
+      "mls": {
+        "mass": 8.526512829121202e-14,
+        "energy": 6.420618165418e-14,
+        "momentum": 2.220446049250313e-16,
+        "polynomial_reproduction_max": {
+          "0": 6.661338147750939e-16,
+          "1": 6.661338147750939e-16,
+          "2": 6.661338147750939e-16
+        },
+        "max_weighted_design_condition": 175.46686002741308
+      }
+    },
+    "N": 128,
+    "architecture": "4x60 SiLU, two outputs, float64",
+    "optimizer": "Adam lr=1e-3; checkpoint selected every 50 steps by training loss only",
+    "steps": 10000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "lbfgs_iterations": 500,
+    "type_b": {
+      "re_over_dz": 3.1,
+      "rs_over_dz": 0.2,
+      "weight": "(1-r/re)^2",
+      "degree": 2
+    },
+    "boundary": "Gin=network G(0); inflow enthalpy in flux only; outlet from each scheme",
+    "pressure_quadrature": "same 128 midpoint values; outlet density from scheme outlet enthalpy",
+    "loss": "mean(r_mass^2)+mean((r_energy/q)^2)+(dp/dpi-1)^2+100*admissibility",
+    "errors": "same 128 centers; G normalized by continuous G; h by continuous enthalpy rise",
+    "scope": "stationary comparison of spatial residuals, not original transient architectures or exact author code",
+    "reference_used_for_training": false
+  },
+  "stages": {
+    "adam": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "median_percent": 0.043496862054347316,
+              "min_percent": 0.04330637333123303,
+              "max_percent": 0.044176749249566306,
+              "all_percent": [
+                0.043496862054347316,
+                0.044176749249566306,
+                0.04330637333123303
+              ]
+            },
+            "max": {
+              "median_percent": 0.04496201952244611,
+              "min_percent": 0.04395806217910847,
+              "max_percent": 0.04527921603074015,
+              "all_percent": [
+                0.04395806217910847,
+                0.04527921603074015,
+                0.04496201952244611
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.36856256748945615,
+              "min_percent": 0.3679130806647319,
+              "max_percent": 0.3688128544648205,
+              "all_percent": [
+                0.3688128544648205,
+                0.36856256748945615,
+                0.3679130806647319
+              ]
+            },
+            "max": {
+              "median_percent": 0.3901467311073317,
+              "min_percent": 0.3898516081970867,
+              "max_percent": 0.39026340695523026,
+              "all_percent": [
+                0.39026340695523026,
+                0.3901467311073317,
+                0.3898516081970867
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "median_percent": 0.0008189472444800167,
+              "min_percent": 0.0003973806141959422,
+              "max_percent": 0.00127160765392942,
+              "all_percent": [
+                0.0003973806141959422,
+                0.00127160765392942,
+                0.0008189472444800167
+              ]
+            },
+            "max": {
+              "median_percent": 0.0017105830532926347,
+              "min_percent": 0.0007066257100031318,
+              "max_percent": 0.002027779561618763,
+              "all_percent": [
+                0.0007066257100031318,
+                0.002027779561618763,
+                0.0017105830532926347
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.002439227358331115,
+              "min_percent": 0.0012672016191353135,
+              "max_percent": 0.0042006109486720485,
+              "all_percent": [
+                0.0012672016191353135,
+                0.0042006109486720485,
+                0.002439227358331115
+              ]
+            },
+            "max": {
+              "median_percent": 0.004500722818632705,
+              "min_percent": 0.0019488652847273664,
+              "max_percent": 0.006589759481040066,
+              "all_percent": [
+                0.0019488652847273664,
+                0.006589759481040066,
+                0.004500722818632705
+              ]
+            }
+          }
+        },
+        "loss": [
+          2.4247630831946163e-08,
+          2.9060681964481774e-07,
+          9.10673417978643e-08
+        ],
+        "seconds": [
+          15.061731334077194,
+          15.513351707952097,
+          15.198055749991909
+        ],
+        "max_abs_physical_energy_defect_percent": 0.0036634638276577215,
+        "max_admissibility_penalty": 0.0
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "median_percent": 0.001223070995365469,
+              "min_percent": 0.0006176468160720296,
+              "max_percent": 0.003340526052134222,
+              "all_percent": [
+                0.0006176468160720296,
+                0.003340526052134222,
+                0.001223070995365469
+              ]
+            },
+            "max": {
+              "median_percent": 0.0024979915920496833,
+              "min_percent": 0.0010141452727017908,
+              "max_percent": 0.004963093980221291,
+              "all_percent": [
+                0.0010141452727017908,
+                0.004963093980221291,
+                0.0024979915920496833
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.0022582320723422023,
+              "min_percent": 0.0013068789046485282,
+              "max_percent": 0.004414872575187141,
+              "all_percent": [
+                0.0013068789046485282,
+                0.004414872575187141,
+                0.0022582320723422023
+              ]
+            },
+            "max": {
+              "median_percent": 0.004004782444393125,
+              "min_percent": 0.0020823711885280794,
+              "max_percent": 0.008071110191943575,
+              "all_percent": [
+                0.0020823711885280794,
+                0.008071110191943575,
+                0.004004782444393125
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "median_percent": 0.0010919976644467486,
+              "min_percent": 0.00043719369505394577,
+              "max_percent": 0.003125674135185463,
+              "all_percent": [
+                0.00043719369505394577,
+                0.003125674135185463,
+                0.0010919976644467486
+              ]
+            },
+            "max": {
+              "median_percent": 0.0022539110020301173,
+              "min_percent": 0.0007700646826822247,
+              "max_percent": 0.004719013390201725,
+              "all_percent": [
+                0.0007700646826822247,
+                0.004719013390201725,
+                0.0022539110020301173
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.0022302229161392474,
+              "min_percent": 0.0012754544201399837,
+              "max_percent": 0.004417514324871582,
+              "all_percent": [
+                0.0012754544201399837,
+                0.004417514324871582,
+                0.0022302229161392474
+              ]
+            },
+            "max": {
+              "median_percent": 0.0039866671323167124,
+              "min_percent": 0.0020604421265421227,
+              "max_percent": 0.008052994879867163,
+              "all_percent": [
+                0.0020604421265421227,
+                0.008052994879867163,
+                0.0039866671323167124
+              ]
+            }
+          }
+        },
+        "loss": [
+          2.369279221431893e-08,
+          3.369182607622573e-07,
+          1.0172091377626498e-07
+        ],
+        "seconds": [
+          14.298023999901488,
+          14.42997108399868,
+          14.24823250004556
+        ],
+        "max_abs_physical_energy_defect_percent": 0.009384768395472802,
+        "max_admissibility_penalty": 0.0
+      }
+    },
+    "lbfgs": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "median_percent": 0.043516843571760465,
+              "min_percent": 0.04333647635840255,
+              "max_percent": 0.04370421655463896,
+              "all_percent": [
+                0.043516843571760465,
+                0.04333647635840255,
+                0.04370421655463896
+              ]
+            },
+            "max": {
+              "median_percent": 0.04430627431664972,
+              "min_percent": 0.043974420248482145,
+              "max_percent": 0.045071682790063856,
+              "all_percent": [
+                0.043974420248482145,
+                0.04430627431664972,
+                0.045071682790063856
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.36879756043894224,
+              "min_percent": 0.3686237910780856,
+              "max_percent": 0.3689589716342146,
+              "all_percent": [
+                0.36879756043894224,
+                0.3689589716342146,
+                0.3686237910780856
+              ]
+            },
+            "max": {
+              "median_percent": 0.3902149659993378,
+              "min_percent": 0.39016170127807276,
+              "max_percent": 0.39023598723456737,
+              "all_percent": [
+                0.39023598723456737,
+                0.3902149659993378,
+                0.39016170127807276
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "median_percent": 0.000578350866815987,
+              "min_percent": 0.000410669994268209,
+              "max_percent": 0.0008783523376446433,
+              "all_percent": [
+                0.000410669994268209,
+                0.000578350866815987,
+                0.0008783523376446433
+              ]
+            },
+            "max": {
+              "median_percent": 0.0010548378474962428,
+              "min_percent": 0.0007229837793768064,
+              "max_percent": 0.0018202463209103777,
+              "all_percent": [
+                0.0007229837793768064,
+                0.0010548378474962428,
+                0.0018202463209103777
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.0012700015396861083,
+              "min_percent": 0.00023703895877178602,
+              "max_percent": 0.002106324342682872,
+              "all_percent": [
+                0.0012700015396861083,
+                0.00023703895877178602,
+                0.002106324342682872
+              ]
+            },
+            "max": {
+              "median_percent": 0.001961859907659061,
+              "min_percent": 0.0005433595690767951,
+              "max_percent": 0.0040564074823613485,
+              "all_percent": [
+                0.001961859907659061,
+                0.0005433595690767951,
+                0.0040564074823613485
+              ]
+            }
+          }
+        },
+        "loss": [
+          2.4206739373610023e-08,
+          1.3592507251791752e-08,
+          8.603919474356881e-08
+        ],
+        "seconds": [
+          0.9238928341073915,
+          1.0933971250196919,
+          0.9858672909904271
+        ],
+        "max_abs_physical_energy_defect_percent": 0.00026105298400626976,
+        "max_admissibility_penalty": 0.0
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "median_percent": 0.0011202228323902782,
+              "min_percent": 0.000629290653276522,
+              "max_percent": 0.0011884705637517457,
+              "all_percent": [
+                0.000629290653276522,
+                0.0011202228323902782,
+                0.0011884705637517457
+              ]
+            },
+            "max": {
+              "median_percent": 0.0018820513528089247,
+              "min_percent": 0.0010263253770337443,
+              "max_percent": 0.0024327489754826354,
+              "all_percent": [
+                0.0010263253770337443,
+                0.0018820513528089247,
+                0.0024327489754826354
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.002240901853176268,
+              "min_percent": 0.0013074802679894934,
+              "max_percent": 0.004225721416433838,
+              "all_percent": [
+                0.0013074802679894934,
+                0.004225721416433838,
+                0.002240901853176268
+              ]
+            },
+            "max": {
+              "median_percent": 0.003994665680936401,
+              "min_percent": 0.0020754522915627143,
+              "max_percent": 0.006771138360551158,
+              "all_percent": [
+                0.0020754522915627143,
+                0.006771138360551158,
+                0.003994665680936401
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "median_percent": 0.0009839920879639791,
+              "min_percent": 0.00044588957651878826,
+              "max_percent": 0.001066741435856466,
+              "all_percent": [
+                0.00044588957651878826,
+                0.0009839920879639791,
+                0.001066741435856466
+              ]
+            },
+            "max": {
+              "median_percent": 0.0016379707627893585,
+              "min_percent": 0.0007822447870141782,
+              "max_percent": 0.0021886683854630694,
+              "all_percent": [
+                0.0007822447870141782,
+                0.0016379707627893585,
+                0.0021886683854630694
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "median_percent": 0.002216681506623156,
+              "min_percent": 0.0012753690682962373,
+              "max_percent": 0.004215514308106605,
+              "all_percent": [
+                0.0012753690682962373,
+                0.004215514308106605,
+                0.002216681506623156
+              ]
+            },
+            "max": {
+              "median_percent": 0.003976550368859988,
+              "min_percent": 0.002053523229576758,
+              "max_percent": 0.0067530230484747445,
+              "all_percent": [
+                0.002053523229576758,
+                0.0067530230484747445,
+                0.003976550368859988
+              ]
+            }
+          }
+        },
+        "loss": [
+          2.3636243565168674e-08,
+          2.9352235212299125e-07,
+          1.0159736342247069e-07
+        ],
+        "seconds": [
+          0.9124820840079337,
+          0.9017803330207244,
+          0.931911916937679
+        ],
+        "max_abs_physical_energy_defect_percent": 0.00013190229643481825,
+        "max_admissibility_penalty": 0.0
+      }
+    }
+  },
+  "fvm": {
+    "metadata": {
+      "case": "FK_K20_N1p5",
+      "regime_original_time_s": 1000.0,
+      "power_W": 85087.96800000001,
+      "q_star": 3.790303063162936,
+      "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K20_N1p5",
+      "friction_model": "filonenko_kirillov74_db_fast",
+      "eos_model": "IAPWS-95",
+      "viscosity_model": "IAPWS R12-08",
+      "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+      "thermal_sha256": "9dfbcfc9b925df00c0d895187ad78817168e78373e3a0fa196220000d1ba5a6c",
+      "L_m": 4.2672,
+      "Dh_m": 0.00836,
+      "A_m2": 5.4891163480582296e-05,
+      "property_pressure_Pa": 25000000.0,
+      "pressure_drop_Pa": 120000.0,
+      "dpi_star": 80.49000975037566,
+      "kin": 20.0,
+      "kout": 20.0,
+      "h_in_star": -1.4997517604991637,
+      "rho_in_star": 2.4199247304828884,
+      "h_in_J_kg": 1260388.6319999998,
+      "K_FLOW_kg_s": 0.03773770952612329,
+      "K_TIME_s": 1.9677813192744167,
+      "rho_pc_kg_m3": 317.0348,
+      "h_pc_J_kg": 2152539.0,
+      "enthalpy_scale_J_kg": 594865.358053032,
+      "eos_hstar_bounds": [
+        -3.5292416188378857,
+        3.621184256492754
+      ]
+    },
+    "solver": {
+      "method": "steady_profile: admissible scalar flow scan + Brent; RHS Newton refinement",
+      "uses_time_integrator": false,
+      "spatial_scheme": "original conservative donor finite volumes, positive-flow branch",
+      "N": 128,
+      "max_rhs_before_newton": 5.2452264753810596e-11,
+      "max_rhs_after_newton": 7.408302799590065e-14,
+      "max_enthalpy_time_derivative": 7.408302799590065e-14,
+      "normalized_residual_max": {
+        "mass": 2.3492492792176262e-14,
+        "energy": 1.847782158002087e-14,
+        "momentum": 5.29662802599015e-16
+      },
+      "raw_stationary_mass_residual_max": 5.684341886080802e-14,
+      "raw_stationary_energy_residual_max": 7.283063041541027e-14,
+      "raw_pressure_residual_star": -4.263256414560601e-14,
+      "jacobian_shape": [
+        129,
+        129
+      ]
+    },
+    "solution": {
+      "G_min_star": 1.3843389027379756,
+      "G_max_star": 1.3843389027379769,
+      "Gin_star": 1.3843389027365924,
+      "Gout_star": 1.3843389027365918,
+      "mdot_in_kg_s": 0.05224177939718577,
+      "mdot_out_kg_s": 0.052241779397185745,
+      "I_star": 1.384338902737976,
+      "h_last_cv_star": 1.238236065798416,
+      "h_last_cv_J_kg": 2889122.740635352,
+      "scalar_profile_g_before_newton": 1.3843389027405175,
+      "pressure_terms_star": {
+        "gravity": 11.10130120414191,
+        "friction": 6.836288140883373,
+        "local_in": 7.9192306003978175,
+        "local_out": 52.40871555711659,
+        "convection": 4.448948495671877,
+        "reversible_in": 0.3959615300198908,
+        "reversible_out": -2.620435777855829,
+        "total": 80.49000975037562
+      }
+    },
+    "continuous_reference": {
+      "G_star": 1.3837404151314276,
+      "mdot_kg_s": 0.052219193845787076,
+      "h_rise_star": 2.7391720453600636,
+      "h_rise_J_kg": 1629438.5595319702,
+      "quadrature_order": 2048
+    },
+    "errors_at_cv_centers": {
+      "G_star": {
+        "max_absolute": 0.0005984876065492362,
+        "rms_absolute": 0.0005984876065483306,
+        "max_relative_to_scale": 0.00043251436469201617,
+        "rms_relative_to_scale": 0.0004325143646913618,
+        "mean_signed_relative_to_scale": 0.0004325143646913618,
+        "normalization_scale": 1.3837404151314276
+      },
+      "mdot_kg_s": {
+        "max_absolute": 2.2585551450939838e-05,
+        "rms_absolute": 2.2585551450905665e-05,
+        "max_relative_to_scale": 0.00043251436469201617,
+        "rms_relative_to_scale": 0.00043251436469136174,
+        "mean_signed_relative_to_scale": 0.00043251436469136185,
+        "normalization_scale": 0.052219193845787076
+      },
+      "h_star_normalized_by_rise": {
+        "max_absolute": 0.010690639090761955,
+        "rms_absolute": 0.01010893697562557,
+        "max_relative_to_scale": 0.003902872442375803,
+        "rms_relative_to_scale": 0.003690508229575902,
+        "mean_signed_relative_to_scale": 0.003688397533242591,
+        "normalization_scale": 2.7391720453600636
+      },
+      "h_J_kg_normalized_by_rise": {
+        "max_absolute": 6359.490850541851,
+        "rms_absolute": 6013.456413541038,
+        "max_relative_to_scale": 0.003902872442375803,
+        "rms_relative_to_scale": 0.0036905082295759016,
+        "mean_signed_relative_to_scale": 0.0036883975332425915,
+        "normalization_scale": 1629438.5595319702
+      },
+      "Gin_relative": 0.0004325143636914053,
+      "Gout_relative": 0.0004325143636909612,
+      "location_convention": "z_i=(i+1/2)/N, same physical center for both solutions",
+      "enthalpy_normalization": "full continuous rise h(1)-h(0); not h itself",
+      "donor_shift_is_included_in_error": true
+    },
+    "timings_seconds": {
+      "physics_load": 1.320190249942243,
+      "continuous_reference_read_or_compute": 0.00021137495059520006,
+      "scalar_steady_profile_scan_and_brent": 0.050559959025122225,
+      "steady_state_total_including_newton_and_jacobian": 0.376724791014567,
+      "newton_and_jacobian_overhead": 0.3261648319894448,
+      "postprocess": 0.0007542080711573362
+    },
+    "limitations": [
+      "Single steady positive-flow case; no transient accuracy comparison.",
+      "Timings are one CPU run, not a performance benchmark.",
+      "The donor enthalpy half-cell shift is retained, not fitted to the continuous profile."
+    ],
+    "central_discrete": {
+      "definition": "constant G and affine h; full polynomial reproduction on shared faces; midpoint pressure integral",
+      "is_article_implementation": false,
+      "N": 128,
+      "g_star": 1.3837437925731972,
+      "Gin_star": 1.3837437925731972,
+      "Gout_star": 1.3837437925731972,
+      "mdot_kg_s": 0.05221932130270352,
+      "h_out_star": 1.2394135990899284,
+      "pressure_terms_star": {
+        "gravity": 11.169255467192983,
+        "friction": 6.7823969862666535,
+        "local_in": 7.912423305425595,
+        "local_out": 52.40148110167791,
+        "convection": 4.448905779625232,
+        "reversible_in": 0.3956211652712797,
+        "reversible_out": -2.6200740550838955,
+        "total": 80.49000975037576
+      },
+      "pressure_residual_star": 9.947598300641403e-14,
+      "mass_residual_raw_max": 0.0,
+      "energy_residual_raw_max": 6.927791673660977e-14,
+      "errors_at_cv_centers": {
+        "G_star": {
+          "max_absolute": 3.3774417695919823e-06,
+          "rms_absolute": 3.3774417695919823e-06,
+          "max_relative_to_scale": 2.4408059001956614e-06,
+          "rms_relative_to_scale": 2.4408059001956614e-06,
+          "mean_signed_relative_to_scale": 2.4408059001956614e-06,
+          "normalization_scale": 1.3837404151314276
+        },
+        "h_star_normalized_by_rise": {
+          "max_absolute": 6.659654678387028e-06,
+          "rms_absolute": 3.860002220310908e-06,
+          "max_relative_to_scale": 2.4312655678813404e-06,
+          "rms_relative_to_scale": 1.4091857526253015e-06,
+          "mean_signed_relative_to_scale": -1.2203999713750977e-06,
+          "normalization_scale": 2.7391720453600636
+        }
+      },
+      "timings_seconds": {
+        "scalar_scan_and_brent": 0.028012959053739905
+      },
+      "balance_evaluations": 104,
+      "admissible_roots_g_star": [
+        1.3837437925731972
+      ],
+      "note": "MLS roundoff or regularization is not folded into this analytic polynomial-reproduction control."
+    }
+  }
+}

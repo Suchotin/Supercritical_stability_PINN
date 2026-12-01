@@ -1,0 +1,35 @@
+{
+  "python": "3.14.4",
+  "torch": "2.11.0",
+  "numpy": "2.4.4",
+  "source_sha256": {
+    "reference.py": "f0555919b258a30bc929536a489176c14dc5bd309bc24075781382a4efa840a1",
+    "train.py": "6006e3e0a054c9e4b4e18c1ed56c493671d664960077e4c229c02481e09e810d",
+    "summarize.py": "c2c1fe97d3fe32a4aebea5332900781258c70ab7ab823f84de27e1758e053efd"
+  },
+  "geometry": [
+    "regular",
+    "irregular_local"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "dtype": "float64",
+  "architecture": [
+    1,
+    60,
+    60,
+    60,
+    60,
+    2
+  ],
+  "activation": "SiLU",
+  "adam_lr": 0.001,
+  "adam_steps": 10000,
+  "particles": 129,
+  "neighbor_radius_h": 3.1,
+  "coordinate_scale_h": 0.2,
+  "supplied_reference_in_training": false
+}

@@ -1,0 +1,2076 @@
+{
+  "description": "Fixed-settings Adam extension; best training-loss checkpoint available at each step budget",
+  "steps": [
+    10000,
+    20000,
+    30000,
+    50000,
+    60000,
+    70000
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "original_protocol": {
+    "metadata": {
+      "case": "FK_K20_N1p5",
+      "regime_original_time_s": 1000.0,
+      "power_W": 85087.96800000001,
+      "q_star": 3.790303063162936,
+      "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K20_N1p5",
+      "friction_model": "filonenko_kirillov74_db_fast",
+      "eos_model": "IAPWS-95",
+      "viscosity_model": "IAPWS R12-08",
+      "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+      "thermal_sha256": "9dfbcfc9b925df00c0d895187ad78817168e78373e3a0fa196220000d1ba5a6c",
+      "L_m": 4.2672,
+      "Dh_m": 0.00836,
+      "A_m2": 5.4891163480582296e-05,
+      "property_pressure_Pa": 25000000.0,
+      "pressure_drop_Pa": 120000.0,
+      "dpi_star": 80.49000975037566,
+      "kin": 20.0,
+      "kout": 20.0,
+      "h_in_star": -1.4997517604991637,
+      "rho_in_star": 2.4199247304828884,
+      "h_in_J_kg": 1260388.6319999998,
+      "K_FLOW_kg_s": 0.03773770952612329,
+      "K_TIME_s": 1.9677813192744167,
+      "rho_pc_kg_m3": 317.0348,
+      "h_pc_J_kg": 2152539.0,
+      "enthalpy_scale_J_kg": 594865.358053032,
+      "eos_hstar_bounds": [
+        -3.5292416188378857,
+        3.621184256492754
+      ]
+    },
+    "checks": {
+      "donor": {
+        "mass": 5.684341886080802e-14,
+        "energy": 1.9214988670229048e-14,
+        "momentum": 5.551115123125783e-16,
+        "polynomial_reproduction_max": {
+          "0": 6.661338147750939e-16,
+          "1": 6.661338147750939e-16,
+          "2": 6.661338147750939e-16
+        },
+        "max_weighted_design_condition": 175.46686002741308
+      },
+      "mls": {
+        "mass": 8.526512829121202e-14,
+        "energy": 6.420618165418e-14,
+        "momentum": 2.220446049250313e-16,
+        "polynomial_reproduction_max": {
+          "0": 6.661338147750939e-16,
+          "1": 6.661338147750939e-16,
+          "2": 6.661338147750939e-16
+        },
+        "max_weighted_design_condition": 175.46686002741308
+      }
+    },
+    "N": 128,
+    "architecture": "4x60 SiLU, two outputs, float64",
+    "optimizer": "Adam lr=1e-3; checkpoint selected every 50 steps by training loss only",
+    "steps": 10000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "lbfgs_iterations": 500,
+    "type_b": {
+      "re_over_dz": 3.1,
+      "rs_over_dz": 0.2,
+      "weight": "(1-r/re)^2",
+      "degree": 2
+    },
+    "boundary": "Gin=network G(0); inflow enthalpy in flux only; outlet from each scheme",
+    "pressure_quadrature": "same 128 midpoint values; outlet density from scheme outlet enthalpy",
+    "loss": "mean(r_mass^2)+mean((r_energy/q)^2)+(dp/dpi-1)^2+100*admissibility",
+    "errors": "same 128 centers; G normalized by continuous G; h by continuous enthalpy rise",
+    "scope": "stationary comparison of spatial residuals, not original transient architectures or exact author code",
+    "reference_used_for_training": false
+  },
+  "extension_protocol": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "learning_rate_schedule": null,
+    "initial_10k": "replayed from the same seeds; saved best weights match exactly",
+    "optimizer_state": "continuous Adam moments throughout all 50k updates",
+    "checkpoint_selection": "minimum training loss among evaluations every 50 steps",
+    "reference_used_for_selection": false,
+    "no_lbfgs_in_extension": true,
+    "errors_are_percent": true,
+    "evaluation_nodes": "same 128 control-volume centers for all methods",
+    "G_normalization": "continuous steady reference mass flow",
+    "h_normalization": "continuous steady outlet-minus-inlet enthalpy rise"
+  },
+  "reproduction_10k": [
+    {
+      "method": "donor",
+      "seed": 0,
+      "max_parameter_difference": 0.0,
+      "loss_difference": 0.0
+    },
+    {
+      "method": "donor",
+      "seed": 1,
+      "max_parameter_difference": 0.0,
+      "loss_difference": 0.0
+    },
+    {
+      "method": "donor",
+      "seed": 2,
+      "max_parameter_difference": 0.0,
+      "loss_difference": 0.0
+    },
+    {
+      "method": "mls",
+      "seed": 0,
+      "max_parameter_difference": 0.0,
+      "loss_difference": 0.0
+    },
+    {
+      "method": "mls",
+      "seed": 1,
+      "max_parameter_difference": 0.0,
+      "loss_difference": 0.0
+    },
+    {
+      "method": "mls",
+      "seed": 2,
+      "max_parameter_difference": 0.0,
+      "loss_difference": 0.0
+    }
+  ],
+  "stages": {
+    "10000": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.04330637333123303,
+              "median_percent": 0.043496862054347316,
+              "max_percent": 0.044176749249566306,
+              "all_percent": [
+                0.043496862054347316,
+                0.044176749249566306,
+                0.04330637333123303
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.04395806217910847,
+              "median_percent": 0.04496201952244611,
+              "max_percent": 0.04527921603074015,
+              "all_percent": [
+                0.04395806217910847,
+                0.04527921603074015,
+                0.04496201952244611
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.3679130806647319,
+              "median_percent": 0.36856256748945615,
+              "max_percent": 0.3688128544648205,
+              "all_percent": [
+                0.3688128544648205,
+                0.36856256748945615,
+                0.3679130806647319
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.3898516081970867,
+              "median_percent": 0.3901467311073317,
+              "max_percent": 0.39026340695523026,
+              "all_percent": [
+                0.39026340695523026,
+                0.3901467311073317,
+                0.3898516081970867
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0003973806141959422,
+              "median_percent": 0.0008189472444800167,
+              "max_percent": 0.00127160765392942,
+              "all_percent": [
+                0.0003973806141959422,
+                0.00127160765392942,
+                0.0008189472444800167
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0007066257100031318,
+              "median_percent": 0.0017105830532926347,
+              "max_percent": 0.002027779561618763,
+              "all_percent": [
+                0.0007066257100031318,
+                0.002027779561618763,
+                0.0017105830532926347
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0012672016191353135,
+              "median_percent": 0.002439227358331115,
+              "max_percent": 0.0042006109486720485,
+              "all_percent": [
+                0.0012672016191353135,
+                0.0042006109486720485,
+                0.002439227358331115
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0019488652847273664,
+              "median_percent": 0.004500722818632705,
+              "max_percent": 0.006589759481040066,
+              "all_percent": [
+                0.0019488652847273664,
+                0.006589759481040066,
+                0.004500722818632705
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          2.4247630831946163e-08,
+          2.9060681964481774e-07,
+          9.10673417978643e-08
+        ],
+        "selected_step_by_seed": [
+          4400,
+          10000,
+          10000
+        ],
+        "elapsed_seconds_by_seed": [
+          15.932404666906223,
+          15.521680249948986,
+          15.936584374983795
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0036634638276577215,
+        "max_abs_global_mass_defect_percent": 0.0016650298022255123
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0006176468160720296,
+              "median_percent": 0.001223070995365469,
+              "max_percent": 0.003340526052134222,
+              "all_percent": [
+                0.0006176468160720296,
+                0.003340526052134222,
+                0.001223070995365469
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0010141452727017908,
+              "median_percent": 0.0024979915920496833,
+              "max_percent": 0.004963093980221291,
+              "all_percent": [
+                0.0010141452727017908,
+                0.004963093980221291,
+                0.0024979915920496833
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0013068789046485282,
+              "median_percent": 0.0022582320723422023,
+              "max_percent": 0.004414872575187141,
+              "all_percent": [
+                0.0013068789046485282,
+                0.004414872575187141,
+                0.0022582320723422023
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0020823711885280794,
+              "median_percent": 0.004004782444393125,
+              "max_percent": 0.008071110191943575,
+              "all_percent": [
+                0.0020823711885280794,
+                0.008071110191943575,
+                0.004004782444393125
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.00043719369505394577,
+              "median_percent": 0.0010919976644467486,
+              "max_percent": 0.003125674135185463,
+              "all_percent": [
+                0.00043719369505394577,
+                0.003125674135185463,
+                0.0010919976644467486
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0007700646826822247,
+              "median_percent": 0.0022539110020301173,
+              "max_percent": 0.004719013390201725,
+              "all_percent": [
+                0.0007700646826822247,
+                0.004719013390201725,
+                0.0022539110020301173
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0012754544201399837,
+              "median_percent": 0.0022302229161392474,
+              "max_percent": 0.004417514324871582,
+              "all_percent": [
+                0.0012754544201399837,
+                0.004417514324871582,
+                0.0022302229161392474
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0020604421265421227,
+              "median_percent": 0.0039866671323167124,
+              "max_percent": 0.008052994879867163,
+              "all_percent": [
+                0.0020604421265421227,
+                0.008052994879867163,
+                0.0039866671323167124
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          2.369279221431893e-08,
+          3.369182607622573e-07,
+          1.0172091377626498e-07
+        ],
+        "selected_step_by_seed": [
+          4150,
+          9950,
+          8300
+        ],
+        "elapsed_seconds_by_seed": [
+          15.132712542079389,
+          14.779354583006352,
+          15.096123458002694
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.009384768395472802,
+        "max_abs_global_mass_defect_percent": 0.004133460762291996
+      }
+    },
+    "20000": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.042941439260418254,
+              "median_percent": 0.04340299479697055,
+              "max_percent": 0.043496862054347316,
+              "all_percent": [
+                0.043496862054347316,
+                0.042941439260418254,
+                0.04340299479697055
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.043814033662155465,
+              "median_percent": 0.04395806217910847,
+              "max_percent": 0.044127465837086925,
+              "all_percent": [
+                0.04395806217910847,
+                0.043814033662155465,
+                0.044127465837086925
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.36856959325297384,
+              "median_percent": 0.3688128544648205,
+              "max_percent": 0.36882907586054003,
+              "all_percent": [
+                0.3688128544648205,
+                0.36882907586054003,
+                0.36856959325297384
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.39026340695523026,
+              "median_percent": 0.3904390117406427,
+              "max_percent": 0.39061105422199155,
+              "all_percent": [
+                0.39026340695523026,
+                0.3904390117406427,
+                0.39061105422199155
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0003973806141959422,
+              "median_percent": 0.00041267204289060133,
+              "max_percent": 0.0005864711026315851,
+              "all_percent": [
+                0.0003973806141959422,
+                0.0005864711026315851,
+                0.00041267204289060133
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0007066257100031318,
+              "median_percent": 0.0008760293679334431,
+              "max_percent": 0.0013575376294862416,
+              "all_percent": [
+                0.0007066257100031318,
+                0.0013575376294862416,
+                0.0008760293679334431
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0011956318606081455,
+              "median_percent": 0.0012672016191353135,
+              "max_percent": 0.0016378762456908033,
+              "all_percent": [
+                0.0012672016191353135,
+                0.0016378762456908033,
+                0.0011956318606081455
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0018840970741262307,
+              "median_percent": 0.0019488652847273664,
+              "max_percent": 0.003127079173606429,
+              "all_percent": [
+                0.0019488652847273664,
+                0.003127079173606429,
+                0.0018840970741262307
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          2.4247630831946163e-08,
+          5.1050907398319704e-08,
+          3.187073738692775e-08
+        ],
+        "selected_step_by_seed": [
+          4400,
+          15550,
+          19650
+        ],
+        "elapsed_seconds_by_seed": [
+          31.655612957896665,
+          31.46133566694334,
+          32.16746708296705
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0020253616096171183,
+        "max_abs_global_mass_defect_percent": 0.0008740556914994292
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0005131665353326686,
+              "median_percent": 0.0006176468160720296,
+              "max_percent": 0.0006403383604808906,
+              "all_percent": [
+                0.0006176468160720296,
+                0.0005131665353326686,
+                0.0006403383604808906
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0009263571207818506,
+              "median_percent": 0.0010141452727017908,
+              "max_percent": 0.0011271369560158797,
+              "all_percent": [
+                0.0010141452727017908,
+                0.0009263571207818506,
+                0.0011271369560158797
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0010533535899254088,
+              "median_percent": 0.0013068789046485282,
+              "max_percent": 0.0014676544203949108,
+              "all_percent": [
+                0.0013068789046485282,
+                0.0014676544203949108,
+                0.0010533535899254088
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0020823711885280794,
+              "median_percent": 0.0020856122625989956,
+              "max_percent": 0.0029392252692750057,
+              "all_percent": [
+                0.0020823711885280794,
+                0.0029392252692750057,
+                0.0020856122625989956
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0004198892652933183,
+              "median_percent": 0.00043719369505394577,
+              "max_percent": 0.0004621876550913743,
+              "all_percent": [
+                0.00043719369505394577,
+                0.0004198892652933183,
+                0.0004621876550913743
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0007700646826822247,
+              "median_percent": 0.0007861131230352011,
+              "max_percent": 0.0008830563659963136,
+              "all_percent": [
+                0.0007700646826822247,
+                0.0007861131230352011,
+                0.0008830563659963136
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0010348784773703133,
+              "median_percent": 0.0012754544201399837,
+              "max_percent": 0.001463712165251767,
+              "all_percent": [
+                0.0012754544201399837,
+                0.001463712165251767,
+                0.0010348784773703133
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0020604421265421227,
+              "median_percent": 0.002071310700432127,
+              "max_percent": 0.0027685599607763104,
+              "all_percent": [
+                0.0020604421265421227,
+                0.0027685599607763104,
+                0.002071310700432127
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          2.369279221431893e-08,
+          4.516191077902904e-08,
+          3.062770460265648e-08
+        ],
+        "selected_step_by_seed": [
+          4150,
+          17000,
+          20000
+        ],
+        "elapsed_seconds_by_seed": [
+          29.94153070799075,
+          29.766468167072162,
+          30.312834915937856
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0003355861654753282,
+        "max_abs_global_mass_defect_percent": 0.00012896493220774415
+      }
+    },
+    "30000": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.042941439260418254,
+              "median_percent": 0.0432281721790801,
+              "max_percent": 0.043496862054347316,
+              "all_percent": [
+                0.043496862054347316,
+                0.042941439260418254,
+                0.0432281721790801
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.043814033662155465,
+              "median_percent": 0.043949521945719786,
+              "max_percent": 0.04395806217910847,
+              "all_percent": [
+                0.04395806217910847,
+                0.043814033662155465,
+                0.043949521945719786
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.3687135002006192,
+              "median_percent": 0.3688128544648205,
+              "max_percent": 0.36882907586054003,
+              "all_percent": [
+                0.3688128544648205,
+                0.36882907586054003,
+                0.3687135002006192
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.3902032109432306,
+              "median_percent": 0.39026340695523026,
+              "max_percent": 0.3904390117406427,
+              "all_percent": [
+                0.39026340695523026,
+                0.3904390117406427,
+                0.3902032109432306
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0003892328983967451,
+              "median_percent": 0.0003973806141959422,
+              "max_percent": 0.0005864711026315851,
+              "all_percent": [
+                0.0003973806141959422,
+                0.0005864711026315851,
+                0.0003892328983967451
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.000698085476598401,
+              "median_percent": 0.0007066257100031318,
+              "max_percent": 0.0013575376294862416,
+              "all_percent": [
+                0.0007066257100031318,
+                0.0013575376294862416,
+                0.000698085476598401
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0007639227966033927,
+              "median_percent": 0.0012672016191353135,
+              "max_percent": 0.0016378762456908033,
+              "all_percent": [
+                0.0012672016191353135,
+                0.0016378762456908033,
+                0.0007639227966033927
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0013458969479149014,
+              "median_percent": 0.0019488652847273664,
+              "max_percent": 0.003127079173606429,
+              "all_percent": [
+                0.0019488652847273664,
+                0.003127079173606429,
+                0.0013458969479149014
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          2.4247630831946163e-08,
+          5.1050907398319704e-08,
+          1.6778435604980216e-08
+        ],
+        "selected_step_by_seed": [
+          4400,
+          15550,
+          29700
+        ],
+        "elapsed_seconds_by_seed": [
+          47.74972570792306,
+          47.10952295793686,
+          48.155982958036475
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0020253616096171183,
+        "max_abs_global_mass_defect_percent": 0.0008740556914994292
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0005131665353326686,
+              "median_percent": 0.0008377612198121879,
+              "max_percent": 0.0009426349081053256,
+              "all_percent": [
+                0.0009426349081053256,
+                0.0005131665353326686,
+                0.0008377612198121879
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0009263571207818506,
+              "median_percent": 0.001326933292807476,
+              "max_percent": 0.001806048144298758,
+              "all_percent": [
+                0.001806048144298758,
+                0.0009263571207818506,
+                0.001326933292807476
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0004934298311062205,
+              "median_percent": 0.0007274402227719551,
+              "max_percent": 0.0014676544203949108,
+              "all_percent": [
+                0.0004934298311062205,
+                0.0014676544203949108,
+                0.0007274402227719551
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0008971759469834023,
+              "median_percent": 0.0013642695882716178,
+              "max_percent": 0.0029392252692750057,
+              "all_percent": [
+                0.0008971759469834023,
+                0.0029392252692750057,
+                0.0013642695882716178
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0004198892652933183,
+              "median_percent": 0.0006321519730769204,
+              "max_percent": 0.0007386538804396345,
+              "all_percent": [
+                0.0007386538804396345,
+                0.0004198892652933183,
+                0.0006321519730769204
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0007861131230352011,
+              "median_percent": 0.0010828527027879097,
+              "max_percent": 0.001561967554279192,
+              "all_percent": [
+                0.001561967554279192,
+                0.0007861131230352011,
+                0.0010828527027879097
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0005292317422417587,
+              "median_percent": 0.0007131077694912079,
+              "max_percent": 0.001463712165251767,
+              "all_percent": [
+                0.0005292317422417587,
+                0.001463712165251767,
+                0.0007131077694912079
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0009744043826699031,
+              "median_percent": 0.0013518749010635739,
+              "max_percent": 0.0027685599607763104,
+              "all_percent": [
+                0.0009744043826699031,
+                0.0027685599607763104,
+                0.0013518749010635739
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          1.2544897320398859e-08,
+          4.516191077902904e-08,
+          1.8547045697614815e-08
+        ],
+        "selected_step_by_seed": [
+          24300,
+          17000,
+          29800
+        ],
+        "elapsed_seconds_by_seed": [
+          45.18280966707971,
+          44.55890091706533,
+          45.753729165997356
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0019471122226255948,
+        "max_abs_global_mass_defect_percent": 0.0008079128697330484
+      }
+    },
+    "50000": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.042817263464603295,
+              "median_percent": 0.043003483865116314,
+              "max_percent": 0.043424159315580656,
+              "all_percent": [
+                0.042817263464603295,
+                0.043003483865116314,
+                0.043424159315580656
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.043391923765911874,
+              "median_percent": 0.04345529748247499,
+              "max_percent": 0.04396822886545652,
+              "all_percent": [
+                0.043391923765911874,
+                0.04345529748247499,
+                0.04396822886545652
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.36867425214874483,
+              "median_percent": 0.36868423148042284,
+              "max_percent": 0.3688804052839741,
+              "all_percent": [
+                0.36868423148042284,
+                0.36867425214874483,
+                0.3688804052839741
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.3903057659645528,
+              "median_percent": 0.3903535464047872,
+              "max_percent": 0.3904052305420557,
+              "all_percent": [
+                0.3903535464047872,
+                0.3904052305420557,
+                0.3903057659645528
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.00032565326353046787,
+              "median_percent": 0.0003990781303620513,
+              "max_percent": 0.0005247789750449386,
+              "all_percent": [
+                0.0005247789750449386,
+                0.0003990781303620513,
+                0.00032565326353046787
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0007167923963030431,
+              "median_percent": 0.0008969090481646801,
+              "max_percent": 0.0010089855361469131,
+              "all_percent": [
+                0.0010089855361469131,
+                0.0008969090481646801,
+                0.0007167923963030431
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0004368016011678845,
+              "median_percent": 0.0007462898402190886,
+              "max_percent": 0.0008366609163306467,
+              "all_percent": [
+                0.0008366609163306467,
+                0.0007462898402190886,
+                0.0004368016011678845
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.000947992930845199,
+              "median_percent": 0.0013852850889656218,
+              "max_percent": 0.0015455704283755351,
+              "all_percent": [
+                0.0015455704283755351,
+                0.0013852850889656218,
+                0.000947992930845199
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          1.3934744366848952e-08,
+          2.0297386904322494e-08,
+          1.0088157906761904e-08
+        ],
+        "selected_step_by_seed": [
+          31650,
+          46750,
+          46350
+        ],
+        "elapsed_seconds_by_seed": [
+          79.31327524990775,
+          78.73833637498319,
+          78.75944933306891
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0024322502758014016,
+        "max_abs_global_mass_defect_percent": 0.0009323110706972022
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0004045289857662555,
+              "median_percent": 0.0005163700300221529,
+              "max_percent": 0.0009426349081053256,
+              "all_percent": [
+                0.0009426349081053256,
+                0.0004045289857662555,
+                0.0005163700300221529
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0007326295032224795,
+              "median_percent": 0.0009454798735475451,
+              "max_percent": 0.001806048144298758,
+              "all_percent": [
+                0.001806048144298758,
+                0.0007326295032224795,
+                0.0009454798735475451
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0004934298311062205,
+              "median_percent": 0.0005347966517024139,
+              "max_percent": 0.0005422403161341129,
+              "all_percent": [
+                0.0004934298311062205,
+                0.0005422403161341129,
+                0.0005347966517024139
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0008971759469834023,
+              "median_percent": 0.000932047235555539,
+              "max_percent": 0.0010985818146610276,
+              "all_percent": [
+                0.0008971759469834023,
+                0.000932047235555539,
+                0.0010985818146610276
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0002664252277056509,
+              "median_percent": 0.00034323292263323897,
+              "max_percent": 0.0007386538804396345,
+              "all_percent": [
+                0.0007386538804396345,
+                0.0002664252277056509,
+                0.00034323292263323897
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0004885489132029132,
+              "median_percent": 0.0007013992835279791,
+              "max_percent": 0.001561967554279192,
+              "all_percent": [
+                0.001561967554279192,
+                0.0004885489132029132,
+                0.0007013992835279791
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0004920745101163259,
+              "median_percent": 0.0005060285801616618,
+              "max_percent": 0.0005292317422417587,
+              "all_percent": [
+                0.0005292317422417587,
+                0.0005060285801616618,
+                0.0004920745101163259
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0009522588135224572,
+              "median_percent": 0.0009744043826699031,
+              "max_percent": 0.0010861871274529837,
+              "all_percent": [
+                0.0009744043826699031,
+                0.0009522588135224572,
+                0.0010861871274529837
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          1.2544897320398859e-08,
+          1.7001350783864245e-08,
+          1.1428862894204258e-08
+        ],
+        "selected_step_by_seed": [
+          24300,
+          47000,
+          41400
+        ],
+        "elapsed_seconds_by_seed": [
+          75.03780741698574,
+          74.32634270808194,
+          75.5934912499506
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0019471122226255948,
+        "max_abs_global_mass_defect_percent": 0.0008079128697330484
+      }
+    },
+    "60000": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.042817263464603295,
+              "median_percent": 0.04324441589362329,
+              "max_percent": 0.0433667966087758,
+              "all_percent": [
+                0.042817263464603295,
+                0.0433667966087758,
+                0.04324441589362329
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.043391923765911874,
+              "median_percent": 0.04353056262833239,
+              "max_percent": 0.04355959452428062,
+              "all_percent": [
+                0.043391923765911874,
+                0.04355959452428062,
+                0.04353056262833239
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.36868423148042284,
+              "median_percent": 0.36910049113209065,
+              "max_percent": 0.36912119481328765,
+              "all_percent": [
+                0.36868423148042284,
+                0.36910049113209065,
+                0.36912119481328765
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.3902493312633526,
+              "median_percent": 0.39029369263928315,
+              "max_percent": 0.3903535464047872,
+              "all_percent": [
+                0.3903535464047872,
+                0.3902493312633526,
+                0.39029369263928315
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.000163793499870283,
+              "median_percent": 0.00017527257679921622,
+              "max_percent": 0.0005247789750449386,
+              "all_percent": [
+                0.0005247789750449386,
+                0.000163793499870283,
+                0.00017527257679921622
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0003081580551752832,
+              "median_percent": 0.00031253564524367605,
+              "max_percent": 0.0010089855361469131,
+              "all_percent": [
+                0.0010089855361469131,
+                0.0003081580551752832,
+                0.00031253564524367605
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0002556943487714466,
+              "median_percent": 0.000548058873015327,
+              "max_percent": 0.0008366609163306467,
+              "all_percent": [
+                0.0008366609163306467,
+                0.000548058873015327,
+                0.0002556943487714466
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.000426544407551201,
+              "median_percent": 0.0008811980311906682,
+              "max_percent": 0.0015455704283755351,
+              "all_percent": [
+                0.0015455704283755351,
+                0.0008811980311906682,
+                0.000426544407551201
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          1.3934744366848952e-08,
+          1.5436516962573644e-08,
+          4.628202899429833e-09
+        ],
+        "selected_step_by_seed": [
+          31650,
+          59650,
+          59550
+        ],
+        "elapsed_seconds_by_seed": [
+          94.80129574984312,
+          94.21678233298007,
+          94.1976117080776
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0024322502758014016,
+        "max_abs_global_mass_defect_percent": 0.0009323110706972022
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0002815357343408902,
+              "median_percent": 0.0003062633796063374,
+              "max_percent": 0.0009426349081053256,
+              "all_percent": [
+                0.0009426349081053256,
+                0.0002815357343408902,
+                0.0003062633796063374
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0004532161115235524,
+              "median_percent": 0.0005298545167117367,
+              "max_percent": 0.001806048144298758,
+              "all_percent": [
+                0.001806048144298758,
+                0.0004532161115235524,
+                0.0005298545167117367
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.00029354604948976596,
+              "median_percent": 0.0004854407659847045,
+              "max_percent": 0.0004934298311062205,
+              "all_percent": [
+                0.0004934298311062205,
+                0.0004854407659847045,
+                0.00029354604948976596
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0005516109534754019,
+              "median_percent": 0.0008326050967838297,
+              "max_percent": 0.0008971759469834023,
+              "all_percent": [
+                0.0008971759469834023,
+                0.0008326050967838297,
+                0.0005516109534754019
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 0.0001164404306578319,
+              "median_percent": 0.00019232621019881673,
+              "max_percent": 0.0007386538804396345,
+              "all_percent": [
+                0.0007386538804396345,
+                0.0001164404306578319,
+                0.00019232621019881673
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0002091355215039862,
+              "median_percent": 0.0003151826199173137,
+              "max_percent": 0.001561967554279192,
+              "all_percent": [
+                0.001561967554279192,
+                0.0002091355215039862,
+                0.0003151826199173137
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0002331350048507346,
+              "median_percent": 0.0004552109364353619,
+              "max_percent": 0.0005292317422417587,
+              "all_percent": [
+                0.0005292317422417587,
+                0.0004552109364353619,
+                0.0002331350048507346
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.00037377525029341774,
+              "median_percent": 0.0007713756626893677,
+              "max_percent": 0.0009744043826699031,
+              "all_percent": [
+                0.0009744043826699031,
+                0.0007713756626893677,
+                0.00037377525029341774
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          1.2544897320398859e-08,
+          1.1971639327216436e-08,
+          4.7904967376348465e-09
+        ],
+        "selected_step_by_seed": [
+          24300,
+          60000,
+          59900
+        ],
+        "elapsed_seconds_by_seed": [
+          89.73782908392604,
+          89.05899087514263,
+          90.14730529091321
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0019471122226255948,
+        "max_abs_global_mass_defect_percent": 0.0008079128697330484
+      }
+    },
+    "70000": {
+      "donor": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.043232465880349,
+              "median_percent": 0.043235412584975624,
+              "max_percent": 0.04325176117198716,
+              "all_percent": [
+                0.043232465880349,
+                0.043235412584975624,
+                0.04325176117198716
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.04338290315618849,
+              "median_percent": 0.043451276594984954,
+              "max_percent": 0.043504089533003776,
+              "all_percent": [
+                0.043504089533003776,
+                0.04338290315618849,
+                0.043451276594984954
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.36903094033576256,
+              "median_percent": 0.3690833867622958,
+              "max_percent": 0.3691028515925239,
+              "all_percent": [
+                0.3691028515925239,
+                0.36903094033576256,
+                0.3690833867622958
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.3902429198660218,
+              "median_percent": 0.3903040026055991,
+              "max_percent": 0.3903107780837129,
+              "all_percent": [
+                0.3903107780837129,
+                0.3902429198660218,
+                0.3903040026055991
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 9.388008178836515e-05,
+              "median_percent": 0.00012532921960942272,
+              "max_percent": 0.00016632656312869147,
+              "all_percent": [
+                0.00016632656312869147,
+                9.388008178836515e-05,
+                0.00012532921960942272
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.00017356511676380613,
+              "median_percent": 0.00020491625372941384,
+              "max_percent": 0.0002741835676088879,
+              "all_percent": [
+                0.0002741835676088879,
+                0.00017356511676380613,
+                0.00020491625372941384
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.00021604469420864262,
+              "median_percent": 0.00042512332527120224,
+              "max_percent": 0.00048648722014569466,
+              "all_percent": [
+                0.00042512332527120224,
+                0.00048648722014569466,
+                0.00021604469420864262
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0003400664932355507,
+              "median_percent": 0.0007030709073980289,
+              "max_percent": 0.0008158824345860247,
+              "all_percent": [
+                0.0007030709073980289,
+                0.0008158824345860247,
+                0.0003400664932355507
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          1.0120317582885455e-08,
+          1.2210158474873677e-08,
+          3.060326619423289e-09
+        ],
+        "selected_step_by_seed": [
+          70000,
+          70000,
+          69900
+        ],
+        "elapsed_seconds_by_seed": [
+          110.36294337490108,
+          109.81729399994947,
+          109.69491958315484
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 0.0001225256375515103,
+        "max_abs_global_mass_defect_percent": 5.276105513827893e-05
+      },
+      "mls": {
+        "error_to_continuous": {
+          "G": {
+            "rms": {
+              "min_percent": 0.00026755883837477026,
+              "median_percent": 0.0002879752766520594,
+              "max_percent": 0.00030346919152097633,
+              "all_percent": [
+                0.00030346919152097633,
+                0.00026755883837477026,
+                0.0002879752766520594
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0004122035401473269,
+              "median_percent": 0.0004740319630565247,
+              "max_percent": 0.0005307591584531816,
+              "all_percent": [
+                0.0005307591584531816,
+                0.0004122035401473269,
+                0.0004740319630565247
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.00024979124158515154,
+              "median_percent": 0.0004322491642251049,
+              "max_percent": 0.00044462054899417234,
+              "all_percent": [
+                0.0004322491642251049,
+                0.00044462054899417234,
+                0.00024979124158515154
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0004844705901342784,
+              "median_percent": 0.0007673946490069046,
+              "max_percent": 0.0007894794284744011,
+              "all_percent": [
+                0.0007894794284744011,
+                0.0007673946490069046,
+                0.0004844705901342784
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "error_to_discrete": {
+          "G": {
+            "rms": {
+              "min_percent": 9.373603229823422e-05,
+              "median_percent": 0.0001444070820883403,
+              "max_percent": 0.00015596581366164502,
+              "all_percent": [
+                0.00015596581366164502,
+                9.373603229823422e-05,
+                0.0001444070820883403
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0001681229501277608,
+              "median_percent": 0.00022995137303695852,
+              "max_percent": 0.0002866785684336154,
+              "all_percent": [
+                0.0002866785684336154,
+                0.0001681229501277608,
+                0.00022995137303695852
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          "h_over_rise": {
+            "rms": {
+              "min_percent": 0.0002078864742159801,
+              "median_percent": 0.00041712692769217067,
+              "max_percent": 0.00041910949617301985,
+              "all_percent": [
+                0.00041712692769217067,
+                0.00041910949617301985,
+                0.0002078864742159801
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            },
+            "max": {
+              "min_percent": 0.0003127897012808253,
+              "median_percent": 0.0006625695392851064,
+              "max_percent": 0.0007054212129626318,
+              "all_percent": [
+                0.0006625695392851064,
+                0.0007054212129626318,
+                0.0003127897012808253
+              ],
+              "seeds": [
+                0,
+                1,
+                2
+              ]
+            }
+          }
+        },
+        "loss_by_seed": [
+          9.538967090478461e-09,
+          9.744099604415142e-09,
+          3.270169905018092e-09
+        ],
+        "selected_step_by_seed": [
+          69950,
+          70000,
+          69900
+        ],
+        "elapsed_seconds_by_seed": [
+          104.48958175093867,
+          103.86249304213561,
+          105.1701069578994
+        ],
+        "max_admissibility_penalty": 0.0,
+        "max_abs_global_energy_defect_percent": 7.969692279963871e-05,
+        "max_abs_global_mass_defect_percent": 2.452665135567264e-05
+      }
+    }
+  },
+  "baselines": {
+    "donor": {
+      "G": {
+        "rms_percent": 0.04325143646913618,
+        "max_percent": 0.04325143646920162
+      },
+      "h_over_rise": {
+        "rms_percent": 0.3690508229575902,
+        "max_percent": 0.3902872442375803
+      }
+    },
+    "mls": {
+      "G": {
+        "rms_percent": 0.00024408059001956614,
+        "max_percent": 0.00024408059001956614
+      },
+      "h_over_rise": {
+        "rms_percent": 0.00014091857526253015,
+        "max_percent": 0.00024312655678813405
+      }
+    }
+  },
+  "decay_status": {
+    "directory": "/Users/suchotin/pinn/Supercritical_stability_PINN/experiments/steady_lsfvp_20261015/comparison_decay",
+    "included": true,
+    "incomplete": []
+  },
+  "separate_optimization_change": {
+    "start_step": 50000,
+    "retains_adam_moments": true,
+    "uses_current_not_best_model": true,
+    "learning_rate_intervals": [
+      {
+        "start": 50000,
+        "end": 60000,
+        "lr": 0.0001
+      },
+      {
+        "start": 60000,
+        "end": 70000,
+        "lr": 1e-05
+      }
+    ],
+    "pure_extension_at_fixed_lr": false,
+    "limitation": "No matched 70k constant-lr control: 50k-to-70k also increases the step budget."
+  },
+  "median_rmse_ratio_50k_over_10k": {
+    "donor": {
+      "error_to_continuous": {
+        "G": 0.9886571544261159,
+        "h_over_rise": 1.0003301040357826
+      },
+      "error_to_discrete": {
+        "G": 0.4873062740634074,
+        "h_over_rise": 0.30595337399367706
+      }
+    },
+    "mls": {
+      "error_to_continuous": {
+        "G": 0.4221913788969013,
+        "h_over_rise": 0.23682094424765268
+      },
+      "error_to_discrete": {
+        "G": 0.3143165354727522,
+        "h_over_rise": 0.22689596474851537
+      }
+    }
+  },
+  "median_rmse_ratio_70k_decay_over_50k": {
+    "donor": {
+      "error_to_continuous": {
+        "G": 1.005393254197422,
+        "h_over_rise": 1.0010826480977235
+      },
+      "error_to_discrete": {
+        "G": 0.3140468246048002,
+        "h_over_rise": 0.5696490858650824
+      }
+    },
+    "mls": {
+      "error_to_continuous": {
+        "G": 0.5576916937640725,
+        "h_over_rise": 0.8082495708399251
+      },
+      "error_to_discrete": {
+        "G": 0.4207261966027841,
+        "h_over_rise": 0.8243149577814566
+      }
+    }
+  }
+}

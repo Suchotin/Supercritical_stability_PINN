@@ -1,0 +1,87 @@
+{
+  "geometry": "regular",
+  "seed": 1,
+  "initial_state_sha256": "a6e6217b1ef7a84ea1fab1c1aaa74f7dbc2b0e2e2a7094f12ca65471b8d87e2b",
+  "checks": {
+    "polynomial_reproduction_max": {
+      "0": 3.3306690738754696e-16,
+      "1": 4.440892098500626e-16,
+      "2": 4.440892098500626e-16
+    },
+    "max_weighted_design_condition": 52.391372123929415,
+    "max_adjacent_face_gap": 0.0,
+    "sum_local_lengths": 1.0,
+    "linear_profile_mass_residual": 5.684341886080802e-14,
+    "linear_profile_energy_residual": 5.670764949018816e-14
+  },
+  "stages": {
+    "adam": {
+      "loss": 4.51027841479261e-09,
+      "terms": [
+        1.5719244025109645e-09,
+        2.938353951180302e-09,
+        6.110134316772767e-17,
+        0.0
+      ],
+      "flow_mean_kg_s": 0.052219299600369175,
+      "flow_in_kg_s": 0.052219315829764246,
+      "flow_out_kg_s": 0.05221929242968214,
+      "flow_rms_relative": 3.431313991673279e-06,
+      "flow_max_relative": 6.043885677931016e-06,
+      "enthalpy_rms_over_rise": 4.702101532786236e-06,
+      "enthalpy_max_over_rise": 9.284445846748475e-06,
+      "mass_global_relative": -4.4811266489750397e-07,
+      "energy_global_relative": -1.5171113103463965e-06,
+      "pressure_global_relative": -1.0368390923609638e-08,
+      "continuous_mass_rms": 3.892541440923605e-05,
+      "continuous_energy_rms_relative": 5.290522971652647e-05,
+      "h_star_min": -1.4997517604991637,
+      "h_star_max": 1.2394119074547485,
+      "g_star_min": 1.3837366126708335,
+      "inside_eos": true,
+      "quadrature_inside_eos": true,
+      "quadrature_g_star_min": 1.3837366126677506,
+      "admissibility_penalty": 0.0,
+      "pressure_quadrature_difference_relative": -2.5516560247030478e-09,
+      "seconds": 16.75785499997437,
+      "steps": 10000,
+      "selected_step": 10000,
+      "energy_shifted_global_relative": -9.251405471461865e-07,
+      "energy_global_defect_W": -0.12908791862719227
+    },
+    "lbfgs": {
+      "loss": 4.508091971615712e-09,
+      "terms": [
+        1.5720172940567324e-09,
+        2.93607467461392e-09,
+        2.9450591720463832e-18,
+        0.0
+      ],
+      "flow_mean_kg_s": 0.05221930160350907,
+      "flow_in_kg_s": 0.05221931802625763,
+      "flow_out_kg_s": 0.05221929417919419,
+      "flow_rms_relative": 3.4538167501675053e-06,
+      "flow_max_relative": 6.085931904653563e-06,
+      "enthalpy_rms_over_rise": 4.714324535609947e-06,
+      "enthalpy_max_over_rise": 9.321994605248146e-06,
+      "mass_global_relative": -4.566723781877104e-07,
+      "energy_global_relative": -1.5338705358417053e-06,
+      "pressure_global_relative": -8.355712788343794e-10,
+      "continuous_mass_rms": 3.892658961464342e-05,
+      "continuous_energy_rms_relative": 5.288525696957676e-05,
+      "h_star_min": -1.4997517604991637,
+      "h_star_max": 1.2394117879138713,
+      "g_star_min": 1.3837366673821443,
+      "inside_eos": true,
+      "quadrature_inside_eos": true,
+      "quadrature_g_star_min": 1.3837366673855878,
+      "admissibility_penalty": 0.0,
+      "pressure_quadrature_difference_relative": -2.5516888637968093e-09,
+      "seconds": 3.074958625016734,
+      "evaluations": 2000,
+      "iterations": 1000,
+      "energy_shifted_global_relative": -9.305921253134693e-07,
+      "energy_global_defect_W": -0.13051392706984188
+    }
+  }
+}

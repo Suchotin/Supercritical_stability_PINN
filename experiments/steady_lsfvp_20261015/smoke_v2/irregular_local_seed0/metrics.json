@@ -1,0 +1,79 @@
+{
+  "geometry": "irregular_local",
+  "seed": 0,
+  "initial_state_sha256": "584745bbdb051bbb2ed7ab16294af99c8e23b19b45f81c5a50f8bf799d73a63e",
+  "checks": {
+    "polynomial_reproduction_max": {
+      "0": 1.3322676295501878e-15,
+      "1": 8.881784197001252e-16,
+      "2": 8.881784197001252e-16
+    },
+    "max_weighted_design_condition": 65.60204982173107,
+    "max_adjacent_face_gap": 0.0030044407339520074,
+    "sum_local_lengths": 1.0,
+    "linear_profile_mass_residual": 1.7053025658242404e-13,
+    "linear_profile_energy_residual": 9.420031031014728e-14
+  },
+  "stages": {
+    "adam": {
+      "loss": 0.39919126411150463,
+      "terms": [
+        0.03903548325396269,
+        0.19414632094586198,
+        0.16600945991167995,
+        0.0
+      ],
+      "flow_mean_kg_s": 0.05537491050825167,
+      "flow_in_kg_s": 0.05960331770638987,
+      "flow_out_kg_s": 0.052577697077981184,
+      "flow_rms_relative": 0.07231095490212615,
+      "flow_max_relative": 0.14140631665838188,
+      "enthalpy_rms_over_rise": 0.3072822871559781,
+      "enthalpy_max_over_rise": 0.5173107360315767,
+      "mass_global_relative": -0.13454096302514057,
+      "energy_global_relative": -0.44033302160185367,
+      "pressure_global_relative": -0.4074425850055059,
+      "continuous_mass_rms": 0.19747770900346798,
+      "continuous_energy_rms_relative": 0.4407845380749585,
+      "h_star_min": -1.4997517604991637,
+      "h_star_max": -0.17758282204143394,
+      "g_star_min": 1.393240282417913,
+      "inside_eos": true,
+      "admissibility_penalty": 0.0,
+      "pressure_quadrature_difference_relative": -2.0160996640995137e-10,
+      "seconds": 0.08433391700964421,
+      "steps": 20,
+      "selected_step": 20
+    },
+    "lbfgs": {
+      "loss": 0.014290702900520163,
+      "terms": [
+        0.0015538764503381472,
+        0.0113047910549984,
+        0.0014320353951836156,
+        0.0
+      ],
+      "flow_mean_kg_s": 0.06738526036853867,
+      "flow_in_kg_s": 0.06810748490910885,
+      "flow_out_kg_s": 0.06741845576622009,
+      "flow_rms_relative": 0.2904747468284742,
+      "flow_max_relative": 0.3042615156075148,
+      "enthalpy_rms_over_rise": 0.18720461264493485,
+      "enthalpy_max_over_rise": 0.30335366020279514,
+      "mass_global_relative": -0.013194940253646916,
+      "energy_global_relative": -0.09335870079803178,
+      "pressure_global_relative": 0.03784224389230029,
+      "continuous_mass_rms": 0.03922268707770431,
+      "continuous_energy_rms_relative": 0.1063392683662467,
+      "h_star_min": -1.4997517604991637,
+      "h_star_max": 0.4084824189757479,
+      "g_star_min": 1.7791219929773103,
+      "inside_eos": true,
+      "admissibility_penalty": 0.0,
+      "pressure_quadrature_difference_relative": 3.6494543937849275e-10,
+      "seconds": 0.0652772500179708,
+      "evaluations": 9,
+      "iterations": 5
+    }
+  }
+}

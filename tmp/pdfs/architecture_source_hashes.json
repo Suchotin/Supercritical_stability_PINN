@@ -1,0 +1,12 @@
+{
+  "filonenko_kirillov_20261004/K20_N1p5/results_v2/manifest.json": "b75bdf6ae402da031eccfbcbd856849ba917bc5a36caed264e3c4ae588bf367a",
+  "filonenko_kirillov_20261004/K20_N1p5/results_v2/training_policy.json": "148ba3e0dc028ade1feb33146b28ca588667f212d9d8f1301d15421698e7ac05",
+  "nonmodal_precision_20261005/cold_launch_20261008/spatial_head_enrichment.py": "1259e37ad7164d81cbd32c31e9fc41ac310fa07c08bf7b78bf6ec9bbab6cb095",
+  "nonmodal_precision_20261005/readiness_audit_20261007/cold_consistent_initial.py": "6212faf57e84ac8a1a1d8168de47a28b4bfece9dd0f282a0827a531810228334",
+  "nonmodal_precision_20261005/cold_launch_20261008/algebraic_flow_scale.py": "bbe8e20d6929477f33cd009641055ac0bb2fd79ae5512d7415fa9834d82efbf1",
+  "nonmodal_precision_20261005/run_nonmodal.py": "633f708fe52727ec544f49dceacd36654723e0558a2fbbfa90db97ab65dc5933",
+  "nonmodal_precision_20261005/enriched_acceleration_20261009/mixed_accuracy.py": "9e0952ddb9cb58ff20cdb21b3a70767a91803f95c35ac4136b5d1e84a4ad98d5",
+  "nonmodal_precision_20261005/enriched_acceleration_20261009/weighted_physics_v5_alg1.py": "83fe6ebd20b1675bf658d878e28d60000b4e5e20c1d399a2b3adc48fccc9e943",
+  "nonmodal_precision_20261005/enriched_acceleration_20261009/run_cold_candidate_v5_head1024_guard.py": "fc049e2398e1abcc69d44403057e954c979c618bc74d121ba166fe87b7b42da6",
+  "nonmodal_precision_20261005/enriched_restart_20261008/runs/launch.json": "ee53f703830b97364e36f2ffadc84e1786d0857e6365597db13f966921c98061"
+}

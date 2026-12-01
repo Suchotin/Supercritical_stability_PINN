@@ -1,0 +1,58 @@
+{
+  "method": "donor",
+  "seed": 0,
+  "initial_hash": "584745bbdb051bbb2ed7ab16294af99c8e23b19b45f81c5a50f8bf799d73a63e",
+  "adam": {
+    "loss": 1.2340815035813757,
+    "loss_terms": [
+      0.017258978822761385,
+      0.8643111401426498,
+      0.35251138461596454,
+      0.0
+    ],
+    "error_to_continuous": {
+      "G": {
+        "rms": 0.24330157298538715,
+        "max": 0.28854429150703514,
+        "mean": -0.2417451829249801
+      },
+      "h_over_rise": {
+        "rms": 0.563232515199927,
+        "max": 0.9682467161109971,
+        "mean": -0.48922404707512496
+      }
+    },
+    "error_to_discrete": {
+      "G": {
+        "rms": 0.24373132546773574,
+        "max": 0.2889768058717267,
+        "mean": -0.24217769728967148
+      },
+      "h_over_rise": {
+        "rms": 0.5663777289830464,
+        "max": 0.9717206387351063,
+        "mean": -0.4929124446083676
+      }
+    },
+    "residual_rms": {
+      "mass": 0.13137343271286392,
+      "energy": 0.9296833547733603,
+      "momentum": 0.5937266918506903
+    },
+    "flow_mean_kg_s": 0.03959545527734228,
+    "mass_global_relative": -0.09484133793287088,
+    "energy_global_relative": -1.0535488858951896,
+    "energy_global_W": -89644.33388948556,
+    "shifted_energy_global_relative": -0.9282605296583503,
+    "min_G_star": 0.9844700174166946,
+    "min_h_star": -1.5139399743013526,
+    "max_h_star": -1.4234739437242128,
+    "outlet_h_star": -1.4234739437242125,
+    "admissibility_penalty": 0.0,
+    "max_internal_mass_flux_mismatch": 0.0,
+    "max_internal_energy_flux_mismatch": 0.0,
+    "seconds": 0.028188499971292913,
+    "selected_step": 10,
+    "steps": 10
+  }
+}
