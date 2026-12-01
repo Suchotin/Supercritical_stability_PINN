@@ -1,0 +1,14 @@
+{
+ "pressure_MPa": 25.0,
+ "formulation": "IAPWS-95 (пакет iapws, класс IAPWS95)",
+ "T_pc_C": 384.894,
+ "h_pc_kJ_kg": 2152.52,
+ "rho_pc_kg_m3": 317.044,
+ "cp_pc_kJ_kgK": 76.445,
+ "beta_pc_1_K": 0.12851,
+ "rho_300C": 743.02,
+ "rho_450C": 108.98,
+ "max_minus_drho_dh": 0.6577,
+ "h_at_max_minus_drho_dh_kJ_kg": 1963.3,
+ "T_at_max_minus_drho_dh_C": 381.07
+}

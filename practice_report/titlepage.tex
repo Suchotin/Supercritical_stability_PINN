@@ -1,0 +1,55 @@
+% Титульный лист отчета по производственной (преддипломной) практике
+% по ГОСТ 7.32-2017: п. 6.1.1 (поля, шрифт), п. 6.3 (номер на титульном листе
+% не ставится), п. 6.10.1 (реквизиты), прил. А, Г.
+% УДК, рег. номера НИР и грифы СОГЛАСОВАНО/УТВЕРЖДАЮ не приводятся:
+% для отчета по практике их нет.
+% Сборка: xelatex titlepage.tex
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[left=30mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\fontsize{14pt}{16pt}\selectfont % одинарный интервал (п. 6.10.1)
+\setlength{\parindent}{0pt}
+\begin{center}
+Министерство науки и высшего образования Российской Федерации\\[16pt]
+ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ\\
+ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ОБРАЗОВАНИЯ\\
+«НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ ЯДЕРНЫЙ\\
+УНИВЕРСИТЕТ «МИФИ»»\\
+(НИЯУ МИФИ)\\[16pt]
+Институт ядерной физики и технологий\\
+Кафедра теплофизики
+\end{center}
+
+\vspace{2.5cm}
+
+\begin{center}
+ОТЧЕТ\\
+ПО ПРОИЗВОДСТВЕННОЙ (ПРЕДДИПЛОМНОЙ) ПРАКТИКЕ\\[16pt]
+по теме:\\[8pt]
+ИССЛЕДОВАНИЕ УСТОЙЧИВОСТИ ТЕЧЕНИЯ В НАГРЕВАЕМОМ\\
+КАНАЛЕ НА ОСНОВЕ ОДНОМЕРНОЙ МОДЕЛИ И ФИЗИЧЕСКИ\\
+ИНФОРМИРОВАННЫХ НЕЙРОННЫХ СЕТЕЙ
+\end{center}
+
+\vfill
+
+\begin{tabular}{@{}p{0.47\linewidth}@{}p{0.27\linewidth}@{}p{0.26\linewidth}@{}}
+Студент гр. С21-103 & \centering\rule{3.5cm}{0.4pt} & \raggedleft О.\,Д.~Сухотин\tabularnewline
+& \centering\fontsize{12pt}{14pt}\selectfont(подпись, дата) & \tabularnewline[18pt]
+Руководитель ВКР,\newline доцент каф. №\,13, к.т.н. & \centering\rule{3.5cm}{0.4pt} & \raggedleft А.\,М.~Баисов\tabularnewline
+& \centering\fontsize{12pt}{14pt}\selectfont(подпись, дата) & \tabularnewline
+\end{tabular}
+
+\vfill
+
+\begin{center}
+Москва 2026
+\end{center}
+\end{titlepage}
+\end{document}

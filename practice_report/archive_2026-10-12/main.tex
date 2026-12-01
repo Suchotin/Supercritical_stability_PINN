@@ -1,0 +1,29 @@
+% !TeX root = main.tex
+% Отчёт по производственной (преддипломной) практике по образцу отчёта кафедры теплофизики (Авдеев, 2026).
+% Основа — ВКР «Исследование устойчивости течения в нагреваемом канале на основе одномерной модели и физически
+% информированных нейронных сетей», сборка thesis/main.pdf от 11.10.2026 23:52 (копия исходников —
+% source_vkr_2026-10-11_2352/). Сборка: latexmk main.tex (XeLaTeX + Biber, см. .latexmkrc).
+\documentclass{includes/Report}
+\addbibresource{refs.bib}
+
+\begin{document}
+\input{parts/title}
+
+\structheading{ВВЕДЕНИЕ}
+\input{parts/intro}
+
+\structheading{СОДЕРЖАНИЕ ВКР}
+\input{parts/content-ch1}
+
+\input{parts/content-ch2}
+
+\input{parts/content-ch3}
+
+\structheading{ЗАКЛЮЧЕНИЕ}
+\input{parts/conclusion}
+
+\structheading{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
+\begin{sloppypar}
+\printbibliography[heading=none]
+\end{sloppypar}
+\end{document}

@@ -1,0 +1,48 @@
+% Собственная схема для §1.1.2: расчётная схема канала (а) и контур
+% плотностно-волновой обратной связи (б). Подключается через \input внутри figure.
+% Требует библиотек TikZ arrows.meta и decorations.pathreplacing (main.tex).
+\begin{tikzpicture}[
+    >={Stealth[length=2mm]}, font=\small,
+    blk/.style={draw, rounded corners=1pt, align=center, text width=70mm,
+                font={\small\hyphenpenalty=10000\exhyphenpenalty=10000\relax},
+                minimum height=9mm, inner sep=2pt},
+]
+% ---------- а) канал ----------
+\begin{scope}
+    \def\W{0.8}\def\H{5.6}
+    \draw[thick] (-0.8,-0.8) rectangle (\W+0.8,0);
+    \draw[thick] (-0.8,\H) rectangle (\W+0.8,\H+0.8);
+    \node at (\W/2,-0.4) {$p_{\mathrm{in}},\ h_{\mathrm{in}}$};
+    \node at (\W/2,\H+0.4) {$p_{\mathrm{out}}$};
+    \draw[thick] (0,0) -- (0,\H) (\W,0) -- (\W,\H);
+    \foreach \y/\lab in {0.35/{$K_{\mathrm{in}}$}, 5.25/{$K_{\mathrm{out}}$}} {
+        \fill[black!70] (0,\y-0.12) -- (0.24,\y) -- (0,\y+0.12) -- cycle;
+        \fill[black!70] (\W,\y-0.12) -- (\W-0.24,\y) -- (\W,\y+0.12) -- cycle;
+        \node[anchor=east] at (-0.1,\y) {\lab};
+    }
+    \fill[black!15] (-0.14,0.75) rectangle (0,4.85);
+    \fill[black!15] (\W,0.75) rectangle (\W+0.14,4.85);
+    \foreach \y in {1.1,1.8,...,4.7} {\draw[->, black!60] (\W+0.65,\y) -- (\W+0.18,\y);}
+    \node[anchor=west] at (\W+0.7,2.8) {$q''$};
+    \draw[->, thick] (\W/2,1.0) -- (\W/2,4.6);
+    \node[fill=white, inner sep=1pt] at (\W/2,2.8) {$G$};
+    \draw[->] (-1.25,4.6) -- (-1.25,3.7) node[midway, left] {$\vec g$};
+    \draw[->] (-1.9,0) -- (-1.9,\H+0.3) node[above] {$z$};
+    \draw (-2.0,0) -- (-1.8,0) node[left=3pt] {$0$};
+    \draw (-2.0,\H) -- (-1.8,\H) node[left=3pt] {$L$};
+    \draw[decorate, decoration={brace, amplitude=4pt}] (\W+1.55,\H+0.4) -- (\W+1.55,-0.4)
+        node[midway, right=5pt, align=left] {$\Delta p=$\\$p_{\mathrm{in}}-p_{\mathrm{out}}$\\$=\mathrm{const}$};
+    \node at (\W/2,-1.3) {а)};
+\end{scope}
+% ---------- б) контур обратной связи ----------
+\begin{scope}[xshift=8.45cm, yshift=2.8cm]
+    \node[blk] (a) at (0, 2.55) {Возмущение входного расхода $\delta G_{\mathrm{in}}(t)$};
+    \node[blk] (b) at (0, 0.85) {Изменение подогрева и времени\\пребывания теплоносителя, $\delta h(z,t)$};
+    \node[blk] (c) at (0,-0.85) {Перенос возмущения плотности $\delta\rho(z,t)$\\с потоком (запаздывание)};
+    \node[blk] (d) at (0,-2.7) {Изменение перепадов давления\\на трение, ускорение, нивелирного\\и на выходном сопротивлении};
+    \draw[->] (a) -- (b); \draw[->] (b) -- (c); \draw[->] (c) -- (d);
+    \draw[->] (d.east) -- ++(0.45,0) |- (a.east);
+    \node[align=center, anchor=west] at (4.15,0) {$\Delta p=$\\$\mathrm{const}$};
+    \node at (0,-4.1) {б)};
+\end{scope}
+\end{tikzpicture}

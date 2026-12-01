@@ -1,0 +1,60 @@
+% Схема нейросетевого решения на k-м временном окне (пятая редакция главы 2, 04.10.2026; перекомпонована 09.10.2026).
+% Нарисована по коду проекта (Supercritical_stability_PINN): сеть с разделением переменных (8 слагаемых), подсети
+% координаты 4-16-16-16 и времени 1-8-8-8, тождественное начальное условие окна, невязки балансов контрольных
+% объёмов, обучение, проверка решения на окне (паспорт work/chapter2/implementation-facts-v5.md).
+% 11.10.2026, по примечанию автора к копии 2026-10-10: текст в блоках заменён обозначениями п. 2.3 — входы ζ и
+% состояние в конце предыдущего окна (2.20), функции a_{f,m}, b_m (2.19), выход сети c и решение на окне (2.17),
+% невязки R (2.22) и оценки e_h, e_I, e_G, функционал обучения L (2.24; по решению автора 11.10.2026 — L, не Φ),
+% условия проверки (2.25). Ссылок \eqref в схеме
+% нет: она набирается и отдельно, при выгрузке в Word. Ширина — в пределах поля текста 165 мм, вставляется без
+% масштабирования (ГОСТ 7.32-2017, п. 6.1.1). Библиотеки TikZ — arrows.meta и decorations.pathreplacing (как в
+% main.tex и в выгрузке в Word).
+\begin{tikzpicture}[
+    >={Stealth[length=2mm]}, font=\small,
+    box/.style={draw, thick, rounded corners=1pt, align=center, inner sep=4pt},
+    inp/.style={box, minimum height=8mm},
+    net/.style={box, fill=black!6, minimum height=13mm, minimum width=24mm},
+    op/.style={box, minimum height=10mm},
+    note/.style={align=center, font=\footnotesize},
+    arr/.style={->, thick},
+]
+% ---------------- входы ----------------
+\node[inp, minimum width=41mm] (z)  at (0, 3.0) {$\zeta(z^*)$};
+\node[inp, minimum width=41mm] (pr) at (0, 1.8) {$\hat h_{k-1},\ \rho^*_{k-1}/2,\ \chi_{k-1}/2$};
+\node[inp, minimum width=41mm] (s)  at (0, -0.6) {$2s-1$};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}] ([xshift=-1.5mm]z.north west) -- ([xshift=-1.5mm]pr.south west)
+    node[midway, left=5pt] {$\boldsymbol\xi$};
+% ---------------- подсети ----------------
+\node[net] (A) at (4.7, 2.4) {$a_{f,m}(\boldsymbol\xi)$\\[2pt] \footnotesize 4--16--16--16};
+\node[net] (B) at (4.7, -0.6) {$b_m(2s-1)$\\[2pt] \footnotesize 1--8--8--8};
+\draw[arr] (z.east) -- (z.east -| A.west);
+\draw[arr] (pr.east) -- (pr.east -| A.west);
+\draw[arr] (s.east) -- (B.west);
+\draw[arr] ([yshift=7mm]A.north) node[above, font=\footnotesize] {$z^*,\ \nu(z^*)$} -- (A.north);
+% сеть окна: обе подсети, параметры $\theta_k$
+\draw[dashed, rounded corners=2pt] ([xshift=-3mm, yshift=3mm]A.north west) rectangle ([xshift=3mm, yshift=-3mm]B.south east);
+% ---------------- выход сети и решение на окне ----------------
+\node[op, minimum width=52mm] (S) at (10.4, 0.9)
+    {$c_f=\dfrac{1}{\sqrt r}\displaystyle\sum_{m=1}^{r}a_{f,m}\,b_m,\quad f\in\{G,h\}$\\[6pt]
+     $\mathbf u=\mathbf u_{k-1}(z^*)+\Delta t^*_k\,s\,\kappa_k\,\mathbf c$};
+\draw[arr] (A.east) -- (S.north west);
+\draw[arr] (B.east) -- (S.south west);
+% ---------------- невязки, функционал, минимизация ----------------
+\node[op, minimum width=40mm] (R) at (10.4, -1.85) {$R_{\mathrm m,j},\ R_{\mathrm E,j},\ R_{\mathrm p}$;\quad $e_h,\ e_I,\ e_G$};
+\node[op, minimum width=40mm] (L) at (10.4, -3.45) {$\mathcal L(\theta_k)$};
+\node[op, minimum width=40mm] (O) at (4.7, -3.45) {$\min\limits_{\theta_k}\mathcal L(\theta_k)$};
+\draw[arr] (S.south) -- (R.north);
+\draw[arr] (R.south) -- (L.north);
+\draw[arr] (L.west) -- (O.east);
+\draw[arr] (O.north) -- node[right, font=\footnotesize] {$\theta_k$} ([yshift=-3mm]B.south);
+\node[font=\footnotesize] (Q) at (7.15, -1.85) {$\dot Q(t)$};
+\draw[arr] (Q.east) -- (R.west);
+% ---------------- проверка решения на окне ----------------
+\node[op, minimum width=48mm] (P) at (4.7, -5.35)
+    {$\mathcal L_r\le\mathcal L_{r,\mathrm{acc}},\quad e_h\le10^{-3}\,\Delta\hat h_k$\\[2pt]
+     $e_I\le10^{-3}\,\Delta\hat I_k,\quad e_G\le\varepsilon_G$};
+\draw[arr] (O.south) -- (P.north);
+\node[op, minimum width=40mm] (N) at (10.4, -5.35) {$\mathbf u_k(z^*)=\mathbf u\big|_{s=1}\ \to\ k+1$};
+\draw[arr] (P.east) -- node[above, font=\footnotesize] {да} (N.west);
+\draw[arr] (P.west) -- ++(-0.6,0) |- node[pos=0.25, left, note, align=right] {нет: повтор,\\ затем $\Delta t^*_k/2$} (O.west);
+\end{tikzpicture}

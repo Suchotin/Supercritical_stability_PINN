@@ -1,0 +1,56 @@
+% !TeX root = main.tex
+% Отчёт по производственной (преддипломной) практике по образцу отчёта кафедры теплофизики (Авдеев, 2026).
+% Основа — ВКР «Исследование устойчивости течения в нагреваемом канале на основе одномерной модели и физически
+% информированных нейронных сетей», копия для правок review/ВКР_для_правок_2026-10-12.docx (сборка thesis/main.pdf от
+% 13.10.2026 00:14, шесть глав; копия исходников — source_vkr_2026-10-13_0014/). Введение — по исправленной автором
+% копии отчёта от 12.10.2026. Сборка: latexmk main.tex (XeLaTeX + Biber, см. .latexmkrc).
+\documentclass{includes/Report}
+\addbibresource{refs.bib}
+
+\begin{document}
+% 26.10.2026: согласованный с автором титульный лист — titlepage.tex (ГОСТ 7.32-2017, п. 6.10), собирается отдельно
+% (xelatex titlepage.tex, см. tools/build.sh) и вставляется первой страницей; номер на нём не ставится (п. 6.3).
+\includepdf[pages=1, pagecommand={\thispagestyle{empty}}]{titlepage.pdf}
+% 26.10.2026, по указанию автора: лист «ПЛАН ОТЧЕТА» без номера, как титульный; нумерация остальных страниц не меняется
+% (введение — с. 2, как в уже напечатанном экземпляре).
+\clearpage
+\thispagestyle{empty}
+\begin{center}\large\bfseries ПЛАН ОТЧЕТА\end{center}
+\vspace{0.5\baselineskip}
+\begin{enumerate}
+    \item Введение.
+    \item Содержание ВКР.
+    \item Заключение.
+    \item Список использованных источников.
+    \item Планируемая структура ВКР.
+\end{enumerate}
+\clearpage
+\setcounter{page}{2}
+
+\structheading{ВВЕДЕНИЕ}
+\input{parts/intro}
+
+\structheading{СОДЕРЖАНИЕ ВКР}
+\input{parts/content-ch1}
+
+\input{parts/content-ch2}
+
+\input{parts/content-ch3}
+
+\input{parts/content-ch4}
+
+\input{parts/content-ch5}
+
+\input{parts/content-ch6}
+
+\structheading{ЗАКЛЮЧЕНИЕ}
+\input{parts/conclusion}
+
+\structheading{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
+\begin{sloppypar}
+\printbibliography[heading=none]
+\end{sloppypar}
+
+\structheading{ПЛАНИРУЕМАЯ СТРУКТУРА ВКР}
+\input{parts/vkr-toc}
+\end{document}

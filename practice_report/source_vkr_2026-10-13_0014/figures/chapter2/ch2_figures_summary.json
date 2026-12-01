@@ -1,0 +1,78 @@
+{
+ "eos": {
+  "table": "/Users/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929/water25_iapws95.npz",
+  "density": "IAPWS-95 R6-95(2018)",
+  "viscosity": "IAPWS R12-08, industrial option without critical enhancement",
+  "knots": 2409,
+  "h_star_lo": -3.52924,
+  "h_star_hi": 3.62118,
+  "h_lo_kJkg": 53.1,
+  "h_hi_kJkg": 4306.7,
+  "T_lo_K": 280.0,
+  "T_hi_K": 1173.0,
+  "rho_star_lo": 3.1911,
+  "chi_lo": -0.0503,
+  "rho_star_hi": 0.1497,
+  "chi_hi": -0.0339,
+  "mu_lo_uPa_s": 1407.09,
+  "mu_hi_uPa_s": 45.59,
+  "rho_star_0": 1.0000001,
+  "chi_0": -1.0000003,
+  "chi_min": -1.234,
+  "h_star_at_chi_min": -0.3181,
+  "h_at_chi_min_kJkg": 1963.3,
+  "reference_points": 25,
+  "max_rel_error_vs_reference": {
+   "rho": 9.046541293855626e-12,
+   "chi": 1.4754479948919652e-07,
+   "mu": 5.363944843850277e-10
+  },
+  "if97_vs_iapws95_same_h": {
+   "rho_percent": 0.18171394653072603,
+   "chi_percent": 0.9216991283080844,
+   "states": 501
+  },
+  "inlet_h_star": {
+   "K02/N1,5": -1.499737,
+   "K05/N1,5": -1.49974,
+   "K10/N1,5": -1.499744,
+   "K20/N0,5": -0.499712,
+   "K20/N1,0": -0.999744,
+   "K20/N1,5": -1.499752,
+   "K20/N2,0": -2.0,
+   "K20/N2,5": -2.499578
+  },
+  "h_unit_kJkg": 594.865
+ },
+ "tempa_k20n20": {
+  "t_end": 1799.8,
+  "n_rows": 17179,
+  "mdot_cold_1_1p8s": 0.09432137693,
+  "q_12s_W": 64007.7,
+  "q_end_W": 102152.5,
+  "q_1500_W": 95756.0,
+  "q_1760_W": 101303.3,
+  "maxima_t": [
+   1764.4,
+   1769.9,
+   1775.5,
+   1781.1,
+   1786.9,
+   1792.7,
+   1798.7
+  ],
+  "maxima_ntpc": [
+   3.3486,
+   3.3724,
+   3.4056,
+   3.4636,
+   3.5948,
+   3.988,
+   6.5979
+  ],
+  "first_max_mdot_in": 0.0509,
+  "first_max_q_W": 101397.2,
+  "trend_slope_kg_s2": -3.7170525694061014e-05,
+  "qdot_over_q": 0.0002104199956157689
+ }
+}

@@ -1,0 +1,59 @@
+% Собственная схема для п. 1.4.2 (11.10.2026, по примечанию автора к копии 2026-10-10): сравнение метода конечных
+% объёмов (а) и LSFVP-PINN Чжана и соавторов (б). Схема качественная, без масштаба; подключается через \input внутри
+% figure. Требует библиотеки TikZ arrows.meta (main.tex).
+\begin{tikzpicture}[
+    >={Stealth[length=1.8mm]}, font=\small,
+    pt/.style={circle, fill=black, inner sep=0pt, minimum size=4.5pt},
+    ptn/.style={circle, fill=black!45, inner sep=0pt, minimum size=3.5pt},
+    fc/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=4pt},
+]
+% ---------- а) метод конечных объёмов ----------
+\begin{scope}
+    \def\a{1.7}
+    % сетка 3 x 3 смежных контрольных объёмов
+    \fill[black!12] (\a,\a) rectangle (2*\a,2*\a);
+    \fill[black!5] (2*\a,\a) rectangle (3*\a,2*\a);
+    \foreach \x in {0,1,2,3} {\draw[black!60] (\x*\a,0) -- (\x*\a,3*\a);}
+    \foreach \y in {0,1,2,3} {\draw[black!60] (0,\y*\a) -- (3*\a,\y*\a);}
+    \node[pt] (ci) at (1.5*\a,1.5*\a) {};
+    \node[pt] (cj) at (2.5*\a,1.5*\a) {};
+    \node[anchor=north, inner sep=3pt] at (ci) {$V_i$};
+    \node[anchor=north, inner sep=3pt] at (cj) {$V_j$};
+    % общая грань f и общий поток через неё
+    \draw[very thick] (2*\a,\a) -- (2*\a,2*\a);
+    \node[anchor=north, inner sep=2pt] at (2*\a,\a) {$f$};
+    \draw[->, thick] (2*\a-0.35,1.78*\a) -- (2*\a+0.35,1.78*\a);
+    \node[anchor=west, inner sep=2pt] at (2*\a+0.35,1.78*\a) {$F_f$};
+    % потоки через остальные грани V_i
+    \draw[->] (\a+0.3,1.5*\a) -- (\a-0.3,1.5*\a);
+    \draw[->] (1.5*\a,2*\a-0.3) -- (1.5*\a,2*\a+0.3);
+    \draw[->] (1.5*\a,\a+0.3) -- (1.5*\a,\a-0.3);
+    \node at (1.5*\a,-0.6) {а)};
+\end{scope}
+% ---------- б) LSFVP: частицы и виртуальные объёмы ----------
+\begin{scope}[xshift=6.3cm]
+    % частицы, не связанные в сетку
+    \foreach \p in {(0.2,0.3),(1.5,0.15),(2.9,0.45),(4.4,0.25),(5.6,0.6),(0.45,1.7),(5.55,2.0),
+                    (0.15,3.35),(1.55,4.0),(3.05,4.3),(4.5,3.95),(5.65,3.4),(0.9,4.95),(2.4,5.1),(4.0,5.05)} {
+        \node[ptn] at \p {};
+    }
+    % окрестность частицы i, по значениям в которой строится МНК
+    \draw[densely dotted, black!70] (2.0,2.3) circle (2.05);
+    % виртуальные объёмы частиц i и j
+    \draw[dashed, thick, fill=black!12] (1.25,1.55) rectangle (2.75,3.05);
+    \draw[dashed, fill=black!5] (3.6,1.45) rectangle (5.0,2.95);
+    \node[pt] (pi) at (2.0,2.3) {};
+    \node[pt] (pj) at (4.3,2.2) {};
+    \node[anchor=north, inner sep=3pt] at (pi) {$V_i$};
+    \node[anchor=north, inner sep=3pt] at (pj) {$V_j$};
+    % центры граней V_i и поток через правую грань, восстановленный по окрестности i
+    \foreach \q in {(2.75,2.3),(1.25,2.3),(2.0,3.05),(2.0,1.55)} {\node[fc] at \q {};}
+    \draw[->, thick] (2.75,2.55) -- (3.2,2.55);
+    \node[anchor=south, inner sep=2pt] at (3.0,3.1) {$F_f^{(i)}$};
+    % поток через левую грань V_j, восстановленный по окрестности j
+    \node[fc] at (3.6,2.2) {};
+    \draw[->, thick] (3.6,1.95) -- (3.15,1.95);
+    \node[anchor=north, inner sep=2pt] at (3.4,1.4) {$F_f^{(j)}$};
+    \node at (2.9,-0.6) {б)};
+\end{scope}
+\end{tikzpicture}

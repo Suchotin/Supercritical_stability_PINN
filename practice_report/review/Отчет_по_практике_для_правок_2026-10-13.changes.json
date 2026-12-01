@@ -1,0 +1,1512 @@
+{
+ "docx": "/private/tmp/praktika4/edited.docx",
+ "map": "/Users/suchotin/pinn/practice_report/Отчет_по_практике_для_правок_2026-10-13.map.json",
+ "map_created": "2026-10-13T01:19:05",
+ "generated": "2026-10-13T02:27:59",
+ "summary": {
+  "comment": 19,
+  "insertion": 0,
+  "deletion": 0,
+  "edit": 40,
+  "paragraph_added": 0,
+  "paragraph_removed": 0
+ },
+ "format_changes": 0,
+ "warnings": [],
+ "items": [
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂ρ∂t+∂(ρw)∂z=0,∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=",
+   "after": "ρg−ξDh+Kin δd(z)+Kout δd(z−L)ρw22,∂(ρh)∂t+∂(ρhw)∂z…",
+   "docx_paragraph": 53,
+   "file": "parts/content-ch1.tex",
+   "lines": [
+    37,
+    46
+   ],
+   "location": "parts/content-ch1.tex:37–46",
+   "paragraph_lines": [
+    37,
+    46
+   ],
+   "map_paragraph": 53,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 1
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂ρ∂t+∂(ρw)∂z=0,∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=−ρg",
+   "after": "ξDh+Kin δd(z)+Kout δd(z−L)ρw22,∂(ρh)∂t+∂(ρhw)∂z=q″…",
+   "docx_paragraph": 53,
+   "file": "parts/content-ch1.tex",
+   "lines": [
+    37,
+    46
+   ],
+   "location": "parts/content-ch1.tex:37–46",
+   "paragraph_lines": [
+    37,
+    46
+   ],
+   "map_paragraph": 53,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 2
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…,∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=−ρg−ξDh+Kin δd(z)+Kout δd(z",
+   "after": "L)ρw22,∂(ρh)∂t+∂(ρhw)∂z=q″ ΠhA,  (1)",
+   "docx_paragraph": 53,
+   "file": "parts/content-ch1.tex",
+   "lines": [
+    37,
+    46
+   ],
+   "location": "parts/content-ch1.tex:37–46",
+   "paragraph_lines": [
+    37,
+    46
+   ],
+   "map_paragraph": 53,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 3
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "NSPC=βpccp,pc (hpc",
+   "after": "hin),  NTPC=βpccp,pc QG,  (2)",
+   "docx_paragraph": 65,
+   "file": "parts/content-ch1.tex",
+   "lines": [
+    64,
+    68
+   ],
+   "location": "parts/content-ch1.tex:64–68",
+   "paragraph_lines": [
+    64,
+    68
+   ],
+   "map_paragraph": 65,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 4
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:38:00Z",
+   "text": "Вместо этого рисунка лучше обязательно упомянуть про проблему точечных невязок это гораздо более важная проблема поэтому нужно обязательно показать метод LSFVP я думаю формулой и еще рисунок добавить с контрольными объемами это супер важно про это рассказать",
+   "anchor": "￼ … (a) — опорное решение (Reference) и решения обычной PINN (Vanilla PINN), MscaleDNN и ST-MFF-PINN, обучаемых на всём интервале; (b) — опорное решение и последовательный метод без фурье-признаков (AT-PINN-HC); (c) — опорное решение и последовательный метод FT-PINN",
+   "comment_id": "0",
+   "docx_paragraph": 77,
+   "file": "parts/content-ch2.tex",
+   "lines": [
+    18,
+    27
+   ],
+   "location": "parts/content-ch2.tex:18–27",
+   "paragraph_lines": [
+    18,
+    27
+   ],
+   "map_paragraph": 77,
+   "paragraph_kind": "figure",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 5
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:41:00Z",
+   "text": "Ко всему описать решаемые проблемы и методы их решения выше это важно тк ты некоторые пропустид",
+   "anchor": "1) конечно-объёмные балансы массы и энергии и уравнение импульса, проинтегрированное по длине канала, сохраняют массу и энергию, а с ними фазу обратной связи; … 5) проверка решения на окне в моментах, не участвовавших в обучении, может служить критерием итерационной сходимости.",
+   "comment_id": "1",
+   "docx_paragraph": 81,
+   "file": "parts/content-ch2.tex",
+   "lines": [
+    37,
+    38
+   ],
+   "location": "parts/content-ch2.tex:37–38",
+   "paragraph_lines": [
+    37,
+    38
+   ],
+   "map_paragraph": 81,
+   "paragraph_kind": "list-item",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 6
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:40:00Z",
+   "text": "Здесь не нужен этот метод комиссия его не знает все равно лучше напиши что оптимизация должна не ограничиваться простым градиентным спуском а использовать методы второго порядка учитывающие скорость градиентного спуска и все такое лучше общими словами но точно в цели решаемых проблем а выше обязательно перечисли все проблемы PINN вот сами проблемы нельзя ни одну из них упускать можно только сокращать",
+   "anchor": "4) обучение методом Левенберга–Марквардта [16; 17] снижает погрешность, обусловленную обучением, ниже погрешности, обусловленной дискретизацией;",
+   "comment_id": "2",
+   "docx_paragraph": 84,
+   "file": "parts/content-ch2.tex",
+   "lines": [
+    42,
+    43
+   ],
+   "location": "parts/content-ch2.tex:42–43",
+   "paragraph_lines": [
+    42,
+    43
+   ],
+   "map_paragraph": 84,
+   "paragraph_kind": "list-item",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 7
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Q(t)=Q1 t",
+   "after": "t0t1−t0,t0<t≤t1,Q1+vQ (t−t1),t>t1,  t0=2 с, t1=12 …",
+   "docx_paragraph": 89,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    16,
+    24
+   ],
+   "location": "parts/content-ch3.tex:16–24",
+   "paragraph_lines": [
+    16,
+    24
+   ],
+   "map_paragraph": 89,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 8
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Q(t)=Q1 t−t0t1",
+   "after": "t0,t0<t≤t1,Q1+vQ (t−t1),t>t1,  t0=2 с, t1=12 с, vQ…",
+   "docx_paragraph": 89,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    16,
+    24
+   ],
+   "location": "parts/content-ch3.tex:16–24",
+   "paragraph_lines": [
+    16,
+    24
+   ],
+   "map_paragraph": 89,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 9
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Q(t)=Q1 t−t0t1−t0,t0<t≤t1,Q1+vQ (t",
+   "after": "t1),t>t1,  t0=2 с, t1=12 с, vQ=21,3 Вт/с,  (3)",
+   "docx_paragraph": 89,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    16,
+    24
+   ],
+   "location": "parts/content-ch3.tex:16–24",
+   "paragraph_lines": [
+    16,
+    24
+   ],
+   "map_paragraph": 89,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 10
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:43:00Z",
+   "text": "Мне кажется что тут лучше кратко перечислить все принятые допущения в модели и желательно не теряя смысл и используя те же принятые термины что в оригинале",
+   "anchor": "Модель работы основана на уравнениях (1): свойства воды зависят только от энтальпии и вычисляются при давлении 25 МПа, теплота подводится к теплоносителю равномерно по длине канала, стенка не моделируется.",
+   "comment_id": "3",
+   "docx_paragraph": 93,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    33,
+    34
+   ],
+   "location": "parts/content-ch3.tex:33–34",
+   "paragraph_lines": [
+    33,
+    36
+   ],
+   "map_paragraph": 93,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 11
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&AΔz dρjdt+Gj+1/2",
+   "after": "Gj−1/2=0,&AΔz d(ρjhj)dt+Gj+1/2hj+1/2−Gj−1/2hj−1/2=…",
+   "docx_paragraph": 94,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    37,
+    44
+   ],
+   "location": "parts/content-ch3.tex:37–44",
+   "paragraph_lines": [
+    37,
+    44
+   ],
+   "map_paragraph": 94,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 12
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&AΔz dρjdt+Gj+1/2−Gj",
+   "after": "1/2=0,&AΔz d(ρjhj)dt+Gj+1/2hj+1/2−Gj−1/2hj−1/2=qvA…",
+   "docx_paragraph": 94,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    37,
+    44
+   ],
+   "location": "parts/content-ch3.tex:37–44",
+   "paragraph_lines": [
+    37,
+    44
+   ],
+   "map_paragraph": 94,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 13
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… dρjdt+Gj+1/2−Gj−1/2=0,&AΔz d(ρjhj)dt+Gj+1/2hj+1/2",
+   "after": "Gj−1/2hj−1/2=qvAΔz,  qv=Q(t)AL,  (4)",
+   "docx_paragraph": 94,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    37,
+    44
+   ],
+   "location": "parts/content-ch3.tex:37–44",
+   "paragraph_lines": [
+    37,
+    44
+   ],
+   "map_paragraph": 94,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 14
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…jdt+Gj+1/2−Gj−1/2=0,&AΔz d(ρjhj)dt+Gj+1/2hj+1/2−Gj",
+   "after": "1/2hj−1/2=qvAΔz,  qv=Q(t)AL,  (4)",
+   "docx_paragraph": 94,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    37,
+    44
+   ],
+   "location": "parts/content-ch3.tex:37–44",
+   "paragraph_lines": [
+    37,
+    44
+   ],
+   "map_paragraph": 94,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 15
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…+1/2−Gj−1/2=0,&AΔz d(ρjhj)dt+Gj+1/2hj+1/2−Gj−1/2hj",
+   "after": "1/2=qvAΔz,  qv=Q(t)AL,  (4)",
+   "docx_paragraph": 94,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    37,
+    44
+   ],
+   "location": "parts/content-ch3.tex:37–44",
+   "paragraph_lines": [
+    37,
+    44
+   ],
+   "map_paragraph": 94,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 16
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:44:00Z",
+   "text": "Не используй слово берутся пожалуйста оперируй техническими научными терминами то есть что куда направлено в методе конечных объемов тут",
+   "anchor": "Потоки через грани берутся из объёма, расположенного выше по течению (схема с разностями против потока):",
+   "comment_id": "4",
+   "docx_paragraph": 97,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    50,
+    50
+   ],
+   "location": "parts/content-ch3.tex:50",
+   "paragraph_lines": [
+    50,
+    54
+   ],
+   "map_paragraph": 97,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 17
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "1A dIdt=Δp",
+   "after": "{g​0L​ρ dz+1A2[0L​ξDh G22ρ dz+(Kin+1)Gin22ρin+(Kou…",
+   "docx_paragraph": 98,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    55,
+    65
+   ],
+   "location": "parts/content-ch3.tex:55–65",
+   "paragraph_lines": [
+    55,
+    65
+   ],
+   "map_paragraph": 98,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 18
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "o",
+   "inserted": "o",
+   "before": "…p−{g​0L​ρ dz+1A2[0L​ξDh G22ρ dz+(Kin+1)Gin22ρin+(K",
+   "after": "ut−1)Gout22ρout+Gout2ρout−Gin2ρin]},  I=0LG dz,  (…",
+   "docx_paragraph": 98,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    55,
+    65
+   ],
+   "location": "parts/content-ch3.tex:55–65",
+   "paragraph_lines": [
+    55,
+    65
+   ],
+   "map_paragraph": 98,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 19
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "o",
+   "inserted": "o",
+   "before": "… G22ρ dz+(Kin+1)Gin22ρin+(Kout−1)Gout22ρout+Gout2ρ",
+   "after": "ut−Gin2ρin]},  I=0LG dz,  (5)",
+   "docx_paragraph": 98,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    55,
+    65
+   ],
+   "location": "parts/content-ch3.tex:55–65",
+   "paragraph_lines": [
+    55,
+    65
+   ],
+   "map_paragraph": 98,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 20
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ξ=1(1,82lgRe",
+   "after": "1,64)2(ρρ)0,74,  Re=ρw Dhμ,  (6)",
+   "docx_paragraph": 104,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    78,
+    82
+   ],
+   "location": "parts/content-ch3.tex:78–82",
+   "paragraph_lines": [
+    78,
+    82
+   ],
+   "map_paragraph": 104,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 21
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:55:00Z",
+   "text": "Не очень правильно по смыслу поскольку теперь это отдельные главы то стоит разделить рисунки и разнести по главам",
+   "anchor": "а — контрольные объёмы канала, их центры (точки) и массовые расходы через грани по схеме с разностями против потока; б — нейросетевое решение: значения массового расхода в центрах объёмов (точки), многочлен второй степени, найденный по ним методом наименьших квадратов (штриховая линия), и его значение на грани (кружок), по знаку которого выбирается объём, из которого берётся поток",
+   "comment_id": "5",
+   "docx_paragraph": 110,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    93,
+    96
+   ],
+   "location": "parts/content-ch3.tex:93–96",
+   "paragraph_lines": [
+    93,
+    96
+   ],
+   "map_paragraph": 110,
+   "paragraph_kind": "figure-explain",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 22
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dUdt=F(U,t),  U=(h1,…,hN, I)T,dhjdt=1ρjqv",
+   "after": "Gj−1A hj−hj−1Δz,  dIdt=AΔp−Δpch,  (7)",
+   "docx_paragraph": 113,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    103,
+    111
+   ],
+   "location": "parts/content-ch3.tex:103–111",
+   "paragraph_lines": [
+    103,
+    111
+   ],
+   "map_paragraph": 113,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 23
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dUdt=F(U,t),  U=(h1,…,hN, I)T,dhjdt=1ρjqv−Gj",
+   "after": "1A hj−hj−1Δz,  dIdt=AΔp−Δpch,  (7)",
+   "docx_paragraph": 113,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    103,
+    111
+   ],
+   "location": "parts/content-ch3.tex:103–111",
+   "paragraph_lines": [
+    103,
+    111
+   ],
+   "map_paragraph": 113,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 24
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dUdt=F(U,t),  U=(h1,…,hN, I)T,dhjdt=1ρjqv−Gj−1A hj",
+   "after": "hj−1Δz,  dIdt=AΔp−Δpch,  (7)",
+   "docx_paragraph": 113,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    103,
+    111
+   ],
+   "location": "parts/content-ch3.tex:103–111",
+   "paragraph_lines": [
+    103,
+    111
+   ],
+   "map_paragraph": 113,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 25
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…t=F(U,t),  U=(h1,…,hN, I)T,dhjdt=1ρjqv−Gj−1A hj−hj",
+   "after": "1Δz,  dIdt=AΔp−Δpch,  (7)",
+   "docx_paragraph": 113,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    103,
+    111
+   ],
+   "location": "parts/content-ch3.tex:103–111",
+   "paragraph_lines": [
+    103,
+    111
+   ],
+   "map_paragraph": 113,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 26
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…1,…,hN, I)T,dhjdt=1ρjqv−Gj−1A hj−hj−1Δz,  dIdt=AΔp",
+   "after": "Δpch,  (7)",
+   "docx_paragraph": 113,
+   "file": "parts/content-ch3.tex",
+   "lines": [
+    103,
+    111
+   ],
+   "location": "parts/content-ch3.tex:103–111",
+   "paragraph_lines": [
+    103,
+    111
+   ],
+   "map_paragraph": 113,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 27
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "u(z*,t*)=uk",
+   "after": "1(z*)+Δtk* s κk cθk(z*,s),  s=t*−tk*Δtk*∈[0,1],  u…",
+   "docx_paragraph": 120,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    11,
+    16
+   ],
+   "location": "parts/content-ch4.tex:11–16",
+   "paragraph_lines": [
+    11,
+    16
+   ],
+   "map_paragraph": 120,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 28
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "u(z*,t*)=uk−1(z*)+Δtk* s κk cθk(z*,s),  s=t*",
+   "after": "tk*Δtk*∈[0,1],  u=G,h,  (8)",
+   "docx_paragraph": 120,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    11,
+    16
+   ],
+   "location": "parts/content-ch4.tex:11–16",
+   "paragraph_lines": [
+    11,
+    16
+   ],
+   "map_paragraph": 120,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 29
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "uk",
+   "after": "1 — распределение u в конце предыдущего окна;",
+   "docx_paragraph": 123,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    21,
+    21
+   ],
+   "location": "parts/content-ch4.tex:21",
+   "paragraph_lines": [
+    21,
+    21
+   ],
+   "map_paragraph": 123,
+   "paragraph_kind": "where",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 30
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:49:00Z",
+   "text": "Здесь стоило бы сказать что основано на подходе BsPINN и ссылку приложить",
+   "anchor": "Выход сети — сумма r=8 произведений функций координаты af,m и функций времени bm (разделённая сеть):",
+   "comment_id": "6",
+   "docx_paragraph": 126,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    27,
+    28
+   ],
+   "location": "parts/content-ch4.tex:27–28",
+   "paragraph_lines": [
+    26,
+    28
+   ],
+   "map_paragraph": 126,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 31
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "cθ,f(z*,s)=1rm=1raf,m(ξ) bm(2s",
+   "after": "1),  f∈{G,h},  (9)",
+   "docx_paragraph": 127,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    29,
+    32
+   ],
+   "location": "parts/content-ch4.tex:29–32",
+   "paragraph_lines": [
+    29,
+    32
+   ],
+   "map_paragraph": 127,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 32
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\tξ=ζ, hk",
+   "after": "1, ρk−1*/2, χk−1/2 — вход подсети координаты: коор…",
+   "docx_paragraph": 128,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    34,
+    34
+   ],
+   "location": "parts/content-ch4.tex:34",
+   "paragraph_lines": [
+    34,
+    36
+   ],
+   "map_paragraph": 128,
+   "paragraph_kind": "where",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 33
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\tξ=ζ, hk−1, ρk",
+   "after": "1*/2, χk−1/2 — вход подсети координаты: координата…",
+   "docx_paragraph": 128,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    34,
+    34
+   ],
+   "location": "parts/content-ch4.tex:34",
+   "paragraph_lines": [
+    34,
+    36
+   ],
+   "map_paragraph": 128,
+   "paragraph_kind": "where",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 34
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\tξ=ζ, hk−1, ρk−1*/2, χk",
+   "after": "1/2 — вход подсети координаты: координата ζ, преоб…",
+   "docx_paragraph": 128,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    34,
+    34
+   ],
+   "location": "parts/content-ch4.tex:34",
+   "paragraph_lines": [
+    34,
+    36
+   ],
+   "map_paragraph": 128,
+   "paragraph_kind": "where",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 35
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:50:00Z",
+   "text": "Явно написать что сгущали точки коллокации вокруг которых строили виртуальные объемы или что",
+   "anchor": "сгущением у входа в канал",
+   "comment_id": "7",
+   "docx_paragraph": 128,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    35,
+    35
+   ],
+   "location": "parts/content-ch4.tex:35",
+   "paragraph_lines": [
+    34,
+    36
+   ],
+   "map_paragraph": 128,
+   "paragraph_kind": "where",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 36
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=Lr(θ)Lr,acc+(eh10",
+   "after": "3 Δhk)2+(eI10−3 ΔIk)2+(eGεG)2,  (10)",
+   "docx_paragraph": 133,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    59,
+    65
+   ],
+   "location": "parts/content-ch4.tex:59–65",
+   "paragraph_lines": [
+    59,
+    65
+   ],
+   "map_paragraph": 133,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 37
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=Lr(θ)Lr,acc+(eh10−3 Δhk)2+(eI10",
+   "after": "3 ΔIk)2+(eGεG)2,  (10)",
+   "docx_paragraph": 133,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    59,
+    65
+   ],
+   "location": "parts/content-ch4.tex:59–65",
+   "paragraph_lines": [
+    59,
+    65
+   ],
+   "map_paragraph": 133,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 38
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\tLr,acc=10",
+   "after": "7 — допустимое значение Lr;",
+   "docx_paragraph": 134,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    67,
+    67
+   ],
+   "location": "parts/content-ch4.tex:67",
+   "paragraph_lines": [
+    67,
+    67
+   ],
+   "map_paragraph": 134,
+   "paragraph_kind": "where",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 39
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "εG=5⋅10",
+   "after": "7 — допустимое относительное отклонение массовых р…",
+   "docx_paragraph": 136,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    69,
+    69
+   ],
+   "location": "parts/content-ch4.tex:69",
+   "paragraph_lines": [
+    69,
+    69
+   ],
+   "map_paragraph": 136,
+   "paragraph_kind": "where",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 40
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T01:59:00Z",
+   "text": "Давай здесь также без конкретного метода пожалуйста просто напиши методами 2 порядка или конкретный метод но что значит что он там учитывает моменты 2 порядка ну ты понял короче комиссия такое не знает",
+   "anchor": "Функционал минимизируется методом Левенберга–Марквардта [16; 17].",
+   "comment_id": "8",
+   "docx_paragraph": 137,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    71,
+    71
+   ],
+   "location": "parts/content-ch4.tex:71",
+   "paragraph_lines": [
+    71,
+    77
+   ],
+   "map_paragraph": 137,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 41
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:01:00Z",
+   "text": "Вот здесь наверное стоит чуть лучше объяснить о чем речь и почему в эти моменты комиссия не поймет мотивацию",
+   "anchor": "не больше единицы в 99 проверочных моментах (концы окна и 97 случайных моментов, не участвовавших в обучении),",
+   "comment_id": "9",
+   "docx_paragraph": 137,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    72,
+    73
+   ],
+   "location": "parts/content-ch4.tex:72–73",
+   "paragraph_lines": [
+    71,
+    77
+   ],
+   "map_paragraph": 137,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 42
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:02:00Z",
+   "text": "Конкретную точность надо указать чисел float32 или что",
+   "anchor": "с числами двойной точности.",
+   "comment_id": "10",
+   "docx_paragraph": 137,
+   "file": "parts/content-ch4.tex",
+   "lines": [
+    77,
+    77
+   ],
+   "location": "parts/content-ch4.tex:77",
+   "paragraph_lines": [
+    71,
+    77
+   ],
+   "map_paragraph": 137,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 43
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:02:00Z",
+   "text": "Так нельзя писать лучше написать что описана методика которая применяется в данной работе именно и что она соответствует руководству по безопасности то есть тут нельзя абстрактными терминами атомной отрасли оперировать",
+   "anchor": "изложена методика оценки погрешности результатов расчёта, принятая в атомной отрасли",
+   "comment_id": "11",
+   "docx_paragraph": 138,
+   "file": "parts/content-ch5.tex",
+   "lines": [
+    4,
+    4
+   ],
+   "location": "parts/content-ch5.tex:4",
+   "paragraph_lines": [
+    4,
+    6
+   ],
+   "map_paragraph": 138,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 44
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "E=1Mn=1MEn,  uE2=1M",
+   "after": "1n=1M(En−E)2,  U=u2+uE2+uu2,  (11)",
+   "docx_paragraph": 140,
+   "file": "parts/content-ch5.tex",
+   "lines": [
+    16,
+    21
+   ],
+   "location": "parts/content-ch5.tex:16–21",
+   "paragraph_lines": [
+    16,
+    21
+   ],
+   "map_paragraph": 140,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 45
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "E=1Mn=1MEn,  uE2=1M−1n=1M(En",
+   "after": "E)2,  U=u2+uE2+uu2,  (11)",
+   "docx_paragraph": 140,
+   "file": "parts/content-ch5.tex",
+   "lines": [
+    16,
+    21
+   ],
+   "location": "parts/content-ch5.tex:16–21",
+   "paragraph_lines": [
+    16,
+    21
+   ],
+   "map_paragraph": 140,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 46
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:06:00Z",
+   "text": "Очень сложная конструкция предложения перефразируй проще пожалуйста",
+   "anchor": "при источниках, для которых заданные гладкие функции массового расхода и энтальпии точно удовлетворяют уравнениям модели, наблюдаемый порядок погрешности решения на сетках",
+   "comment_id": "12",
+   "docx_paragraph": 147,
+   "file": "parts/content-ch5.tex",
+   "lines": [
+    34,
+    36
+   ],
+   "location": "parts/content-ch5.tex:34–36",
+   "paragraph_lines": [
+    34,
+    42
+   ],
+   "map_paragraph": 147,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 47
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "GCI=Fs |S3",
+   "after": "S2| rprp−1,  uчисл=GCIkохв,  (12)",
+   "docx_paragraph": 148,
+   "file": "parts/content-ch5.tex",
+   "lines": [
+    43,
+    47
+   ],
+   "location": "parts/content-ch5.tex:43–47",
+   "paragraph_lines": [
+    43,
+    47
+   ],
+   "map_paragraph": 148,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 48
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "GCI=Fs |S3−S2| rprp",
+   "after": "1,  uчисл=GCIkохв,  (12)",
+   "docx_paragraph": 148,
+   "file": "parts/content-ch5.tex",
+   "lines": [
+    43,
+    47
+   ],
+   "location": "parts/content-ch5.tex:43–47",
+   "paragraph_lines": [
+    43,
+    47
+   ],
+   "map_paragraph": 148,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 49
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:09:00Z",
+   "text": "Вот здесь фактическая ошибка допущена про 35 часов потому что в предложении сравнивается сразу все подряд сначала про численное решение против ТЕМПА СК а потом аргумент про время нейросетевого решения. Надо полностью переписать обоснование выбранной основной сетки, сделай это аккуратнее и точнее к оригиналу, пожалуйста",
+   "anchor": "При 128 объёмах неопределённость NTPC(ton) не больше 3,5 % (медиана 1,0 %), т. е. того же порядка, что изменение этого значения при вдвое меньшей скорости увеличения мощности (до 4,1 %), а сетка из 256 объёмов вдвое увеличила бы затраты на обучение, уже составившие до 35 ч на режим.",
+   "comment_id": "13",
+   "docx_paragraph": 186,
+   "file": "parts/content-ch5.tex",
+   "lines": [
+    84,
+    87
+   ],
+   "location": "parts/content-ch5.tex:84–87",
+   "paragraph_lines": [
+    83,
+    90
+   ],
+   "map_paragraph": 186,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 50
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:13:00Z",
+   "text": "Надо указать амплитудой какой переменной?",
+   "anchor": "с относительной амплитудой 0,005",
+   "comment_id": "14",
+   "docx_paragraph": 229,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    12,
+    12
+   ],
+   "location": "parts/content-ch6.tex:12",
+   "paragraph_lines": [
+    8,
+    19
+   ],
+   "map_paragraph": 229,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 51
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…хода на входе от стационарного значения δст=Gin/Gs",
+   "after": "1, где Gs — расход стационарного режима. В нейросе…",
+   "docx_paragraph": 229,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    13,
+    13
+   ],
+   "location": "parts/content-ch6.tex:13",
+   "paragraph_lines": [
+    8,
+    19
+   ],
+   "map_paragraph": 229,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 52
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:13:00Z",
+   "text": "Коэффициент затухания не введен, его необходимо привести формулой, это важная величина",
+   "anchor": "коэффициент затухания за период",
+   "comment_id": "15",
+   "docx_paragraph": 229,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    15,
+    15
+   ],
+   "location": "parts/content-ch6.tex:15",
+   "paragraph_lines": [
+    8,
+    19
+   ],
+   "map_paragraph": 229,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 53
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:14:00Z",
+   "text": "Очень просторечно и коряво написано перепиши более научным языком пожалуйста",
+   "anchor": "Совпадают и нелинейное развитие колебаний до амплитуды 41 % расхода, и затухание отклонений порядка 10−4 расхода.",
+   "comment_id": "16",
+   "docx_paragraph": 229,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    17,
+    18
+   ],
+   "location": "parts/content-ch6.tex:17–18",
+   "paragraph_lines": [
+    8,
+    19
+   ],
+   "map_paragraph": 229,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 54
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ие); д — Kout=20, NSPC=1,5, 960 с, импульс ap=5⋅10",
+   "after": "5, наибольшее за 1 с значение |δст| (численное реш…",
+   "docx_paragraph": 231,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    27,
+    27
+   ],
+   "location": "parts/content-ch6.tex:27",
+   "paragraph_lines": [
+    24,
+    29
+   ],
+   "map_paragraph": 231,
+   "paragraph_kind": "figure-explain",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 55
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ение |δст| (численное решение рассчитано с ap=5⋅10",
+   "after": "3 и уменьшено в 100 раз); е — отклонения E периода…",
+   "docx_paragraph": 231,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    28,
+    28
+   ],
+   "location": "parts/content-ch6.tex:28",
+   "paragraph_lines": [
+    24,
+    29
+   ],
+   "map_paragraph": 231,
+   "paragraph_kind": "figure-explain",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 56
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:20:00Z",
+   "text": "Мне не очень понятно зачем это нужно если вывод не сделан. А на самом деле в качестве вывода хотелось бы увидеть что у нас действительно момент начала колебаний не совпадает то есть колебания раньше у нейросети но при этом очень хорошо совпадают инкремент и период если рассматривать отклонения для колебаний от времени ton до конца расчета. Это тоже важно подсветить как и то что не совпало иначе выглядит как то что мы бросили просто без выводов значимых",
+   "anchor": "Если в одни и те же моменты амплитуда колебаний в нейросетевом решении больше в KA раз, то при одном и том же инкременте σ(t) она достигает той же величины раньше на Δt: … В четырёх режимах, где опережение больше 20 с, KA достигает 810, и сдвиг по (13) отличается от наблюдаемого не больше чем на 3 с",
+   "comment_id": "17",
+   "docx_paragraph": 365,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    137,
+    139
+   ],
+   "location": "parts/content-ch6.tex:137–139",
+   "paragraph_lines": [
+    133,
+    139
+   ],
+   "map_paragraph": 365,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 57
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ton",
+   "after": "Δttonσ(t) dt=lnKA.  (13)",
+   "docx_paragraph": 366,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    140,
+    143
+   ],
+   "location": "parts/content-ch6.tex:140–143",
+   "paragraph_lines": [
+    140,
+    143
+   ],
+   "map_paragraph": 366,
+   "paragraph_kind": "equation",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 58
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-13T02:22:00Z",
+   "text": "Как то скудновато по выводам хотелось бы более качественные выводы ближе к оригиналу увидеть, по численному решению лучше были выводы написаны",
+   "anchor": "составляющая расхода остаётся на уровне около 10−7 расхода, т. е. меньше допустимого отклонения εG, и колебания в нейросетевом решении не возникли (рисунок 9, а). … Нейросетевое решение существенно дороже численного: обучение на 128 объёмах заняло до 35 ч на режим против не больше 13 мин для численного решения. При развитых нарастающих колебаниях расчёт может остановиться, если решение на очередном окне не удовлетворяет условиям проверки, как в пяти режимах из восьми после возникновения колебаний.",
+   "comment_id": "18",
+   "docx_paragraph": 367,
+   "file": "parts/content-ch6.tex",
+   "lines": [
+    145,
+    147
+   ],
+   "location": "parts/content-ch6.tex:145–147",
+   "paragraph_lines": [
+    144,
+    147
+   ],
+   "map_paragraph": 367,
+   "paragraph_kind": "text",
+   "part": "СОДЕРЖАНИЕ ВКР",
+   "section": "СОДЕРЖАНИЕ ВКР",
+   "section_title": "СОДЕРЖАНИЕ ВКР",
+   "n": 59
+  }
+ ]
+}

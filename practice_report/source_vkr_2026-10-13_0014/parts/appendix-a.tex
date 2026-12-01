@@ -1,0 +1,53 @@
+% !TeX root = ../main.tex
+\begin{worknote}
+    Собрать паспорта случаев: геометрия, давление, входное состояние,
+    потери, нагрев, начальное состояние, размерности, нормировки и
+    происхождение данных. Для каждого случая указать соответствующий
+    запуск и диапазон принятой истории.
+
+    Опора: \churkinSource. \nirpages{29--32}
+    Исправить смешение $N_{\mathrm{TPC}}$ и $N_{\mathrm{SPC}}$ только
+    после сверки конкретного рисунка и исходного файла.
+\end{worknote}
+% Авторские таблицы исходных данных.
+% Пятая редакция (04.10.2026, вечер): таблица параметров всех восьми расчётных режимов модели
+% вместо таблицы масштабов пяти режимов (метка tab:ch2-scales сохранена). Значения — по пакетам
+% Supercritical_stability_PINN/filonenko_kirillov_20261004/<режим> (константы режима и масштабы).
+Параметры восьми расчётных режимов модели (п.~\ref{sec:nondimensionalization}) приведены в
+таблице~\ref{tab:ch2-scales}. Перепад давления, энтальпия на входе и мощность $\dot Q_1$ в конце
+быстрого увеличения мощности взяты из выполненных ранее расчётов по программе ТЕМПА-СК
+(п.~\ref{sec:physical-setup}). Во всех режимах $K_{\mathrm{in}}=20$, давление на выходе 25~МПа,
+а скорость увеличения мощности после 12~с равна 21,3~Вт/с. Масштаб скорости $w_0$ вычислен по
+расходу через необогреваемый канал в начале расчёта по программе ТЕМПА-СК и служит только для
+приведения уравнений к безразмерному виду~\eqref{eq:ch2-scales}, а безразмерный перепад давления $\Delta p^*$ и число
+Фруда $\mathrm{Fr}$ определены в~\eqref{eq:ch2-dimless-system}.
+
+\begin{table}[!ht]
+    \caption{Параметры расчётных режимов модели}
+    \label{tab:ch2-scales}
+    \footnotesize
+    % \hphantom{0} ставит разряды чисел графы один под другим (ГОСТ Р 2.105-2019, п. 6.8.23);
+    % \hsize перераспределяет ширину граф (сумма множителей 9), чтобы заголовки уместились в строку.
+    \begin{tabularx}{\textwidth}{|>{\hsize=0.875\hsize\centering\arraybackslash}X|>{\hsize=0.875\hsize\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\hsize=1.25\hsize\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+        \hline
+        $K_{\mathrm{out}}$ & $N_{\mathrm{SPC}}$ & $\Delta p$, кПа & $h_{\mathrm{in}}$, кДж/кг &
+        $\dot Q_1$, кВт & $w_0$, м/с & $L/w_0$, с & $\Delta p^*$ & $\mathrm{Fr}$ \\
+        \hline
+        20 & 0,5 & 120 & 1855,3 & \hphantom{0}21,3 & 2,862 & 1,491 & \hphantom{0}46,21 & 0,1957 \\
+        \hline
+        20 & 1,0 & 120 & 1557,8 & \hphantom{0}42,7 & 2,418 & 1,765 & \hphantom{0}64,76 & 0,1396 \\
+        \hline
+        20 & 1,5 & 120 & 1260,4 & \hphantom{0}64,0 & 2,169 & 1,968 & \hphantom{0}80,49 & 0,1123 \\
+        \hline
+        20 & 2,0 & 120 & \hphantom{0}962,8 & \hphantom{0}64,0 & 2,008 & 2,125 & \hphantom{0}93,85 & 0,0963 \\
+        \hline
+        20 & 2,5 & 120 & \hphantom{0}665,6 & \hphantom{0}85,3 & 1,928 & 2,214 & 101,88 & 0,0888 \\
+        \hline
+        10 & 1,5 & 100 & 1260,4 & \hphantom{0}85,3 & 2,169 & 1,968 & \hphantom{0}67,07 & 0,1124 \\
+        \hline
+        \hphantom{0}5 & 1,5 & \hphantom{0}93 & 1260,4 & 106,7 & 2,169 & 1,968 & \hphantom{0}62,37 & 0,1124 \\
+        \hline
+        \hphantom{0}2 & 1,5 & \hphantom{0}87 & 1260,4 & \hphantom{0}85,3 & 2,169 & 1,968 & \hphantom{0}58,36 & 0,1123 \\
+        \hline
+    \end{tabularx}
+\end{table}

@@ -1,0 +1,28 @@
+% Панель «б» рисунка 3.2 ВКР (figures/chapter2/fv_grid.tex) для отчёта по практике: направление потока на грани
+% в нейросетевом решении по многочлену второй степени, найденному методом наименьших квадратов. 13.10.2026, по
+% примечанию автора к копии отчёта: рисунок ВКР разделён по главам.
+\begin{tikzpicture}[
+    >={Stealth[length=1.8mm]}, font=\small,
+    cv/.style={draw, minimum width=17mm, minimum height=12mm, inner sep=0pt},
+    pt/.style={circle, fill=black, inner sep=0pt, minimum size=4pt},
+    fc/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=4.5pt},
+]
+% ---------- направление потока на грани в нейросетевом решении ----------
+\begin{scope}
+    \def\w{1.7}
+    \foreach \i/\lab in {2/{j-1}, 3/j, 4/{j+1}, 5/{j+2}} {
+        \draw (\i*\w,-0.35) -- (\i*\w,1.75);
+        \node[anchor=north, font=\footnotesize] at (\i*\w+\w/2,-0.4) {$\lab$};
+    }
+    \draw (6*\w,-0.35) -- (6*\w,1.75);
+    \draw[->] (2*\w-0.4,0) -- (6*\w+0.5,0) node[right] {$z$};
+    \draw[->] (2*\w-0.4,0) -- (2*\w-0.4,2.4) node[above] {$G$};
+    % значения нейросетевого решения в центрах объёмов и многочлен второй степени
+    \draw[densely dashed, thick, black!65, domain=2.3:6.0, samples=40, smooth]
+        plot ({\x*\w}, {1.25+0.30*(\x-3.5)-0.10*(\x-3.5)^2});
+    \foreach \x in {2.5,3.5,4.5,5.5} {\node[pt] at ({\x*\w},{1.25+0.30*(\x-3.5)-0.10*(\x-3.5)^2}) {};}
+    \node[fc] at ({4*\w},{1.25+0.30*0.5-0.10*0.25}) {};
+    \draw[->, thick] (4*\w-0.35,0.45) -- (4*\w+0.35,0.45);
+    \node[anchor=south west, font=\footnotesize, align=left] at (4*\w-0.3,1.85) {$G_{j+1/2}\ge0$: поток из объёма $j$};
+\end{scope}
+\end{tikzpicture}

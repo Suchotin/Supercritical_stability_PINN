@@ -1,0 +1,399 @@
+{
+ "pino_scheme": {
+  "source": "sources/S18_Li_2023_PINO_arXiv_2111.03794v4.pdf",
+  "source_sha256": "bc7fbaddfc6f87d5afeb8af7fe757d2224b30ff0d7e9e8f5be38495f46b9985d",
+  "pdf_page": 3,
+  "bbox_pt": [
+   72.0,
+   72.0,
+   540.0,
+   240.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_pino_scheme.png",
+  "output_sha256": "a33ec3cb971ed0cc46e9207de04b2c9e50d7332c60fac14d074daac64bede83c",
+  "size_px": [
+   2600,
+   934
+  ],
+  "content": "Рис. 2 препринта PINO: архитектура нейронного оператора (подъём P, L блоков интегральный оператор + нелинейность, проекция Q), функционал по данным и невязка уравнения через производные по цепному правилу; в тексте 1.5.1 — fig:ch1-alt-pino, файл figures/chapter1/src_pino_scheme.png"
+ },
+ "hurley_lstm_forecast": {
+  "source": "sources/S11_Hurley_Duarte_2025_Recurrent_DWO.pdf",
+  "source_sha256": "a63c870aed5f6bd7c3e25f44d1a979bc32257b641d8a56fadaa05eb545faf475",
+  "pdf_page": 5,
+  "bbox_pt": [
+   309.0,
+   471.0,
+   556.0,
+   726.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_hurley_lstm_forecast.png",
+  "output_sha256": "093d6bad89a8bac7070db9910c47457fa7fdccf55bb52097f476e92e2cc2ec42",
+  "size_px": [
+   1373,
+   1418
+  ],
+  "content": "Рис. 7 статьи Hurley–Duarte: прогноз массового расхода LSTM при изменяющемся колебательном режиме (опыт 407.01), вверху 890–1110 с, внизу 1088–1103 с, прогноз против эксперимента; в тексте 1.5.2 — fig:ch1-alt-rnn, файл figures/chapter1/src_hurley_lstm_forecast.png"
+ },
+ "neurosem_scheme": {
+  "source": "sources/S17_Shukla_2024_NeuroSEM_arXiv_2407.21217v2.pdf",
+  "source_sha256": "420a9ca06150ba3831e9b091405a78118dead42df510feef065b0593a0939c50",
+  "pdf_page": 3,
+  "bbox_pt": [
+   90.0,
+   69.0,
+   518.0,
+   245.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_neurosem_scheme.png",
+  "output_sha256": "bb73d766beb72fdbdd2994ac4f20a9f0919ed04f86940c246ffc2b8d23026de1",
+  "size_px": [
+   2378,
+   979
+  ],
+  "content": "Рис. 1 препринта NeuroSEM: сопряжение PINN и классического решателя X (объёмная сила, скорость переноса, граничные условия), сильные стороны сети и решателя; в тексте 1.5.2 — fig:ch1-alt-neurosem, файл figures/chapter1/src_neurosem_scheme.png"
+ },
+ "cpinn_points": {
+  "source": "sources/S03_Jagtap_2020_cPINN_Journal.pdf",
+  "source_sha256": "15c9360dccf712aa2eb728d0c18c02d8d79ceb62fdb6911ead08dce87673b062",
+  "pdf_page": 5,
+  "bbox_pt": [
+   131.0,
+   294.0,
+   409.0,
+   514.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_cpinn_points.png",
+  "output_sha256": "f21d9a4ed69f147bb7c3ba2989e83c64dfc99482abc45262536b47a08c993bbb",
+  "size_px": [
+   1546,
+   1223
+  ],
+  "content": "Рис. 2 cPINN: обучающие точки, точки невязки и интерфейсные точки в PINN (вверху) и cPINN (внизу), подобласти выделены цветом; вектор; рамка из конспекта S03"
+ },
+ "xpinn_average_interface": {
+  "source": "sources/S05_Jagtap_2020_XPINN_Journal.pdf",
+  "source_sha256": "a9df3bbd6af9df2335a48c2357daea9ea2056645cc99d8c382136fb8f7190f72",
+  "pdf_page": 11,
+  "bbox_pt": [
+   95.0,
+   109.0,
+   463.0,
+   267.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_xpinn_average_interface.png",
+  "output_sha256": "4c116c4ee2eabf0aec22c28f1eaffe43f04b61ebf100e1363d55c69555cf0f0a",
+  "size_px": [
+   2046,
+   879
+  ],
+  "content": "Рис. 2 XPINN (печатная с. 2012): условие среднего на интерфейсе — непрерывная (a) и разрывная (b) функция u(x), интерфейс между подобластями 1 и 2, среднее значение; растр; рамка из конспекта S05"
+ },
+ "xpinn_spacetime_burgers": {
+  "source": "sources/S05_Jagtap_2020_XPINN_Journal.pdf",
+  "source_sha256": "a9df3bbd6af9df2335a48c2357daea9ea2056645cc99d8c382136fb8f7190f72",
+  "pdf_page": 25,
+  "bbox_pt": [
+   120.0,
+   109.0,
+   437.0,
+   250.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_xpinn_spacetime_burgers.png",
+  "output_sha256": "c1002f442c79fbb553c752d4b32fab46bd3742d56aaabb2efef0038ed604c7ab",
+  "size_px": [
+   1762,
+   784
+  ],
+  "content": "Рис. 12 XPINN (печатная с. 2026): пространственно-временное разбиение для уравнения Бюргерса — точки невязки двух подобластей, интерфейс в форме дельфина, начальные и граничные данные; растр; рамка из конспекта S05"
+ },
+ "ftpinn_scheme": {
+  "source": "sources/S04_Chen_2026_FT_PINN.pdf",
+  "source_sha256": "f000ecd844ca8891ef96ee2eaf2fe68e65f8d0ac75bd9ca0c60c335b4f1d5663",
+  "pdf_page": 4,
+  "bbox_pt": [
+   40.0,
+   428.0,
+   555.0,
+   728.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_ftpinn_scheme.png",
+  "output_sha256": "d53257b52f14929c4c2707706f7010f58e19bdbb4bb559597728d4ea42d0cce0",
+  "size_px": [
+   2862,
+   1668
+  ],
+  "content": "Рис. 2 FT-PINN: схема метода — отрезки времени, нормировка времени, фурье-отображение, общая сеть, произведения компонент, жёсткое граничное условие, функционал, передача конечного состояния; рамка из конспекта S04"
+ },
+ "causal_weights": {
+  "source": "sources/S06_Wang_2022_Causal_PINN_arXiv_2203.07404v1.pdf",
+  "source_sha256": "ac6bae92b77a01e8a291c7fd532171b6e734fce74c5b2b1cb353ff7df58eb964",
+  "pdf_page": 7,
+  "bbox_pt": [
+   92.0,
+   318.0,
+   520.0,
+   423.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_causal_weights.png",
+  "output_sha256": "11633e335cacb900a9223d4d3fa20b64b089893b374f95b0fc1051081af7f638",
+  "size_px": [
+   2378,
+   584
+  ],
+  "content": "Рис. 4 причинного обучения (Allen–Cahn): сходимость L_ic и L_r, невязка L(t,θ) по времени и временные веса w на итерациях 0…3·10^5; вектор; рамка из конспекта S06"
+ },
+ "t09_phase_diagrams": {
+  "source": "sources/Deev_Yadernye_reaktory_s_vodoy_sverkhkriticheskogo_davleniya_2015.pdf",
+  "source_sha256": "54b244a067f0559c693be19f6360ce281c27383badc4e3681927c269ea65fde3",
+  "pdf_page": 12,
+  "bbox_pt": [
+   72.0,
+   312.0,
+   352.0,
+   415.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_t09_phase_diagrams.png",
+  "output_sha256": "3077da2eaeb14d0df87aa1e30537bf831c358d4d4a7086025151e99281d0a843",
+  "size_px": [
+   1556,
+   573
+  ],
+  "content": "Рис. 1.1 T09 (Деев и др., 2015, с. 12): фазовые диаграммы воды в плоскостях p, t (а) и E, i при 24,5 МПа (б): линия равновесия фаз, критические изотерма и изобара, изоэнтальпы 1500 и 3000 кДж/кг, линия максимальной теплоёмкости, критическая точка K, области жидкости, газа, псевдожидкости и псевдогаза; вектор. Используется в 1.1.1 как fig:ch1-ph-phase, файл figures/chapter1/src_t09_phase_diagrams.png"
+ },
+ "t09_ledinegg": {
+  "source": "sources/Deev_Yadernye_reaktory_s_vodoy_sverkhkriticheskogo_davleniya_2015.pdf",
+  "source_sha256": "54b244a067f0559c693be19f6360ce281c27383badc4e3681927c269ea65fde3",
+  "pdf_page": 20,
+  "bbox_pt": [
+   48.0,
+   162.0,
+   179.0,
+   257.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_t09_ledinegg.png",
+  "output_sha256": "08da20574248ba7506765d6027f48cbec7e2acd650572989c32b6cbfb7f4a5f0",
+  "size_px": [
+   729,
+   528
+  ],
+  "content": "Рис. 1.4 T09 (с. 20): неустойчивость Лединегга, гидродинамическая характеристика канала Δp(G): 1 — без дроссельной шайбы (немонотонная), 2 — с дроссельной шайбой на входе; растр 254×183 px. Используется в 1.1.3 как fig:ch1-ph-ledinegg, файл figures/chapter1/src_t09_ledinegg.png"
+ },
+ "s08_map": {
+  "source": "sources/S08_Ambrosini_2011_Flow_Stability.pdf",
+  "source_sha256": "6c88db38e90c8987d92dc04878ca349aa48953c5d9bbb440360cec8f05e00a75",
+  "pdf_page": 6,
+  "bbox_pt": [
+   138.0,
+   66.0,
+   449.0,
+   438.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_s08_map.png",
+  "output_sha256": "34ff24c46faccf47e2b9c5ae3cd19aed37c2cfd8d5fbde11c8055ebfd8e4ab88",
+  "size_px": [
+   1729,
+   2068
+  ],
+  "content": "Fig. 2 (с. 620): опорная карта устойчивости вертикального канала, K_in = K_out = 20 (Λ = 7, Fr = 0,03, C_max = 0,9, 48 узлов); обе панели: (a) изолинии z_R с границей z_R = 0, области Ledinegg Instability и Density wave oscillations, полоса экстраполированных свойств; (b) изолинии T_trans/T. Используется в 1.1.3 как fig:ch1-ph-map, файл figures/chapter1/src_s08_map.png"
+ },
+ "s08_relap_trends": {
+  "source": "sources/S08_Ambrosini_2011_Flow_Stability.pdf",
+  "source_sha256": "6c88db38e90c8987d92dc04878ca349aa48953c5d9bbb440360cec8f05e00a75",
+  "pdf_page": 8,
+  "bbox_pt": [
+   130.0,
+   65.0,
+   455.0,
+   260.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_s08_relap_trends.png",
+  "output_sha256": "7805ffa799cac23f1fd1a3a4558df3efbf039d49831a6e6bc9d6346b245ce892",
+  "size_px": [
+   1806,
+   1084
+  ],
+  "content": "Fig. 6 (с. 622): RELAP5/MOD3.3, временной ход N_TPC при медленном росте мощности, вертикальный канал, K_in = K_out = 20, N_SPC = 0,5…3,0; подписаны пороги 2,94; 2,71; 2,89; 3,27; 3,76; 3,01. Используется в 1.2.2 как fig:ch1-ph-trends, файл figures/chapter1/src_s08_relap_trends.png"
+ },
+ "s08_relap_vs_linear": {
+  "source": "sources/S08_Ambrosini_2011_Flow_Stability.pdf",
+  "source_sha256": "6c88db38e90c8987d92dc04878ca349aa48953c5d9bbb440360cec8f05e00a75",
+  "pdf_page": 8,
+  "bbox_pt": [
+   133.0,
+   294.0,
+   452.0,
+   463.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_s08_relap_vs_linear.png",
+  "output_sha256": "84899044195c262739d50afe80c58bac7a610b67bed37ffc14fbd3ded5ff588b",
+  "size_px": [
+   1774,
+   940
+  ],
+  "content": "Fig. 7 (с. 622): пороги RELAP5/MOD3.3 (маркеры) и границы устойчивости линейной модели для K_out = 20, 10, 5, 2 (сплошные — 48 узлов, штриховые — 96 узлов), метка Difficult to define, полоса экстраполированных свойств. Используется в 1.2.2 как fig:ch1-ph-relap-linear (ссылки также из 1.1.3), файл figures/chapter1/src_s08_relap_vs_linear.png"
+ },
+ "s08_nodes": {
+  "source": "sources/S08_Ambrosini_2011_Flow_Stability.pdf",
+  "source_sha256": "6c88db38e90c8987d92dc04878ca349aa48953c5d9bbb440360cec8f05e00a75",
+  "pdf_page": 10,
+  "bbox_pt": [
+   138.0,
+   494.5,
+   449.0,
+   667.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_s08_nodes.png",
+  "output_sha256": "7ce3665e9d9b99e428c1faec659bc50fdf60ce84ac2de1f8fb3d9547a84ee60a",
+  "size_px": [
+   1729,
+   959
+  ],
+  "content": "Fig. 11 (с. 624): влияние числа осевых узлов (24, 48, 96) на границу устойчивости, вертикальный канал с водой, K_in = 20, K_out = 2 (Λ = 7, Fr = 0,03, C_max = 0,9); маркеры RELAP5 на тех же сетках, фон — изолинии z_R. Используется в 1.2.2 как fig:ch1-ph-nodes, файл figures/chapter1/src_s08_nodes.png"
+ },
+ "cai_pinn_scheme": {
+  "source": "sources/S15_Cai_2021_Heat_Transfer_Journal.pdf",
+  "source_sha256": "edc76076fb775f66e8c88df339dd2f431e871f6ba9ac805333852c6b2b3a326e",
+  "pdf_page": 3,
+  "bbox_pt": [
+   92.0,
+   42.0,
+   379.0,
+   197.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_cai_pinn_scheme.png",
+  "output_sha256": "0cf1318dd23371bdaf36904d96324aed60b2e153547b69b73858993c7e35a11f",
+  "size_px": [
+   1595,
+   862
+  ],
+  "content": "Рис. 1(a) статьи Cai et al. (2021), только панель (a): схема PINN для уравнения теплопроводности — полносвязная сеть (t, x → u), операторы I, ∂t, ∂x, ∂xx, невязки граничных, начальных условий и уравнения, функционал L = Lr + Lb + L0, обратное распространение; в тексте 1.3.1 — fig:ch1-pinn-scheme, файл figures/chapter1/src_cai_pinn_scheme.png"
+ },
+ "wang_grad_hist": {
+  "source": "sources/S21_Wang_2020_Gradient_Pathologies_arXiv_2001.04536v1.pdf",
+  "source_sha256": "937e4f3610d52f283e124492ec836740dba6cdb0390ff3919a583d25be2b3881",
+  "pdf_page": 6,
+  "bbox_pt": [
+   115.0,
+   148.0,
+   497.0,
+   602.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_wang_grad_hist.png",
+  "output_sha256": "93039a17416ee6c6e39246e0e87ef686241a4db5932067904f62c77e81162e15",
+  "size_px": [
+   2124,
+   2523
+  ],
+  "content": "Рис. 3 препринта Wang, Teng, Perdikaris (2020): гистограммы градиентов граничного слагаемого и невязки по слоям 1–4 обычной PINN для уравнения Пуассона с решением sin(Cx), панели (a) C = 1, (b) C = 2, (c) C = 4; в тексте 1.3.2 — fig:ch1-pinn-grad-hist, файл figures/chapter1/src_wang_grad_hist.png"
+ },
+ "krishnapriyan_convection": {
+  "source": "sources/S07_Krishnapriyan_2021_Failure_Modes_arXiv_2109.01050v2.pdf",
+  "source_sha256": "677417a271d24f3927090dfc3a1f5430baeb8d9d2943652d06639cd4db7fc30a",
+  "pdf_page": 5,
+  "bbox_pt": [
+   108.0,
+   66.0,
+   546.0,
+   191.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_krishnapriyan_convection.png",
+  "output_sha256": "f86848309999b55a8b0fddadbb5c49094ff3ec36dfbad59f1111935d7546b61a",
+  "size_px": [
+   2434,
+   696
+  ],
+  "content": "Рис. 1 препринта Krishnapriyan et al. (2021): (a) относительная и абсолютная ошибки PINN в задаче переноса в зависимости от β; (b) точное решение при β = 30; (c) решение PINN при β = 30 (почти постоянное поле после t ≈ 0,1–0,2); в тексте 1.3.3 — fig:ch1-pinn-convection, файл figures/chapter1/src_krishnapriyan_convection.png"
+ },
+ "chen_collapse": {
+  "source": "sources/S04_Chen_2026_FT_PINN.pdf",
+  "source_sha256": "f000ecd844ca8891ef96ee2eaf2fe68e65f8d0ac75bd9ca0c60c335b4f1d5663",
+  "pdf_page": 8,
+  "bbox_pt": [
+   126.0,
+   53.0,
+   470.0,
+   483.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_chen_collapse.png",
+  "output_sha256": "3da4ef203be807ebec7ec29d460f216b2792999730cef5f3815e2ae887d01db9",
+  "size_px": [
+   1912,
+   2390
+  ],
+  "content": "Рис. 3 статьи Chen et al. (2026, FT-PINN): перемещение панели W(τ) в точке ξ = 0,7; (a) эталон и обычная PINN, MscaleDNN, ST-MFF-PINN, затухающие к нулю; (b) эталон и последовательный AT-PINN-HC; (c) эталон и FT-PINN; в тексте 1.3.3 — fig:ch1-pinn-collapse, файл figures/chapter1/src_chen_collapse.png"
+ },
+ "tecdoc_vver_skd_base": {
+  "source": "sources/S28_IAEA_TECDOC_1746_2014_SCWR_Heat_Transfer_and_Code_Testing.pdf",
+  "source_sha256": "f7d9ab14ac6ed107a5b90da1466c5713f3535e271c5c846fd50753b1a9c69b1c",
+  "pdf_page": 307,
+  "bbox_pt": [
+   135.0,
+   186.0,
+   465.0,
+   399.5
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_tecdoc_vver_skd_base.png",
+  "output_sha256": "4f51c227dab40184c836c0dec1902842efce070a67e98e627e3fccc9982a2386",
+  "size_px": [
+   1834,
+   1187
+  ],
+  "content": "Fig. 8.24 TECDOC-1746 (с. 294, п. 8.5.1, расчёты ОКБ «ГИДРОПРЕСС» по программе ТЕМПА-СК): карта устойчивости течения теплоносителя в ТВС ВВЭР СКД, исходный вариант; область рабочих параметров пересекается с областью неустойчивого течения; без подписи рисунка. Используется в 1.1.3 как панель а) рис. fig:ch1-vver-skd-map (файл src_tecdoc_vver_skd_maps.png)"
+ },
+ "tecdoc_vver_skd_throttling": {
+  "source": "sources/S28_IAEA_TECDOC_1746_2014_SCWR_Heat_Transfer_and_Code_Testing.pdf",
+  "source_sha256": "f7d9ab14ac6ed107a5b90da1466c5713f3535e271c5c846fd50753b1a9c69b1c",
+  "pdf_page": 307,
+  "bbox_pt": [
+   135.0,
+   437.0,
+   465.0,
+   651.0
+  ],
+  "dpi": 400,
+  "output": "figures/chapter1/src_tecdoc_vver_skd_throttling.png",
+  "output_sha256": "f2ae98ed485c59f5dbcd31bb936a3d8d2d5b9f1bd4f31ca9dc79ab6bf2ffbb8e",
+  "size_px": [
+   1834,
+   1190
+  ],
+  "content": "Fig. 8.25 TECDOC-1746 (с. 294): та же карта с дополнительным дросселированием на входе ТВС — пересечения нет; без подписи рисунка. Используется в 1.1.3 как панель б) рис. fig:ch1-vver-skd-map"
+ },
+ "tecdoc_vver_skd_maps": {
+  "composite_of": [
+   "tecdoc_vver_skd_base",
+   "tecdoc_vver_skd_throttling"
+  ],
+  "labels": [
+   "а)",
+   "б)"
+  ],
+  "output": "figures/chapter1/src_tecdoc_vver_skd_maps.png",
+  "output_sha256": "2215e00794ded1d297d7d6b9ef9ff13967bdc6b6657f77db0db56bcbaf1cd8b0",
+  "size_px": [
+   3768,
+   1302
+  ],
+  "content": "оригинальные рисунки, совмещённые на одном поле; содержание панелей не изменено"
+ }
+}

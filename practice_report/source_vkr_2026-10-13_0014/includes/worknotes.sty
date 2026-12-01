@@ -1,0 +1,49 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{includes/worknotes}[2026/09/27 Working notes, separate from thesis text]
+\RequirePackage[breakable,skins]{tcolorbox}
+\newif\ifworknotes
+\worknotestrue
+
+% Тело не исполняется при worknotesfalse: пояснения и их ссылки исчезают целиком.
+\NewDocumentEnvironment{worknote}{+b}{%
+    \ifworknotes
+        \begin{tcolorbox}[
+            enhanced, breakable,
+            colback=blue!3!white, colframe=blue!35!black,
+            colbacktitle=blue!10!white, coltitle=black,
+            title={Рабочее пояснение — не текст ВКР},
+            title after break={Рабочее пояснение — не текст ВКР (продолжение)},
+            fonttitle=\bfseries, fontupper=\normalsize,
+            boxrule=0.5pt, arc=1mm,
+            left=3mm, right=3mm, top=2mm, bottom=2mm,
+            before skip=8pt, after skip=10pt
+        ]
+            \setlength{\parindent}{0pt}
+            \setlength{\parskip}{4pt}
+            \RaggedRight
+            \hypersetup{urlcolor=blue!50!black}
+            #1
+        \end{tcolorbox}
+    \fi
+}{}
+
+% Коды S01–S27 — навигация по рабочей карте, не номера библиографии.
+\newcommand{\plansource}[2]{%
+    \href{\csname planurl#1\endcsname}{#2 [#1]}%
+    \ifcsname planfile#1\endcsname
+        \space(\href{run:\csname planfile#1\endcsname}{\csname planfilelabel#1\endcsname})%
+    \fi
+}
+\newcommand{\plansourceurl}[2]{\expandafter\def\csname planurl#1\endcsname{#2}}
+% Пути относительно main.pdf: локальные источники собраны в sources/.
+% Необязательная подпись отличает препринт/отчёт от журнального PDF.
+\newcommand{\plansourcefile}[3][PDF]{%
+    \expandafter\def\csname planfile#2\endcsname{#3}%
+    \expandafter\def\csname planfilelabel#2\endcsname{#1}%
+}
+\newcommand{\nirpages}[1]{\href{run:sources/NIR_Suchotin_2025.pdf}{\textbf{Из НИР:}} с.~#1; сверить с исходным PDF и обновить по итоговой модели.}
+\newcommand{\chapterconclusions}[1]{%
+    \subsection*{Выводы по главе #1}
+    \phantomsection
+    \addcontentsline{toc}{subsection}{Выводы по главе #1}%
+}

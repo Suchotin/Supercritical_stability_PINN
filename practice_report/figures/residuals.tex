@@ -1,0 +1,102 @@
+% Рисунок «Невязки по решению сети на k-м окне» (26.10.2026, по примечанию автора к копии от 26.10): по рисунку 16
+% презентации (deck/tex_assets.py, _fig_residuals_v2), но на поле только схема и метки «а)», «б)» под панелями, как на
+% рисунке 1; заголовки панелей и легенда штрихов — в подрисуночном тексте (\figexplain). Шрифт — шрифт отчёта.
+% Узлы квадратурной формулы Гаусса — 30 узлов Гаусса — Лежандра на [0, 1], 33 равноотстоящих момента включают концы окна.
+\definecolor{ink}{HTML}{1E1E1E}%
+\definecolor{accent}{HTML}{0055BB}%
+\begin{tikzpicture}[>={Stealth[length=1.8mm]}, font=\small, color=ink,
+    net/.style={circle, fill=accent, inner sep=0pt, minimum size=4.6pt},
+    lab/.style={font=\footnotesize, inner sep=1.5pt}]
+\def\w{3.4}
+% ---------- а) общий поток через грань j+1/2
+\fill[black!8] (\w,-0.65) rectangle (2*\w,0.65);
+\fill[accent!10] (2*\w,-0.65) rectangle (3*\w,0.65);
+\foreach \i/\lab in {0/{j-1}, 1/j, 2/{j+1}, 3/{j+2}} {
+    \draw (\i*\w,-0.65) rectangle (\i*\w+\w,0.65);
+    \node[net] at (\i*\w+\w/2,0.0) {};
+    \node[anchor=north, inner sep=2pt] at (\i*\w+\w/2,-0.08) {$\lab$};
+}
+\node[anchor=south, lab, text=accent] at (1.5*\w,0.1) {$G_j,\,h_j$};
+\node[anchor=south, lab, text=accent] at (2.5*\w,0.1) {$G_{j+1},\,h_{j+1}$};
+\draw[accent, very thick] (2*\w,-0.65) -- (2*\w,0.65);
+\draw[->, thick] (\w-0.4,1.1) -- (\w+0.4,1.1);
+\node[anchor=south, lab] at (\w,1.13) {$G_{j-1},\ G_{j-1}h_{j-1}$};
+\draw[->, very thick, accent] (2*\w-0.45,1.1) -- (2*\w+0.45,1.1);
+\node[anchor=south, lab, text=accent] at (2*\w,1.13) {$G_j,\ G_jh_j$};
+\node[anchor=north, lab] at (\w,-0.67) {$j-\tfrac12$};
+\node[anchor=north, lab, text=accent] at (2*\w,-0.67) {$j+\tfrac12$};
+\node[anchor=north, lab, align=left] at (1.5*\w,-1.22)
+    {$R_{\mathrm m,j}=\ldots+{\color{accent}G_j}$\\[2pt] $R_{\mathrm E,j}=\ldots+{\color{accent}G_jh_j}$};
+\node[anchor=north, lab, align=left] at (2.5*\w,-1.22)
+    {$R_{\mathrm m,j+1}=\ldots-{\color{accent}G_j}$\\[2pt] $R_{\mathrm E,j+1}=\ldots-{\color{accent}G_jh_j}$};
+\draw[->] (0,-2.25) -- (4*\w+0.45,-2.25) node[right] {$z$};
+\node at (2*\w,-2.75) {а)};
+% ---------- б) моменты окна k, в которых вычисляются невязки
+\draw[->] (0,-3.40) -- (4*\w+0.45,-3.40) node[right] {$t$};
+\draw (0.000,-3.40) -- (0.000,-3.20);
+\draw (0.425,-3.40) -- (0.425,-3.20);
+\draw (0.850,-3.40) -- (0.850,-3.20);
+\draw (1.275,-3.40) -- (1.275,-3.20);
+\draw (1.700,-3.40) -- (1.700,-3.20);
+\draw (2.125,-3.40) -- (2.125,-3.20);
+\draw (2.550,-3.40) -- (2.550,-3.20);
+\draw (2.975,-3.40) -- (2.975,-3.20);
+\draw (3.400,-3.40) -- (3.400,-3.20);
+\draw (3.825,-3.40) -- (3.825,-3.20);
+\draw (4.250,-3.40) -- (4.250,-3.20);
+\draw (4.675,-3.40) -- (4.675,-3.20);
+\draw (5.100,-3.40) -- (5.100,-3.20);
+\draw (5.525,-3.40) -- (5.525,-3.20);
+\draw (5.950,-3.40) -- (5.950,-3.20);
+\draw (6.375,-3.40) -- (6.375,-3.20);
+\draw (6.800,-3.40) -- (6.800,-3.20);
+\draw (7.225,-3.40) -- (7.225,-3.20);
+\draw (7.650,-3.40) -- (7.650,-3.20);
+\draw (8.075,-3.40) -- (8.075,-3.20);
+\draw (8.500,-3.40) -- (8.500,-3.20);
+\draw (8.925,-3.40) -- (8.925,-3.20);
+\draw (9.350,-3.40) -- (9.350,-3.20);
+\draw (9.775,-3.40) -- (9.775,-3.20);
+\draw (10.200,-3.40) -- (10.200,-3.20);
+\draw (10.625,-3.40) -- (10.625,-3.20);
+\draw (11.050,-3.40) -- (11.050,-3.20);
+\draw (11.475,-3.40) -- (11.475,-3.20);
+\draw (11.900,-3.40) -- (11.900,-3.20);
+\draw (12.325,-3.40) -- (12.325,-3.20);
+\draw (12.750,-3.40) -- (12.750,-3.20);
+\draw (13.175,-3.40) -- (13.175,-3.20);
+\draw (13.600,-3.40) -- (13.600,-3.20);
+\draw[accent, thick] (0.021,-3.40) -- (0.021,-3.60);
+\draw[accent, thick] (0.111,-3.40) -- (0.111,-3.60);
+\draw[accent, thick] (0.272,-3.40) -- (0.272,-3.60);
+\draw[accent, thick] (0.502,-3.40) -- (0.502,-3.60);
+\draw[accent, thick] (0.799,-3.40) -- (0.799,-3.60);
+\draw[accent, thick] (1.159,-3.40) -- (1.159,-3.60);
+\draw[accent, thick] (1.579,-3.40) -- (1.579,-3.60);
+\draw[accent, thick] (2.055,-3.40) -- (2.055,-3.60);
+\draw[accent, thick] (2.580,-3.40) -- (2.580,-3.60);
+\draw[accent, thick] (3.151,-3.40) -- (3.151,-3.60);
+\draw[accent, thick] (3.760,-3.40) -- (3.760,-3.60);
+\draw[accent, thick] (4.402,-3.40) -- (4.402,-3.60);
+\draw[accent, thick] (5.068,-3.40) -- (5.068,-3.60);
+\draw[accent, thick] (5.754,-3.40) -- (5.754,-3.60);
+\draw[accent, thick] (6.450,-3.40) -- (6.450,-3.60);
+\draw[accent, thick] (7.150,-3.40) -- (7.150,-3.60);
+\draw[accent, thick] (7.846,-3.40) -- (7.846,-3.60);
+\draw[accent, thick] (8.532,-3.40) -- (8.532,-3.60);
+\draw[accent, thick] (9.198,-3.40) -- (9.198,-3.60);
+\draw[accent, thick] (9.840,-3.40) -- (9.840,-3.60);
+\draw[accent, thick] (10.449,-3.40) -- (10.449,-3.60);
+\draw[accent, thick] (11.020,-3.40) -- (11.020,-3.60);
+\draw[accent, thick] (11.545,-3.40) -- (11.545,-3.60);
+\draw[accent, thick] (12.021,-3.40) -- (12.021,-3.60);
+\draw[accent, thick] (12.441,-3.40) -- (12.441,-3.60);
+\draw[accent, thick] (12.801,-3.40) -- (12.801,-3.60);
+\draw[accent, thick] (13.098,-3.40) -- (13.098,-3.60);
+\draw[accent, thick] (13.328,-3.40) -- (13.328,-3.60);
+\draw[accent, thick] (13.489,-3.40) -- (13.489,-3.60);
+\draw[accent, thick] (13.579,-3.40) -- (13.579,-3.60);
+\node[anchor=north, lab] at (0,-3.62) {$t_k$};
+\node[anchor=north, lab] at (4*\w,-3.62) {$t_k+\Delta t_k$};
+\node at (2*\w,-4.35) {б)};
+\end{tikzpicture}

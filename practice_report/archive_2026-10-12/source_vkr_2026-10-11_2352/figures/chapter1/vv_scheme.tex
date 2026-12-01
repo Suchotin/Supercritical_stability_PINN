@@ -1,0 +1,26 @@
+% Перерисовка схемы SCS «Фазы моделирования и роль V&V» (Oberkampf, Trucano 2002,
+% SAND2002-0529, рис. 1, с. 12) с русскими надписями. Подключается через \input.
+\begin{tikzpicture}[
+    >={Stealth[length=2mm]}, font=\small,
+    box/.style={draw, thick, minimum width=38mm, minimum height=11mm, align=center},
+    phase/.style={->, dashed},
+    check/.style={<->, thick},
+]
+\node[box] (R) at (0,4.3) {Реальность};
+\node[box] (C) at (-4.1,0) {Концептуальная\\модель};
+\node[box] (M) at (4.1,0) {Компьютерная\\модель};
+% фазы моделирования (пунктир)
+\draw[phase] (R.south west) -- (C.north)
+    node[midway, right=1pt, align=left] {Анализ};
+\draw[phase] (C.east) -- (M.west)
+    node[midway, above] {Программирование};
+\draw[phase] (M.north) -- (R.south east)
+    node[midway, left=1pt, align=right] {Компьютерное\\моделирование};
+% оценочные процедуры (сплошные дуги)
+\draw[check] (R.west) to[bend right=35]
+    node[midway, left=6pt, align=right] {Квалификация\\модели} (C.north west);
+\draw[check] (C.south) to[bend right=25]
+    node[midway, below] {Верификация модели} (M.south);
+\draw[check] (M.north east) to[bend right=35]
+    node[midway, right=6pt, align=left] {Валидация\\модели} (R.east);
+\end{tikzpicture}

@@ -1,0 +1,45 @@
+% Панель «а» рисунка 3.2 ВКР (figures/chapter2/fv_grid.tex) для отчёта по практике: разбиение канала на
+% контрольные объёмы и потоки по схеме с разностями против потока. 13.10.2026, по примечанию автора к копии
+% отчёта: рисунок ВКР разделён по главам (численная модель — третья глава, нейросетевой метод — четвёртая).
+\begin{tikzpicture}[
+    >={Stealth[length=1.8mm]}, font=\small,
+    cv/.style={draw, minimum width=17mm, minimum height=12mm, inner sep=0pt},
+    pt/.style={circle, fill=black, inner sep=0pt, minimum size=4pt},
+    fc/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=4.5pt},
+]
+% ---------- контрольные объёмы и потоки ----------
+\begin{scope}
+    \def\w{1.7}
+    % входная камера, объёмы 1, ..., j-1, j, j+1, ..., N, выходная камера
+    \draw[thick] (-1.3,-0.9) rectangle (0,0.9);
+    \node[align=center, font=\footnotesize] at (-0.65,0) {вход-\\ная\\камера};
+    \foreach \i/\lab in {0/1, 2/{j-1}, 3/j, 4/{j+1}, 6/N} {
+        \node[cv] (c\i) at (\i*\w+\w/2,0) {};
+        \node[pt] at (\i*\w+\w/2,0.05) {};
+        \node[anchor=north, inner sep=2pt] at (\i*\w+\w/2,0.05) {$\lab$};
+    }
+    \node at (1*\w+\w/2,0) {$\cdots$};
+    \node at (5*\w+\w/2,0) {$\cdots$};
+    \fill[black!10] (3*\w,-0.6) rectangle (4*\w,0.6);
+    \node[cv] at (3*\w+\w/2,0) {};
+    \node[pt] at (3*\w+\w/2,0.05) {};
+    \node[anchor=north, inner sep=2pt] at (3*\w+\w/2,0.05) {$j$};
+    \node[anchor=south, inner sep=2pt, font=\footnotesize] at (3*\w+\w/2,0.12) {$h_j,\,G_j$};
+    \draw[thick] (7*\w,-0.9) rectangle (7*\w+1.3,0.9);
+    \node[align=center, font=\footnotesize] at (7*\w+0.65,0) {выход-\\ная\\камера};
+    % грани и потоки по схеме против потока
+    \draw[->, thick] (-0.25,0.85) -- (0.45,0.85);
+    \node[anchor=south, font=\footnotesize] at (0.1,0.85) {$G_{\mathrm{in}}$};
+    \draw[->, thick] (3*\w-0.35,0.85) -- (3*\w+0.35,0.85);
+    \node[anchor=south, font=\footnotesize] at (3*\w,0.9) {$G_{j-1}$};
+    \draw[->, thick] (4*\w-0.35,0.85) -- (4*\w+0.35,0.85);
+    \node[anchor=south, font=\footnotesize] at (4*\w,0.9) {$G_j$};
+    \node[anchor=north, font=\footnotesize] at (3*\w,-0.62) {$j-\tfrac12$};
+    \node[anchor=north, font=\footnotesize] at (4*\w,-0.62) {$j+\tfrac12$};
+    % подвод теплоты и длина объёма
+    \foreach \x in {0.38,0.62} {\draw[->, black!60] (3*\w+\x*\w,-1.5) -- (3*\w+\x*\w,-0.65);}
+    \node[anchor=north, font=\footnotesize] at (3*\w+\w/2,-1.5) {$q_v$};
+    \draw[<->] (6*\w,-0.7) -- (7*\w,-0.7) node[midway, below, font=\footnotesize] {$\Delta z$};
+    \draw[->] (0,-1.95) -- (7*\w+0.3,-1.95) node[right] {$z$};
+\end{scope}
+\end{tikzpicture}
