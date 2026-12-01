@@ -1,0 +1,45 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria.ttc}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,FontIndex=1]
+\usepackage[main=russian,english]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{262626}
+\definecolor{accent}{HTML}{0055BB}
+\begin{document}
+\fontsize{14}{17}\selectfont
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink,>=Stealth,
+  every node/.style={inner sep=0pt,font=\fontsize{14}{17}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (14.4,5.1);
+% Четыре последовательных объёма канала; выделена центральная пара.
+\fill[black!7] (4.0,2.5) rectangle (7.2,4.25);
+\fill[accent!5] (7.2,2.5) rectangle (10.4,4.25);
+\draw[ink,line width=.7pt] (.8,2.5) rectangle (13.6,4.25);
+\draw[ink,line width=.6pt] (4.0,2.5)--(4.0,4.25);
+\draw[ink,line width=.6pt] (10.4,2.5)--(10.4,4.25);
+\draw[accent,line width=1.5pt] (7.2,2.5)--(7.2,4.25);
+\node[text=accent] at (7.2,4.72) {$f=j+\tfrac12$};
+\foreach \x in {2.4,5.6,8.8,12.0}
+  {\fill[ink] (\x,3.35) circle (2.6pt);}
+\node at (2.4,2.85) {$j-1$};
+\node at (5.6,2.85) {$j$};
+\node at (8.8,2.85) {$j+1$};
+\node at (12.0,2.85) {$j+2$};
+\node at (5.6,3.94) {$G_j,\ h_j$};
+\node at (8.8,3.94) {$G_{j+1},\ h_{j+1}$};
+% Один поток через общую грань входит в два баланса с разными знаками.
+\draw[->,accent,line width=1.3pt] (6.45,3.35)--(7.95,3.35);
+\node[text=accent,fill=white,inner sep=1.4pt] at (7.2,3.93) {$\Phi_f$};
+% Стрелки условно обозначают распределённый по длине теплоподвод q_v.
+\foreach \x in {5.18,6.02,8.38,9.22}
+  {\draw[->,ink!70,line width=.7pt] (\x,1.6)--(\x,2.45);}
+\node at (5.6,1.24) {$q_v$};
+\node at (8.8,1.24) {$q_v$};
+\node at (4.6,.39) {$R_j=\ldots+\Phi_f$};
+\node at (9.8,.39) {$R_{j+1}=\ldots-\Phi_f$};
+\draw[->,ink,line width=.7pt] (10.8,4.72)--(13.6,4.72);
+\node at (13.98,4.72) {$z$};
+\end{tikzpicture}
+\end{document}

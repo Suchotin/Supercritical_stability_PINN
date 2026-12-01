@@ -1,0 +1,23 @@
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.toc
+*.dvi
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+__pycache__/
+.DS_Store
+
+# Внутренний отчёт верификации: копии данных с cvh100 (≈100 МБ) не версионируются
+work/chapter3/verification/report_fk/data/
+# копии расчётов нейросетевого решения V5 и расчётов при постоянной мощности (10.10.2026) — не версионируются
+work/chapter3_rb/data_v5/
+
+# Файлы блокировки Word
+review/~$*

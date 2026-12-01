@@ -1,0 +1,81 @@
+page 19/20 size=612x792 rotation=0
+IMAGE bbox=(261,285,370,349) 655x386px
+IMAGE bbox=(372,285,377,349) 32x385px
+IMAGE bbox=(400,285,509,349) 655x386px
+IMAGE bbox=(511,285,516,349) 32x385px
+DRAWING cluster=(146,82,304,206)
+DRAWING cluster=(325,82,449,206)
+DRAWING cluster=(141,286,209,349)
+DRAWING cluster=(250,283,384,362)
+DRAWING cluster=(400,285,509,349)
+TEXT (197,195,203,204) 1
+TEXT (172,177,238,207) 1.0 0.5 0.0 0.5 1.0
+TEXT (268,185,276,193) 2
+TEXT (244,164,285,205) 1.0 0.5 0.0 0.5 1.0
+TEXT (286,114,297,160) 0.5 1.0 1.5 2.0 2.5 3.0
+TEXT (284,99,299,109) ×104
+TEXT (153,210,296,219) (a) Regular PINN training for β = 30.0
+TEXT (361,196,367,205) 1
+TEXT (335,178,402,208) 1.0 0.5 0.0 0.5 1.0
+TEXT (431,184,439,192) 2
+TEXT (408,196,417,206) 1.0
+TEXT (416,163,446,197) 0.5 0.0 0.5 1.0
+TEXT (445,108,460,158) 0.25 0.50 0.75 1.00 1.25 1.50 1.75
+TEXT (447,99,462,109) ×104
+TEXT (321,210,453,219) (b) Curriculum learning training for
+TEXT (370,220,404,229) β = 30.0
+TEXT (118,237,494,256) Figure E.3: Loss landscapes for regular PINN training versus curriculum learning training. The loss landscape 
+TEXT (143,350,212,356) 100 101
+TEXT (129,318,139,324) 10−1
+TEXT (132,288,139,294) 100
+TEXT (216,336,226,343) 10−2
+TEXT (216,310,226,317) 10−1
+TEXT (216,284,223,291) 100
+TEXT (176,355,179,361) ρ
+TEXT (122,295,127,340) Relative error u(x, t)
+TEXT (228,294,234,341) Absolute error u(x, t)
+TEXT (119,270,242,281) Regular training relative error Curriculum training relative error Regular training absolute error Curriculum 
+TEXT (120,366,237,375) (a) Error for regular training vs.
+TEXT (142,376,213,385) curriculum training
+TEXT (259,349,373,362) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (258,346,261,351) 0
+TEXT (258,336,261,341) 1
+TEXT (258,326,261,331) 2
+TEXT (258,316,261,321) 3
+TEXT (258,306,261,311) 4
+TEXT (258,295,261,301) 5
+TEXT (258,285,261,290) 6
+TEXT (248,315,259,319) x
+TEXT (378,334,383,339) 0.2
+TEXT (378,321,383,326) 0.4
+TEXT (378,308,383,313) 0.6
+TEXT (378,295,383,300) 0.8
+TEXT (378,283,383,288) 1.0
+TEXT (269,366,365,375) (b) Regular training PINN
+TEXT (282,376,352,385) solution for ρ = 10
+TEXT (398,349,512,362) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (397,346,400,351) 0
+TEXT (397,336,400,341) 1
+TEXT (397,326,400,331) 2
+TEXT (397,316,400,321) 3
+TEXT (397,306,400,311) 4
+TEXT (397,295,400,301) 5
+TEXT (397,285,400,290) 6
+TEXT (387,315,398,319) x
+TEXT (517,334,522,339) 0.2
+TEXT (517,321,522,326) 0.4
+TEXT (517,308,522,313) 0.6
+TEXT (517,295,522,300) 0.8
+TEXT (517,283,522,288) 1.0
+TEXT (402,366,510,375) (c) Curriculum training PINN
+TEXT (421,376,491,385) solution for ρ = 10
+TEXT (118,393,494,422) Figure E.4: Curriculum regularization for 1D reaction from §A. The PINN is now able to predict the solution mu
+TEXT (108,446,319,456) E.3 Extra sequence-to-sequence learning results
+TEXT (108,466,443,476) We include sequence-to-sequence learning results for convection ( §3.1) in Tab. E.1.
+TEXT (149,492,463,521) Entire state space ∆t = 0.05 ∆t = 0.1 β = 30 Relative error 7.38 × 10−1 2.13 × 10−1 1.05 × 10−1
+TEXT (191,514,463,533) Absolute error 5.57 × 10−1 1.29 × 10−1 5.95 × 10−2
+TEXT (149,531,463,550) β = 40 Relative error 8.25 × 10−1 4.58 × 10−1 2.41 × 10−1
+TEXT (191,543,463,561) Absolute error 6.06 × 10−1 2.58 × 10−1 1.35 × 10−1
+TEXT (118,566,496,615) Table E.1: Predicting the entire state space versus discretizing the state space (i.e., seq2seq learning) for 
+TEXT (108,630,429,639) We include sequence-to-sequence learning results for reaction ( §A) in Tab. E.2.
+TEXT (301,742,311,752) 19

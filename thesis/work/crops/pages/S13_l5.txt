@@ -1,0 +1,95 @@
+page 5/33 size=612x792 rotation=0
+DRAWING cluster=(122,67,473,160)
+DRAWING cluster=(122,205,473,395)
+TEXT (241,47,356,56) Challenges in Training PINNs
+TEXT (144,136,236,142) 10−5 10−4 10−3 10−2 10−1 100
+TEXT (184,143,192,147) Loss
+TEXT (129,123,138,129) 10−2
+TEXT (129,105,138,110) 10−1
+TEXT (132,87,138,92) 100
+TEXT (124,99,128,111) L2RE
+TEXT (165,69,211,75) Convection, β = 40
+TEXT (277,136,336,142) 10−4 10−2 100
+TEXT (301,143,310,147) Loss
+TEXT (247,110,256,115) 10−1
+TEXT (249,82,256,87) 100
+TEXT (241,99,246,111) L2RE
+TEXT (287,69,324,75) Reaction, ρ = 5
+TEXT (374,136,449,142) 10−3 10−2 10−1
+TEXT (419,143,427,147) Loss
+TEXT (364,119,373,125) 10−1
+TEXT (367,77,373,82) 100
+TEXT (359,99,363,111) L2RE
+TEXT (408,69,438,75) Wave, β = 5
+TEXT (176,151,431,155) Adam L-BFGS Adam + L-BFGS (1k) Adam + L-BFGS (11k) Adam + L-BFGS (31k)
+TEXT (55,174,543,194) Figure 2. We plot the final L2RE against the final loss for each combination of network width, optimization st
+TEXT (146,282,229,287) 0 100 101 102 103 104
+TEXT (179,288,200,292) Eigenvalue
+TEXT (129,278,140,283) 10−10
+TEXT (131,265,140,271) 10−7
+TEXT (131,253,140,259) 10−4
+TEXT (131,241,140,247) 10−1
+TEXT (134,229,140,234) 102
+TEXT (124,244,128,259) Density
+TEXT (166,216,212,222) Convection, β = 40
+TEXT (254,281,349,290) −101 −100 0 100 101 102 103
+TEXT (296,288,317,292) Eigenvalue
+TEXT (247,278,257,283) 10−10
+TEXT (248,265,257,271) 10−7
+TEXT (248,252,257,258) 10−4
+TEXT (248,240,257,245) 10−1
+TEXT (251,227,257,232) 102
+TEXT (241,244,245,259) Density
+TEXT (288,216,325,222) Reaction, ρ = 5
+TEXT (379,282,462,287) 0 100 101 102 103 104 105
+TEXT (413,288,434,292) Eigenvalue
+TEXT (364,278,374,283) 10−10
+TEXT (365,265,374,271) 10−7
+TEXT (365,253,374,259) 10−4
+TEXT (365,241,374,247) 10−1
+TEXT (368,229,374,234) 102
+TEXT (358,244,363,259) Density
+TEXT (409,216,438,222) Wave, β = 5
+TEXT (137,370,231,380) −101 −100 0 100 101 102 103 104
+TEXT (179,377,200,382) Eigenvalue
+TEXT (129,367,140,373) 10−10
+TEXT (131,354,140,360) 10−7
+TEXT (131,342,140,348) 10−4
+TEXT (131,329,140,335) 10−1
+TEXT (134,317,140,322) 102
+TEXT (124,333,128,348) Density
+TEXT (179,306,199,311) Residual
+TEXT (254,370,347,380) −101 −100 0 100 101 102 103
+TEXT (296,377,317,382) Eigenvalue
+TEXT (247,367,257,373) 10−10
+TEXT (248,354,257,360) 10−7
+TEXT (248,342,257,347) 10−4
+TEXT (248,329,257,335) 10−1
+TEXT (251,317,257,322) 102
+TEXT (241,333,245,348) Density
+TEXT (286,306,326,311) Initial Condition
+TEXT (381,371,464,376) 0 100 101 102 103
+TEXT (413,377,434,382) Eigenvalue
+TEXT (364,367,374,373) 10−10
+TEXT (365,354,374,360) 10−7
+TEXT (365,342,374,348) 10−4
+TEXT (365,329,374,335) 10−1
+TEXT (368,317,374,322) 102
+TEXT (358,333,363,348) Density
+TEXT (399,306,448,311) Boundary Condition
+TEXT (286,207,309,213) Total Loss
+TEXT (251,297,343,302) Loss Components for Convection, β = 40
+TEXT (262,386,345,391) Hessian Preconditioned Hessian
+TEXT (55,409,542,418) Figure 3. (Top) Spectral density of the Hessian and the preconditioned Hessian after 41000 iterations of Adam+
+TEXT (55,416,541,451) that the PINN loss is ill-conditioned and that L-BFGS improves the conditioning, reducing the top eigenvalue b
+TEXT (55,471,283,497) 6. Adam+L-BFGS Optimizes the Loss Better Than Other Methods
+TEXT (55,506,289,552) We demonstrate that the combined optimization method Adam+L-BFGS consistently provides a smaller loss and L2RE
+TEXT (55,567,231,577) 6.1. Adam+L-BFGS vs Adam or L-BFGS
+TEXT (55,586,291,704) Figure 8 in Appendix D compares Adam+L-BFGS, Adam, and L-BFGS on the convection, reaction, and wave prob- lems
+TEXT (307,480,541,489) Table 1. Lowest loss for Adam, L-BFGS, and Adam+L-BFGS
+TEXT (307,491,543,511) across all network widths after hyperparameter tuning. Adam+L- BFGS attains both smaller loss and L2RE vs. Ada
+TEXT (314,521,535,556) Optimizer Convection Reaction Wave Loss L2RE Loss L2RE Loss L2RE Adam 1.40e-4 5.96e-2 4.73e-6 2.12e-2 2.03e-2 
+TEXT (307,592,543,657) Table 1 summarizes the best performance of each optimizer. Again, Adam+L-BFGS is better than running either Ad
+TEXT (307,665,481,675) 6.2. Intuition From Optimization Theory
+TEXT (307,684,543,717) The success of Adam+L-BFGS over Adam and L-BFGS can be explained by existing results in optimization theory. I
+TEXT (296,732,301,742) 5

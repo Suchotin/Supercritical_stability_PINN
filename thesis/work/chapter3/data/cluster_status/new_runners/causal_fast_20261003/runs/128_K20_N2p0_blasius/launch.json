@@ -1,0 +1,25 @@
+{
+  "pid": 1149731,
+  "command": [
+    "/home/suchotin/pinn/.venv/bin/python",
+    "-u",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py",
+    "--bundle",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929",
+    "--source",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/runs/128_K20_N2p0_blasius/legacy_snapshot/continuous_networks.pt",
+    "--output",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/runs/128_K20_N2p0_blasius",
+    "--duration",
+    "1848.0",
+    "--min-window",
+    "0.001953125"
+  ],
+  "physical_gpu": 3,
+  "log": "/home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/runs/128_K20_N2p0_blasius/training.log",
+  "output": "/home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/runs/128_K20_N2p0_blasius",
+  "started_unix": 1791041903.4028876,
+  "resumed_from_churkin_s": 1723.119860649142,
+  "previous_pid": 1091694,
+  "min_window": 0.001953125
+}

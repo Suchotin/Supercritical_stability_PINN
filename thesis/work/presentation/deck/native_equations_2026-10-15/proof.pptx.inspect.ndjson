@@ -1,0 +1,8 @@
+{"kind":"deck","id":"pr/cu0oim","name":"Deck"}
+{"kind":"layout","layoutId":"4a9a35bc-6b45-42c1-86fe-768ed71d6e4d","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"e499a7a4-4a9f-496f-af39-30cf92b07af7","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/3gt0py","slide":1,"title":"G_(j - (12)⁄} = G_(j - 1),quadh_(j - (12)⁄} = h_(j - 1),quadG_(j + (12)⁄} = G...","textShapes":3}
+{"kind":"textbox","id":"sh/x0vutcbi","slide":1,"name":"math-0","text":"G_(j - (12)⁄} = G_(j - 1),quadh_(j - (12)⁄} = h_(j - 1),quadG_(j + (12)⁄} = G_(j),quadh_(j + (12)⁄} = h_(j)))))","textPreview":"G_(j - (12)⁄} = G_(j - 1),quadh_(j - (12)⁄} = h_(j - 1),quadG_(j + (12)⁄} = G_(j),quadh_(j + (12)⁄} = h_(j)))))","textChars":111,"textLines":1,"bbox":[60,50,1160,160]}
+{"kind":"textbox","id":"sh/ad4vyxcr","slide":1,"name":"math-1","text":"ADeltaz(d(rho_(j)h_(j)))⁄(dt) + G_(j + (12)⁄}h_(j + (12)⁄} - G_(j - (12)⁄}h_(j - (12)⁄} = q_(vA)Deltaz))))","textPreview":"ADeltaz(d(rho_(j)h_(j)))⁄(dt) + G_(j + (12)⁄}h_(j + (12)⁄} - G_(j - (12)⁄}h_(j - (12)⁄} = q_(vA)Deltaz))))","textChars":106,"textLines":1,"bbox":[60,230,1160,160]}
+{"kind":"textbox","id":"sh/bedcr2tc","slide":1,"name":"math-2","text":"mathbfU = (h₁; h_(N); I),quad∑_(j = 1)^(N) rho_(j) = ∫₀^(L) rho(z) dz","textPreview":"mathbfU = (h₁; h_(N); I),quad∑_(j = 1)^(N) rho_(j) = ∫₀^(L) rho(z) dz","textChars":69,"textLines":1,"bbox":[60,410,1160,160]}
+{"kind":"notes","id":"nt/3gt0py","slide":1,"text":""}

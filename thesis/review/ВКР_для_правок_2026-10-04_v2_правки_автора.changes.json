@@ -1,0 +1,7011 @@
+{
+ "docx": "/Users/suchotin/pinn/thesis/review/received/ВКР_для_правок_2026-10-04_v2_правки_автора.docx",
+ "map": "/Users/suchotin/pinn/thesis/review/ВКР_для_правок_2026-10-04_v2.map.json",
+ "map_created": "2026-10-04T19:25:34",
+ "generated": "2026-10-04T20:06:43",
+ "summary": {
+  "comment": 18,
+  "insertion": 0,
+  "deletion": 0,
+  "edit": 261,
+  "paragraph_added": 0,
+  "paragraph_removed": 0
+ },
+ "format_changes": 0,
+ "warnings": [],
+ "items": [
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "NTPC",
+   "after": "",
+   "docx_paragraph": 250,
+   "file": "parts/terminology.tex",
+   "lines": [
+    214,
+    214
+   ],
+   "location": "parts/terminology.tex:214",
+   "paragraph_lines": [
+    214,
+    214
+   ],
+   "map_paragraph": 250,
+   "paragraph_kind": "table-cell",
+   "part": "Перечень сокращений и условных обозначений",
+   "section": "Перечень сокращений и условных обозначений",
+   "section_title": "Перечень сокращений и условных обозначений",
+   "n": 1
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "cp=∂h∂Tp,  β=",
+   "after": "1ρ∂ρ∂Tp.  (1.1)",
+   "docx_paragraph": 268,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    185,
+    189
+   ],
+   "location": "parts/chapter1.tex:185–189",
+   "paragraph_lines": [
+    185,
+    189
+   ],
+   "map_paragraph": 268,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритической точки",
+   "n": 2
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂ρ∂hp=(∂ρ/∂T)p(∂h/∂T)p=",
+   "after": "ρβcp.  (1.2)",
+   "docx_paragraph": 270,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    191,
+    196
+   ],
+   "location": "parts/chapter1.tex:191–196",
+   "paragraph_lines": [
+    191,
+    196
+   ],
+   "map_paragraph": 270,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритической точки",
+   "n": 3
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…аксимумы 76,4 кДж/(кг·К) и 0,129 К−1. Производная ",
+   "after": "(∂ρ/∂h)p (рисунок 1.1, г) меняется плавнее и дости…",
+   "docx_paragraph": 272,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    219,
+    219
+   ],
+   "location": "parts/chapter1.tex:219",
+   "paragraph_lines": [
+    212,
+    224
+   ],
+   "map_paragraph": 272,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритической точки",
+   "n": 4
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Δp=pin",
+   "after": "pout&=0L∂G∂t dz+G2ρ0L+0LξDh G22ρ dz& +g0Lρ dz+KinG…",
+   "docx_paragraph": 282,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    330,
+    341
+   ],
+   "location": "parts/chapter1.tex:330–341",
+   "paragraph_lines": [
+    330,
+    341
+   ],
+   "map_paragraph": 282,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 5
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "NSPC=βpccp,pc (hpc",
+   "after": "hin),  NTPC=Qm βpccp,pc.  (1.5)",
+   "docx_paragraph": 293,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    443,
+    447
+   ],
+   "location": "parts/chapter1.tex:443–447",
+   "paragraph_lines": [
+    443,
+    447
+   ],
+   "map_paragraph": 293,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и плотностно-волновая неустойчивость: различия и наблюдаемые признаки",
+   "n": 6
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…евдокритическая температура. Общий множитель β/cp=",
+   "after": "(1/ρ)(∂ρ/∂h)p, согласно (1.2), равен относительном…",
+   "docx_paragraph": 294,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    456,
+    456
+   ],
+   "location": "parts/chapter1.tex:456",
+   "paragraph_lines": [
+    452,
+    461
+   ],
+   "map_paragraph": 294,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и плотностно-волновая неустойчивость: различия и наблюдаемые признаки",
+   "n": 7
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=",
+   "after": "ρg−ξDh+Kin δd(z)+Kout δd(z−L)ρw22,  (1.8)",
+   "docx_paragraph": 311,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    620,
+    626
+   ],
+   "location": "parts/chapter1.tex:620–626",
+   "paragraph_lines": [
+    620,
+    626
+   ],
+   "map_paragraph": 311,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 8
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=−ρg",
+   "after": "ξDh+Kin δd(z)+Kout δd(z−L)ρw22,  (1.8)",
+   "docx_paragraph": 311,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    620,
+    626
+   ],
+   "location": "parts/chapter1.tex:620–626",
+   "paragraph_lines": [
+    620,
+    626
+   ],
+   "map_paragraph": 311,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 9
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=−ρg−ξDh+Kin δd(z)+Kout δd(z",
+   "after": "L)ρw22,  (1.8)",
+   "docx_paragraph": 311,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    620,
+    626
+   ],
+   "location": "parts/chapter1.tex:620–626",
+   "paragraph_lines": [
+    620,
+    626
+   ],
+   "map_paragraph": 311,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 10
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρ*=ρρpc, h*=βpccp,pc (h",
+   "after": "hpc), w*=ww0, t*=t w0L,z*=zL, p*=pρpcw02, G*=ρ*w*,…",
+   "docx_paragraph": 315,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    647,
+    660
+   ],
+   "location": "parts/chapter1.tex:647–660",
+   "paragraph_lines": [
+    647,
+    660
+   ],
+   "map_paragraph": 315,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 11
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "=",
+   "inserted": "=",
+   "before": "∂G*∂t*+∂∂z*​G*2ρ*+∂p*∂z*",
+   "after": "−ρ*Fr−Λ+12Kin δ*(z*)+12Kout δ*(z*−1)G*2ρ*,  (1.12)",
+   "docx_paragraph": 318,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    669,
+    677
+   ],
+   "location": "parts/chapter1.tex:669–677",
+   "paragraph_lines": [
+    669,
+    677
+   ],
+   "map_paragraph": 318,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 12
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "r",
+   "inserted": "r",
+   "before": "∂G*∂t*+∂∂z*​G*2ρ*+∂p*∂z*=−ρ*F",
+   "after": "−Λ+12Kin δ*(z*)+12Kout δ*(z*−1)G*2ρ*,  (1.12)",
+   "docx_paragraph": 318,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    669,
+    677
+   ],
+   "location": "parts/chapter1.tex:669–677",
+   "paragraph_lines": [
+    669,
+    677
+   ],
+   "map_paragraph": 318,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 13
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "*",
+   "inserted": "*",
+   "before": "…∂∂z*​G*2ρ*+∂p*∂z*=−ρ*Fr−Λ+12Kin δ*(z*)+12Kout δ*(z",
+   "after": "−1)G*2ρ*,  (1.12)",
+   "docx_paragraph": 318,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    669,
+    677
+   ],
+   "location": "parts/chapter1.tex:669–677",
+   "paragraph_lines": [
+    669,
+    677
+   ],
+   "map_paragraph": 318,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 14
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "∂(ρ*h*)∂t*+∂(ρ*w*h*)∂z*=NTPC",
+   "after": " fq*(z*),  NTPC′=q0″ ΠhLρpcw0A βpccp,pc,  (1.13)",
+   "docx_paragraph": 319,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    678,
+    685
+   ],
+   "location": "parts/chapter1.tex:678–685",
+   "paragraph_lines": [
+    678,
+    685
+   ],
+   "map_paragraph": 319,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 15
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "∂(ρ*h*)∂t*+∂(ρ*w*h*)∂z*=NTPC′ fq*(z*),  NTPC",
+   "after": "=q0″ ΠhLρpcw0A βpccp,pc,  (1.13)",
+   "docx_paragraph": 319,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    678,
+    685
+   ],
+   "location": "parts/chapter1.tex:678–685",
+   "paragraph_lines": [
+    678,
+    685
+   ],
+   "map_paragraph": 319,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 16
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "где\tNTPC",
+   "after": " — кажущееся число псевдокритического перехода.",
+   "docx_paragraph": 320,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    687,
+    687
+   ],
+   "location": "parts/chapter1.tex:687",
+   "paragraph_lines": [
+    687,
+    688
+   ],
+   "map_paragraph": 320,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 17
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ичные условия стационарного режима имеют вид hin*=",
+   "after": "NSPC и Gin*=ρin*win*=ρin*, поскольку win*=1. Число…",
+   "docx_paragraph": 321,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    691,
+    691
+   ],
+   "location": "parts/chapter1.tex:691",
+   "paragraph_lines": [
+    690,
+    703
+   ],
+   "map_paragraph": 321,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 18
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…и Gin*=ρin*win*=ρin*, поскольку win*=1. Число NTPC",
+   "after": " входит в уравнение энергии как безразмерная мощно…",
+   "docx_paragraph": 321,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    694,
+    694
+   ],
+   "location": "parts/chapter1.tex:694",
+   "paragraph_lines": [
+    690,
+    703
+   ],
+   "map_paragraph": 321,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 19
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…ρin*, поэтому числа связаны соотношением NTPC=NTPC",
+   "after": "/ρin*. На картах устойчивости откладывается истинн…",
+   "docx_paragraph": 321,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    701,
+    701
+   ],
+   "location": "parts/chapter1.tex:701",
+   "paragraph_lines": [
+    690,
+    703
+   ],
+   "map_paragraph": 321,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 20
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…0) следует, что в псевдокритической точке dρ*/dh*=",
+   "after": "1 при любом давлении и для любой жидкости; с этим …",
+   "docx_paragraph": 322,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    706,
+    706
+   ],
+   "location": "parts/chapter1.tex:706",
+   "paragraph_lines": [
+    705,
+    714
+   ],
+   "map_paragraph": 322,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 21
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "MSE=MSEu+MSEf,MSEu=1Nui=1Nu|u(tui,xui)",
+   "after": "ui|2,  MSEf=1Nfi=1Nf|f(tfi,xfi)|2,  (1.17)",
+   "docx_paragraph": 432,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1069,
+    1077
+   ],
+   "location": "parts/chapter1.tex:1069–1077",
+   "paragraph_lines": [
+    1069,
+    1077
+   ],
+   "map_paragraph": 432,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 22
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…риложение Б). Кроме того, градиентный поток dθ/dt=",
+   "after": "∇θL, где t — непрерывный номер итерации, а градиен…",
+   "docx_paragraph": 438,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1145,
+    1145
+   ],
+   "location": "parts/chapter1.tex:1145",
+   "paragraph_lines": [
+    1137,
+    1157
+   ],
+   "map_paragraph": 438,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 23
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Интегрирование (1.19) по контрольному объёму [xj",
+   "after": "1/2,xj+1/2] даёт баланс",
+   "docx_paragraph": 458,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1373,
+    1373
+   ],
+   "location": "parts/chapter1.tex:1373",
+   "paragraph_lines": [
+    1372,
+    1373
+   ],
+   "map_paragraph": 458,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 24
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ddtxj",
+   "after": "1/2xj+1/2u dx+fj+1/2−fj−1/2=0,  (1.20)",
+   "docx_paragraph": 459,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1374,
+    1378
+   ],
+   "location": "parts/chapter1.tex:1374–1378",
+   "paragraph_lines": [
+    1374,
+    1378
+   ],
+   "map_paragraph": 459,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 25
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ddtxj−1/2xj+1/2u dx+fj+1/2",
+   "after": "fj−1/2=0,  (1.20)",
+   "docx_paragraph": 459,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1374,
+    1378
+   ],
+   "location": "parts/chapter1.tex:1374–1378",
+   "paragraph_lines": [
+    1374,
+    1378
+   ],
+   "map_paragraph": 459,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 26
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ddtxj−1/2xj+1/2u dx+fj+1/2−fj",
+   "after": "1/2=0,  (1.20)",
+   "docx_paragraph": 459,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1374,
+    1378
+   ],
+   "location": "parts/chapter1.tex:1374–1378",
+   "paragraph_lines": [
+    1374,
+    1378
+   ],
+   "map_paragraph": 459,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 27
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "2",
+   "inserted": "2",
+   "before": "ddtΩ​u dx=f1/",
+   "after": "−fN+1/2,  (1.21)",
+   "docx_paragraph": 462,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1385,
+    1389
+   ],
+   "location": "parts/chapter1.tex:1385–1389",
+   "paragraph_lines": [
+    1385,
+    1389
+   ],
+   "map_paragraph": 462,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 28
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "MSEflux=1NIpi=1NIp|fpu(xIpi)⋅n",
+   "after": "fp+u(xIpi)⋅n|2,MSEuavg=1NIpi=1NIp|up(xIpi)−{​{u(xI…",
+   "docx_paragraph": 465,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1400,
+    1409
+   ],
+   "location": "parts/chapter1.tex:1400–1409",
+   "paragraph_lines": [
+    1400,
+    1409
+   ],
+   "map_paragraph": 465,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 29
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…xIpi)⋅n−fp+u(xIpi)⋅n|2,MSEuavg=1NIpi=1NIp|up(xIpi)",
+   "after": "{​{u(xIpi)}​}|2,  (1.22)",
+   "docx_paragraph": 465,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1400,
+    1409
+   ],
+   "location": "parts/chapter1.tex:1400–1409",
+   "paragraph_lines": [
+    1400,
+    1409
+   ],
+   "map_paragraph": 465,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 30
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "τ=τ",
+   "after": "Γn−1ΔΓ∈[0,1],  ∂k∂τk=∂k∂τk ΔΓ−k,  (1.24)",
+   "docx_paragraph": 484,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1554,
+    1560
+   ],
+   "location": "parts/chapter1.tex:1554–1560",
+   "paragraph_lines": [
+    1554,
+    1560
+   ],
+   "map_paragraph": 484,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 31
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "τ=τ−Γn",
+   "after": "1ΔΓ∈[0,1],  ∂k∂τk=∂k∂τk ΔΓ−k,  (1.24)",
+   "docx_paragraph": 484,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1554,
+    1560
+   ],
+   "location": "parts/chapter1.tex:1554–1560",
+   "paragraph_lines": [
+    1554,
+    1560
+   ],
+   "map_paragraph": 484,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 32
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "τ=τ−Γn−1ΔΓ∈[0,1],  ∂k∂τk=∂k∂τk ΔΓ",
+   "after": "k,  (1.24)",
+   "docx_paragraph": 484,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1554,
+    1560
+   ],
+   "location": "parts/chapter1.tex:1554–1560",
+   "paragraph_lines": [
+    1554,
+    1560
+   ],
+   "map_paragraph": 484,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 33
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Γn",
+   "after": "1 — начало n-го отрезка времени;",
+   "docx_paragraph": 486,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1563,
+    1563
+   ],
+   "location": "parts/chapter1.tex:1563",
+   "paragraph_lines": [
+    1563,
+    1563
+   ],
+   "map_paragraph": 486,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 34
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Li1=1Nil=1Ni[Wn(χl,0)",
+   "after": "Wn−1(χl,1)]2,Li2=1Nil=1Ni[∂Wn(χl,0)∂τ−∂Wn−1(χl,1)∂…",
+   "docx_paragraph": 489,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1568,
+    1577
+   ],
+   "location": "parts/chapter1.tex:1568–1577",
+   "paragraph_lines": [
+    1568,
+    1577
+   ],
+   "map_paragraph": 489,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 35
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Li1=1Nil=1Ni[Wn(χl,0)−Wn",
+   "after": "1(χl,1)]2,Li2=1Nil=1Ni[∂Wn(χl,0)∂τ−∂Wn−1(χl,1)∂τ]2…",
+   "docx_paragraph": 489,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1568,
+    1577
+   ],
+   "location": "parts/chapter1.tex:1568–1577",
+   "paragraph_lines": [
+    1568,
+    1577
+   ],
+   "map_paragraph": 489,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 36
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…1Ni[Wn(χl,0)−Wn−1(χl,1)]2,Li2=1Nil=1Ni[∂Wn(χl,0)∂τ",
+   "after": "∂Wn−1(χl,1)∂τ]2,  (1.25)",
+   "docx_paragraph": 489,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1568,
+    1577
+   ],
+   "location": "parts/chapter1.tex:1568–1577",
+   "paragraph_lines": [
+    1568,
+    1577
+   ],
+   "map_paragraph": 489,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 37
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…Wn(χl,0)−Wn−1(χl,1)]2,Li2=1Nil=1Ni[∂Wn(χl,0)∂τ−∂Wn",
+   "after": "1(χl,1)∂τ]2,  (1.25)",
+   "docx_paragraph": 489,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1568,
+    1577
+   ],
+   "location": "parts/chapter1.tex:1568–1577",
+   "paragraph_lines": [
+    1568,
+    1577
+   ],
+   "map_paragraph": 489,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 38
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lr(θ)=1Nti=1Ntwi Lr(ti,θ),  wi=exp",
+   "after": "ϵk=1i−1Lr(tk,θ),  (1.27)",
+   "docx_paragraph": 502,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1673,
+    1679
+   ],
+   "location": "parts/chapter1.tex:1673–1679",
+   "paragraph_lines": [
+    1673,
+    1679
+   ],
+   "map_paragraph": 502,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 39
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lr(θ)=1Nti=1Ntwi Lr(ti,θ),  wi=exp−ϵk=1i",
+   "after": "1Lr(tk,θ),  (1.27)",
+   "docx_paragraph": 502,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1673,
+    1679
+   ],
+   "location": "parts/chapter1.tex:1673–1679",
+   "paragraph_lines": [
+    1673,
+    1679
+   ],
+   "map_paragraph": 502,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 40
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…я записывается через нормированное время окна s=(t",
+   "after": "tk)/Δt∈[0,1]:",
+   "docx_paragraph": 512,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1717,
+    1717
+   ],
+   "location": "parts/chapter1.tex:1717",
+   "paragraph_lines": [
+    1714,
+    1717
+   ],
+   "map_paragraph": 512,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 41
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…итель Δt компенсирует пересчёт производной ∂/∂t=Δt",
+   "after": "1∂/∂s, как в (1.24), и выход сети имеет масштаб ск…",
+   "docx_paragraph": 516,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1732,
+    1732
+   ],
+   "location": "parts/chapter1.tex:1732",
+   "paragraph_lines": [
+    1728,
+    1734
+   ],
+   "map_paragraph": 516,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 42
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Δ=unat",
+   "after": "uΔz,Δt,I,C=ε1+ε2+ε3+ε4,  (1.30)",
+   "docx_paragraph": 603,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2042,
+    2046
+   ],
+   "location": "parts/chapter1.tex:2042–2046",
+   "paragraph_lines": [
+    2042,
+    2046
+   ],
+   "map_paragraph": 603,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.6",
+   "section_title": "1.6. Верификация, валидация и опорные расчёты",
+   "n": 43
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "uexact",
+   "after": "uθ=uexact−uΔz+uΔz−uθ,  (1.31)",
+   "docx_paragraph": 611,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2067,
+    2071
+   ],
+   "location": "parts/chapter1.tex:2067–2071",
+   "paragraph_lines": [
+    2067,
+    2071
+   ],
+   "map_paragraph": 611,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.6",
+   "section_title": "1.6. Верификация, валидация и опорные расчёты",
+   "n": 44
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "uexact−uθ=uexact",
+   "after": "uΔz+uΔz−uθ,  (1.31)",
+   "docx_paragraph": 611,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2067,
+    2071
+   ],
+   "location": "parts/chapter1.tex:2067–2071",
+   "paragraph_lines": [
+    2067,
+    2071
+   ],
+   "map_paragraph": 611,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.6",
+   "section_title": "1.6. Верификация, валидация и опорные расчёты",
+   "n": 45
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "uexact−uθ=uexact−uΔz+uΔz",
+   "after": "uθ,  (1.31)",
+   "docx_paragraph": 611,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2067,
+    2071
+   ],
+   "location": "parts/chapter1.tex:2067–2071",
+   "paragraph_lines": [
+    2067,
+    2071
+   ],
+   "map_paragraph": 611,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.6",
+   "section_title": "1.6. Верификация, валидация и опорные расчёты",
+   "n": 46
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…дение с ним характеризует погрешность обучения uΔz",
+   "after": "uθ. Выполненные ранее расчёты по программе ТЕМПА-С…",
+   "docx_paragraph": 615,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2093,
+    2093
+   ],
+   "location": "parts/chapter1.tex:2093",
+   "paragraph_lines": [
+    2089,
+    2107
+   ],
+   "map_paragraph": 615,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.6",
+   "section_title": "1.6. Верификация, валидация и опорные расчёты",
+   "n": 47
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:34:00Z",
+   "text": "Но тем не менее у МАГАТЭ труба была шероховатой? А у меня нет – использована для сопоставления с расчетом ТЕМПА СК именно гладкая труба, Филоненко с поправкой Кириллова",
+   "anchor": "канал контрольной задачи МАГАТЭ по устойчивости течения",
+   "comment_id": "0",
+   "docx_paragraph": 633,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    34,
+    35
+   ],
+   "location": "parts/chapter2.tex:34–35",
+   "paragraph_lines": [
+    33,
+    44
+   ],
+   "map_paragraph": 633,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 48
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:32:00Z",
+   "text": "Плохо, здесь все требует исправления, мы уже знаем что расчеты по ТЕМПА СК не учитывали шероховатость трубы, в выполненных ранее расчетах использовалась формула Филоненко. Про +1 и -1 на всякий случай еще раз перечитай что там написано, вроде в расчетах ТЕМПА СК мы установили что как раз надо задавать эти поправки, я просто не понял формулировку твою тогда",
+   "anchor": "Условия задачи по спецификации, условия выполненных ранее расчётов по программе ТЕМПА-СК и их воспроизведение в модели работы сопоставлены в таблице 2.1. В спецификации задана шероховатость стенки 2,5·10−5 м, коэффициенты местных сопротивлений входа и выхода отнесены к необратимым потерям, а обратимые изменения давления в камерах предписано учитывать отдельно. Трение предписано вычислять по применимым соотношениям, например по диаграмме Муди, а стенку, если её моделируют, представлять с пренебрежимо малой теплоёмкостью и очень большой теплопроводностью, так что подвод теплоты равномерен по длине и определяется заданной мощностью. В нестационарном расчёте задаются давление и температура на входе и давление на выходе, а перепад давления постоянен и равен полученному в стационарном расчёте или 0,12 МПа. В отчёте МАГАТЭ приведены и два замечания ОКБ «ГИДРОПРЕСС» о расчётах по программе ТЕМПА-СК: без рекомендованных спецификацией поправок к коэффициентам местных сопротивлений для камер (+1 на входе и −1 на выходе) результаты при Kout=5 очень близки к опорным данным контрольной задачи, а при скорости роста мощности 3,6 Вт/с вместо 21,3 Вт/с порог при Kout=20, NSPC=1,5 совпал с опорным [8, с. 419–422, 473].",
+   "comment_id": "1",
+   "docx_paragraph": 634,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    46,
+    60
+   ],
+   "location": "parts/chapter2.tex:46–60",
+   "paragraph_lines": [
+    46,
+    60
+   ],
+   "map_paragraph": 634,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 49
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:35:00Z",
+   "text": "Это ложь, я точно сказал что надо писать что в расчетах ТЕМПА СК задано трение по формуле Филоненко, гладкая труба, камеры надо учитывать что явно отражено в отчете МАГАТЭ про расчеты ТЕМПА СК",
+   "anchor": "Соотношения для трения и теплоотдачи, способ вычисления свойств воды, шероховатость стенки, коэффициент Kin и способ учёта камер в нём не названы.",
+   "comment_id": "2",
+   "docx_paragraph": 635,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    64,
+    65
+   ],
+   "location": "parts/chapter2.tex:64–65",
+   "paragraph_lines": [
+    62,
+    73
+   ],
+   "map_paragraph": 635,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 50
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:36:00Z",
+   "text": "Переписывай чтобы не было неоднозначности, явно говорим что нам все известно про расчеты ТЕМПА СК уже несколько раз выше написал",
+   "anchor": "Сведения о замыкающих соотношениях программы ТЕМПА-СК есть в двух других источниках. По отчёту МАГАТЭ соотношения для трения и теплоотдачи выбирает пользователь программы, а в расчётах контрольной задачи по теплообмену коэффициент трения изотермического течения умножался на поправку П. Л. Кириллова на неизотермичность потока [8, с. 325–326]. В обзоре поячейковых и системных программ расчёта реакторов с водой сверхкритического давления, приведённом в диссертации А. М. Баисова, для программы ТЕМПА-СК указана формула Филоненко с учётом поправки Кириллова [9, с. 48]; при модернизации программы, описанной в той же работе, проверялся также вариант формулы Филоненко с поправкой В. Н. Попова [9, с. 149–151].",
+   "comment_id": "3",
+   "docx_paragraph": 635,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    65,
+    73
+   ],
+   "location": "parts/chapter2.tex:65–73",
+   "paragraph_lines": [
+    62,
+    73
+   ],
+   "map_paragraph": 635,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 51
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:37:00Z",
+   "text": "Не надо писать что я численно проверял файлы чтобы выяснить нужные формулы, пишем что нам известно как заданы расчеты ТЕМПА СК",
+   "anchor": "Какие соотношения применены в расчётах, файлы результатов которых использованы в работе, и учитывались ли в них поправки +1 и −1 для камер, установлено по этим файлам: та же полудискретная модель работы решена независимым интегрированием по времени при разных соотношениях для трения, с поправкой на неизотермичность и без неё, с поправками для камер и без них, и полученные расходы сопоставлены с записанными в файлах во всех восьми режимах (п. 3.4). Расходы воспроизводятся только при трении гладкой трубы с поправкой на неизотермичность и с поправками для камер. С этим согласуется второе замечание ОКБ «ГИДРОПРЕСС»: результаты, отправленные в МАГАТЭ и полученные при скорости роста мощности 21,3 Вт/с, как в файлах, без поправок ±1 были бы близки к опорным данным при Kout=5, т. е. рассчитаны с этими поправками. Поэтому в модели работы приняты формула Филоненко с поправкой Кириллова (п. 2.2.2) и поправки +1 и −1 для камер (п. 2.2.1); формулы Блазиуса и Коулбрука и поправка Попова рассмотрены как варианты (приложение Б, п. Б.5).",
+   "comment_id": "4",
+   "docx_paragraph": 636,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    75,
+    87
+   ],
+   "location": "parts/chapter2.tex:75–87",
+   "paragraph_lines": [
+    75,
+    87
+   ],
+   "map_paragraph": 636,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 52
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:38:00Z",
+   "text": "Слово подбор вообще не должно фигурировать в работе",
+   "anchor": "Модель рассчитывается для тех же восьми режимов, для которых имеются файлы результатов расчётов по программе ТЕМПА-СК (таблица 1.1): пяти режимов с Kout=20 и NSPC=0,5–2,5 и трёх режимов с Kout=10, 5 и 2 и NSPC=1,5. Их условия в модели приведены в таблице 2.2, масштабы и безразмерные параметры — в приложении А. Перепад давления в модели взят из описания расчётов по программе ТЕМПА-СК без подбора. Там при Kout=20 перепад 0,12 МПа принят по дополнению к спецификации, составленному У. Амброзини, и при нём расход через необогреваемый канал при NSPC=1,5 равен 0,091 кг/с; при Kout=10, 5 и 2 перепады 0,10; 0,093 и 0,087 МПа подобраны так, чтобы этот расход сохранялся. Перепад 0,10 МПа приведён с двумя значащими цифрами, и при Kout=10 холодный расход модели меньше записанного в файле на 1,17 %, тогда как в остальных режимах отличие не превышает 0,52 % (таблица 2.2); этот холодный расход модель воспроизводит при перепаде 101,6 кПа.",
+   "comment_id": "5",
+   "docx_paragraph": 686,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    142,
+    154
+   ],
+   "location": "parts/chapter2.tex:142–154",
+   "paragraph_lines": [
+    142,
+    154
+   ],
+   "map_paragraph": 686,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 53
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:39:00Z",
+   "text": "Пожалуйста не упомянай никакие файлы в моей работе, у тебя есть только понятие “расчеты выполненные в ТЕМПА СК”",
+   "anchor": "файла результатов каждого режима",
+   "comment_id": "6",
+   "docx_paragraph": 687,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    156,
+    156
+   ],
+   "location": "parts/chapter2.tex:156",
+   "paragraph_lines": [
+    156,
+    167
+   ],
+   "map_paragraph": 687,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 54
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:40:00Z",
+   "text": "мне тут вообще уже не понятно что ты там с чем сравниваешь и какие еще номинальные",
+   "anchor": "от номинальных",
+   "comment_id": "7",
+   "docx_paragraph": 687,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    158,
+    158
+   ],
+   "location": "parts/chapter2.tex:158",
+   "paragraph_lines": [
+    156,
+    167
+   ],
+   "map_paragraph": 687,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 55
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:40:00Z",
+   "text": "опять",
+   "anchor": "файле",
+   "comment_id": "8",
+   "docx_paragraph": 687,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    162,
+    162
+   ],
+   "location": "parts/chapter2.tex:162",
+   "paragraph_lines": [
+    156,
+    167
+   ],
+   "map_paragraph": 687,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 56
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:41:00Z",
+   "text": "",
+   "anchor": "файлах",
+   "comment_id": "9",
+   "docx_paragraph": 687,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    163,
+    163
+   ],
+   "location": "parts/chapter2.tex:163",
+   "paragraph_lines": [
+    156,
+    167
+   ],
+   "map_paragraph": 687,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 57
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "pout=25 МПа,  pin",
+   "after": "pout=Δp=const,  hin=hpc−NSPC cp,pcβpc.  (2.1)",
+   "docx_paragraph": 780,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    200,
+    205
+   ],
+   "location": "parts/chapter2.tex:200–205",
+   "paragraph_lines": [
+    200,
+    205
+   ],
+   "map_paragraph": 780,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 58
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "pout=25 МПа,  pin−pout=Δp=const,  hin=hpc",
+   "after": "NSPC cp,pcβpc.  (2.1)",
+   "docx_paragraph": 780,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    200,
+    205
+   ],
+   "location": "parts/chapter2.tex:200–205",
+   "paragraph_lines": [
+    200,
+    205
+   ],
+   "map_paragraph": 780,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 59
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:43:00Z",
+   "text": "опять",
+   "anchor": "файлах",
+   "comment_id": "10",
+   "docx_paragraph": 782,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    218,
+    218
+   ],
+   "location": "parts/chapter2.tex:218",
+   "paragraph_lines": [
+    217,
+    223
+   ],
+   "map_paragraph": 782,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 60
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:44:00Z",
+   "text": "убедись что слова холодные/горячие используются на русском языке в рекомендуемых источниках работы. Также относится к холодным состояним и так далее. Еще слово рампа также меня напрягает, в русскоязычной теплофизике нет такого слова",
+   "anchor": "Холодные расходы",
+   "comment_id": "11",
+   "docx_paragraph": 784,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    237,
+    237
+   ],
+   "location": "parts/chapter2.tex:237",
+   "paragraph_lines": [
+    231,
+    239
+   ],
+   "map_paragraph": 784,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 61
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:45:00Z",
+   "text": "Снова ложь, уже сказал что надо делать с трением, оно задано по ТЕМПА СК",
+   "anchor": "Соотношения для трения в описании расчётов по программе ТЕМПА-СК не названы; в модели принята формула Филоненко для гидравлически гладких труб с поправкой Кириллова на неизотермичность потока, а источники и проверка этого выбора приведены в п. 2.2.2.",
+   "comment_id": "12",
+   "docx_paragraph": 785,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    241,
+    243
+   ],
+   "location": "parts/chapter2.tex:241–243",
+   "paragraph_lines": [
+    241,
+    251
+   ],
+   "map_paragraph": 785,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 62
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:45:00Z",
+   "text": "Если речь о спецификации МАГАТЭ то надо проверить входит ли шероховатость в спецификацию и +1/-1, короче нужен фактчек на то можно ли так писать",
+   "anchor": "Расчёты по программе ТЕМПА-СК выполнены для случаев, заданных спецификацией;",
+   "comment_id": "13",
+   "docx_paragraph": 785,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    244,
+    245
+   ],
+   "location": "parts/chapter2.tex:244–245",
+   "paragraph_lines": [
+    241,
+    251
+   ],
+   "map_paragraph": 785,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 63
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:47:00Z",
+   "text": "Никаких файлов Эпштейна лол",
+   "anchor": "файлам",
+   "comment_id": "14",
+   "docx_paragraph": 785,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    249,
+    249
+   ],
+   "location": "parts/chapter2.tex:249",
+   "paragraph_lines": [
+    241,
+    251
+   ],
+   "map_paragraph": 785,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1",
+   "section_title": "2.1. Постановка задачи, расчётные режимы и показатели сопоставления",
+   "n": 64
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:48:00Z",
+   "text": "",
+   "anchor": "файлах",
+   "comment_id": "15",
+   "docx_paragraph": 788,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    286,
+    286
+   ],
+   "location": "parts/chapter2.tex:286",
+   "paragraph_lines": [
+    279,
+    290
+   ],
+   "map_paragraph": 788,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.1",
+   "section_title": "2.1.1. Критерии устойчивости",
+   "n": 65
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:50:00Z",
+   "text": "Сука что за бред я не понимаю ты сначала писал что расчеты по программе ТЕМПА СК являются в работе опорными откуда еще какие-то опорные расчеты тогда? Бред вообще не понимаю смысла всей подглавы\n\nВ чем блять разница у тебя t и ton",
+   "anchor": "С этим согласуется совпадение порога расчёта по программе ТЕМПА-СК с опорным",
+   "comment_id": "16",
+   "docx_paragraph": 791,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    316,
+    317
+   ],
+   "location": "parts/chapter2.tex:316–317",
+   "paragraph_lines": [
+    303,
+    321
+   ],
+   "map_paragraph": 791,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.1",
+   "section_title": "2.1.1. Критерии устойчивости",
+   "n": 66
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-10-04T19:53:00Z",
+   "text": "Нет никаких файлов",
+   "anchor": "файлы",
+   "comment_id": "17",
+   "docx_paragraph": 794,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    349,
+    349
+   ],
+   "location": "parts/chapter2.tex:349",
+   "paragraph_lines": [
+    349,
+    361
+   ],
+   "map_paragraph": 794,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 67
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…вших в обучении (п. 2.4). Погрешность обучения uΔz",
+   "after": "uθ в (1.31) характеризует расхождение с решением т…",
+   "docx_paragraph": 860,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    393,
+    393
+   ],
+   "location": "parts/chapter2.tex:393",
+   "paragraph_lines": [
+    391,
+    406
+   ],
+   "map_paragraph": 860,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 68
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "εm(tk)=m(tk)mr(tk)",
+   "after": "1,  εrms=⟨εm2⟩1/2,  ⟨f⟩=1tpre−tatatpref dt,  (2.3)",
+   "docx_paragraph": 862,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    421,
+    426
+   ],
+   "location": "parts/chapter2.tex:421–426",
+   "paragraph_lines": [
+    421,
+    426
+   ],
+   "map_paragraph": 862,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 69
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "εm(tk)=m(tk)mr(tk)−1,  εrms=⟨εm2⟩1/2,  ⟨f⟩=1tpre",
+   "after": "tatatpref dt,  (2.3)",
+   "docx_paragraph": 862,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    421,
+    426
+   ],
+   "location": "parts/chapter2.tex:421–426",
+   "paragraph_lines": [
+    421,
+    426
+   ],
+   "map_paragraph": 862,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 70
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ы ⟨m⟩ и ⟨mr⟩ и определяется наибольшая разность |m",
+   "after": "mr|. Отклонения вычисляются по исходным рядам, без…",
+   "docx_paragraph": 866,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    436,
+    436
+   ],
+   "location": "parts/chapter2.tex:436",
+   "paragraph_lines": [
+    434,
+    437
+   ],
+   "map_paragraph": 866,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 71
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…ий характеризуется размахом полуцикла Sk=|min(tk+1",
+   "after": ")−min(tk′)|, где tk′ — моменты соседних экстремумо…",
+   "docx_paragraph": 867,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    444,
+    444
+   ],
+   "location": "parts/chapter2.tex:444",
+   "paragraph_lines": [
+    439,
+    454
+   ],
+   "map_paragraph": 867,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 72
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… характеризуется размахом полуцикла Sk=|min(tk+1′)",
+   "after": "min(tk′)|, где tk′ — моменты соседних экстремумов …",
+   "docx_paragraph": 867,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    444,
+    444
+   ],
+   "location": "parts/chapter2.tex:444",
+   "paragraph_lines": [
+    439,
+    454
+   ],
+   "map_paragraph": 867,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 73
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…еризуется размахом полуцикла Sk=|min(tk+1′)−min(tk",
+   "after": ")|, где tk′ — моменты соседних экстремумов расхода…",
+   "docx_paragraph": 867,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    444,
+    444
+   ],
+   "location": "parts/chapter2.tex:444",
+   "paragraph_lines": [
+    439,
+    454
+   ],
+   "map_paragraph": 867,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 74
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…азмахом полуцикла Sk=|min(tk+1′)−min(tk′)|, где tk",
+   "after": " — моменты соседних экстремумов расхода на входе п…",
+   "docx_paragraph": 867,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    444,
+    444
+   ],
+   "location": "parts/chapter2.tex:444",
+   "paragraph_lines": [
+    439,
+    454
+   ],
+   "map_paragraph": 867,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 75
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…редних по участку расходов; наибольшая разность |m",
+   "after": "mr|",
+   "docx_paragraph": 873,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    466,
+    466
+   ],
+   "location": "parts/chapter2.tex:466",
+   "paragraph_lines": [
+    464,
+    466
+   ],
+   "map_paragraph": 873,
+   "paragraph_kind": "table-cell",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.1.2",
+   "section_title": "2.1.2. Контрольные задачи и показатели сопоставления",
+   "n": 76
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ной Δz=L/N; объём с номером j занимает отрезок [zj",
+   "after": "1/2,zj+1/2], где zj−1/2=(j−1)Δz и zj+1/2=jΔz, а ег…",
+   "docx_paragraph": 896,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    531,
+    531
+   ],
+   "location": "parts/chapter2.tex:531",
+   "paragraph_lines": [
+    529,
+    534
+   ],
+   "map_paragraph": 896,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 77
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…номером j занимает отрезок [zj−1/2,zj+1/2], где zj",
+   "after": "1/2=(j−1)Δz и zj+1/2=jΔz, а его состояние задают с…",
+   "docx_paragraph": 896,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    532,
+    532
+   ],
+   "location": "parts/chapter2.tex:532",
+   "paragraph_lines": [
+    529,
+    534
+   ],
+   "map_paragraph": 896,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 78
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… j занимает отрезок [zj−1/2,zj+1/2], где zj−1/2=(j",
+   "after": "1)Δz и zj+1/2=jΔz, а его состояние задают средние …",
+   "docx_paragraph": 896,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    532,
+    532
+   ],
+   "location": "parts/chapter2.tex:532",
+   "paragraph_lines": [
+    529,
+    534
+   ],
+   "map_paragraph": 896,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 79
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&Δz dρjdt+Gj+1/2",
+   "after": "Gj−1/2=0,&Δz d(ρjhj)dt+(Gh)j+1/2−(Gh)j−1/2=qv Δz, …",
+   "docx_paragraph": 897,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    535,
+    543
+   ],
+   "location": "parts/chapter2.tex:535–543",
+   "paragraph_lines": [
+    535,
+    543
+   ],
+   "map_paragraph": 897,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 80
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&Δz dρjdt+Gj+1/2−Gj",
+   "after": "1/2=0,&Δz d(ρjhj)dt+(Gh)j+1/2−(Gh)j−1/2=qv Δz,  qv…",
+   "docx_paragraph": 897,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    535,
+    543
+   ],
+   "location": "parts/chapter2.tex:535–543",
+   "paragraph_lines": [
+    535,
+    543
+   ],
+   "map_paragraph": 897,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 81
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&Δz dρjdt+Gj+1/2−Gj−1/2=0,&Δz d(ρjhj)dt+(Gh)j+1/2",
+   "after": "(Gh)j−1/2=qv Δz,  qv=Q(t)AL,  j=1,…,N,  (2.4)",
+   "docx_paragraph": 897,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    535,
+    543
+   ],
+   "location": "parts/chapter2.tex:535–543",
+   "paragraph_lines": [
+    535,
+    543
+   ],
+   "map_paragraph": 897,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 82
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ρjdt+Gj+1/2−Gj−1/2=0,&Δz d(ρjhj)dt+(Gh)j+1/2−(Gh)j",
+   "after": "1/2=qv Δz,  qv=Q(t)AL,  j=1,…,N,  (2.4)",
+   "docx_paragraph": 897,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    535,
+    543
+   ],
+   "location": "parts/chapter2.tex:535–543",
+   "paragraph_lines": [
+    535,
+    543
+   ],
+   "map_paragraph": 897,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 83
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dIdt=Δp",
+   "after": "{g​0L​ρ dz+0L​ξDh G|G|2ρ dz+KinGin|Gin|2ρin+KoutGo…",
+   "docx_paragraph": 904,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    582,
+    593
+   ],
+   "location": "parts/chapter2.tex:582–593",
+   "paragraph_lines": [
+    582,
+    593
+   ],
+   "map_paragraph": 904,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 84
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "]",
+   "inserted": "]",
+   "before": "…G|G|2ρ dz+KinGin|Gin|2ρin+KoutGout|Gout|2ρout+[G2ρ",
+   "after": "0L−12G2ρ]0L,  I=0LG dz,  (2.6)",
+   "docx_paragraph": 904,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    582,
+    593
+   ],
+   "location": "parts/chapter2.tex:582–593",
+   "paragraph_lines": [
+    582,
+    593
+   ],
+   "map_paragraph": 904,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 85
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\t[G2/ρ]0L=Gout2/ρout",
+   "after": "Gin2/ρin — разность потоков импульса на выходе и в…",
+   "docx_paragraph": 905,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    595,
+    595
+   ],
+   "location": "parts/chapter2.tex:595",
+   "paragraph_lines": [
+    595,
+    596
+   ],
+   "map_paragraph": 905,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 86
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… слагаемые складываются в (Kin+1)Gin2/(2ρin)+(Kout",
+   "after": "1)Gout2/(2ρout)+[G2/ρ]0L, т. е. учёт камер равноси…",
+   "docx_paragraph": 906,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    607,
+    607
+   ],
+   "location": "parts/chapter2.tex:607",
+   "paragraph_lines": [
+    598,
+    614
+   ],
+   "map_paragraph": 906,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.1",
+   "section_title": "2.2.1. Одномерные уравнения сохранения и принятые допущения",
+   "n": 87
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "z*=zL, t*=(t",
+   "after": "t0) w0L, G*=Gρpcw0, h*=βpccp,pc (h−hpc),ρ*=ρρpc, Δ…",
+   "docx_paragraph": 946,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    709,
+    721
+   ],
+   "location": "parts/chapter2.tex:709–721",
+   "paragraph_lines": [
+    709,
+    721
+   ],
+   "map_paragraph": 946,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 88
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "z*=zL, t*=(t−t0) w0L, G*=Gρpcw0, h*=βpccp,pc (h",
+   "after": "hpc),ρ*=ρρpc, Δp*=Δpρpcw02, Fr=w02gL, w0=m0A ρ0.  …",
+   "docx_paragraph": 946,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    709,
+    721
+   ],
+   "location": "parts/chapter2.tex:709–721",
+   "paragraph_lines": [
+    709,
+    721
+   ],
+   "map_paragraph": 946,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 89
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…уравнению состояния модели ρ*(0)=1,0000001 и χ(0)=",
+   "after": "1,0000003, т. е. постоянные согласованы с IAPWS-95…",
+   "docx_paragraph": 948,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    739,
+    739
+   ],
+   "location": "parts/chapter2.tex:739",
+   "paragraph_lines": [
+    732,
+    743
+   ],
+   "map_paragraph": 948,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 90
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…докритической точке выполняется равенство dρ*/dh*=",
+   "after": "1, следующее из (1.2). При одинаковых постоянных ч…",
+   "docx_paragraph": 948,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    740,
+    740
+   ],
+   "location": "parts/chapter2.tex:740",
+   "paragraph_lines": [
+    732,
+    743
+   ],
+   "map_paragraph": 948,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 91
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Число NSPC определяется по (1.5), так что hin*=",
+   "after": "NSPC. Мощность входит в уравнение энергии через ка…",
+   "docx_paragraph": 949,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    746,
+    746
+   ],
+   "location": "parts/chapter2.tex:746",
+   "paragraph_lines": [
+    745,
+    748
+   ],
+   "map_paragraph": 949,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 92
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "NTPC",
+   "after": "(t)=βpccp,pc Q(t)ρpcw0A,  NTPC(t)=βpccp,pc Q(t)min…",
+   "docx_paragraph": 950,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    749,
+    755
+   ],
+   "location": "parts/chapter2.tex:749–755",
+   "paragraph_lines": [
+    749,
+    755
+   ],
+   "map_paragraph": 950,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 93
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…p,pc Q(t)ρpcw0A,  NTPC(t)=βpccp,pc Q(t)min(t)=NTPC",
+   "after": "(t)Gin*(t).  (2.8)",
+   "docx_paragraph": 950,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    749,
+    755
+   ],
+   "location": "parts/chapter2.tex:749–755",
+   "paragraph_lines": [
+    749,
+    755
+   ],
+   "map_paragraph": 950,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 94
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&χj dhj*dt*+Gj+1/2*",
+   "after": "Gj−1/2*Δz*=0,&ρj*+hj*χjdhj*dt*+(G*h*)j+1/2−(G*h*)j…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 95
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&χj dhj*dt*+Gj+1/2*−Gj",
+   "after": "1/2*Δz*=0,&ρj*+hj*χjdhj*dt*+(G*h*)j+1/2−(G*h*)j−1/…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 96
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…Gj+1/2*−Gj−1/2*Δz*=0,&ρj*+hj*χjdhj*dt*+(G*h*)j+1/2",
+   "after": "(G*h*)j−1/2Δz*=NTPC′(t*),&ddt*Δz*j=1NGj*=Δp*−Δz*Fr…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 97
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…Gj−1/2*Δz*=0,&ρj*+hj*χjdhj*dt*+(G*h*)j+1/2−(G*h*)j",
+   "after": "1/2Δz*=NTPC′(t*),&ddt*Δz*j=1NGj*=Δp*−Δz*Frj=1Nρj*−…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 98
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…,&ρj*+hj*χjdhj*dt*+(G*h*)j+1/2−(G*h*)j−1/2Δz*=NTPC",
+   "after": "(t*),&ddt*Δz*j=1NGj*=Δp*−Δz*Frj=1Nρj*−Δz*j=1NΛj Gj…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 99
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…j+1/2−(G*h*)j−1/2Δz*=NTPC′(t*),&ddt*Δz*j=1NGj*=Δp*",
+   "after": "Δz*Frj=1Nρj*−Δz*j=1NΛj Gj*|Gj*|ρj*−Kin2 Gin*|Gin*|…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 100
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…−1/2Δz*=NTPC′(t*),&ddt*Δz*j=1NGj*=Δp*−Δz*Frj=1Nρj*",
+   "after": "Δz*j=1NΛj Gj*|Gj*|ρj*−Kin2 Gin*|Gin*|ρin*&  −Kout2…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 101
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…*Δz*j=1NGj*=Δp*−Δz*Frj=1Nρj*−Δz*j=1NΛj Gj*|Gj*|ρj*",
+   "after": "Kin2 Gin*|Gin*|ρin*&  −Kout2 Gout*|Gout*|ρN*−[G*2ρ…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 102
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…1Nρj*−Δz*j=1NΛj Gj*|Gj*|ρj*−Kin2 Gin*|Gin*|ρin*&  ",
+   "after": "Kout2 Gout*|Gout*|ρN*−[G*2ρ*]inout+12[G*2ρ*]inout,…",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 103
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…*|ρj*−Kin2 Gin*|Gin*|ρin*&  −Kout2 Gout*|Gout*|ρN*",
+   "after": "[G*2ρ*]inout+12[G*2ρ*]inout,  (2.9)",
+   "docx_paragraph": 953,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    761,
+    775
+   ],
+   "location": "parts/chapter2.tex:761–775",
+   "paragraph_lines": [
+    761,
+    775
+   ],
+   "map_paragraph": 953,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 104
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "[G*2/ρ*]inout=Gout*2/ρN*",
+   "after": "Gin*2/ρin* — разность безразмерных потоков импульс…",
+   "docx_paragraph": 955,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    778,
+    778
+   ],
+   "location": "parts/chapter2.tex:778",
+   "paragraph_lines": [
+    778,
+    780
+   ],
+   "map_paragraph": 955,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 105
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…невязками при обучении (п. 2.3). Кроме NSPC и NTPC",
+   "after": " в систему входят Δp*, Fr, коэффициенты местных со…",
+   "docx_paragraph": 956,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    786,
+    786
+   ],
+   "location": "parts/chapter2.tex:786",
+   "paragraph_lines": [
+    782,
+    788
+   ],
+   "map_paragraph": 956,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 106
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "ρ*(h*)=S(h*),  χ(h*)=dρ*dh*=S",
+   "after": "(h*)≈cp,pcβpcρpc(∂ρ∂h)p,  (2.10)",
+   "docx_paragraph": 958,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    799,
+    805
+   ],
+   "location": "parts/chapter2.tex:799–805",
+   "paragraph_lines": [
+    799,
+    805
+   ],
+   "map_paragraph": 958,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 107
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…χ с точностью до 2,2·10−16. Область таблицы — h*∈[",
+   "after": "3,5292; 3,6212], т. е. 53,1–4306,7 кДж/кг; она сод…",
+   "docx_paragraph": 960,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    812,
+    812
+   ],
+   "location": "parts/chapter2.tex:812",
+   "paragraph_lines": [
+    809,
+    823
+   ],
+   "map_paragraph": 960,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 108
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…пии всех режимов. Наибольшее по модулю значение χ=",
+   "after": "1,234 достигается при h*=−0,318 (1963 кДж/кг), ниж…",
+   "docx_paragraph": 960,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    814,
+    814
+   ],
+   "location": "parts/chapter2.tex:814",
+   "paragraph_lines": [
+    809,
+    823
+   ],
+   "map_paragraph": 960,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 109
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ее по модулю значение χ=−1,234 достигается при h*=",
+   "after": "0,318 (1963 кДж/кг), ниже псевдокритической энталь…",
+   "docx_paragraph": 960,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    814,
+    814
+   ],
+   "location": "parts/chapter2.tex:814",
+   "paragraph_lines": [
+    809,
+    823
+   ],
+   "map_paragraph": 960,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 110
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… ниже псевдокритической энтальпии, как и максимум ",
+   "after": "(∂ρ/∂h)p на рисунке 1.1, г. При одинаковой энтальп…",
+   "docx_paragraph": 960,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    815,
+    815
+   ],
+   "location": "parts/chapter2.tex:815",
+   "paragraph_lines": [
+    809,
+    823
+   ],
+   "map_paragraph": 960,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 111
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ξ0(Re)=1",
+   "after": "s64Re+s(1,82lgRe−1,64)2,  s=[1+exp−Re−2300200]−1,R…",
+   "docx_paragraph": 966,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    855,
+    863
+   ],
+   "location": "parts/chapter2.tex:855–863",
+   "paragraph_lines": [
+    855,
+    863
+   ],
+   "map_paragraph": 966,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 112
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ξ0(Re)=1−s64Re+s(1,82lgRe",
+   "after": "1,64)2,  s=[1+exp−Re−2300200]−1,Re=|G| Dhμ(h),  Λ=…",
+   "docx_paragraph": 966,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    855,
+    863
+   ],
+   "location": "parts/chapter2.tex:855–863",
+   "paragraph_lines": [
+    855,
+    863
+   ],
+   "map_paragraph": 966,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 113
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ξ0(Re)=1−s64Re+s(1,82lgRe−1,64)2,  s=[1+exp",
+   "after": "Re−2300200]−1,Re=|G| Dhμ(h),  Λ=ξL2Dh,  (2.11)",
+   "docx_paragraph": 966,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    855,
+    863
+   ],
+   "location": "parts/chapter2.tex:855–863",
+   "paragraph_lines": [
+    855,
+    863
+   ],
+   "map_paragraph": 966,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 114
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ξ0(Re)=1−s64Re+s(1,82lgRe−1,64)2,  s=[1+exp−Re",
+   "after": "2300200]−1,Re=|G| Dhμ(h),  Λ=ξL2Dh,  (2.11)",
+   "docx_paragraph": 966,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    855,
+    863
+   ],
+   "location": "parts/chapter2.tex:855–863",
+   "paragraph_lines": [
+    855,
+    863
+   ],
+   "map_paragraph": 966,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 115
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…)=1−s64Re+s(1,82lgRe−1,64)2,  s=[1+exp−Re−2300200]",
+   "after": "1,Re=|G| Dhμ(h),  Λ=ξL2Dh,  (2.11)",
+   "docx_paragraph": 966,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    855,
+    863
+   ],
+   "location": "parts/chapter2.tex:855–863",
+   "paragraph_lines": [
+    855,
+    863
+   ],
+   "map_paragraph": 966,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 116
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…одуль массовой скорости сглаживается, |G*|≈(G*2+10",
+   "after": "12)1/2, а само число ограничено снизу единицей. В …",
+   "docx_paragraph": 969,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    870,
+    870
+   ],
+   "location": "parts/chapter2.tex:870",
+   "paragraph_lines": [
+    868,
+    874
+   ],
+   "map_paragraph": 969,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 117
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ше до 6,9 % больше, чем формула Блазиуса 0,3164 Re",
+   "after": "1/4: меньше при малых и больше при больших числах …",
+   "docx_paragraph": 969,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    874,
+    874
+   ],
+   "location": "parts/chapter2.tex:874",
+   "paragraph_lines": [
+    868,
+    874
+   ],
+   "map_paragraph": 969,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 118
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ξ=ξ0(Re)(ρρ)0,74,  ρ=1Tw",
+   "after": "TTTwρ(T′) dT′,  Tw=T+q″α,α=0,023 Re0,8 Pr0,4 λтDh,…",
+   "docx_paragraph": 971,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    880,
+    889
+   ],
+   "location": "parts/chapter2.tex:880–889",
+   "paragraph_lines": [
+    880,
+    889
+   ],
+   "map_paragraph": 971,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 119
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "ξ=ξ0(Re)(ρρ)0,74,  ρ=1Tw−TTTwρ(T",
+   "after": ") dT′,  Tw=T+q″α,α=0,023 Re0,8 Pr0,4 λтDh,  q″=Q(t…",
+   "docx_paragraph": 971,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    880,
+    889
+   ],
+   "location": "parts/chapter2.tex:880–889",
+   "paragraph_lines": [
+    880,
+    889
+   ],
+   "map_paragraph": 971,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 120
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "ξ=ξ0(Re)(ρρ)0,74,  ρ=1Tw−TTTwρ(T′) dT",
+   "after": ",  Tw=T+q″α,α=0,023 Re0,8 Pr0,4 λтDh,  q″=Q(t)πDhL…",
+   "docx_paragraph": 971,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    880,
+    889
+   ],
+   "location": "parts/chapter2.tex:880–889",
+   "paragraph_lines": [
+    880,
+    889
+   ],
+   "map_paragraph": 971,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.2.2",
+   "section_title": "2.2.2. Безразмерная форма модели и замыкающие соотношения",
+   "n": 121
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "u(z*,s)=uk",
+   "after": "1(z*)+Δtk* s δθk(z*,s),  s=t*−tk*Δtk*∈[0,1],u=(G,h…",
+   "docx_paragraph": 982,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    983,
+    992
+   ],
+   "location": "parts/chapter2.tex:983–992",
+   "paragraph_lines": [
+    983,
+    992
+   ],
+   "map_paragraph": 982,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 122
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "u(z*,s)=uk−1(z*)+Δtk* s δθk(z*,s),  s=t*",
+   "after": "tk*Δtk*∈[0,1],u=(G,h)T,  G=G*G0*,  h=h*−hin*NSPC, …",
+   "docx_paragraph": 982,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    983,
+    992
+   ],
+   "location": "parts/chapter2.tex:983–992",
+   "paragraph_lines": [
+    983,
+    992
+   ],
+   "map_paragraph": 982,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 123
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…,s),  s=t*−tk*Δtk*∈[0,1],u=(G,h)T,  G=G*G0*,  h=h*",
+   "after": "hin*NSPC,  (2.13)",
+   "docx_paragraph": 982,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    983,
+    992
+   ],
+   "location": "parts/chapter2.tex:983–992",
+   "paragraph_lines": [
+    983,
+    992
+   ],
+   "map_paragraph": 982,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 124
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\tuk",
+   "after": "1 — профиль в конце предыдущего окна;",
+   "docx_paragraph": 983,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    994,
+    994
+   ],
+   "location": "parts/chapter2.tex:994",
+   "paragraph_lines": [
+    994,
+    994
+   ],
+   "map_paragraph": 983,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 125
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…) и конечных значений сетей всех принятых окон: uk",
+   "after": "1(z*)=u0(z*)+i<k​Δti* δθi(z*,1). Формула (2.13) по…",
+   "docx_paragraph": 988,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1003,
+    1003
+   ],
+   "location": "parts/chapter2.tex:1003",
+   "paragraph_lines": [
+    1000,
+    1019
+   ],
+   "map_paragraph": 988,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 126
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "k",
+   "inserted": "k",
+   "before": "…риса и соавторов: начальное условие окна u(z*,0)=u",
+   "after": "−1(z*) выполняется тождественно при любых θk и люб…",
+   "docx_paragraph": 988,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1006,
+    1006
+   ],
+   "location": "parts/chapter2.tex:1006",
+   "paragraph_lines": [
+    1000,
+    1019
+   ],
+   "map_paragraph": 988,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 127
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "δθ,f(z*,s)=1rm=1raf,mζ,hk",
+   "after": "1,ρk−1*/2,χk−1/2 bm(2s−1),  f∈{G,h},ζ=2ln(1+64z*)l…",
+   "docx_paragraph": 990,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1024,
+    1032
+   ],
+   "location": "parts/chapter2.tex:1024–1032",
+   "paragraph_lines": [
+    1024,
+    1032
+   ],
+   "map_paragraph": 990,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 128
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "δθ,f(z*,s)=1rm=1raf,mζ,hk−1,ρk",
+   "after": "1*/2,χk−1/2 bm(2s−1),  f∈{G,h},ζ=2ln(1+64z*)ln65−1…",
+   "docx_paragraph": 990,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1024,
+    1032
+   ],
+   "location": "parts/chapter2.tex:1024–1032",
+   "paragraph_lines": [
+    1024,
+    1032
+   ],
+   "map_paragraph": 990,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 129
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "δθ,f(z*,s)=1rm=1raf,mζ,hk−1,ρk−1*/2,χk",
+   "after": "1/2 bm(2s−1),  f∈{G,h},ζ=2ln(1+64z*)ln65−1,  (2.14…",
+   "docx_paragraph": 990,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1024,
+    1032
+   ],
+   "location": "parts/chapter2.tex:1024–1032",
+   "paragraph_lines": [
+    1024,
+    1032
+   ],
+   "map_paragraph": 990,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 130
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "δθ,f(z*,s)=1rm=1raf,mζ,hk−1,ρk−1*/2,χk−1/2 bm(2s",
+   "after": "1),  f∈{G,h},ζ=2ln(1+64z*)ln65−1,  (2.14)",
+   "docx_paragraph": 990,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1024,
+    1032
+   ],
+   "location": "parts/chapter2.tex:1024–1032",
+   "paragraph_lines": [
+    1024,
+    1032
+   ],
+   "map_paragraph": 990,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 131
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…k−1*/2,χk−1/2 bm(2s−1),  f∈{G,h},ζ=2ln(1+64z*)ln65",
+   "after": "1,  (2.14)",
+   "docx_paragraph": 990,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1024,
+    1032
+   ],
+   "location": "parts/chapter2.tex:1024–1032",
+   "paragraph_lines": [
+    1024,
+    1032
+   ],
+   "map_paragraph": 990,
+   "paragraph_kind": "equation",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 132
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "hk",
+   "after": "1, ρk−1*, χk−1 — нормированная энтальпия, безразме…",
+   "docx_paragraph": 993,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1036,
+    1036
+   ],
+   "location": "parts/chapter2.tex:1036",
+   "paragraph_lines": [
+    1036,
+    1037
+   ],
+   "map_paragraph": 993,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 133
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "hk−1, ρk",
+   "after": "1*, χk−1 — нормированная энтальпия, безразмерная п…",
+   "docx_paragraph": 993,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1036,
+    1036
+   ],
+   "location": "parts/chapter2.tex:1036",
+   "paragraph_lines": [
+    1036,
+    1037
+   ],
+   "map_paragraph": 993,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 134
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "hk−1, ρk−1*, χk",
+   "after": "1 — нормированная энтальпия, безразмерная плотност…",
+   "docx_paragraph": 993,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1036,
+    1036
+   ],
+   "location": "parts/chapter2.tex:1036",
+   "paragraph_lines": [
+    1036,
+    1037
+   ],
+   "map_paragraph": 993,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 135
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…зразмерная плотность и её производная в профиле uk",
+   "after": "1;",
+   "docx_paragraph": 993,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1037,
+    1037
+   ],
+   "location": "parts/chapter2.tex:1037",
+   "paragraph_lines": [
+    1036,
+    1037
+   ],
+   "map_paragraph": 993,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 136
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… Преобразованием ζ отрезок [0,1] отображается на [",
+   "after": "1,1], а разрешение сгущается у входа в канал. Врем…",
+   "docx_paragraph": 995,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1043,
+    1043
+   ],
+   "location": "parts/chapter2.tex:1043",
+   "paragraph_lines": [
+    1040,
+    1050
+   ],
+   "map_paragraph": 995,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 137
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…числяются в центрах 128 контрольных объёмов zj*=(j",
+   "after": "1/2)/N и во входном сечении z*=0, где берётся масс…",
+   "docx_paragraph": 999,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1074,
+    1074
+   ],
+   "location": "parts/chapter2.tex:1074",
+   "paragraph_lines": [
+    1074,
+    1084
+   ],
+   "map_paragraph": 999,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 138
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "По времени точками коллокации служат nt",
+   "after": "2 узлов квадратурной формулы Гаусса–Лежандра на ин…",
+   "docx_paragraph": 1000,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1086,
+    1086
+   ],
+   "location": "parts/chapter2.tex:1086",
+   "paragraph_lines": [
+    1086,
+    1093
+   ],
+   "map_paragraph": 1000,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 139
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…(0,1), т. е. корней многочлена Лежандра степени nt",
+   "after": "2, отображённых на этот интервал, и оба конца окна…",
+   "docx_paragraph": 1000,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1087,
+    1087
+   ],
+   "location": "parts/chapter2.tex:1087",
+   "paragraph_lines": [
+    1086,
+    1093
+   ],
+   "map_paragraph": 1000,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.3",
+   "section_title": "2.3. Нейросетевое представление решения и последовательное обучение",
+   "n": 140
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…|,1) и к наибольшему за время записи значению NTPC",
+   "after": ";",
+   "docx_paragraph": 1004,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1147,
+    1147
+   ],
+   "location": "parts/chapter2.tex:1147",
+   "paragraph_lines": [
+    1145,
+    1147
+   ],
+   "map_paragraph": 1004,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.4",
+   "section_title": "2.4. Обучение, критерии приёмки и программная реализация",
+   "n": 141
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…вадратов: шаг Δθ находится из системы (JTJ+νD) Δθ=",
+   "after": "JTr, где J=∂r/∂θ — матрица Якоби вектора невязок, …",
+   "docx_paragraph": 1010,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1197,
+    1197
+   ],
+   "location": "parts/chapter2.tex:1197",
+   "paragraph_lines": [
+    1191,
+    1215
+   ],
+   "map_paragraph": 1010,
+   "paragraph_kind": "text",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.4",
+   "section_title": "2.4. Обучение, критерии приёмки и программная реализация",
+   "n": 142
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lacc=10",
+   "after": "7 — допуск приёмки;",
+   "docx_paragraph": 1014,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1227,
+    1227
+   ],
+   "location": "parts/chapter2.tex:1227",
+   "paragraph_lines": [
+    1227,
+    1227
+   ],
+   "map_paragraph": 1014,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.4",
+   "section_title": "2.4. Обучение, критерии приёмки и программная реализация",
+   "n": 143
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "hlo*=",
+   "after": "3,5292, hhi*=3,6212 — границы таблицы свойств.",
+   "docx_paragraph": 1015,
+   "file": "parts/chapter2.tex",
+   "lines": [
+    1228,
+    1228
+   ],
+   "location": "parts/chapter2.tex:1228",
+   "paragraph_lines": [
+    1228,
+    1228
+   ],
+   "map_paragraph": 1015,
+   "paragraph_kind": "where",
+   "part": "Глава 2. Математическая модель и нейросетевой метод",
+   "section": "2.4",
+   "section_title": "2.4. Обучение, критерии приёмки и программная реализация",
+   "n": 144
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Наибольшая |m",
+   "after": "mr|, г/с",
+   "docx_paragraph": 1049,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    122,
+    122
+   ],
+   "location": "parts/chapter3.tex:122",
+   "paragraph_lines": [
+    121,
+    122
+   ],
+   "map_paragraph": 1049,
+   "paragraph_kind": "table-cell",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.1",
+   "section_title": "3.1. Сопоставление с расчётами по программе ТЕМПА-СК",
+   "n": 145
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…дели относительно порога и показатель усиления n=σ",
+   "after": "(ton−tth)2/2 из (Б.45), где σ′ — скорость роста ин…",
+   "docx_paragraph": 1244,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    347,
+    347
+   ],
+   "location": "parts/chapter3.tex:347",
+   "paragraph_lines": [
+    340,
+    348
+   ],
+   "map_paragraph": 1244,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.2",
+   "section_title": "3.2. Характеристики колебаний волн плотности",
+   "n": 146
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…относительно порога и показатель усиления n=σ′(ton",
+   "after": "tth)2/2 из (Б.45), где σ′ — скорость роста инкреме…",
+   "docx_paragraph": 1244,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    347,
+    347
+   ],
+   "location": "parts/chapter3.tex:347",
+   "paragraph_lines": [
+    340,
+    348
+   ],
+   "map_paragraph": 1244,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.2",
+   "section_title": "3.2. Характеристики колебаний волн плотности",
+   "n": 147
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…азатель усиления n=σ′(ton−tth)2/2 из (Б.45), где σ",
+   "after": " — скорость роста инкремента в момент tth.",
+   "docx_paragraph": 1244,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    347,
+    347
+   ],
+   "location": "parts/chapter3.tex:347",
+   "paragraph_lines": [
+    340,
+    348
+   ],
+   "map_paragraph": 1244,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.2",
+   "section_title": "3.2. Характеристики колебаний волн плотности",
+   "n": 148
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "σ",
+   "after": ", 10−3 с−2",
+   "docx_paragraph": 1251,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    359,
+    359
+   ],
+   "location": "parts/chapter3.tex:359",
+   "paragraph_lines": [
+    359,
+    359
+   ],
+   "map_paragraph": 1251,
+   "paragraph_kind": "table-cell",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.2",
+   "section_title": "3.2. Характеристики колебаний волн плотности",
+   "n": 149
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ton",
+   "after": "tth, с",
+   "docx_paragraph": 1252,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    359,
+    359
+   ],
+   "location": "parts/chapter3.tex:359",
+   "paragraph_lines": [
+    359,
+    359
+   ],
+   "map_paragraph": 1252,
+   "paragraph_kind": "table-cell",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.2",
+   "section_title": "3.2. Характеристики колебаний волн плотности",
+   "n": 150
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…литуде; Δσ — наибольшая по трём сеткам разность |σ",
+   "after": "σ| при возмущении собственным вектором",
+   "docx_paragraph": 1459,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    580,
+    580
+   ],
+   "location": "parts/chapter3.tex:580",
+   "paragraph_lines": [
+    578,
+    580
+   ],
+   "map_paragraph": 1459,
+   "paragraph_kind": "table-caption",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 151
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… устойчивом состоянии (1500 с) за 20 с получены σ=",
+   "after": "0,4238 с−1 и P=6,309 с против −0,4191 с−1 и 6,347 …",
+   "docx_paragraph": 1644,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    630,
+    630
+   ],
+   "location": "parts/chapter3.tex:630",
+   "paragraph_lines": [
+    625,
+    641
+   ],
+   "map_paragraph": 1644,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 152
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…шения интегратора, а ошибки (Б.41) равны εm=2,0⋅10",
+   "after": "4 и εa=9,6⋅10−2; после 10 с модальная амплитуда не…",
+   "docx_paragraph": 1644,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    631,
+    631
+   ],
+   "location": "parts/chapter3.tex:631",
+   "paragraph_lines": [
+    625,
+    641
+   ],
+   "map_paragraph": 1644,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 153
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ора, а ошибки (Б.41) равны εm=2,0⋅10−4 и εa=9,6⋅10",
+   "after": "2; после 10 с модальная амплитуда нейросетевого ре…",
+   "docx_paragraph": 1644,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    632,
+    632
+   ],
+   "location": "parts/chapter3.tex:632",
+   "paragraph_lines": [
+    625,
+    641
+   ],
+   "map_paragraph": 1644,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 154
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… дискретизации (0,0014 с−1 и 0,018 с), а εa=2,4⋅10",
+   "after": "2 на отрезке 0–15,1 с.",
+   "docx_paragraph": 1644,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    640,
+    640
+   ],
+   "location": "parts/chapter3.tex:640",
+   "paragraph_lines": [
+    625,
+    641
+   ],
+   "map_paragraph": 1644,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 155
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…10−9–10−8 у решения интегратора, и по оценке ln(10",
+   "after": "4/10−9)/σ≈11,5/0,15≈80 с заметной амплитуды нейрос…",
+   "docx_paragraph": 1769,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    732,
+    732
+   ],
+   "location": "parts/chapter3.tex:732",
+   "paragraph_lines": [
+    717,
+    747
+   ],
+   "map_paragraph": 1769,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 156
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…10−8 у решения интегратора, и по оценке ln(10−4/10",
+   "after": "9)/σ≈11,5/0,15≈80 с заметной амплитуды нейросетево…",
+   "docx_paragraph": 1769,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    732,
+    732
+   ],
+   "location": "parts/chapter3.tex:732",
+   "paragraph_lines": [
+    717,
+    747
+   ],
+   "map_paragraph": 1769,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 157
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…(таблица 3.4), когда ведущая мода ещё затухала (σ≈",
+   "after": "0,026 с−1), т. е. это вынужденный отклик слабо зат…",
+   "docx_paragraph": 1769,
+   "file": "parts/chapter3.tex",
+   "lines": [
+    745,
+    745
+   ],
+   "location": "parts/chapter3.tex:745",
+   "paragraph_lines": [
+    717,
+    747
+   ],
+   "map_paragraph": 1769,
+   "paragraph_kind": "text",
+   "part": "Глава 3. Результаты и их верификация",
+   "section": "3.3",
+   "section_title": "3.3. Верификация решения",
+   "n": 158
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "G*=ρin*,  h*(z*)=",
+   "after": "NSPC+NTPC z*,  zpc*=NSPCNTPC,  (Б.1)",
+   "docx_paragraph": 2318,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    26,
+    31
+   ],
+   "location": "parts/appendix-b.tex:26–31",
+   "paragraph_lines": [
+    26,
+    31
+   ],
+   "map_paragraph": 2318,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.1",
+   "section_title": "Б.1. Линейный анализ устойчивости одномерной модели канала",
+   "n": 159
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\tx=x",
+   "after": "x0 — вектор малых отклонений узловых неизвестных;",
+   "docx_paragraph": 2323,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    54,
+    54
+   ],
+   "location": "parts/appendix-b.tex:54",
+   "paragraph_lines": [
+    54,
+    54
+   ],
+   "map_paragraph": 2323,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.1",
+   "section_title": "Б.1. Линейный анализ устойчивости одномерной модели канала",
+   "n": 160
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&ddtρkVk+Gk",
+   "after": "Gk−1=0,&ddtρkhkVk+Gkhk−Gk−1hk−1=qkwSkw,&ddtGklk+Gk…",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 161
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&ddtρkVk+Gk−Gk",
+   "after": "1=0,&ddtρkhkVk+Gkhk−Gk−1hk−1=qkwSkw,&ddtGklk+Gk+1w…",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 162
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&ddtρkVk+Gk−Gk−1=0,&ddtρkhkVk+Gkhk",
+   "after": "Gk−1hk−1=qkwSkw,&ddtGklk+Gk+1wk+1−Gkwk=ρkfzVk+(pk−…",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 163
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&ddtρkVk+Gk−Gk−1=0,&ddtρkhkVk+Gkhk−Gk",
+   "after": "1hk−1=qkwSkw,&ddtGklk+Gk+1wk+1−Gkwk=ρkfzVk+(pk−pk+…",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 164
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "&ddtρkVk+Gk−Gk−1=0,&ddtρkhkVk+Gkhk−Gk−1hk",
+   "after": "1=qkwSkw,&ddtGklk+Gk+1wk+1−Gkwk=ρkfzVk+(pk−pk+1)F−…",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 165
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…,&ddtρkhkVk+Gkhk−Gk−1hk−1=qkwSkw,&ddtGklk+Gk+1wk+1",
+   "after": "Gkwk=ρkfzVk+(pk−pk+1)F−τkSkw,  (Б.4)",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 166
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…−Gk−1hk−1=qkwSkw,&ddtGklk+Gk+1wk+1−Gkwk=ρkfzVk+(pk",
+   "after": "pk+1)F−τkSkw,  (Б.4)",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 167
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…−1=qkwSkw,&ddtGklk+Gk+1wk+1−Gkwk=ρkfzVk+(pk−pk+1)F",
+   "after": "τkSkw,  (Б.4)",
+   "docx_paragraph": 2350,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    171,
+    180
+   ],
+   "location": "parts/appendix-b.tex:171–180",
+   "paragraph_lines": [
+    171,
+    180
+   ],
+   "map_paragraph": 2350,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 168
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "fz=",
+   "after": "g — проекция массовой силы на ось канала, м/с2.",
+   "docx_paragraph": 2358,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    195,
+    195
+   ],
+   "location": "parts/appendix-b.tex:195",
+   "paragraph_lines": [
+    195,
+    195
+   ],
+   "map_paragraph": 2358,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 169
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Q(t)=0,t≤t0,Q1 t",
+   "after": "t0t1−t0,t0<t≤t1,Q1+vQ (t−t1),t>t1,  (Б.5)",
+   "docx_paragraph": 2362,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    230,
+    238
+   ],
+   "location": "parts/appendix-b.tex:230–238",
+   "paragraph_lines": [
+    230,
+    238
+   ],
+   "map_paragraph": 2362,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 170
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Q(t)=0,t≤t0,Q1 t−t0t1",
+   "after": "t0,t0<t≤t1,Q1+vQ (t−t1),t>t1,  (Б.5)",
+   "docx_paragraph": 2362,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    230,
+    238
+   ],
+   "location": "parts/appendix-b.tex:230–238",
+   "paragraph_lines": [
+    230,
+    238
+   ],
+   "map_paragraph": 2362,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 171
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Q(t)=0,t≤t0,Q1 t−t0t1−t0,t0<t≤t1,Q1+vQ (t",
+   "after": "t1),t>t1,  (Б.5)",
+   "docx_paragraph": 2362,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    230,
+    238
+   ],
+   "location": "parts/appendix-b.tex:230–238",
+   "paragraph_lines": [
+    230,
+    238
+   ],
+   "map_paragraph": 2362,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.2",
+   "section_title": "Б.2. Модель программы ТЕМПА-СК и условия расчётов контрольной задачи",
+   "n": 172
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "y(l)=σW(l)y(l",
+   "after": "1)+b(l), l=1,…,NL−1,  uθ(x)=W(NL)y(NL−1)+b(NL),  (…",
+   "docx_paragraph": 2371,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    262,
+    268
+   ],
+   "location": "parts/appendix-b.tex:262–268",
+   "paragraph_lines": [
+    262,
+    268
+   ],
+   "map_paragraph": 2371,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.1",
+   "section_title": "Б.3.1. Представление решения и функционал PINN",
+   "n": 173
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "y(l)=σW(l)y(l−1)+b(l), l=1,…,NL",
+   "after": "1,  uθ(x)=W(NL)y(NL−1)+b(NL),  (Б.6)",
+   "docx_paragraph": 2371,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    262,
+    268
+   ],
+   "location": "parts/appendix-b.tex:262–268",
+   "paragraph_lines": [
+    262,
+    268
+   ],
+   "map_paragraph": 2371,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.1",
+   "section_title": "Б.3.1. Представление решения и функционал PINN",
+   "n": 174
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…(l)=σW(l)y(l−1)+b(l), l=1,…,NL−1,  uθ(x)=W(NL)y(NL",
+   "after": "1)+b(NL),  (Б.6)",
+   "docx_paragraph": 2371,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    262,
+    268
+   ],
+   "location": "parts/appendix-b.tex:262–268",
+   "paragraph_lines": [
+    262,
+    268
+   ],
+   "map_paragraph": 2371,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.1",
+   "section_title": "Б.3.1. Представление решения и функционал PINN",
+   "n": 175
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "un+ci=un",
+   "after": "Δtj=1qaij Nun+cj, i=1,…,q,  un+1=un−Δtj=1qbj Nun+c…",
+   "docx_paragraph": 2376,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    295,
+    301
+   ],
+   "location": "parts/appendix-b.tex:295–301",
+   "paragraph_lines": [
+    295,
+    301
+   ],
+   "map_paragraph": 2376,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.1",
+   "section_title": "Б.3.1. Представление решения и функционал PINN",
+   "n": 176
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "un+ci=un−Δtj=1qaij Nun+cj, i=1,…,q,  un+1=un",
+   "after": "Δtj=1qbj Nun+cj,  (Б.7)",
+   "docx_paragraph": 2376,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    295,
+    301
+   ],
+   "location": "parts/appendix-b.tex:295–301",
+   "paragraph_lines": [
+    295,
+    301
+   ],
+   "map_paragraph": 2376,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.1",
+   "section_title": "Б.3.1. Представление решения и функционал PINN",
+   "n": 177
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=Lr(θ)+i=1MwiLi(θ),  θn+1=θn",
+   "after": "η∇θLr(θn)−ηi=1Mwi∇θLi(θn),  (Б.8)",
+   "docx_paragraph": 2387,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    357,
+    363
+   ],
+   "location": "parts/appendix-b.tex:357–363",
+   "paragraph_lines": [
+    357,
+    363
+   ],
+   "map_paragraph": 2387,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.2",
+   "section_title": "Б.3.2. Баланс слагаемых функционала и обусловленность обучения",
+   "n": 178
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=Lr(θ)+i=1MwiLi(θ),  θn+1=θn−η∇θLr(θn)",
+   "after": "ηi=1Mwi∇θLi(θn),  (Б.8)",
+   "docx_paragraph": 2387,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    357,
+    363
+   ],
+   "location": "parts/appendix-b.tex:357–363",
+   "paragraph_lines": [
+    357,
+    363
+   ],
+   "map_paragraph": 2387,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.2",
+   "section_title": "Б.3.2. Баланс слагаемых функционала и обусловленность обучения",
+   "n": 179
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ция, для которой выход сети равен u(x) ϵθ(x) и |ϵθ",
+   "after": "1|≤ϵ.",
+   "docx_paragraph": 2396,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    390,
+    390
+   ],
+   "location": "parts/appendix-b.tex:390",
+   "paragraph_lines": [
+    389,
+    390
+   ],
+   "map_paragraph": 2396,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.2",
+   "section_title": "Б.3.2. Баланс слагаемых функционала и обусловленность обучения",
+   "n": 180
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "wi=maxθ|∇θLr(θn)||∇θLi(θn)|,  wi←(1",
+   "after": "α) wi+α wi,  (Б.10)",
+   "docx_paragraph": 2401,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    413,
+    419
+   ],
+   "location": "parts/appendix-b.tex:413–419",
+   "paragraph_lines": [
+    413,
+    419
+   ],
+   "map_paragraph": 2401,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.2",
+   "section_title": "Б.3.2. Баланс слагаемых функционала и обусловленность обучения",
+   "n": 181
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "θk+1=θk",
+   "after": "ηDN(HL(θk)+γI)−1∇L(θk),  (Б.11)",
+   "docx_paragraph": 2406,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    451,
+    455
+   ],
+   "location": "parts/appendix-b.tex:451–455",
+   "paragraph_lines": [
+    451,
+    455
+   ],
+   "map_paragraph": 2406,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.2",
+   "section_title": "Б.3.2. Баланс слагаемых функционала и обусловленность обучения",
+   "n": 182
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "θk+1=θk−ηDN(HL(θk)+γI)",
+   "after": "1∇L(θk),  (Б.11)",
+   "docx_paragraph": 2406,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    451,
+    455
+   ],
+   "location": "parts/appendix-b.tex:451–455",
+   "paragraph_lines": [
+    451,
+    455
+   ],
+   "map_paragraph": 2406,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.2",
+   "section_title": "Б.3.2. Баланс слагаемых функционала и обусловленность обучения",
+   "n": 183
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=1Nui=1Nu(u",
+   "after": "u0i)2+1Nfi=1Nfwi(∂u∂t+c ∂u∂x)2+1Nbi=1Nb(u(θ,0,t)−u…",
+   "docx_paragraph": 2430,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    538,
+    544
+   ],
+   "location": "parts/appendix-b.tex:538–544",
+   "paragraph_lines": [
+    538,
+    544
+   ],
+   "map_paragraph": 2430,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.3",
+   "section_title": "Б.3.3. Отказы PINN в нестационарных задачах",
+   "n": 184
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…u−u0i)2+1Nfi=1Nfwi(∂u∂t+c ∂u∂x)2+1Nbi=1Nb(u(θ,0,t)",
+   "after": "u(θ,2π,t))2,  (Б.15)",
+   "docx_paragraph": 2430,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    538,
+    544
+   ],
+   "location": "parts/appendix-b.tex:538–544",
+   "paragraph_lines": [
+    538,
+    544
+   ],
+   "map_paragraph": 2430,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.3",
+   "section_title": "Б.3.3. Отказы PINN в нестационарных задачах",
+   "n": 185
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lr(θ)=1Nti=1NtLr(ti,θ),Lr(ti,θ)≈1Nxj=1Nx|uθ(ti,xj)",
+   "after": "uθ(ti−1,xj)Δt+N[uθ](ti,xj)|2,  (Б.16)",
+   "docx_paragraph": 2438,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    565,
+    573
+   ],
+   "location": "parts/appendix-b.tex:565–573",
+   "paragraph_lines": [
+    565,
+    573
+   ],
+   "map_paragraph": 2438,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.3",
+   "section_title": "Б.3.3. Отказы PINN в нестационарных задачах",
+   "n": 186
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…1Nti=1NtLr(ti,θ),Lr(ti,θ)≈1Nxj=1Nx|uθ(ti,xj)−uθ(ti",
+   "after": "1,xj)Δt+N[uθ](ti,xj)|2,  (Б.16)",
+   "docx_paragraph": 2438,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    565,
+    573
+   ],
+   "location": "parts/appendix-b.tex:565–573",
+   "paragraph_lines": [
+    565,
+    573
+   ],
+   "map_paragraph": 2438,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.3",
+   "section_title": "Б.3.3. Отказы PINN в нестационарных задачах",
+   "n": 187
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… осмысленна, только если верно решение в момент ti",
+   "after": "1. Авторы проанализировали нейронное касательное я…",
+   "docx_paragraph": 2442,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    580,
+    580
+   ],
+   "location": "parts/appendix-b.tex:580",
+   "paragraph_lines": [
+    579,
+    586
+   ],
+   "map_paragraph": 2442,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.3",
+   "section_title": "Б.3.3. Отказы PINN в нестационарных задачах",
+   "n": 188
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ой функции f в частице xj из окрестности Si={j:∥xj",
+   "after": "xi∥<re} раскладывается в ряд Тейлора в точке xi:",
+   "docx_paragraph": 2455,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    660,
+    660
+   ],
+   "location": "parts/appendix-b.tex:660",
+   "paragraph_lines": [
+    655,
+    661
+   ],
+   "map_paragraph": 2455,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 189
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "f(xj)",
+   "after": "f(xi)=1≤|α|≤p​1α! (xj−xi)α ∂αf(xi)+Rijp+1,  (Б.18)",
+   "docx_paragraph": 2456,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    662,
+    667
+   ],
+   "location": "parts/appendix-b.tex:662–667",
+   "paragraph_lines": [
+    662,
+    667
+   ],
+   "map_paragraph": 2456,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 190
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "j",
+   "inserted": "j",
+   "before": "f(xj)−f(xi)=1≤|α|≤p​1α! (x",
+   "after": "−xi)α ∂αf(xi)+Rijp+1,  (Б.18)",
+   "docx_paragraph": 2456,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    662,
+    667
+   ],
+   "location": "parts/appendix-b.tex:662–667",
+   "paragraph_lines": [
+    662,
+    667
+   ],
+   "map_paragraph": 2456,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 191
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dfh(xi)=HrsMi",
+   "after": "1j∈Si​ωij p(rji)f(xj)−f(xi),  Mi=j∈Si​ωij p(rji) p…",
+   "docx_paragraph": 2461,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    679,
+    687
+   ],
+   "location": "parts/appendix-b.tex:679–687",
+   "paragraph_lines": [
+    679,
+    687
+   ],
+   "map_paragraph": 2461,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 192
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": ")",
+   "inserted": ")",
+   "before": "dfh(xi)=HrsMi−1j∈Si​ωij p(rji)f(xj",
+   "after": "−f(xi),  Mi=j∈Si​ωij p(rji) pT(rji),  (Б.19)",
+   "docx_paragraph": 2461,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    679,
+    687
+   ],
+   "location": "parts/appendix-b.tex:679–687",
+   "paragraph_lines": [
+    679,
+    687
+   ],
+   "map_paragraph": 2461,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 193
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Hrs=diagrs",
+   "after": "|α|α! — диагональная масштабирующая матрица;",
+   "docx_paragraph": 2463,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    691,
+    691
+   ],
+   "location": "parts/appendix-b.tex:691",
+   "paragraph_lines": [
+    691,
+    692
+   ],
+   "map_paragraph": 2463,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 194
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… вес соседа j, задаваемый весовой функцией ω(r)=(1",
+   "after": "r/re)2 при r<re;",
+   "docx_paragraph": 2465,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    695,
+    695
+   ],
+   "location": "parts/appendix-b.tex:695",
+   "paragraph_lines": [
+    694,
+    695
+   ],
+   "map_paragraph": 2465,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 195
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "rji=(xj",
+   "after": "xi)/rs — относительная координата, масштабированна…",
+   "docx_paragraph": 2467,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    697,
+    697
+   ],
+   "location": "parts/appendix-b.tex:697",
+   "paragraph_lines": [
+    697,
+    699
+   ],
+   "map_paragraph": 2467,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.4",
+   "section_title": "Б.3.4. Согласование потоков и пространственные операторы",
+   "n": 196
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": ")",
+   "inserted": ")",
+   "before": "…WIqMSEuavg+WIFqMSER,MSER=∀q+​1NIqi=1NIq|FΘq(xIq(i)",
+   "after": "−FΘq+(xIq(i))|2,  (Б.22)",
+   "docx_paragraph": 2479,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    762,
+    773
+   ],
+   "location": "parts/appendix-b.tex:762–773",
+   "paragraph_lines": [
+    762,
+    773
+   ],
+   "map_paragraph": 2479,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.5",
+   "section_title": "Б.3.5. Разбиение временной области и причинное обучение",
+   "n": 197
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ки коллокации служат всем отрезкам, а множители ΔΓ",
+   "after": "k сохраняют исходное уравнение. Сеть создаётся оди…",
+   "docx_paragraph": 2520,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    830,
+    830
+   ],
+   "location": "parts/appendix-b.tex:830",
+   "paragraph_lines": [
+    826,
+    833
+   ],
+   "map_paragraph": 2520,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.5",
+   "section_title": "Б.3.5. Разбиение временной области и причинное обучение",
+   "n": 198
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Jdata(Gθ)=Ea[∥u",
+   "after": "Gθ(a)∥U2]≈1Nj=1ND​|uj(x)−Gθ(aj)(x)|2 dx,  (Б.25)",
+   "docx_paragraph": 2537,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    921,
+    927
+   ],
+   "location": "parts/appendix-b.tex:921–927",
+   "paragraph_lines": [
+    921,
+    927
+   ],
+   "map_paragraph": 2537,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 199
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": ")",
+   "inserted": ")",
+   "before": "Jdata(Gθ)=Ea[∥u−Gθ(a)∥U2]≈1Nj=1ND​|uj(x",
+   "after": "−Gθ(aj)(x)|2 dx,  (Б.25)",
+   "docx_paragraph": 2537,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    921,
+    927
+   ],
+   "location": "parts/appendix-b.tex:921–927",
+   "paragraph_lines": [
+    921,
+    927
+   ],
+   "map_paragraph": 2537,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 200
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "(Kvl)(x)=F",
+   "after": "1R⋅(Fvl)(x),  (Б.28)",
+   "docx_paragraph": 2550,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    965,
+    968
+   ],
+   "location": "parts/appendix-b.tex:965–968",
+   "paragraph_lines": [
+    965,
+    968
+   ],
+   "map_paragraph": 2550,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 201
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "F, F",
+   "after": "1 — прямое и обратное быстрое преобразование Фурье…",
+   "docx_paragraph": 2552,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    971,
+    971
+   ],
+   "location": "parts/appendix-b.tex:971",
+   "paragraph_lines": [
+    971,
+    972
+   ],
+   "map_paragraph": 2552,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 202
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lpde+α Lop,  Lop=∥Gθi(a)",
+   "after": "Gθ0(a)∥U2,  (Б.29)",
+   "docx_paragraph": 2558,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1001,
+    1006
+   ],
+   "location": "parts/appendix-b.tex:1001–1006",
+   "paragraph_lines": [
+    1001,
+    1006
+   ],
+   "map_paragraph": 2558,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 203
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ft=σWf⋅[yt",
+   "after": "1,xt]+bf,  it=σWi⋅[yt−1,xt]+bi,ot=σWo⋅[yt−1,xt]+bo…",
+   "docx_paragraph": 2564,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1036,
+    1046
+   ],
+   "location": "parts/appendix-b.tex:1036–1046",
+   "paragraph_lines": [
+    1036,
+    1046
+   ],
+   "map_paragraph": 2564,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 204
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ft=σWf⋅[yt−1,xt]+bf,  it=σWi⋅[yt",
+   "after": "1,xt]+bi,ot=σWo⋅[yt−1,xt]+bo,  Ct=tanhWC⋅[yt−1,xt]…",
+   "docx_paragraph": 2564,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1036,
+    1046
+   ],
+   "location": "parts/appendix-b.tex:1036–1046",
+   "paragraph_lines": [
+    1036,
+    1046
+   ],
+   "map_paragraph": 2564,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 205
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…=σWf⋅[yt−1,xt]+bf,  it=σWi⋅[yt−1,xt]+bi,ot=σWo⋅[yt",
+   "after": "1,xt]+bo,  Ct=tanhWC⋅[yt−1,xt]+bC,Ct=ft*Ct−1+it*Ct…",
+   "docx_paragraph": 2564,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1036,
+    1046
+   ],
+   "location": "parts/appendix-b.tex:1036–1046",
+   "paragraph_lines": [
+    1036,
+    1046
+   ],
+   "map_paragraph": 2564,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 206
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…i⋅[yt−1,xt]+bi,ot=σWo⋅[yt−1,xt]+bo,  Ct=tanhWC⋅[yt",
+   "after": "1,xt]+bC,Ct=ft*Ct−1+it*Ct,  yt=ot*tanh(Ct),  (Б.30…",
+   "docx_paragraph": 2564,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1036,
+    1046
+   ],
+   "location": "parts/appendix-b.tex:1036–1046",
+   "paragraph_lines": [
+    1036,
+    1046
+   ],
+   "map_paragraph": 2564,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 207
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…σWo⋅[yt−1,xt]+bo,  Ct=tanhWC⋅[yt−1,xt]+bC,Ct=ft*Ct",
+   "after": "1+it*Ct,  yt=ot*tanh(Ct),  (Б.30)",
+   "docx_paragraph": 2564,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1036,
+    1046
+   ],
+   "location": "parts/appendix-b.tex:1036–1046",
+   "paragraph_lines": [
+    1036,
+    1046
+   ],
+   "map_paragraph": 2564,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 208
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "yt",
+   "after": "1, yt — скрытое состояние (выход ячейки) на предыд…",
+   "docx_paragraph": 2568,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1052,
+    1052
+   ],
+   "location": "parts/appendix-b.tex:1052",
+   "paragraph_lines": [
+    1052,
+    1053
+   ],
+   "map_paragraph": 2568,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 209
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Ct",
+   "after": "1, Ct — состояние памяти;",
+   "docx_paragraph": 2571,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1056,
+    1056
+   ],
+   "location": "parts/appendix-b.tex:1056",
+   "paragraph_lines": [
+    1056,
+    1056
+   ],
+   "map_paragraph": 2571,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 210
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi",
+   "after": "1,jwi−1,j xi−1,⌊j/2⌋+bi−1,j,  (Б.31)",
+   "docx_paragraph": 2577,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1096,
+    1099
+   ],
+   "location": "parts/appendix-b.tex:1096–1099",
+   "paragraph_lines": [
+    1096,
+    1099
+   ],
+   "map_paragraph": 2577,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 211
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi−1,jwi",
+   "after": "1,j xi−1,⌊j/2⌋+bi−1,j,  (Б.31)",
+   "docx_paragraph": 2577,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1096,
+    1099
+   ],
+   "location": "parts/appendix-b.tex:1096–1099",
+   "paragraph_lines": [
+    1096,
+    1099
+   ],
+   "map_paragraph": 2577,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 212
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi−1,jwi−1,j xi",
+   "after": "1,⌊j/2⌋+bi−1,j,  (Б.31)",
+   "docx_paragraph": 2577,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1096,
+    1099
+   ],
+   "location": "parts/appendix-b.tex:1096–1099",
+   "paragraph_lines": [
+    1096,
+    1099
+   ],
+   "map_paragraph": 2577,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 213
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi−1,jwi−1,j xi−1,⌊j/2⌋+bi",
+   "after": "1,j,  (Б.31)",
+   "docx_paragraph": 2577,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1096,
+    1099
+   ],
+   "location": "parts/appendix-b.tex:1096–1099",
+   "paragraph_lines": [
+    1096,
+    1099
+   ],
+   "map_paragraph": 2577,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 214
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…выход j-го блока i-го скрытого слоя (в i-м слое 2i",
+   "after": "1 блоков);",
+   "docx_paragraph": 2578,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1102,
+    1102
+   ],
+   "location": "parts/appendix-b.tex:1102",
+   "paragraph_lines": [
+    1101,
+    1102
+   ],
+   "map_paragraph": 2578,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 215
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "σi",
+   "after": "1,j, wi−1,j, bi−1,j — функция активации, матрица в…",
+   "docx_paragraph": 2579,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1103,
+    1103
+   ],
+   "location": "parts/appendix-b.tex:1103",
+   "paragraph_lines": [
+    1103,
+    1104
+   ],
+   "map_paragraph": 2579,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 216
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "σi−1,j, wi",
+   "after": "1,j, bi−1,j — функция активации, матрица весов и с…",
+   "docx_paragraph": 2579,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1103,
+    1103
+   ],
+   "location": "parts/appendix-b.tex:1103",
+   "paragraph_lines": [
+    1103,
+    1104
+   ],
+   "map_paragraph": 2579,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 217
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "σi−1,j, wi−1,j, bi",
+   "after": "1,j — функция активации, матрица весов и смещение …",
+   "docx_paragraph": 2579,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1103,
+    1103
+   ],
+   "location": "parts/appendix-b.tex:1103",
+   "paragraph_lines": [
+    1103,
+    1104
+   ],
+   "map_paragraph": 2579,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.3.6",
+   "section_title": "Б.3.6. Нейронные операторы, рекуррентные и гибридные схемы",
+   "n": 218
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…t — в балансах массы и энергии, поскольку dρj/dt=ρ",
+   "after": "(hj) dhj/dt, — и через dI/dt=Δzj​dGj/dt в уравнени…",
+   "docx_paragraph": 2599,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1200,
+    1200
+   ],
+   "location": "parts/appendix-b.tex:1200",
+   "paragraph_lines": [
+    1197,
+    1204
+   ],
+   "map_paragraph": 2599,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 219
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρjdhjdt=qv",
+   "after": "Gj−1 hj−hj−1Δz,  Gj=Gj−1−Δz ρ′(hj) dhjdt,j=1,…,N, …",
+   "docx_paragraph": 2600,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1205,
+    1212
+   ],
+   "location": "parts/appendix-b.tex:1205–1212",
+   "paragraph_lines": [
+    1205,
+    1212
+   ],
+   "map_paragraph": 2600,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 220
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρjdhjdt=qv−Gj",
+   "after": "1 hj−hj−1Δz,  Gj=Gj−1−Δz ρ′(hj) dhjdt,j=1,…,N,  G0…",
+   "docx_paragraph": 2600,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1205,
+    1212
+   ],
+   "location": "parts/appendix-b.tex:1205–1212",
+   "paragraph_lines": [
+    1205,
+    1212
+   ],
+   "map_paragraph": 2600,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 221
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρjdhjdt=qv−Gj−1 hj",
+   "after": "hj−1Δz,  Gj=Gj−1−Δz ρ′(hj) dhjdt,j=1,…,N,  G0≡Gin,…",
+   "docx_paragraph": 2600,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1205,
+    1212
+   ],
+   "location": "parts/appendix-b.tex:1205–1212",
+   "paragraph_lines": [
+    1205,
+    1212
+   ],
+   "map_paragraph": 2600,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 222
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρjdhjdt=qv−Gj−1 hj−hj",
+   "after": "1Δz,  Gj=Gj−1−Δz ρ′(hj) dhjdt,j=1,…,N,  G0≡Gin,  h…",
+   "docx_paragraph": 2600,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1205,
+    1212
+   ],
+   "location": "parts/appendix-b.tex:1205–1212",
+   "paragraph_lines": [
+    1205,
+    1212
+   ],
+   "map_paragraph": 2600,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 223
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρjdhjdt=qv−Gj−1 hj−hj−1Δz,  Gj=Gj",
+   "after": "1−Δz ρ′(hj) dhjdt,j=1,…,N,  G0≡Gin,  h0≡hin,  (Б.3…",
+   "docx_paragraph": 2600,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1205,
+    1212
+   ],
+   "location": "parts/appendix-b.tex:1205–1212",
+   "paragraph_lines": [
+    1205,
+    1212
+   ],
+   "map_paragraph": 2600,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 224
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρjdhjdt=qv−Gj−1 hj−hj−1Δz,  Gj=Gj−1",
+   "after": "Δz ρ′(hj) dhjdt,j=1,…,N,  G0≡Gin,  h0≡hin,  (Б.34)",
+   "docx_paragraph": 2600,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1205,
+    1212
+   ],
+   "location": "parts/appendix-b.tex:1205–1212",
+   "paragraph_lines": [
+    1205,
+    1212
+   ],
+   "map_paragraph": 2600,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 225
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "ρjdhjdt=qv−Gj−1 hj−hj−1Δz,  Gj=Gj−1−Δz ρ",
+   "after": "(hj) dhjdt,j=1,…,N,  G0≡Gin,  h0≡hin,  (Б.34)",
+   "docx_paragraph": 2600,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1205,
+    1212
+   ],
+   "location": "parts/appendix-b.tex:1205–1212",
+   "paragraph_lines": [
+    1205,
+    1212
+   ],
+   "map_paragraph": 2600,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 226
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "где\tρ",
+   "after": "(h)=dρ/dh — производная плотности по энтальпии при…",
+   "docx_paragraph": 2601,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1214,
+    1214
+   ],
+   "location": "parts/appendix-b.tex:1214",
+   "paragraph_lines": [
+    1214,
+    1215
+   ],
+   "map_paragraph": 2601,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 227
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…реве: при подводе теплоты плотность уменьшается (ρ",
+   "after": "<0), и теплоноситель вытесняется из объёма. С учёт…",
+   "docx_paragraph": 2602,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1222,
+    1222
+   ],
+   "location": "parts/appendix-b.tex:1222",
+   "paragraph_lines": [
+    1217,
+    1228
+   ],
+   "map_paragraph": 2602,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 228
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "… вытесняется из объёма. С учётом (1.2) множитель ρ",
+   "after": "(hj)/ρj равен −β/cp, т. е. относительному уменьшен…",
+   "docx_paragraph": 2602,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1223,
+    1223
+   ],
+   "location": "parts/appendix-b.tex:1223",
+   "paragraph_lines": [
+    1217,
+    1228
+   ],
+   "map_paragraph": 2602,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 229
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… объёма. С учётом (1.2) множитель ρ′(hj)/ρj равен ",
+   "after": "β/cp, т. е. относительному уменьшению плотности на…",
+   "docx_paragraph": 2602,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1223,
+    1223
+   ],
+   "location": "parts/appendix-b.tex:1223",
+   "paragraph_lines": [
+    1217,
+    1228
+   ],
+   "map_paragraph": 2602,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 230
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Gj*=G*,  hj*=",
+   "after": "NSPC+NTPC′G* zj+1/2*=−NSPC+NTPC zj+1/2*,Δpch*(G*)=…",
+   "docx_paragraph": 2604,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1233,
+    1241
+   ],
+   "location": "parts/appendix-b.tex:1233–1241",
+   "paragraph_lines": [
+    1233,
+    1241
+   ],
+   "map_paragraph": 2604,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 231
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "Gj*=G*,  hj*=−NSPC+NTPC",
+   "after": "G* zj+1/2*=−NSPC+NTPC zj+1/2*,Δpch*(G*)=Δp*,  (Б.3…",
+   "docx_paragraph": 2604,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1233,
+    1241
+   ],
+   "location": "parts/appendix-b.tex:1233–1241",
+   "paragraph_lines": [
+    1233,
+    1241
+   ],
+   "map_paragraph": 2604,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 232
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Gj*=G*,  hj*=−NSPC+NTPC′G* zj+1/2*=",
+   "after": "NSPC+NTPC zj+1/2*,Δpch*(G*)=Δp*,  (Б.35)",
+   "docx_paragraph": 2604,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1233,
+    1241
+   ],
+   "location": "parts/appendix-b.tex:1233–1241",
+   "paragraph_lines": [
+    1233,
+    1241
+   ],
+   "map_paragraph": 2604,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.1",
+   "section_title": "Б.4.1. Матричная запись модели и стационарные состояния",
+   "n": 233
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Малые отклонения y=y",
+   "after": "ys от стационарного состояния ys при постоянной мо…",
+   "docx_paragraph": 2608,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1261,
+    1261
+   ],
+   "location": "parts/appendix-b.tex:1261",
+   "paragraph_lines": [
+    1261,
+    1262
+   ],
+   "map_paragraph": 2608,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.2",
+   "section_title": "Б.4.2. Задача на собственные значения",
+   "n": 234
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "R(U1,U0)=FU1, Γ(U1)",
+   "after": "Γ(U0)Δt,  U=(h1,…,hN, Gin, I)T,  (Б.37)",
+   "docx_paragraph": 2613,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1303,
+    1307
+   ],
+   "location": "parts/appendix-b.tex:1303–1307",
+   "paragraph_lines": [
+    1303,
+    1307
+   ],
+   "map_paragraph": 2613,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.2",
+   "section_title": "Б.4.2. Задача на собственные значения",
+   "n": 235
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ой показатель смещён. Матрицы J1+J0=∂F/∂U и Δt J0=",
+   "after": "(∂F/∂Γ)(∂Γ/∂U) от шага не зависят, и линеаризованн…",
+   "docx_paragraph": 2617,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1320,
+    1320
+   ],
+   "location": "parts/appendix-b.tex:1320",
+   "paragraph_lines": [
+    1315,
+    1321
+   ],
+   "map_paragraph": 2617,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.2",
+   "section_title": "Б.4.2. Задача на собственные значения",
+   "n": 236
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "(J1+J0) φ=λ (Δt J0) φ,  ν=11",
+   "after": "λΔt,  lnνΔt=λ+λ2Δt2+O(Δt2),  (Б.38)",
+   "docx_paragraph": 2618,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1322,
+    1327
+   ],
+   "location": "parts/appendix-b.tex:1322–1327",
+   "paragraph_lines": [
+    1322,
+    1327
+   ],
+   "map_paragraph": 2618,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.2",
+   "section_title": "Б.4.2. Задача на собственные значения",
+   "n": 237
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Связь ν и λ получается подстановкой J1=(J1+J0)",
+   "after": "J0 в равенство (νJ1+J0)φ=0. Вещественная часть lnν…",
+   "docx_paragraph": 2621,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1333,
+    1333
+   ],
+   "location": "parts/appendix-b.tex:1333",
+   "paragraph_lines": [
+    1333,
+    1344
+   ],
+   "map_paragraph": 2621,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.2",
+   "section_title": "Б.4.2. Задача на собственные значения",
+   "n": 238
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…(νJ1+J0)φ=0. Вещественная часть lnν/Δt равна σ+(σ2",
+   "after": "ω2)Δt/2 с точностью до O(Δt2), т. е. у порога, где…",
+   "docx_paragraph": 2621,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1335,
+    1335
+   ],
+   "location": "parts/appendix-b.tex:1335",
+   "paragraph_lines": [
+    1333,
+    1344
+   ],
+   "map_paragraph": 2621,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.2",
+   "section_title": "Б.4.2. Задача на собственные значения",
+   "n": 239
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…явном методе Эйлера возникает численное затухание ",
+   "after": "ω2Δt/2: при периоде 6 с и шаге 0,1 с оно равно −0,…",
+   "docx_paragraph": 2621,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1336,
+    1336
+   ],
+   "location": "parts/appendix-b.tex:1336",
+   "paragraph_lines": [
+    1333,
+    1344
+   ],
+   "map_paragraph": 2621,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.2",
+   "section_title": "Б.4.2. Задача на собственные значения",
+   "n": 240
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "a(t)=wHMy(t)",
+   "after": "ys,  wHJ=λ wHM,  (Б.39)",
+   "docx_paragraph": 2624,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1351,
+    1355
+   ],
+   "location": "parts/appendix-b.tex:1351–1355",
+   "paragraph_lines": [
+    1351,
+    1355
+   ],
+   "map_paragraph": 2624,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 241
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": ")",
+   "inserted": ")",
+   "before": "εm=k​|m(tk",
+   "after": "−mr(tk)|k​|mr(tk)|,  εa=maxk|m(tk)−mr(tk)|maxk|mr(…",
+   "docx_paragraph": 2633,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1392,
+    1398
+   ],
+   "location": "parts/appendix-b.tex:1392–1398",
+   "paragraph_lines": [
+    1392,
+    1398
+   ],
+   "map_paragraph": 2633,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 242
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "k",
+   "inserted": "k",
+   "before": "εm=k​|m(tk)−mr(tk)|k​|mr(tk)|,  εa=maxk|m(t",
+   "after": ")−mr(tk)|maxk|mr(tk)−ms|,  (Б.41)",
+   "docx_paragraph": 2633,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1392,
+    1398
+   ],
+   "location": "parts/appendix-b.tex:1392–1398",
+   "paragraph_lines": [
+    1392,
+    1398
+   ],
+   "map_paragraph": 2633,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 243
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "k",
+   "inserted": "k",
+   "before": "…mr(tk)|k​|mr(tk)|,  εa=maxk|m(tk)−mr(tk)|maxk|mr(t",
+   "after": ")−ms|,  (Б.41)",
+   "docx_paragraph": 2633,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1392,
+    1398
+   ],
+   "location": "parts/appendix-b.tex:1392–1398",
+   "paragraph_lines": [
+    1392,
+    1398
+   ],
+   "map_paragraph": 2633,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 244
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dhjdt=1ρjqv",
+   "after": "Gj−1 hj−hj−1Δz, j=1,…,N,  dIdt=Δp−Δpch(G,h),  (Б.4…",
+   "docx_paragraph": 2638,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1413,
+    1418
+   ],
+   "location": "parts/appendix-b.tex:1413–1418",
+   "paragraph_lines": [
+    1413,
+    1418
+   ],
+   "map_paragraph": 2638,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 245
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dhjdt=1ρjqv−Gj",
+   "after": "1 hj−hj−1Δz, j=1,…,N,  dIdt=Δp−Δpch(G,h),  (Б.42)",
+   "docx_paragraph": 2638,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1413,
+    1418
+   ],
+   "location": "parts/appendix-b.tex:1413–1418",
+   "paragraph_lines": [
+    1413,
+    1418
+   ],
+   "map_paragraph": 2638,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 246
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dhjdt=1ρjqv−Gj−1 hj",
+   "after": "hj−1Δz, j=1,…,N,  dIdt=Δp−Δpch(G,h),  (Б.42)",
+   "docx_paragraph": 2638,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1413,
+    1418
+   ],
+   "location": "parts/appendix-b.tex:1413–1418",
+   "paragraph_lines": [
+    1413,
+    1418
+   ],
+   "map_paragraph": 2638,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 247
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dhjdt=1ρjqv−Gj−1 hj−hj",
+   "after": "1Δz, j=1,…,N,  dIdt=Δp−Δpch(G,h),  (Б.42)",
+   "docx_paragraph": 2638,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1413,
+    1418
+   ],
+   "location": "parts/appendix-b.tex:1413–1418",
+   "paragraph_lines": [
+    1413,
+    1418
+   ],
+   "map_paragraph": 2638,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 248
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dhjdt=1ρjqv−Gj−1 hj−hj−1Δz, j=1,…,N,  dIdt=Δp",
+   "after": "Δpch(G,h),  (Б.42)",
+   "docx_paragraph": 2638,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1413,
+    1418
+   ],
+   "location": "parts/appendix-b.tex:1413–1418",
+   "paragraph_lines": [
+    1413,
+    1418
+   ],
+   "map_paragraph": 2638,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 249
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…дение с ней характеризует погрешность обучения uΔz",
+   "after": "uθ в (1.31). Интегрирование применимо при положите…",
+   "docx_paragraph": 2640,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1427,
+    1427
+   ],
+   "location": "parts/appendix-b.tex:1427",
+   "paragraph_lines": [
+    1423,
+    1428
+   ],
+   "map_paragraph": 2640,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.3",
+   "section_title": "Б.4.3. Проверочные расчёты при постоянной мощности",
+   "n": 250
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "am ω ≥ min vQQ",
+   "after": "dmsdt,  (Б.44)",
+   "docx_paragraph": 2645,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1443,
+    1446
+   ],
+   "location": "parts/appendix-b.tex:1443–1446",
+   "paragraph_lines": [
+    1443,
+    1446
+   ],
+   "map_paragraph": 2645,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 251
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…о программе ТЕМПА-СК min=0,0509 кг/с, vQ/Q=2,10⋅10",
+   "after": "4 с−1, а наклон квазистационарного расхода, найден…",
+   "docx_paragraph": 2646,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1449,
+    1449
+   ],
+   "location": "parts/appendix-b.tex:1449",
+   "paragraph_lines": [
+    1447,
+    1458
+   ],
+   "map_paragraph": 2646,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 252
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ри периоде 5,5 с неравенство (Б.44) даёт am≥4,2⋅10",
+   "after": "5 кг/с, т. е. 0,08 % расхода. Момент достижения эт…",
+   "docx_paragraph": 2646,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1452,
+    1452
+   ],
+   "location": "parts/appendix-b.tex:1452",
+   "paragraph_lines": [
+    1447,
+    1458
+   ],
+   "map_paragraph": 2646,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 253
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…Если инкремент меняется во времени линейно, σ(t)=σ",
+   "after": " (t−tth), где tth — момент, когда он обращается в …",
+   "docx_paragraph": 2647,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1462,
+    1462
+   ],
+   "location": "parts/appendix-b.tex:1462",
+   "paragraph_lines": [
+    1460,
+    1465
+   ],
+   "map_paragraph": 2647,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 254
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… инкремент меняется во времени линейно, σ(t)=σ′ (t",
+   "after": "tth), где tth — момент, когда он обращается в нуль…",
+   "docx_paragraph": 2647,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1462,
+    1462
+   ],
+   "location": "parts/appendix-b.tex:1462",
+   "paragraph_lines": [
+    1460,
+    1465
+   ],
+   "map_paragraph": 2647,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 255
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "… где tth — момент, когда он обращается в нуль, а σ",
+   "after": " — скорость его роста, то амплитуда моды пропорцио…",
+   "docx_paragraph": 2647,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1463,
+    1463
+   ],
+   "location": "parts/appendix-b.tex:1463",
+   "paragraph_lines": [
+    1460,
+    1465
+   ],
+   "map_paragraph": 2647,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 256
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…то амплитуда моды пропорциональна exptthtσ dt=expσ",
+   "after": "(t−tth)2/2, и усиление в en раз достигается через …",
+   "docx_paragraph": 2647,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1464,
+    1464
+   ],
+   "location": "parts/appendix-b.tex:1464",
+   "paragraph_lines": [
+    1460,
+    1465
+   ],
+   "map_paragraph": 2647,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 257
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…амплитуда моды пропорциональна exptthtσ dt=expσ′(t",
+   "after": "tth)2/2, и усиление в en раз достигается через вре…",
+   "docx_paragraph": 2647,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1464,
+    1464
+   ],
+   "location": "parts/appendix-b.tex:1464",
+   "paragraph_lines": [
+    1460,
+    1465
+   ],
+   "map_paragraph": 2647,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 258
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "tn",
+   "after": "tth=2n/σ′  (Б.45)",
+   "docx_paragraph": 2648,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1466,
+    1469
+   ],
+   "location": "parts/appendix-b.tex:1466–1469",
+   "paragraph_lines": [
+    1466,
+    1469
+   ],
+   "map_paragraph": 2648,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 259
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "tn−tth=2n/σ",
+   "after": "  (Б.45)",
+   "docx_paragraph": 2648,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1466,
+    1469
+   ],
+   "location": "parts/appendix-b.tex:1466–1469",
+   "paragraph_lines": [
+    1466,
+    1469
+   ],
+   "map_paragraph": 2648,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 260
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "…евышает линейный порог на величину, зависящую от σ",
+   "after": ", начального уровня возмущения и амплитуды, при ко…",
+   "docx_paragraph": 2649,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1473,
+    1473
+   ],
+   "location": "parts/appendix-b.tex:1473",
+   "paragraph_lines": [
+    1470,
+    1474
+   ],
+   "map_paragraph": 2649,
+   "paragraph_kind": "text",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.4.4",
+   "section_title": "Б.4.4. Начало колебаний при растущей мощности",
+   "n": 261
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρ*(h*)=ρlo*+χlo (h*",
+   "after": "hlo*),h*<hlo*,ρhi*1+κ (h*−hhi*), κ=−χhiρhi*,h*>hhi…",
+   "docx_paragraph": 2652,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1491,
+    1499
+   ],
+   "location": "parts/appendix-b.tex:1491–1499",
+   "paragraph_lines": [
+    1491,
+    1499
+   ],
+   "map_paragraph": 2652,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 262
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρ*(h*)=ρlo*+χlo (h*−hlo*),h*<hlo*,ρhi*1+κ (h*",
+   "after": "hhi*), κ=−χhiρhi*,h*>hhi*,  (Б.46)",
+   "docx_paragraph": 2652,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1491,
+    1499
+   ],
+   "location": "parts/appendix-b.tex:1491–1499",
+   "paragraph_lines": [
+    1491,
+    1499
+   ],
+   "map_paragraph": 2652,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 263
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…)=ρlo*+χlo (h*−hlo*),h*<hlo*,ρhi*1+κ (h*−hhi*), κ=",
+   "after": "χhiρhi*,h*>hhi*,  (Б.46)",
+   "docx_paragraph": 2652,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1491,
+    1499
+   ],
+   "location": "parts/appendix-b.tex:1491–1499",
+   "paragraph_lines": [
+    1491,
+    1499
+   ],
+   "map_paragraph": 2652,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 264
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\thlo*=",
+   "after": "3,5292, hhi*=3,6212 — границы таблицы;",
+   "docx_paragraph": 2653,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1501,
+    1501
+   ],
+   "location": "parts/appendix-b.tex:1501",
+   "paragraph_lines": [
+    1501,
+    1501
+   ],
+   "map_paragraph": 2653,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 265
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρlo*=3,1911, χlo=",
+   "after": "0,0503, ρhi*=0,1497, χhi=−0,0339 — значения ρ* и χ…",
+   "docx_paragraph": 2654,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1502,
+    1502
+   ],
+   "location": "parts/appendix-b.tex:1502",
+   "paragraph_lines": [
+    1502,
+    1503
+   ],
+   "map_paragraph": 2654,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 266
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρlo*=3,1911, χlo=−0,0503, ρhi*=0,1497, χhi=",
+   "after": "0,0339 — значения ρ* и χ на этих границах.",
+   "docx_paragraph": 2654,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1503,
+    1503
+   ],
+   "location": "parts/appendix-b.tex:1503",
+   "paragraph_lines": [
+    1502,
+    1503
+   ],
+   "map_paragraph": 2654,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 267
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ξ0,Б=0,3164Re1/4,  1ξ0,К=",
+   "after": "2lgε3,7Dh+2,51Reξ0,К,  (Б.47)",
+   "docx_paragraph": 2657,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1516,
+    1521
+   ],
+   "location": "parts/appendix-b.tex:1516–1521",
+   "paragraph_lines": [
+    1516,
+    1521
+   ],
+   "map_paragraph": 2657,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 268
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ε=2,5⋅10",
+   "after": "5 м — шероховатость стенки.",
+   "docx_paragraph": 2659,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1525,
+    1525
+   ],
+   "location": "parts/appendix-b.tex:1525",
+   "paragraph_lines": [
+    1525,
+    1525
+   ],
+   "map_paragraph": 2659,
+   "paragraph_kind": "where",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 269
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "θ=θ0+Dϑ,  D=diag(di),  di=min102, max10",
+   "after": "7, (2⋅107 [JTJ]ii)−1/2,[JTJ]ii=132l=132(JTvl)i2,  …",
+   "docx_paragraph": 2666,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1552,
+    1560
+   ],
+   "location": "parts/appendix-b.tex:1552–1560",
+   "paragraph_lines": [
+    1552,
+    1560
+   ],
+   "map_paragraph": 2666,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 270
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…  D=diag(di),  di=min102, max10−7, (2⋅107 [JTJ]ii)",
+   "after": "1/2,[JTJ]ii=132l=132(JTvl)i2,  (Б.49)",
+   "docx_paragraph": 2666,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1552,
+    1560
+   ],
+   "location": "parts/appendix-b.tex:1552–1560",
+   "paragraph_lines": [
+    1552,
+    1560
+   ],
+   "map_paragraph": 2666,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 271
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "εa=maxk|min(tk)",
+   "after": "min,r(tk)|maxk|min,r(tk)−mr(tk)|,  (Б.50)",
+   "docx_paragraph": 2673,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1581,
+    1585
+   ],
+   "location": "parts/appendix-b.tex:1581–1585",
+   "paragraph_lines": [
+    1581,
+    1585
+   ],
+   "map_paragraph": 2673,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 272
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "εa=maxk|min(tk)−min,r(tk)|maxk|min,r(tk)",
+   "after": "mr(tk)|,  (Б.50)",
+   "docx_paragraph": 2673,
+   "file": "parts/appendix-b.tex",
+   "lines": [
+    1581,
+    1585
+   ],
+   "location": "parts/appendix-b.tex:1581–1585",
+   "paragraph_lines": [
+    1581,
+    1585
+   ],
+   "map_paragraph": 2673,
+   "paragraph_kind": "equation",
+   "part": "Приложение Б. Дополнительные математические выкладки и пространственные операторы",
+   "section": "Б.5",
+   "section_title": "Б.5. Пробные продолжения свойств, варианты замыкания трения и масштабирование параметров",
+   "n": 273
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ε1=unat",
+   "after": "uexp, ε2=uexp−uexact, ε3=uexact−uΔz,Δt→0, ε4=uΔz,Δ…",
+   "docx_paragraph": 2681,
+   "file": "parts/appendix-c.tex",
+   "lines": [
+    28,
+    34
+   ],
+   "location": "parts/appendix-c.tex:28–34",
+   "paragraph_lines": [
+    28,
+    34
+   ],
+   "map_paragraph": 2681,
+   "paragraph_kind": "equation",
+   "part": "Приложение В. Программа проверок и дополнительные таблицы результатов",
+   "section": "В.1",
+   "section_title": "В.1. Процедуры верификации численного решения",
+   "n": 274
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ε1=unat−uexp, ε2=uexp",
+   "after": "uexact, ε3=uexact−uΔz,Δt→0, ε4=uΔz,Δt→0−uΔz,Δt,I,C…",
+   "docx_paragraph": 2681,
+   "file": "parts/appendix-c.tex",
+   "lines": [
+    28,
+    34
+   ],
+   "location": "parts/appendix-c.tex:28–34",
+   "paragraph_lines": [
+    28,
+    34
+   ],
+   "map_paragraph": 2681,
+   "paragraph_kind": "equation",
+   "part": "Приложение В. Программа проверок и дополнительные таблицы результатов",
+   "section": "В.1",
+   "section_title": "В.1. Процедуры верификации численного решения",
+   "n": 275
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ε1=unat−uexp, ε2=uexp−uexact, ε3=uexact",
+   "after": "uΔz,Δt→0, ε4=uΔz,Δt→0−uΔz,Δt,I,C,  (В.1)",
+   "docx_paragraph": 2681,
+   "file": "parts/appendix-c.tex",
+   "lines": [
+    28,
+    34
+   ],
+   "location": "parts/appendix-c.tex:28–34",
+   "paragraph_lines": [
+    28,
+    34
+   ],
+   "map_paragraph": 2681,
+   "paragraph_kind": "equation",
+   "part": "Приложение В. Программа проверок и дополнительные таблицы результатов",
+   "section": "В.1",
+   "section_title": "В.1. Процедуры верификации численного решения",
+   "n": 276
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…p, ε2=uexp−uexact, ε3=uexact−uΔz,Δt→0, ε4=uΔz,Δt→0",
+   "after": "uΔz,Δt,I,C,  (В.1)",
+   "docx_paragraph": 2681,
+   "file": "parts/appendix-c.tex",
+   "lines": [
+    28,
+    34
+   ],
+   "location": "parts/appendix-c.tex:28–34",
+   "paragraph_lines": [
+    28,
+    34
+   ],
+   "map_paragraph": 2681,
+   "paragraph_kind": "equation",
+   "part": "Приложение В. Программа проверок и дополнительные таблицы результатов",
+   "section": "В.1",
+   "section_title": "В.1. Процедуры верификации численного решения",
+   "n": 277
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "3",
+   "inserted": "3",
+   "before": "p=ln​uΔz",
+   "after": "−uΔz2uΔz2−uΔz1/lnr,  r=Δz3Δz2=Δz2Δz1,  (В.3)",
+   "docx_paragraph": 2692,
+   "file": "parts/appendix-c.tex",
+   "lines": [
+    82,
+    86
+   ],
+   "location": "parts/appendix-c.tex:82–86",
+   "paragraph_lines": [
+    82,
+    86
+   ],
+   "map_paragraph": 2692,
+   "paragraph_kind": "equation",
+   "part": "Приложение В. Программа проверок и дополнительные таблицы результатов",
+   "section": "В.1",
+   "section_title": "В.1. Процедуры верификации численного решения",
+   "n": 278
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "2",
+   "inserted": "2",
+   "before": "p=ln​uΔz3−uΔz2uΔz",
+   "after": "−uΔz1/lnr,  r=Δz3Δz2=Δz2Δz1,  (В.3)",
+   "docx_paragraph": 2692,
+   "file": "parts/appendix-c.tex",
+   "lines": [
+    82,
+    86
+   ],
+   "location": "parts/appendix-c.tex:82–86",
+   "paragraph_lines": [
+    82,
+    86
+   ],
+   "map_paragraph": 2692,
+   "paragraph_kind": "equation",
+   "part": "Приложение В. Программа проверок и дополнительные таблицы результатов",
+   "section": "В.1",
+   "section_title": "В.1. Процедуры верификации численного решения",
+   "n": 279
+  }
+ ]
+}

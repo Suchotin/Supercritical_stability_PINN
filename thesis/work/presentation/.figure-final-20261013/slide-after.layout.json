@@ -1,0 +1,904 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/hwbqtkby",
+    "id": "hwbqtkby",
+    "slide": 2,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Шапка с логотипом без коня (белая)",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Другая 7",
+    "colors": {
+      "accent1": "#0055BB",
+      "accent2": "#00BBEE",
+      "accent3": "#FF5000",
+      "accent4": "#00B050",
+      "accent5": "#00FFCC",
+      "accent6": "#FF66CC",
+      "dk1": "#171616",
+      "lt1": "#FFFFFF",
+      "dk2": "#0055BB",
+      "lt2": "#E2E2E2",
+      "hlink": "#00BBEE",
+      "folHlink": "#FFAE89"
+    },
+    "fontScheme": {
+      "name": "Стандартная",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Montserrat"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Шапка с логотипом без коня (белая)",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": [
+        {
+          "order": 1,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/17",
+          "id": "17",
+          "name": "Рисунок 4",
+          "bbox": [
+            0,
+            133.31,
+            103.18,
+            158.06
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.8678,
+            "top": 0.32381,
+            "right": 0,
+            "bottom": 0.4068
+          },
+          "asset": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          }
+        },
+        {
+          "order": 2,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/18",
+          "id": "18",
+          "name": "Рисунок 8",
+          "bbox": [
+            0,
+            661,
+            103.18,
+            59
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.61576,
+            "top": 0.01513,
+            "right": 0.20843,
+            "bottom": 0.88431
+          },
+          "asset": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          }
+        },
+        {
+          "order": 3,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/19",
+          "id": "19",
+          "name": "Рисунок 9",
+          "bbox": [
+            1228.71,
+            355.09,
+            51.57,
+            135.25
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.05148,
+            "top": 0.45097,
+            "right": 0.86065,
+            "bottom": 0.31852
+          },
+          "asset": {
+            "assetId": "/ppt/media/image3.png",
+            "contentType": "image/png",
+            "byteLength": 85338
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image3.png",
+            "contentType": "image/png",
+            "byteLength": 85338
+          }
+        },
+        {
+          "order": 4,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/15",
+          "id": "15",
+          "name": "Заголовок 14",
+          "bbox": [
+            58.75,
+            37.7,
+            965.87,
+            54.93
+          ],
+          "geometry": "rect",
+          "text": "Образец заголовка",
+          "textPreview": "Образец заголовка",
+          "resolvedTextStyle": {
+            "anchor": 2,
+            "verticalAlignment": "middle",
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Образец заголовка",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Образец заголовка"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/20",
+          "id": "20",
+          "name": "Рисунок 10",
+          "bbox": [
+            1048.31,
+            17.89,
+            173.86,
+            92.72
+          ],
+          "contentType": "image/png",
+          "asset": {
+            "assetId": "/ppt/media/image4.png",
+            "contentType": "image/png",
+            "byteLength": 14348
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image4.png",
+            "contentType": "image/png",
+            "byteLength": 14348
+          }
+        },
+        {
+          "order": 6,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/14",
+          "id": "14",
+          "name": "Текст 19",
+          "bbox": [
+            58.75,
+            181.55,
+            141.57,
+            35.54
+          ],
+          "geometry": "rect",
+          "text": "Заголовок",
+          "textPreview": "Заголовок",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Заголовок",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Заголовок"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/16",
+          "id": "16",
+          "name": "Текст 26",
+          "bbox": [
+            58.75,
+            252.92,
+            173.21,
+            32.31
+          ],
+          "geometry": "rect",
+          "text": "Образец текста",
+          "textPreview": "Образец текста",
+          "resolvedTextStyle": {
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Образец текста",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Образец текста"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/12",
+          "id": "12",
+          "name": "Прямоугольник 11",
+          "bbox": [
+            1222.17,
+            677.5,
+            43.62,
+            32.31
+          ],
+          "geometry": "rect",
+          "text": "2",
+          "textPreview": "2",
+          "resolvedTextStyle": {
+            "wrap": "none",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "2",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "2",
+                  "fontSize": 18.67,
+                  "typeface": "Montserrat",
+                  "color": "#8F9092"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9072xkry",
+      "id": "2",
+      "name": "Заголовок 1",
+      "bbox": [
+        55.04,
+        6.18,
+        994.56,
+        113.09
+      ],
+      "text": "Актуальность, научная и практическая значимость",
+      "textPreview": "Актуальность, научная и практическая значимость",
+      "resolvedFontSize": 37.33,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 37.33,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "resizeShapeToFitText",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Актуальность, научная и практическая"
+          },
+          {
+            "index": 2,
+            "text": "значимость"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Актуальность, научная и практическая значимость",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Актуальность, научная и практическая значимость",
+              "fontSize": 42.67,
+              "typeface": "Montserrat"
+            }
+          ],
+          "bulletCharacter": "",
+          "lineSpacingPercent": 100000
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ozy1ofad",
+      "id": "3",
+      "name": "Текст 2",
+      "bbox": [
+        52.8,
+        124.8,
+        648,
+        539.52
+      ],
+      "text": "Расчёт устойчивости течения помогает обосновать выбор дросселирования на входе ТВС ВВЭР СКД. Ограниченность экспериментальных данных делает актуальным развитие дополнительных методов расчёта колебаний волн плотности (DWO).\nВ работе впервые разработан физически информированный нейросетевой метод расчёта возникновения и развития DWO по уравнениям модели канала, без экспериментальных и расчётных данных при обучении. Последовательное обучение на временных окнах позволяет рассчитывать длительные переходные процессы. Сопоставление с численным решением той же модели позволило оценить погрешность метода и определить его ограничения.\nНепрерывное представление решения открывает перспективу параметрического расчёта карт устойчивости в области тепловых нагрузок, входных температур и гидравлических сопротивлений для выбора дросселирования ТВС ВВЭР СКД, а добавление экспериментальных данных в функционал обучения позволяет восстанавливать неизвестные параметры при решении обратных задач.",
+      "textPreview": "Расчёт устойчивости течения помогает обосновать выбор дросселирования на входе ТВС ВВЭР СКД. Ограниченность экспериментальных данных дела...",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#222A3F",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 21,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Расчёт устойчивости течения помогает обосновать выбор"
+          },
+          {
+            "index": 2,
+            "text": "дросселирования на входе ТВС ВВЭР СКД. Ограниченность"
+          },
+          {
+            "index": 3,
+            "text": "экспериментальных данных делает актуальным развитие"
+          },
+          {
+            "index": 4,
+            "text": "дополнительных методов расчёта колебаний волн плотности ("
+          },
+          {
+            "index": 5,
+            "text": "DWO)."
+          },
+          {
+            "index": 6,
+            "text": "В работе впервые разработан физически"
+          },
+          {
+            "index": 7,
+            "text": "информированный нейросетевой метод расчёта"
+          },
+          {
+            "index": 8,
+            "text": "возникновения и развития DWO по уравнениям модели"
+          },
+          {
+            "index": 9,
+            "text": "канала, без экспериментальных и расчётных данных при"
+          },
+          {
+            "index": 10,
+            "text": "обучении. Последовательное обучение на временных окнах"
+          },
+          {
+            "index": 11,
+            "text": "позволяет рассчитывать длительные переходные процессы."
+          },
+          {
+            "index": 12,
+            "text": "Сопоставление с численным решением той же модели"
+          },
+          {
+            "index": 13,
+            "text": "позволило оценить погрешность метода и определить его"
+          },
+          {
+            "index": 14,
+            "text": "ограничения."
+          },
+          {
+            "index": 15,
+            "text": "Непрерывное представление решения открывает"
+          },
+          {
+            "index": 16,
+            "text": "перспективу параметрического расчёта карт устойчивости в"
+          },
+          {
+            "index": 17,
+            "text": "области тепловых нагрузок, входных температур и"
+          },
+          {
+            "index": 18,
+            "text": "гидравлических сопротивлений для выбора дросселирования"
+          },
+          {
+            "index": 19,
+            "text": "ТВС ВВЭР СКД, а добавление экспериментальных данных в"
+          },
+          {
+            "index": 20,
+            "text": "функционал обучения позволяет восстанавливать неизвестные"
+          },
+          {
+            "index": 21,
+            "text": "параметры при решении обратных задач."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Расчёт устойчивости течения помогает обосновать выбор дросселирования на входе ТВС ВВЭР СКД. Ограниченность экспериментальных данных делает актуальным развитие дополнительных методов расчёта колебаний волн плотности (DWO).",
+          "resolvedTextStyle": {
+            "alignment": "justify"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Расчёт устойчивости течения помогает обосновать выбор дросселирования на входе ТВС ВВЭР СКД. Ограниченность экспериментальных данных делает актуальным развитие дополнительных методов расчёта колебаний волн плотности (",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "DWO).",
+              "color": "#404040"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0,
+          "indent": 0,
+          "lineSpacingPercent": 100000
+        },
+        {
+          "index": 2,
+          "text": "В работе впервые разработан физически информированный нейросетевой метод расчёта возникновения и развития DWO по уравнениям модели канала, без экспериментальных и расчётных данных при обучении. Последовательное обучение на временных окнах позволяет рассчитывать длительные переходные процессы. Сопоставление с численным решением той же модели позволило оценить погрешность метода и определить его ограничения.",
+          "resolvedTextStyle": {
+            "alignment": "justify"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "В работе впервые разработан физически информированный нейросетевой метод расчёта возникновения и развития ",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "DWO ",
+              "color": "#404040"
+            },
+            {
+              "index": 3,
+              "text": "по уравнениям модели канала",
+              "color": "#0055BB"
+            },
+            {
+              "index": 4,
+              "text": ", без экспериментальных и расчётных данных при обучении. Последовательное обучение на временных окнах позволяет рассчитывать длительные переходные процессы. Сопоставление с численным решением той же модели позволило ",
+              "color": "#404040"
+            },
+            {
+              "index": 5,
+              "text": "оценить погрешность метода и определить его ограничения",
+              "color": "#0055BB"
+            },
+            {
+              "index": 6,
+              "text": ".",
+              "color": "#404040"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0,
+          "indent": 0,
+          "lineSpacingPercent": 100000
+        },
+        {
+          "index": 3,
+          "text": "Непрерывное представление решения открывает перспективу параметрического расчёта карт устойчивости в области тепловых нагрузок, входных температур и гидравлических сопротивлений для выбора дросселирования ТВС ВВЭР СКД, а добавление экспериментальных данных в функционал обучения позволяет восстанавливать неизвестные параметры при решении обратных задач.",
+          "resolvedTextStyle": {
+            "alignment": "justify"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Непрерывное представление решения открывает перспективу ",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "параметрического расчёта карт устойчивости",
+              "color": "#0055BB"
+            },
+            {
+              "index": 3,
+              "text": " в области тепловых нагрузок, входных температур и гидравлических сопротивлений для выбора дросселирования ТВС ВВЭР СКД, а добавление экспериментальных данных в функционал обучения позволяет ",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "восстанавливать неизвестные параметры ",
+              "color": "#0055BB"
+            },
+            {
+              "index": 5,
+              "text": "при решении обратных задач.",
+              "color": "#404040"
+            }
+          ],
+          "bulletCharacter": "",
+          "marginLeft": 0,
+          "indent": 0,
+          "lineSpacingPercent": 100000
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/8fa1g3ix",
+      "id": "6",
+      "name": "significance_figure",
+      "bbox": [
+        715.2,
+        124.8,
+        513.6,
+        386.38
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/image10.png",
+        "contentType": "image/png",
+        "byteLength": 156634
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/image10.png",
+        "contentType": "image/png",
+        "byteLength": 156634
+      }
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/a10jqpsj",
+      "id": "5",
+      "name": "significance_caption",
+      "bbox": [
+        705.6,
+        519.65,
+        537.6,
+        172.8
+      ],
+      "geometry": "rect",
+      "text": "а — рост мощности; б — постоянная мощность после импульса; Q̇, Q̇s — тепловая мощность и её стационарное значение; tp, ton — длительность импульса и момент возникновения колебаний; Gin — массовый расход на входе; Kout — коэффициент местного сопротивления на выходе; NSPC — число недогрева до псевдофазового перехода; «числ» и PINN — численное и нейросетевое решения.\nРисунок 1 — Массовый расход на входе в численном и нейросетевом решениях",
+      "textPreview": "а — рост мощности; б — постоянная мощность после импульса; Q̇, Q̇s — тепловая мощность и её стационарное значение; tp, ton — длительность...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 9,
+        "lines": [
+          {
+            "index": 1,
+            "text": "а — рост мощности; б — постоянная мощность после импульса;"
+          },
+          {
+            "index": 2,
+            "text": "Q̇, Q̇s — тепловая мощность и её стационарное значение; tp, ton"
+          },
+          {
+            "index": 3,
+            "text": "— длительность импульса и момент возникновения колебаний;"
+          },
+          {
+            "index": 4,
+            "text": "Gin — массовый расход на входе; Kout — коэффициент местного"
+          },
+          {
+            "index": 5,
+            "text": "сопротивления на выходе; NSPC — число недогрева до"
+          },
+          {
+            "index": 6,
+            "text": "псевдофазового перехода; «числ» и PINN — численное и"
+          },
+          {
+            "index": 7,
+            "text": "нейросетевое решения."
+          },
+          {
+            "index": 8,
+            "text": "Рисунок 1 — Массовый расход на входе в численном и"
+          },
+          {
+            "index": 9,
+            "text": "нейросетевом решениях"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "а — рост мощности; б — постоянная мощность после импульса; Q̇, Q̇s — тепловая мощность и её стационарное значение; tp, ton — длительность импульса и момент возникновения колебаний; Gin — массовый расход на входе; Kout — коэффициент местного сопротивления на выходе; NSPC — число недогрева до псевдофазового перехода; «числ» и PINN — численное и нейросетевое решения.",
+          "lineSpacingPercent": 100000,
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "а — рост мощности; б — постоянная мощность после импульса; ",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "Q̇",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": ", ",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "Q̇",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 5,
+              "text": "s",
+              "fontSize": 12,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 6,
+              "text": " — тепловая мощность и её стационарное значение; ",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 7,
+              "text": "t",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 8,
+              "text": "p",
+              "fontSize": 12,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 9,
+              "text": ", ",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 10,
+              "text": "t",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 11,
+              "text": "on",
+              "fontSize": 12,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 12,
+              "text": " — длительность импульса и момент возникновения колебаний; ",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 13,
+              "text": "G",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 14,
+              "text": "in",
+              "fontSize": 12,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 15,
+              "text": " — массовый расход на входе; ",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 16,
+              "text": "K",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 17,
+              "text": "out",
+              "fontSize": 12,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 18,
+              "text": " — коэффициент местного сопротивления на выходе; ",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 19,
+              "text": "N",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 20,
+              "text": "SPC",
+              "fontSize": 12,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 21,
+              "text": " — число недогрева до псевдофазового перехода; «числ» и PINN — численное и нейросетевое решения.",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Рисунок 1 — Массовый расход на входе в численном и нейросетевом решениях",
+          "lineSpacingPercent": 100000,
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Рисунок 1 — Массовый расход на входе в численном и нейросетевом решениях",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

@@ -1,0 +1,10 @@
+{
+  "source": "/Users/suchotin/Downloads/ВКР_доработанная_Word.docx",
+  "source_sha256": "7b4391da95dc737696185eea1627ba9b956606d7717b6a92cd8de43084e491e5",
+  "output": "/Users/suchotin/pinn/thesis/review/ВКР_переработанная_верификация_2026-10-07.docx",
+  "new_chapter3_figures": 16,
+  "new_chapter3_tables": 16,
+  "last_method_equation": 30,
+  "source_comments_archived": "structure/comments.json",
+  "appendices_moved": "A,B,V,G,D material integrated or replaced in chapters1–3"
+}

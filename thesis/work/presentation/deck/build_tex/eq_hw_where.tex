@@ -1,0 +1,19 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\definecolor{body}{HTML}{404040}\newcommand{\mt}[1]{{\fontspec{Montserrat-Regular.ttf}[Path=/Users/suchotin/pinn/thesis/work/presentation/deck/fonts/]\color{body}#1}}\color{ink}\begin{tabular}{@{}l@{\ \ }l@{}}
+    \mt{где} & $j$ \mt{– номер полуволны: участка} $\delta_{\text{ст}}$ \mt{между переходами через нуль;}\\[1pt]
+    & $t_j$ \mt{– момент наибольшего} $|\delta_{\text{ст}}|$ \mt{в полуволне; черта – среднее по} $j$\mt{;}\\[1pt]
+    & $\bar\tau$ \mt{– средняя длительность полуволны;}\\[1pt]
+    & $\hat\sigma$ \mt{– инкремент: наклон прямой, проведённой по точкам} $(t_j,\ln a_j)$\\[1pt]
+    & \mt{методом наименьших квадратов}
+    \end{tabular}
+\end{document}

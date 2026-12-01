@@ -1,0 +1,14 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+\color{ink}$\displaystyle \dot Q(t)=\begin{cases}\dot Q_1\,\dfrac{t-t_0}{t_1-t_0}, & t_0<t\le t_1,\\[6pt]
+        \dot Q_1+v_Q\,(t-t_1), & t>t_1,\end{cases}\qquad v_Q=21{,}3\ \text{Вт/с}$
+\end{document}

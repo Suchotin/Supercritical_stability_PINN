@@ -1,0 +1,14 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+\color{ink}$\displaystyle \mathbf u(z^*,t^*)=\mathbf u_{k-1}(z^*)+\Delta t^*_k\,s\,\kappa_k\,
+        \mathbf c_{\theta_k}(z^*,s),\qquad s=\frac{t^*-t^*_k}{\Delta t^*_k}\in[0,1]$
+\end{document}

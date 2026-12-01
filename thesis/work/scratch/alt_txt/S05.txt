@@ -1,0 +1,1647 @@
+
+=====PAGE 1=====
+Commun. Comput. Phys.
+doi: 10.4208/cicp.OA-2020-0164
+V ol.28, No. 5, pp. 2002-2041
+November 2020
+Extended Physics-Informed Neural Networks (XPINNs):
+A Generalized Space-Time Domain Decomposition
+Based Deep Learning Framework for Nonlinear
+Partial Differential Equations
+Ameya D. Jagtap 1, ∗ and George Em Karniadakis 1,2
+1 Division of Applied Mathematics, Brown University, 182 Geo rge Street,
+Providence, RI 02912, USA.
+2 Paciﬁc Northwest National Laboratory, Richland, W A 99354, USA.
+Received 26 August 2020; Accepted (in revised version) 3 Oct ober 2020
+Abstract. W e propose a generalized space-time domain decomposition a pproach for
+the physics-informed neural networks (PINNs) to solve nonl inear partial differential
+equations (PDEs) on arbitrary complex-geometry domains. T he proposed framework,
+named eXtended PINNs ( XPINNs), further pushes the boundaries of both PINNs as
+well as conservative PINNs (cPINNs), which is a recently pro posed domain decompo-
+sition approach in the PINN framework tailored to conservat ion laws. Compared to
+PINN, the XPINN method has large representation and paralle lization capacity due to
+the inherent property of deployment of multiple neural netw orks in the smaller sub-
+domains. Unlike cPINN, XPINN can be extended to any type of PD Es. Moreover, the
+domain can be decomposed in any arbitrary way (in space and ti me), which is not
+possible in cPINN. Thus, XPINN offers both space and time par allelization, thereby
+reducing the training cost more effectively . In each subdom ain, a separate neural net-
+work is employed with optimally selected hyperparameters, e.g., depth/width of the
+network, number and location of residual points, activatio n function, optimization
+method, etc. A deep network can be employed in a subdomain wit h complex solution,
+whereas a shallow neural network can be used in a subdomain wi th relatively simple
+and smooth solutions. W e demonstrate the versatility of XPI NN by solving both for-
+ward and inverse PDE problems, ranging from one-dimensiona l to three-dimensional
+problems, from time-dependent to time-independent proble ms, and from continuous
+to discontinuous problems, which clearly shows that the XPI NN method is promis-
+ing in many practical problems. The proposed XPINN method is the generalization of
+PINN and cPINN methods, both in terms of applicability as wel l as domain decompo-
+sition approach, which efﬁciently lends itself to parallel ized computation. The XPINN
+code is available on https://github.com/AmeyaJagtap/XPINNs.
+AMS subject classiﬁcations : 35E05, 35E15, 68T99, 76J20, 74B05
+∗Corresponding author. Email addresses: ameyadjagtap@gmail.com, ameya jagtap@brown.edu (A. D. Jag-
+tap), george karniadakis@brown.edu (G. E. Karniadakis)
+http://www .global-sci.com/cicp 2002 c⃝ 2020 Global-Science Press
+=====PAGE 2=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2003
+Key words : PINN, XPINN, domain decomposition, irregular domains, ma chine learning,
+physics-informed learning.
+1 Introduction
+Recently deep neural networks (DNNs) have gained a lot of attention in the ﬁeld of scien-
+tiﬁc machine learning (SciML). Thanks to their universal appr oximation properties, they
+can be exploited to construct alternative approaches for so lving PDEs. In particular, they
+offer nonlinear approximation through the composition of h idden layers, which does
+not limit the approximation to the linear spaces. The traini ng of a DNN based model
+(black-box surrogate model) usually requires a large amoun t of labeled data, which are
+often unavailable in many scientiﬁc applications. However, when the governing PDEs
+are known, their solutions can be learned in a physics-infor med fashion with relatively
+small amounts of data. The physics-informed loss functions are constructed based on
+PDE residuals and the DNN is trained by minimizing this loss f unction, which, in turn,
+satisﬁes the governing physical laws. The notion of a neural n etwork to solve PDEs was
+proposed in 90’s, see [1–4], and more recently in [5–7], whic h had rapid success due to
+remarkable advances in the GPU hardware but also the stochas tic gradient descent al-
+gorithms such as Adam [20]. More broadly , Owhadi [33] constru cted physics-informed
+learning machines that made use of systematically structur ed prior information about
+the solution. Brunton, et al. [34] proposed the SINDy framew ork for dictionary learn-
+ing of dynamical systems. Ling et al. [39] uses DNN to model th e Reynolds stresses
+in a Reynolds-averaged Navier-Stokes model. Wang et al. [29 ] proposed the physics-
+informed machine learning approach for turbulence modelin g. Tompson et al. [40] used
+a convolutional neural network to solve a large sparse linea r system for Navier-Stokes
+equations. In [38], the authors proposed a deep Galerkin met hod, which is a deep learn-
+ing algorithm for solving PDEs. Recently , Raissi et al. [37] used automatic differentiation
+and proposed physics-informed neural networks (PINNs), wh ere the PDE residual is
+incorporated into the loss function of fully-connected neu ral networks as a regularizer,
+thereby constraining the space of admissible solutions. In this setting, the problem of
+inferring solutions of PDEs is transformed into an optimiza tion problem of the loss func-
+tion. The major advantage of PINNs is providing a mesh-free algorithm as the differential
+operators in the governing PDEs are approximated by automatic differentiation [8]. PINNs
+require a modest amount of data, which can be properly enforc ed in the loss function.
+PINNs can solve forward problems, where the solution of gove rning physical laws is in-
+ferred, as well as inverse problems, where unknown coefﬁcien ts or even differential oper-
+ators in the governing equations are identiﬁed. The PINNs has been applied extensively
+to solve various PDEs such as fractional PDEs [13, 14], stoch astic PDEs [11, 12], with lim-
+ited training data. Moreover, it has been successfully emplo yed to solve many problems
+in computational and engineering science like, geostatist ical modeling [36], cardiovas-
+cular systems [42–44], vortex-induced vibrations [45], hi gh Mach number compressible
+=====PAGE 3=====
+2004 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+ﬂows [23], turbulent ﬂuid ﬂows [26,27], quantiﬁcation of sur face breaking cracks [19], un-
+certainty quantiﬁcation [15, 16], elastodynamics [28] etc. On the theoretical side, recently ,
+Shin et al. [31] established the mathematical foundation of the PINNs methodology . Also,
+Mishra and Molinaro presented estimates on the generalizatio n error of PINNs for both
+forward and inverse problems, see [17, 18].
+One of the main limitations of PINNs is the large training cos t, which can adversely
+affect their performance, especially for solving real-lif e applications, which require a
+PINN model to run in real-time. Therefore, it is crucial to ac celerate the convergence
+of such models without sacriﬁcing the performance. This issu e was ﬁrst addressed in
+the conservative PINN (cPINN) method for conservation laws [46] by employing the do-
+main decomposition approach in PINN framework. Domain deco mposition has been a
+fundamental development in standard numerical methods, e. g. ﬁnite elements, for solv-
+ing the governing physical laws in the form of PDEs on paralle l computers. In particular,
+the computational domain is partitioned into several subdo mains and these subdomains
+interact only through their shared boundaries where some ap propriate continuity condi-
+tions are imposed. The global solution is recovered by a succ ession of solutions of inde-
+pendent sub-problems associated with the entire domain. Apart from cPINN framework,
+other domain decomposition approaches employed in SciML are , Li et al. [24] employed
+a local neural network on discrete subdomains and solved PDE s using the variational
+principle. A similar approach was proposed by Kharazmi et al. [48], where the authors
+developed the variational PINN framework. The domain decom position in PINN frame-
+work is very useful in two aspects: 1) in different domains th e system may have different
+behavior, or some physical properties may be quite differen t (e.g., problems involving
+discontinuous features like shock waves); 2) decompositio n of a large domain into sub-
+domains may help to reduce the requirement on the structure c omplexity of the neural
+network in each subdomain so as to facilitate the training. Given the ﬁnite number of sub-
+domains, a massively parallel computation can be performed . Such domain decomposi-
+tion offers easy parallelization thereby decreasing the tr aining cost drastically . Moreover,
+large-scale problems can be effectively handled by domain d ecomposition. The cPINN
+method can be extended to other types of equations (and not ne cessarily conservation
+laws) by employing properties of the solution/governing eq uation at hand. In this re-
+gard, we propose a generalized domain decomposition approa ch namely , the eXtended
+PINNs (XPINNs). Like PINNs, XPINN can be used to solve any PDE. Also, it has a ll the
+advantages of cPINN like deployment of separate neural netw orks in each subdomain,
+efﬁcient hyper-parameter adjustment for all networks, easy parallelization capacity , large
+representation capacity (due to multiple networks), etc. Mo reover, it has the following
+additional merits over cPINN.
+• Generalized space-time domain decomposition : The XPINN formulation offers
+highly irregular, convex/non-convex space-time domain decomposition with C0 or
+more regular boundaries. Such domain decomposition can be u seful in many ap-
+plications like multi-physics/multi-scale computations , simulation involving non-
+=====PAGE 4=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2005
+smooth features such as cracks, shock waves, etc. Due to such decomposition, the
+XPINN method easily lends itself for space-time paralleliz ation, thereby reducing
+training cost more effectively .
+• Extension to any differential equation(s): Unlike cPINN method, the XPINN based
+domain decomposition approach can be extended to any type of PDE(s), irrespec-
+tive of its physical nature. This way , any differential equa tion can be solved efﬁ-
+ciently and this makes XPINN method a genuinely generalized domain decompo-
+sition based PINN method, which can be easily parallelized.
+• Simple interface conditions : Due to irregular domain decomposition, the inter-
+faces form highly irregular shapes, especially in higher di mensions. In the XPINN,
+the interface conditions are very simple for any arbitraril y shaped interfaces, which
+does not need normal direction hence, the proposed approach can be easily ex-
+tended to any complex geometry , even in higher dimensions. Mo reover, such a
+simple interface condition is very useful in dynamic interf ace problems where the
+interface is moving.
+Accurately solving complex systems of equations, especial ly in higher dimensions has
+become one of the biggest challenges in scientiﬁc computing. The advantages of XPINN
+makes it a suitable candidate for such complex simulations i n higher dimensions, which
+in general require a large training cost.
+The rest of the paper is arranged as follows: In Section 2 we de scribe the general form
+of governing parameterized differential equations. In Sec tion 3 we present the proposed
+methodology and describe the XPINN framework in detail. In S ection 4 we perform
+various computational experiments on irregular subdomain s. In particular, we consider
+the Poisson’s equation in an irregular domain, the viscous B urgers equation with space-
+time domain decomposition, the two-dimensional Navier’s e quations of elasticity for
+linear isotropic material and the compressible Euler equat ions involving discontinuous
+features like shock waves. We consider both forward and inve rse PDE problems using
+the proposed methodology . Finally , we summarize our ﬁndings in Section 5.
+2 Problem formulation
+The general form of a parametrized PDE is given by
+Lx(u;λ ) = f (x), x ∈ Ω ⊂ Rd,
+Bk(u) =gk(x), x ∈ Γ k ⊂ ∂ Ω (2.1)
+for k=1,2, ··· ,nb, where Lx(·) is the differential operator, u is the solution, λ ={λ 1,λ 2,···}
+are the model parameters, Bk(·) can be Dirichlet, Neumann, or mixed boundary condi-
+tions and f (x) is the forcing term. Note that for transient problems we cons ider time t as
+one of the component of x, and the initial conditions can be simply treated as a partic ular
+=====PAGE 5=====
+2006 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+type of boundary condition on the given spatio-temporal dom ain. The above setup en-
+capsulates a wide range of problems in engineering and scien ce. For equation (2.1), we
+deﬁne the residual F (u) as F (u) := Lx(u;λ )− f (x).
+In this paper, we shall solve both forward problems, where the solution of a PDE is in-
+ferred given ﬁxed model parameters ( λ ) as well as inverse problems, where the unknown
+model parameters are learned from the observed data. The giv en mathematical model
+is converted into a surrogate model, more speciﬁcally , a give n problem of solving PDE
+is converted into an optimization problem, where global min ima of loss function corre-
+spond to the solution of the PDE. The loss function can be deﬁne d using training data
+points like initial and boundary conditions and the residua l of the given PDE evaluated
+at random locations in the space-time domain.
+3 Methodology
+In the literature, different types of DNNs with different ar chitectures such as fully con-
+nected neural networks, recurrent neural networks, convol utional neural networks, etc
+are available. Among them, the most basic network is the feed -forward fully connected
+DNN, where the neurons of adjacent layers are fully connecte d. In this work, we are
+going to use fully connected DNNs for all the computations.
+3.1 Mathematical setup for fully connected neural networks
+Let N L : RDi → RDo be a feed-forward neural network of L layers and Nk neurons in kth
+layer (N0 = Di, and NL = Do). The weight matrix and bias vector in the kth layer (1 ≤ k ≤ L)
+are denoted by Wk ∈ RNk×Nk−1 and bk ∈ RNk, respectively . The input vector is denoted by
+z ∈ RDi and the output vector at kth layer is denoted by N k(z) and N 0(z) =z. We denote
+the activation function by Φ which is applied layer-wise along with the scalable param-
+eters nak, where n is the scaling factor. Layer-wise introduction of the addit ional param-
+eters ak changes the slope of activation function in each hidden-lay er, thereby increasing
+the training speed. Moreover, these activation slopes can al so contribute to the loss func-
+tion through the slope recovery term, see [21, 22] for more de tails. Such locally adaptive
+activation functions enhance the learning capacity of the n etwork, especially during the
+early training period. In the recent study , Jagtap et al. [30] proposed the Kronecker Neural
+Networks, which is a general framework for the neural networ k with adaptive activation
+functions. In particular, they proposed rowdy activation f unctions, which allows faster
+network training than the locally adaptive activation func tions. But in this paper we are
+employing the locally adaptive activation functions. Mathe matically , one can prove this
+by comparing the gradient dynamics of the adaptive activati on function method against
+that of the ﬁxed activation method. The gradient dynamics of t he adaptive activation
+modiﬁes the standard dynamics (ﬁxed activation) by multiplyi ng a conditioning matrix
+by the gradient and by adding the approximate second-order t erm. In this paper, we
+used scaling factor n=5 for all hidden-layers and initialize nak =1, ∀k, see [22] for details.
+=====PAGE 6=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2007
+The (L−1)-hidden layer feed-forward neural network is deﬁned by
+N k(z) =WkΦ (ak−1N k−1(z))+ bk ∈ RNk, 2 ≤ k ≤ L (3.1)
+and N 1(z)=W1z+b1, where in the last layer, the activation function is identity . By letting
+˜Θ = {Wk,bk,ak} ∈ V as the collection of all weights, biases, and slopes, and tak ing V as
+the parameter space, we can write the output of the neural net work as
+u ˜Θ (z) =N L(z; ˜Θ ),
+where N L(z; ˜Θ ) emphasizes the dependence of the neural network output N L(z) on
+˜Θ . In general, weights and biases are initialized from known p robability distributions.
+Xavier initialization [47] is one of the most widely used ini tialization methods, which
+initializes the weights in the network by drawing them from a distribution with zero
+mean and a ﬁnite variance. The optimal value of variance is 1/ N, where N is the number
+of nodes feeding into that layer.
+3.2 A brief overview of the Physics-Informed Neural Network s
+There are various ways to construct a surrogate model for the simulation of underly-
+ing physical processes governed by PDEs. The black-box surr ogate model offers purely
+data-driven based training of DNNs, where the aim is to ﬁnd the optimal parameters ˜Θ
+of the network such that the mismatch between the training da ta and the network pre-
+diction is locally minimized. The major drawback of such a su rrogate model is that it
+requires a large amount of data, which is generally unavaila ble. PINN [37] is the surro-
+gate model, which leverages the governing PDEs in the loss fu nction and by minimizing
+the violation of governing PDEs by the solution of NN, the spa ce of admissible solutions
+can be drastically reduced. The advantage of the PINN model i s that accurate solutions
+and fast convergence can be obtained using very small amount s of data available from
+initial/boundary conditions or carefully performed exper iments.
+Let {x(i)
+u }Nu
+i=1 and {x(i)
+F }NF
+i=1 be the set of randomly selected training and residual points,
+respectively . These points are usually drawn from a distrib ution, which is usually not
+known a priori and often need to be chosen from the given input training data. The
+PINN algorithm aims to learn a surrogate u = u ˜Θ for predicting the solution u of the
+given PDE. The PINN loss function is given as
+J ( ˜Θ ) =Wu MSEu( ˜Θ ;{x(i)
+u }Nu
+i=1)+ WF MSEF ( ˜Θ ;{x(i)
+F }NF
+i=1), (3.2)
+where Wu and WF are the weights for the data mismatch and residual terms, respectively .
+The mean squared error (MSE) is given by
+MSEu( ˜Θ ;{x(i)
+u }Nu
+i=1) = 1
+Nu
+Nu
+∑
+i=1
+⏐
+⏐
+⏐u(i) −u ˜Θ (x(i)
+u )
+⏐
+⏐
+⏐
+2
+,
+MSEF ( ˜Θ ;{x(i)
+F }NF
+i=1) = 1
+NF
+NF
+∑
+i=1
+⏐
+⏐
+⏐F ˜Θ (x(i)
+F )
+⏐
+⏐
+⏐
+2
+.
+=====PAGE 7=====
+2008 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+The term MSE u is the MSE for data mismatch term (DNN part). To make the proble m
+well-posed, this term enforces the given initial/ boundary conditions as a constraint.
+The term MSE F is the MSE for PDE residual (PDE part) where F ˜Θ := F (u ˜Θ ) represents
+the residual of the governing PDEs. Here, Nu and NF represent the number of training
+data and residual points, respectively . The parameters of t he neural networks u ˜Θ can be
+estimated by minimizing the above loss function.
+Remark 3.1. The training data points are not only obtained from the initi al and bound-
+ary conditions of the given PDE, but they can also be obtained at speciﬁed locations in
+the domain from the experiments and deﬁne a low- or high-ﬁdelit y data as per the pos-
+sible error involved in the measurements. A high resolution numerical method can also
+provide an ample amount of synthetic training data.
+Remark 3.2. To construct the residual F ˜Θ in the loss function, derivatives of the solution
+with respect to the independent variables are required, whi ch can be computed using
+automatic differentiation (AD) [8]. AD is an accurate way to calculate derivatives in
+a computational graph compared to numerical differentiati on since they do not suffer
+from errors such as truncation and round-off errors. Thus, e valuation of PDE operator
+Lx(·) acting on u ˜Θ is achieved easily with such graph-based differentiation, which can
+be incorporated in the loss function along with initial and b oundary conditions. Hence,
+the PINN method is a grid-free method, avoiding the tyranny o f mesh generation.
+3.3 Extended Physics-Informed Neural Networks
+In this section we shall discuss the XPINN methodology , whic h is basically a PINN
+method on the decomposed domains. Here we describe the basic terminology used in
+the follow up presentation.
+• Subdomains: The subdomains Ω q, q = 1,2, ··· Nsd refer to the non-overlapping sub-
+set of the whole computational domain Ω such that Ω = ⋃ Nsd
+q=1Ω q and Ω i ∩Ω j =
+∂ Ω ij, i ̸= j. Nsd represents the total number of subdomains. In the non-overl apping
+domain decomposition, the subdomains intersect only on the ir interface ∂ Ω ij.
+• Interface: The interface is the common boundary between two or more sub do-
+mains, where the corresponding Sub-Nets communicate with e ach other.
+• Sub-Net: The sub-net also called as sub-PINNs refers to the individu al PINN with
+their own set of optimized hyperparameters employed in each subdomain.
+• Interface Conditions : These conditions are used to stitch the decomposed subdo-
+mains together in order to obtain a solution of the governing PDEs over the com-
+plete domain. Based on the nature of the governing equations, one or more interface
+conditions can be applied along the common interface such as solution continuity ,
+ﬂux continuity , etc.
+=====PAGE 8=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2009
+Figure 1: The top ﬁgure is the schematic of XPINN sub-net empl oyed in a subdomain where neural network and
+physics-informed part for viscous Burgers equation are sho wn. The bottom ﬁgure shows the irregularly shaped
+subdomain divisions in ’X’-shaped domain, where sub-net is employed in each subdomain and they are stitched
+together using the interface conditions. In this case, the d omain boundary is shown by black continuous line,
+whereas the interface is shown by black dash line.
+Fig. 1 (top) shows a schematic of the XPINN Sub-Net, where alo ng with DNN and
+PDE parts, additional interface conditions are also contri buting to the loss function. The
+basic interface conditions for XPINN include the residual continuity condition in strong
+form as well as enforcing the average solution given by diffe rent Sub-Net’s along the
+common interface. As discussed in the cPINN framework [46], for stability it is not
+necessary to enforce the average solution along the common i nterface, but the compu-
+=====PAGE 9=====
+2010 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+tational experiments reveal that it will drastically speed -up the convergence rate. Fig. 1
+(bottom) shows the schematic representation of XPINN where the ’X’-shaped domain is
+divided into irregular subdomains, and Sub-Net’s are emplo yed in each subdomain with
+different network architecture to obtain the solution of th e same underlying PDE. Such
+domain decomposition also offers easy parallelization of t he network, which is quite im-
+portant in terms of achieving computational efﬁciency . XPIN N has all the advantages
+of cPINN like parallelization capacity , large representat ion capacity , efﬁcient choice for
+hyper-parameters like optimization method, activation fu nction, depth or width of the
+network etc. depending on some intuitive knowledge of the so lution regularity in each
+subdomain, etc. In case of smooth zones, we can use a shallow n etwork, whereas a deep
+neural network can be employed in a region where a complex sol ution is expected. Apart
+from this, there are various advantages of the XPINN approac h over the cPINN method.
+Unlike cPINN, XPINN can be used to solve any type of PDEs and no t necessarily conser-
+vation laws. In case of XPINN, there is no need to ﬁnd the normal direction in order to
+apply normal ﬂux continuity condition. This signiﬁcantly re duces the complexity of the
+algorithm, especially in the case of large-scale problems w ith complex domains as well
+as for moving interface problems.
+Consider the computational domain, which is divided into Nsd number of non-
+overlapping regular/irregular subdomains. In the XPINN fr amework, the output of the
+neural network in the qth subdomain is given by
+u ˜Θ q(z) =N L(z; ˜Θ q) ∈ Ω q, q = 1,2, ··· , Nsd.
+Then, the ﬁnal solution is obtained as
+u ˜Θ (z) =
+Nsd
+∑
+q=1
+u ˜Θ q (z)·1Ω q (z), (3.3)
+where the indicator function 1Ω q(z) is deﬁned as
+1Ω q(z) :=
+
+
+
+
+
+0 if z /∈ Ω q,
+1 if z ∈ Ω q\Common interface in the qth subdomain,
+1
+S if z ∈ Common interface in the qth subdomain,
+where S represent the number of subdomains intersecting along the c ommon interface.
+3.3.1 Subdomain loss function for the forward and the invers e problems
+Let {x(i)
+uq }
+Nuq
+i=1 , {x(i)
+Fq }
+NFq
+i=1 and {x(i)
+Iq }
+NIq
+i=1 be the set of randomly selected training, residual,
+and the common interface points, respectively in the qth subdomain. The Nuq, NFq, and
+NIq represent the number of training data points, the number of r esidual points, and the
+number of points on the common interface in the qth subdomain, respectively .
+=====PAGE 10=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2011
+Similar to PINN, the XPINN algorithm aims to learn a surrogat e uq = u ˜Θ q, q =
+1,2, ··· , Nsd for predicting the solution u = u ˜Θ of the given PDE over the entire compu-
+tational domain using Eq. (3.3). The loss function of XPINN i s deﬁned subdomain-wise,
+which has a similar structure as the PINN loss function in eac h subdomain but is en-
+dowed with the interface conditions for stitching the subdo mains together. For the for-
+ward problem, the loss function in the qth subdomain is deﬁned as
+J ( ˜Θ q) = Wuq MSEuq( ˜Θ q;{x(i)
+uq }
+Nuq
+i=1 )+ WFq MSEFq( ˜Θ q;{x(i)
+Fq }
+NFq
+i=1)
++WIq MSEuavg ( ˜Θ q;{x(i)
+Iq }
+NIq
+i=1)
+  
+Interface condition
++WIFq MSER( ˜Θ q;{x(i)
+Iq }
+NIq
+i=1)
+  
+Interface condition
++Additional Interface Condition’s  
+Optional
+, (3.4)
+where q = 1,2, ··· , Nsd. The Wuq,WFq,WIFq and WIq are the data mismatch, residual and in-
+terface (both, residual as well as average solution continu ity along the interface) weights,
+respectively . The MSE is given for each term by
+MSEuq ( ˜Θ q;{x(i)
+uq }
+Nuq
+i=1 ) = 1
+Nuq
+Nuq
+∑
+i=1
+⏐
+⏐
+⏐u(i) −u ˜Θ q(x(i)
+uq )
+⏐
+⏐
+⏐
+2
+,
+MSEFq( ˜Θ q;{x(i)
+Fq }
+NFq
+i=1) = 1
+NFq
+NFq
+∑
+i=1
+⏐
+⏐
+⏐F ˜Θ q (x(i)
+Fq )
+⏐
+⏐
+⏐
+2
+,
+MSEuavg ( ˜Θ q;{x(i)
+Iq }
+NIq
+i=1) = ∑
+∀q+
+
+ 1
+NIq
+NIq
+∑
+i=1
+⏐
+⏐
+⏐u ˜Θ q (x(i)
+Iq )−
+{{
+u ˜Θ q (x(i)
+Iq )
+}} ⏐
+⏐
+⏐
+2
+
+,
+MSER( ˜Θ q;{x(i)
+Iq }
+NIq
+i=1) = ∑
+∀q+
+
+ 1
+NIq
+NIq
+∑
+i=1
+⏐
+⏐
+⏐F ˜Θ q (x(i)
+Iq )−F ˜Θ q+ (x(i)
+Iq )
+⏐
+⏐
+⏐
+2
+
+,
+where the terms MSE uq and MSE Fq are same as before described in the PINN algorithm
+and F ˜Θ q := F (u ˜Θ q ) represent the residual of the governing PDEs in the qth subdomain.
+The MSE R is the residual continuity condition on the common interfac e given by two
+different neural networks on subdomains q and q+, respectively; the superscript + over
+q represents the neighbouring subdomain(s). Both MSE R and MSEuavg terms are deﬁned
+for all neighbouring subdomain(s) q+, which is shown in their respective expressions by
+the summation sign over all q+. The average value of u along the common interface is
+given by
+{{
+u ˜Θ q
+}}
+=uavg :=
+u ˜Θ q +u ˜Θ q+
+2 (assuming that along the common interface only two
+subdomains intersect). The interface conditions ensures t hat the information from one
+subdomain can be propagated throughout the neighboring sub domains.
+=====PAGE 11=====
+2012 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Figure 2: (a) Continuous and (b) discontinuous functions al ong the interface with average values.
+Remark 3.3. In any domain decomposition method, interface conditions p lay an impor-
+tant role not only to stitch the subdomains together but also in terms of convergence.
+More speciﬁcally , the type of interface conditions decides th e solution regularity across
+the interface, which can affect the convergence rate. In the proposed XPINN method, the
+enforcement of the average solution gives C0 solution continuity across interface. More-
+over, the residual continuity property can theoretically e nforce the solution regularity
+in the classical sense, i.e., the solution across the interf ace is sufﬁciently continuous such
+that it satisﬁes its governing PDE, which is computed using AD . Therefore, XPINN can be
+used to solve any differential equations on decomposed doma ins. Apart from these con-
+ditions, additional interface conditions such as ﬂux continuity , Ck solution continuity (k > 0)
+etc. can be imposed depending on the type of the PDEs and the in terface orientation.
+As an example, for conservation laws, both normal spatial ﬂu x and residual continuity
+conditions can be imposed on spatially divided subdomains, which makes the XPINN
+method a generalized domain decomposition method.
+Remark 3.4. The weights Wuq,WFq,WIFq and WIq play an important role in the conver-
+gence of the minimizer. As shown by Wang et al. [9], these weig hts can be chosen dy-
+namically , leading to faster convergence compared to stati c weights. However, such dy-
+namic weights put additional computational burden, which c an be signiﬁcant in case of
+multiple loss function based methods like cPINN and XPINN.
+Remark 3.5. Fig. 2 shows the enforcement of the average solution uavg along the interface
+for both smooth and discontinuous solutions. In case of a smo oth solution, the enforce-
+ment of the average solution is similar to the solution conti nuity condition (Fig. 2(a)).
+However, in case of discontinuous solution, which we can exp ect in case of the hyper-
+bolic conservation laws, such enforcement imposes the adja cent networks to satisfy the
+average value of the discontinuous solution along the inter face (Fig. 2(b)).
+=====PAGE 12=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2013
+Remark 3.6. A sufﬁcient number of interface points ( NIq ) must be taken while stitch-
+ing the subdomains together. This is important for faster co nvergence of the algorithm,
+especially for the internal subdomains, which does not have any training data points.
+We can also use the knowledge of solutions along the interfac e lines obtained from each
+sub-network to properly select the locations of interface p oints.
+Next, we shall consider the inverse problems, in particular , the problem of data-
+driven discovery of PDEs from the known solution data. Inver se problems are some of
+the most important problems in science, and, in general, the y are ill-posed in nature. In
+the inverse problem, where model parameters (λ ) are identiﬁed from the known solution,
+the loss function in the qth subdomain is given as
+J ( ˜Θ q,λ ) = Wuq MSEuq( ˜Θ q,λ ;{x(i)
+uq }
+Nuq
+i=1 )+ WFq MSEFq( ˜Θ q,λ ;{x(i)
+uq }
+Nuq
+i=1 )
++WIq {MSEuavg ( ˜Θ q,λ ;{x(i)
+Iq }
+NIq
+i=1)+ MSEλ ( ˜Θ q,λ ;{x(i)
+Iq }
+NIq
+i=1)}
+  
+Interface condition’s
++WIFq MSER( ˜Θ q,λ ;{x(i)
+Iq }
+NIq
+i=1)
+  
+Interface condition
++Additional Interface Condition’s  
+Optional
+, (3.5)
+where q = 1,2, ··· , Nsd, and
+MSEFq( ˜Θ q,λ ;{x(i)
+uq }
+Nuq
+i=1 ) = 1
+Nuq
+Nuq
+∑
+i=1
+⏐
+⏐
+⏐F ˜Θ q(x(i)
+uq )
+⏐
+⏐
+⏐
+2
+,
+MSEλ ( ˜Θ q,λ ;{x(i)
+Iq }
+NIq
+i=1) = ∑
+∀q+
+
+ 1
+NIq
+NIq
+∑
+i=1
+⏐
+⏐
+⏐λ q(x(i)
+Iq )−λ q+ (x(i)
+Iq )
+⏐
+⏐
+⏐
+2
+
+.
+Other MSE terms are same as in case of the forward problem. The MS Eλ term gives the
+continuity condition for the value of constant parameters o n the interface.
+3.3.2 Optimization method
+We seek to ﬁnd ˜Θ ∗
+q that minimizes the loss function J ( ˜Θ q) in each subdomain. Even
+though there is no theoretical guarantee that the above ment ioned procedure converges
+to a global minimum, our experiments indicate that as long as the given PDE is well-
+posed and has a unique solution, the XPINN formulation is cap able of achieving an ac-
+curate solution provided that a sufﬁciently expressive netw ork and a sufﬁcient number
+of residual points are used. There are several optimization algorithms available to min-
+imize the loss function. In general, a gradient-based optim ization method is employed
+for the training of parameters. In the basic form, given an in itial value of parameters ˜Θ q
+in the qth subdomain, the parameters are updated as
+˜Θ m+1
+q = ˜Θ m
+q −η l
+∂ J ( ˜Θ q)
+∂ ˜Θ q
+⏐
+⏐
+⏐
+⏐
+⏐˜Θ q= ˜Θ m
+q
+, q = 1,2, ··· , Nsd,
+=====PAGE 13=====
+2014 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+where η l is the learning rate.
+The stochastic gradient descent (SGD) method is the widely u sed optimization
+method. In SGD, a small set of points are randomly sampled to ﬁn d the direction of
+the gradient in every iteration. The SGD algorithm works wel l to avoid bad local minima
+during training of DNN under one point convexity property . A brief survey on SGD is
+given by Ruder [41]. In particular, we shall use the Adam opti mizer which is one version
+of SGD [20].
+Remark 3.7. Note that, due to highly non-convex nature of the XPINN loss f unction, it is
+very challenging to locate its global minimum. However, for several local minima, values
+of the loss function are comparable and the accuracy of the co rresponding predicted so-
+lutions is similar. These are the instances of the so-called operator mimicking phenomenon ,
+where the strong non-convexity of the loss function may lead to equally good multiple
+local minima.
+Remark 3.8. In terms of coding, we can employ the same XPINN code to solve b oth
+forward as well as inverse problems, since for an inverse pro blem code we only need to
+add the additional model parameters involved in the governi ng PDEs to the list of the
+parameters to be optimized without modifying the other part s of forward problem code.
+The XPINN codes are written in Python, and the deep learning f ramework Tensorﬂow
+[35] is used to take advantage of its inbuilt automatic diffe rentiation capability .
+Algorithm 1 summarizes the XPINN methodology in detail. The XPINN code is avail-
+able on https://github.com/AmeyaJagtap/XPINNs.
+3.4 A brief note on the errors involved in the XPINN methodolo gy
+In this section we shall discuss different sources of error a ssociated with the XPINN for-
+mulation in solving the differential equations. Since the X PINN formulation is similar to
+cPINN (except the interface conditions), we expect it to hav e a similar sources of errors.
+Let Fq and uex
+q be the family of functions that can be represented by the chos en neural
+network and the exact solution of PDE, respectively in each s ubdomain q = 1,2, ··· , Nsd.
+Then, we deﬁne uaq =arg min f ∈Fq|| f −uex
+q || as the best approximation to the exact solution
+uex
+q . Let uτ q = arg min ˜Θ q J ( ˜Θ q) be the solution obtained by training the qth Sub-Net and
+ugq = arg min ˜Θ q J ( ˜Θ q) be the solution of the qth Sub-Net at global minimum. Therefore,
+the total error in each subdomain q = 1,2, ··· , Nsd with its own Sub-Net consists of the
+following errors
+Eapp q = ||uaq −uex
+q ||, Approximation Error,
+Egen q = ||ugq −uaq ||, Generalization Error,
+Eopt q = ||uτ q −ugq ||, Optimization Error.
+=====PAGE 14=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2015
+Algorithm 1: XPINN algorithm
+Step 0: Divide the computational domain into Nsd number of non-overlapping
+regular/irregular subdomains.
+Step 1: Specify the training set over all subdomains Ω q
+T raining data: u ˜Θ q network {x(i)
+uq }
+Nuq
+i=1 , q = 1,2, ··· , Nsd.
+Residual training points: F ˜Θ q network {x(i)
+Fq
+}
+NFq
+i=1, q = 1,2, ··· , Nsd.
+Interface points: {x(i)
+Iq }
+NIq
+i=1, q = 1,2, ··· , Nsd.
+Step 2: For each subdomain, identify the common interface points w ith the
+neighbouring subdomains.
+Step 3: Construct the neural network u ˜Θ q with random initialization of parameters
+˜Θ q in each subdomain.
+Step 4: Construct the residual neural network F ˜Θ q in each subdomain by
+substituting surrogate u ˜Θ q into the governing equations using automatic
+differentiation and other arithmetic operations.
+Step 5: Specify the loss function J ( ˜Θ q) in the qth subdomain.
+Step 6: Find the best parameters using suitable optimization meth od for
+minimizing the loss function in each subdomain
+˜Θ ∗
+q = arg min ˜Θ q∈Vq J ( ˜Θ q), q = 1,2, ··· , Nsd, (3.6)
+where Vq is the parameter space in qth subdomain.
+Fig. 3 shows a schematic view of the subdomain-wise errors in volved in the XPINN
+framework. These errors are interconnected through the int erface conditions as shown
+by the double-headed arrows.
+A deep neural network may reduce the approximation error by i ncreasing the net-
+work expressivity , however, it may yield a large generaliza tion error, which is known as
+the bias-variance trade-off. In PINNs, two important factors in the generaliz ation error are
+the number and distribution of residual points (NFq and {x(i)
+Fq }
+NFq
+i=1) as these factors can
+adversely alter the landscape of the loss function. The opti mization error is introduced
+due to the complexity of the loss function. The structure of t he network, i.e, depth, width
+etc., strongly affect the optimization error. Other hyperparameters of the network such as
+the learning rate or the number of iterations can be tuned to f urther control and improve
+this error. Thus, we deﬁne the total error in XPINN as
+EXPIN N := ||uτ −uex|| ≤ || uτ −ug|| + ||ug −ua|| + ||ua −uex ||, (3.7)
+where (uex,uτ ,ug,ua)(z) =∑ Nsd
+q=1(uex
+q ,uτ q,ugq,uaq)(z)·1Ω q (z).
+Similar to cPINN method, the domain decomposition approach of the XPINN frame-
+=====PAGE 15=====
+2016 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Figure 3: Illustrating the errors involved in the XPINN fram ework. The total error in each subdomain consists
+of the optimization error, the generalization error and the approximation error. Here, uex
+q represents the exact
+solution of the governing equation in the qth subdomain, uτ q is the solution obtained by training the NN in the
+qth subdomain, ugq is the NN solution at the global minimum in the qth subdomain, and uaq is the best function
+close to uex
+q in the corresponding function space Fq, q = 1,2, ··· , Nsd.
+work has various advantages over the PINN algorithm: XPINN c an reduce the gener-
+alization error by selecting NFq and {x(i)
+Fq
+}
+NFq
+i=1 carefully . Moreover, the freedom given by
+XPINN methodology in terms of arbitrary domain decompositi on can be used to divide
+the domain according to the required number and the location of residual points. This
+can be achieved with some prior (or sparse) knowledge about t he solution behavior such
+that the localized powerful neural network can be employed i n that subdomain. XPINN
+can also reduce the approximation error by selecting the net work size, and other hy-
+perparameters such as depth/width of the network, activati on function, optimization
+algorithm, learning rate etc. in each subdomain depending o n the nature and complexity
+of the solution. The optimization error in XPINN can be reduc ed by using the different
+network size for each subdomain.
+3.5 Comparison of PINN, cPINN and XPINN frameworks
+This section gives a comparison of PINN, cPINN and XPINN meth odology in terms of
+various parameters like domain decomposition, applicabil ity , interface conditions etc.
+Table 1 shows this comparison. In all aspects, the XPINN fram ework is superior to the
+PINN and cPINN frameworks. XPINN combines all the advantage s of the PINN and the
+cPINN methods, and thus it can be very efﬁcient in solving scie ntiﬁc problems using the
+machine learning framework.
+=====PAGE 16=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2017
+Table 1: Comparison of PINN, cPINN and XPINN frameworks. ’DE s’ represent Diﬀerential Equations.
+PINN cPINN XPINN
+Spatial domain Decomposition ✗ ✓ ✓
+Parallelization capacity ✗ ✓ ✓
+Localized representation capacity ✗ ✓ ✓
+Efﬁcient hyperparameter adjustment ✗ ✓ ✓
+Applicability Any DEs Conservation laws Any DEs
+Interface conditions - Complex Simple
+Spatio-temporal domain decomposition ✗ ✗ ✓
+The XPINN framework offers many advantages over the PINN and cPINN frame-
+works but, it also share one limitation with its predecessor s. The absolute error in the
+PDE solution does not go below levels of about 10 −5 due to the inaccuracy involved
+in solving a high-dimensional non-convex optimization pro blem that may result in bad
+minima.
+4 Computational results and discussion
+In this section we shall solve the partial differential equa tions using the proposed XPINN
+methodology , where the computational domain is arbitraril y decomposed. Various ex-
+amples such as the two- and three-dimensional Poisson’s equ ation, the viscous Burgers
+equation, the two-dimensional Navier’s equations of elast icity , and the two-dimensional
+compressible Euler equations with shock waves are solved in highly irregular subdo-
+mains. Moreover, both forward and inverse problems are solve d using the proposed
+method. In order to reduce the optimization error, all examp les are solved using double
+precision arithmetic.
+4.1 A pedagogical example: Comparison of PINNs and XPINNs fo r linear
+advection equation
+This example provides a comparison between PINN and XPINN re sults for a simple
+linear advection equation. The one-dimensional linear adv ection equation is given by
+ut +cux = 0, x ∈ Ω ⊂ R, t > 0
+with initial condition
+u(x,0) =
+{
+1 if −0.2 ≤ x ≤ 0.2,
+0 otherwise,
+which is a square pulse. The exact solution can be easily obta ined from the initial condi-
+tion since, the initial proﬁle is advected from left to right w ith wave speed c = 0.5.
+=====PAGE 17=====
+2018 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Figure 4: Linear Advection Equation: Training data and resi dual points for PINN (left) and XPINN (right)
+methods. In case of XPINN, the subdomains 1, 2 and 3 are shown b y red, blue and green points, respectively.
+Fig. 4 shows the training data and residual points for PINN (l eft) and XPINN (right)
+over the [−1, 1 ]×[0, 1 ] spatio-temporal domain. For PINN, we used 13 hidden-layers
+with 20 neuron in each layer and the number of residual points are 14000, whereas the
+XPINN architecture is given in Table 2. In both cases the total number of residual points is
+the same, the total number of boundary/initial data points i s the same, the learning rate
+is 8e-4, and the activation function is hyperbolic tangent. In both PINN and XPINN, the
+network representation capacity in terms of the number of tu nable parameters (weights
+and biases) is approximately the same, which gives a fair com parison on the predictive
+accuracy of the solution. In both cases, the network trainin g is performed up to 15k
+iterations. Fig. 5 shows the results for PINN and XPINN at thr ee different times 0.3,
+0.6 and 0.9 given by ﬁrst, second and third columns, respectiv ely . The ﬁrst row gives
+the solution over the entire spatial domain whereas the seco nd and third rows give the
+zoomed-view of the solutions. In all cases, the inference accuracy of XPINN (with relative
+L2 error 6.0245e-2) is better than that of PINN (with relative L2 error 9.6589e-2). The
+main reason behind this is the employment of a powerful local ized neural network in the
+XPINN subdomain as opposed to global neural network in PINN.
+Table 2: Linear Advection Equation: XPINN architecture in e ach subdomain.
+Subdomain number 1 2 3
+# Layers 2 6 6
+# Neurons 20 20 20
+# Residual points 6000 4000 4000
+=====PAGE 18=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2019
+Figure 5: Linear Advection Equation: Results for PINN and XP INN at three diﬀerent time 0.3, 0.6 and 0.9
+given by the ﬁrst, second and the third columns, respectivel y. The ﬁrst row gives the solution over the entire
+spatial domain whereas second and third rows give the zoomed -view of the solutions.
+4.2 Poisson’s equation in a two-dimensional arbitrary doma in
+Consider a two-dimensional Poisson’s equation given by
+∆ u = f (x,y), x,y ∈ Ω ⊂ R2.
+In particular, we used the exact solution u(x,y)= exp(x)+exp(y) from which we can infer
+the forcing term f (x,y). The expression for the boundary is given in polar coordinat es
+as r = 1.5+0.14 sin (4θ )+ 0.12 cos (6θ )+ 0.09 cos (5θ ), where θ ∈ [0,2π ), and the boundary
+points are obtained as x = 0.02+rcos(θ ) and y = rsin(θ ). The computational domain is
+further divided into three highly irregular, non-convex su bdomains as shown in Fig. 6,
+where the two internal subdomain boundaries are given by
+=====PAGE 19=====
+2020 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Figure 6: Three irregular subdomains for two-dimensional P oisson’s equation. Red stars, yellow circles and
+green squares correspond to subdomain 1, 2 and 3, respective ly. The training data point along the boundary
+are shown by black cross and the interface points are shown by the blue squares.
+r1 = 0.5+0.18 sin (3θ )+ 0.08 cos (2θ )+ 0.2 cos (5θ );
+r2 = 0.34+0.04 sin (5θ )+ 0.18 cos (3θ )+ 0.1 cos (6θ );
+and the corresponding interface points are obtained as (x1,y1) = (−0.4+r1 cos(θ ),−0.4+
+r1 sin(θ )) and (x2,y2)=( 0.5+r2 cos(θ ),0.6+r2 sin(θ )), respectively . For the Poisson’s equa-
+tion, the residual term is deﬁned as F (u) := ∆ u− f (x,y). Table 3 gives the details of net-
+work architecture used in the three subdomains. The activat ion function is hyperbolic
+tangent and the learning rate is 0.0006. The number of interf ace points is 100 on both
+interfaces and their locations are shown in Fig. 6. The value s of Wuq =20,WFq =1,WIFq =1
+and WIq = 20 and 100 interface points are used on both interfaces. The n umber of bound-
+ary training data points is 200. Both interface and boundary training data points are
+chosen randomly as shown in Fig. 6. Fig. 7 (top row) shows the e xact solution, predicted
+solution and the absolute point-wise error in the whole domain, and the white line shows
+the position of arbitrary internal subdomains. XPINN can st itch these arbitrarily shaped
+subdomains together very well, which can be seen from the poi nt-wise error plot. By
+increasing the number of interface points, the interface im printing effect can be reduced
+signiﬁcantly . The bottom ﬁgure shows the loss function variat ion in each subdomain up
+to 25k iterations.
+Table 3: Two-dimensional Poisson’s equation: Neural netwo rk architecture in each subdomain.
+Subdomain number 1 2 3
+# Layers 2 4 3
+# Neurons 30 20 25
+# Residual points 7000 1800 1200
+=====PAGE 20=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2021
+Figure 7: Two-dimensional Poisson’s equation: Exact, pred icted solutions and the point-wise error (top row,
+left to right). The white line shows the position of internal subdomains. The variation of loss functions with
+the number of iterations for three subdomains is shown in the bottom ﬁgure.
+4.2.1 Effect of depth and width of the network
+The network hyperparameters such as depth, width, and activ ation function play a cru-
+cial role in the convergence of the loss function. Due to high expressivity of a deep neural
+network, it can be shown that with increase in the depth, the n etwork can approximate
+very complex solutions. To analyze the performance of the pr oposed XPINN method,
+we shall discuss the effect of depth and width of the network o n the predictive accuracy
+of the solution of Poisson’s problem. In this study , we keep a ll other hyperparameters
+ﬁxed and their values are same as before. We have chosen differ ent values for width and
+depth, which is ﬁxed in all subdomains, and for each combinati on we perform the ﬁve
+different runs up to 25k iterations corresponding to different initialization of weights and
+biases. Table 4 shows the average relative L2 error in the XPINN solution over the whole
+domain with varying width and depth of the neural network. We observe that by increas-
+ing the depth simultaneously with the width of the network (w hich in turn increases the
+expressivity of the network) the predictive accuracy of the solution increases.
+=====PAGE 21=====
+2022 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Table 4: Two-dimensional Poisson’s equation: Relative L2 error in the solution with width and depth of the
+fully connected feed forward neural networks. These errors represent the average of 5 diﬀerent runs up to 25k
+iterations corresponding to diﬀerent initialization of we ights and biases. In all cases the number of residual
+points NF1 = 8000, NF2 = 1200 and NF3 = 800 are ﬁxed and the number of ﬁxed training data points Nu1 in
+subdomain 1 is 300.
+❳❳❳❳❳❳❳❳❳❳Depth
+Width 4 8 16 32
+1 1.13243e-02 5.84621e-03 1.73130e-03 1.77051e-03
+2 1.96692e-03 4.23742e-03 2.90450e-03 1.63421e-04
+4 2.38137e-03 2.95869e-03 3.23784e-04 9.37170e-04
+8 7.05701e-03 6.45847e-03 3.39927e-03 5.85394e-04
+4.2.2 Effect of number of interface points
+The number and location of interface points are important fo r high predictive accuracy
+and fast convergence of the XPINN method. In this section, we investigate the effect
+of number of interface points on the accuracy of the solution . For this reason, we have
+chosen different sets of interface points for two internal s ubdomains (subdomain 2 and
+3) and the subdomain-wise relative L2 errors are plotted with the number of interface
+points for the internal subdomains. Note that neither of the internal subdomains have
+any training data points and they completely depend on outer subdomain via interface
+points for the convergence of their respective loss functio ns.
+Fig. 8 shows the variation of relative L2 error for internal subdomains 2 (left) and 3
+(right) up to 25k iterations. We choose 10, 100 and 1000 inter face points randomly along
+the boundaries of the two subdomains. We observe that with an increase in the number
+of interface points, the error decreases faster in both subd omains. Fig. 9 shows the abso-
+lute point-wise error in the whole domain for 10, 100 and 1000 interface points. Again, it
+can be seen that by increasing the number of interface points , the error diminishes faster.
+Figure 8: Two-dimensional Poisson’s equation: Variation o f relative L2 error with number of interface points
+for internal subdomains 2 (left) and 3 (right).
+=====PAGE 22=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2023
+Figure 9: Two-dimensional Poisson’s equation: Point-wise error in the whole domain for 10, 100 and 1000
+interface points (left to right).
+Thus, a sufﬁciently large number of interface points reduces the interface imprinting ef-
+fect along the edge of the interface signiﬁcantly .
+4.3 Three-dimensional Poisson’s equation
+Next, we solve the three-dimensional Poisson’s equation in the domain shown in Fig. 10
+(bottom row). The three-dimensional Poisson’s equation is given by
+∆ u = f (x,y,z), x,y,z ∈ Ω ⊂ R3.
+We used the exact solution u(x,y,z) = exp(x)+ exp(y)+ exp(z) from which we can infer
+the forcing term f (x,y,z) as well as boundary conditions. The 3D domain is divided
+into three subdomains as shown in Fig. 10 (top row). The outer boundaries of three
+subdomains are given by the following expressions
+r1 = (−z+0.5)+ 0.12 sin (6θ ),
+r2 = z2
+6 +0.2,
+r3 = 0.22+0.04 sin (6θ )+ 0.05 sin (5θ ),
+where 1 ≤ z ≤ 1.4 and θ ∈ [0, 2 π ). Table 5 gives the details of the network architecture in
+each subdomain. The learning rate is 0.0006, the values of Wuq = 40, WFq = 1, WIFq = 1
+and WIq = 40, and the number of interface points on interface 1 and 2 are 1450 and 1080,
+respectively . The number of boundary training data points i s 2200. The XPINN code is
+run upto 100k iterations. Fig. 11 shows the exact solution (t op row), predicted solution
+(middle row) and absolute point-wise error (bottom row) at z = 1.1, 1.2 and 1.3 locations
+(ﬁrst, second and third columns). These results indicate tha t XPINN can easily handle
+such high dimensional problems involving complex domains. Moreover, the interface
+conditions are easy to implement even in higher dimensions o n very complex boundary
+surfaces.
+=====PAGE 23=====
+2024 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Figure 10: Three-dimensional domain for Poisson’s equatio n: Subdomains 1,2 and 3 are shown in the top row
+(left to right). The residual points are shown in red, green a nd blue colors in subdomains 1, 2 and 3, respectively.
+The boundary points are shown in subdomain 1 by black dots, th e interface points are shown in subdomain 2
+and 3 by cyan and magenta dots, respectively. The top and bott om views of complete domain are shown in the
+bottom row. The top and bottom planes given by z = 1, 1.4 are also a part of the domain boundary.
+Table 5: Three-dimensional Poisson’s equation: Neural net work architecture in each subdomain.
+Subdomain number 1 2 3
+# Layers 3 5 4
+# Neurons 40 25 30
+# Residual points 18000 8000 6000
+Adaptive Activation function tanh sin tanh
+4.4 Viscous Burgers equation
+The one-dimensional viscous Burgers equation is given by
+ut +uux = ν uxx , x ∈ Ω ⊂ R, t > 0
+with initial condition u(x,0)=−sin(π x), boundary conditions u(−1,t)=u(1,t)=0 and ν =
+0.01/π . The analytical solution can be obtained using the Hopf-Col e transformation, see
+Basdevant et al., [10] for more details. The nonlinearity in the convection term develops
+a very steep solution due to the small value of diffusion coef ﬁcient ν .
+The computational space-time domain is divided into two sub domains as shown in
+=====PAGE 24=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2025
+Figure 11: Slices of three-dimensional domain for Poisson’ s equation: Exact solution (top row), predicted
+solution (middle row) and point-wise error (bottom row) at z = 1.1, 1.2 and 1.3 locations shown by ﬁrst, second
+and third columns, respectively.
+Table 6: One-dimensional viscous Burgers equation: Neural network architecture in each subdomain.
+Subdomain number 1 2
+# Layers 6 7
+# Neurons 20 25
+# Residual points 7000 3000
+Adaptive Activation function tanh sin
+Fig. 12, where the internal subdomain boundary is in the shap e of a dolphin. Table 6
+shows the network architecture in both subdomains. The lear ning rate is 8e-4, the values
+of data mismatch, residual and the interface weights are Wuq = 20, WFq = 1, WIFq = 1 and
+WIq =20, respectively , and the number of interface points is 310. The number of boundary
+and initial training data points is 300.
+=====PAGE 25=====
+2026 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Figure 12: One-dimensional viscous Burgers equation: Resi dual points in subdomain 1 (blue stars) and subdo-
+main 2 (yellow circles). Red line represent the dolphin shap ed interface, which separates the two subdomains,
+and black cross represents the training data points from ini tial and boundary conditions.
+Figure 13: One-dimensional viscous Burgers equation: Cont our plot of the exact (left) and predicted (right)
+solutions over the space-time domain. The white line in the p redicted solution represents the dolphin shaped
+space-time interface.
+Fig. 12 shows the location of 300 training data points from in itial and boundary con-
+ditions. The exact and predicted solutions are shown in the F ig. 13. After 100k iterations,
+the relative L2 error in the solution is 8.93265e-3. Fig. 14 shows the conver gence history
+of two subdomains and the interface loss functions, which is given by the following ex-
+pressions
+J ( ˜Θ 1) = Wu1 MSEu1 +WF1 MSEF1, Subdomain 1,
+J ( ˜Θ 2) = WF2 MSEF2, Subdomain 2,
+J ( ˜Θ Interface) = WIF1
+MSER +WI1 MSEuavg , Interface.
+From the ﬁgure we see that both the subdomain and interface los ses converge together
+due to residual continuity condition. We can also observe th at initially the subdomain 2
+loss is very small due to unavailability of the training data points from the actual compu-
+tational boundary , thus, it completely depends on the subdo main 1 for the convergence.
+As the subdomain 1 loss started converging, the subdomain 2 f ollows the same path, i.e.,
+we see a sudden increase of the loss value and then the converg ence. The interface loss is
+=====PAGE 26=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2027
+Figure 14: One-dimensional viscous Burgers equation: Loss value for two subdomains as well as for the interface.
+converging faster than subdomains loss and is still decreas ing even after 100k iterations.
+The relative L2 error in the predicted solution along the interface is 5.926 72e-3.
+4.4.1 Effect of dynamic interface weights
+As discussed in the methodology section, employment of dyna mic weights for inter-
+face/training data terms strongly affects the performance of the algorithm, especially in
+the high-dimensional, multi-subdomains problems due to hi gh computational cost as-
+sociated with the evaluation of these weights. Interface we ights (WIFq and WIq ) play a
+vital role in the convergence of the neural network, especia lly when the network does
+not have any training data points as in the case of internal su bdomains. In the XPINN
+algorithm, these interface weights are ﬁxed and in general, t heir values are WIFq = 1 and
+WIq > 1. One can use large values for WIFq , but the reason for assigning the unity value
+for the WIFq is due to the residual continuity condition. It is also obser ved in the compu-
+tational experiments that the higher values of WIFq (> 1) can create a destabilizing effect
+in the neural network training. Thus, it would be interestin g to see the effect of dynamic
+interface weights W DW
+IFq
+and how they affect the performance of the network. For the
+comparison, we deﬁne the subdomain-wise loss function as
+J ( ˜Θ 1) = Wu1 MSEu1 +WF1 MSEF1 +W DW
+IF1
+MSER +WI1 MSEuavg , Subdomain 1,
+J ( ˜Θ 2) = WF2 MSEF2 +W DW
+IF2
+MSER +WI2 MSEuavg , Subdomain 2.
+The initial values of W DW
+IFq
+are unity in both the subdomains. Fig. 15 (top row) shows the
+convergence history of the loss functions without (left) an d with (right) dynamic weights
+W DW
+IFq
+till 60k iterations. The bottom row shows the variation of dy namic weights with
+number of iterations. We observe that both the dynamic weigh ts converge to an average
+value of 3.5 in just 5000 iterations, which is close to the uni ty value. Thus, we cannot
+=====PAGE 27=====
+2028 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Figure 15: Top row shows the convergence history of the loss f unctions without (left) and with (right) dynamic
+weights W DW
+IFq
+, whereas bottom row shows the variation in the values of W DW
+IFq
+in two subdomains with number
+of iterations.
+see much improvement in the convergence using the dynamics w eights. Another obser-
+vation is that both weights ( W DW
+IF1
+and W DW
+IF2
+) evolve almost similarly and converge to
+almost the same value. The reason behind this is that both dyn amic weights are asso-
+ciated with the same interface condition, evaluated using t he same residual term but in
+different subdomains. This gives an idea of shared dynamic weights , where the same dy-
+namic weight is used for similar terms in all subdomains with overlapping interfaces. As
+an example, same dynamic weights can be used for the MSE R terms in two subdomains
+with overlapping interface, i.e., W DW
+IF1
+= W DW
+IF2
+. This will drastically reduce the computa-
+tional cost associated with evaluation of these weights. Ho wever, it is important to note
+that the shared dynamic weights will not work for multi-phys ics problems, where dif-
+ferent residual terms are employed. In such cases, a separat e dynamic weight must be
+employed.
+4.5 Two-dimensional elasticity equations: Cylinder coati ng on a shaft
+In this test case we shall solve the more complicated two-dim ensional plane strain prob-
+lem of a shaft with a cylinder coating. The computational dom ain Ω is the concentric
+=====PAGE 28=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2029
+Figure 16: Two-dimensional Navier’s equations: The left ﬁg ure is a schematic of the shaft with a cylindrical
+coating while the right ﬁgure shows the residual points (mag enta and cyan colors) in two subdomains. The
+interface points are shown in green asterisk (*), while the b oundary training data points are shown in blue and
+red colors for subdomain 1 and 2, respectively.
+annular domain where the inner and the outer radii are ri = 2 and ro =4, respectively , see
+Fig. 16 (left). Consider a coated system on a shaft, which is l oaded by a uniform pressure
+(p = 1) and the shaft is considered to be rigid compared to the coat ing. The governing
+equations are the Navier’s equations of elasticity and in th e absence of body force they
+are given as (see, [32]):
+(
+2G 1−ν
+1−2ν
+)
+uxx +Guyy +
+( G
+1−2ν
+)
+vxy = 0, (x,y) ∈ Ω ⊂ R2,
+Gvxx +
+(
+2G 1−ν
+1−2ν
+)
+vyy +
+( G
+1−2ν
+)
+uxy = 0, (x,y) ∈ Ω ⊂ R2,
+where u = {u,v} are the displacements in x and y directions, ν is the Poisson’s ratio and
+G is the shear modulus. The strain ǫ is related to the displacement gradients by the
+kinematic relations as
+ǫ = 1
+2
+(
+∇u+( ∇u)T
+)
+,
+while the stresses σ are related to the strains through the constitutive law also known as
+Hookes law, i.e.,
+σ = 2G
+(
+ǫ+ ν
+1−2ν tr(ǫ)
+)
+.
+The analytical solution in terms of displacements is given a s follows
+u = ur cos(θ ), (4.1)
+v = ur sin(θ ), (4.2)
+=====PAGE 29=====
+2030 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Table 7: Two-dimensional Navier’s equation of elasticity: Neural network architecture in the two subdomains.
+Subdomain number 1 2
+# Layers 4 3
+# Neurons 30 40
+# Residual points 4000 9000
+Adaptive Activation function tanh sin
+Table 8: Two-dimensional Navier’s equation of elasticity: Relative L2 errors in the two subdomains.
+Subdomain 1 Subdomain 2
+u 7.4538e-3 9.3429e-3
+v 5.9482e-3 6.1044e-3
+where
+ur = 1−ν 2
+G
+(
+−
+(
+1+ ν
+1−ν
+) A
+r + Br
+(
+1− ν
+1−ν
+))
+,
+with
+A = −pr2
+i r2
+o (1−2ν )
+r2
+i +r2
+o (1−2ν ) , B = −pr2
+i
+r2
+i +r2
+o (1−2ν ) .
+The value of Poisson’s ratio is ν = 0.2 and shear modulus G = 3.3333e5.
+Fig. 16 (right) shows the irregular domain division into two subdomains. The inter-
+face is a part of the curve given by r = 2.45+0.14 sin (4θ )+ 0.12 cos (12θ )+ 0.09 cos (8θ ),
+and the interface points are obtained as (x,y) = (−1.15+rcos(θ ),rsin(θ )). The training
+data points on subdomains 1 and 2 are shown by red and blue colo rs points whereas the
+interface points are shown by green asterisk. The training d ata points are also obtained
+along the edge of the shaft using the rigidity condition. Tab le 7 shows the neural network
+architecture used in the two subdomains. The learning rate i s 8e-4, the values of weights
+Wuq = 25, WFq = 1, WIFq = 1 and WIq = 25, and the number of interface points on the in-
+terface is 650. The number of boundary training data points i n subdomains 1 and 2 are
+200 and 300, respectively . Due to very small values of deﬂect ions, we scaled-up the exact
+solution by decreasing the shear modulus value by a factor of 1e5 to obtain relatively
+large values of the boundary training data points. This, in t urn, gives the large values
+of deﬂections, which are eventually scaled-down by the same scaling factor in order to
+obtain the actual values of deﬂections. Fig. 17 shows the exa ct (top row) and predicted
+(bottom row) solutions. The relative L2 error in the two subdomains is given in Table 8.
+Fig. 18 gives the loss variation with the number of iteration s up to 480k.
+=====PAGE 30=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2031
+Figure 17: Two-dimensional Navier’s equations: Exact solu tions (top row), predicted solutions (bottom row).
+The white line show the interface between the two subdomains .
+Figure 18: Two-dimensional Navier’s equations: Variation of loss with number of iterations.
+=====PAGE 31=====
+2032 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+4.6 Compressible Euler equations: Oblique shock wave reﬂec tion
+The compressible Euler equations can admit discontinuous solutions like shocks and con-
+tact waves. In this section, we solve the two-dimensional Eu ler equations for oblique
+shock wave reﬂection problem [49]. The governing compressi ble Euler equations in two
+dimensions are given as
+Ut +G1x +G2y = 0, (x,t) ∈ Ω ×(0,T] ⊂ R2 ×R+ (4.3)
+with appropriate initial and boundary conditions. The ﬂuxe s Gi(U), i = 1,2 are functions
+of the conserved variable U. For the two-dimensional Euler equations, U and Gi’s are
+given as
+U =
+
+
+
+
+ρ
+ρ u
+ρ v
+ρ E
+
+
+
+, G1 =
+
+
+
+
+ρ u
+p+ρ u2
+ρ uv
+pu+ρ uE
+
+
+
+, G2 =
+
+
+
+
+ρ v
+ρ uv
+p+ρ v2
+pv+ρ vE
+
+
+
+,
+where ρ ,u,v,E, p are density , velocity components in the x and y directions, total energy
+and pressure, respectively , andδ ij is Kronecker delta. The total energy is given by
+E = p
+ρ (γ −1) + 1
+2 ||u||2
+L2 .
+The ﬁrst equation is a mass conservation equation, while the s econd and third are the mo-
+mentum conservation equations in x and y directions, respectively , and the last equation
+is the energy conservation equation. We consider the obliqu e shock reﬂection test case
+where the computational domain is [0, 3 ]×[0, 1 ], see Fig. 19. Dirichlet boundary condi-
+tions are applied at the left, top and bottom boundaries, whe reas all primitive variables
+are extrapolated at the right outgoing boundary . The pre- an d post-shock conditions are
+Figure 19: Schematic representation of the entire domain al ong with incident and reﬂected shock waves.
+=====PAGE 32=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2033
+Figure 20: Compressible Euler equations: The inner peanut- shaped subdomain 2 (cyan colored circles) and
+outer subdomain 1 (green colored stars). The peanut-shaped domain is deﬁned in polar coordinates as r =
+0.7
+√
+cos(2θ )+
+√
+1.1−sin(2θ )2, θ ∈ [0, 2 π ).
+given as
+(ρ , u, v, p) =
+{
+(1.0, 2.9, 0.0, 1/1.4 ) pre-shock (left boundary),
+(1.69997, 2.61934, −0.50833, 1.52819) post-shock (top boundary). (4.4)
+The exact solution is available for the steady state case, which is given as
+(ρ , u, v, p) =
+
+
+
+
+
+(1.0, 2.9, 0.0, 1/1.4 ) Region I,
+(1.69997, 2.61934, −0.50833, 1.52819) Region II,
+(2.68728, 2.40140, 0.0, 2.93407 ) Region III.
+(4.5)
+The bottom boundary is the reﬂecting wall where slip boundar y conditions are ap-
+plied. The computational domain is divided into two subdoma ins as shown in Fig. 20.
+The inner peanut-shaped subdomain 2 (cyan colored circles) and outer subdomain 1
+(green colored stars) along with the boundary training data points are shown in the ﬁg-
+ure.
+The qth subdomain loss function is given by
+J ( ˜Θ q)
+= WFq (MSEMass
+G +MSEMomX
+G +MSEMomY
+G +MSEEne
+G )
++Wuq (MSED
+ρ +MSED
+p +MSED
+u +MSED
+v + MSE ∇ρ +MSEN
+ρ +MSEN
+p +MSEN
+u +MSEN
+v )
++WIq MSEuavg +WIFq MSER +WIFlux MSEFlux, (4.6)
+where the MSE for mass, momentum ( x and y directions), and energy conservation laws
+=====PAGE 33=====
+2034 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+are given as
+MSEMass
+G = 1
+NFq
+NFq
+∑
+i=1
+|(GMass
+1 (xi
+Fq ))x +( GMass
+2 (xi
+Fq ))y|2,
+MSEMomX
+G = 1
+NFq
+NFq
+∑
+i=1
+|(GMomX
+1 (xi
+Fq ))x +( GMomX
+2 (xi
+Fq ))y|2,
+MSEMomY
+G = 1
+NFq
+NFq
+∑
+i=1
+|(GMomY
+1 (xi
+Fq ))x +( GMomY
+2 (xi
+Fq))y|2,
+MSEEne
+G = 1
+NFq
+NFq
+∑
+i=1
+|(GEne
+1 (xi
+Fq ))x +( GEne
+2 (xi
+Fq))y|2,
+whereas the MSE for Dirichlet and Neumann boundary condition s are given as
+MSED
+ρ = 1
+Nuq
+Nuq
+∑
+i=1
+|ρ i −ρ ˜Θ q(xi
+uq )|2; MSE N
+ρ = 1
+Nuq
+Nuq
+∑
+i=1
+|∇ρ ˜Θ q (xi
+uq )|2,
+MSED
+p = 1
+Nuq
+Nuq
+∑
+i=1
+|pi − p ˜Θ q(xi
+uq )|2; MSE N
+p = 1
+Nuq
+Nuq
+∑
+i=1
+|∇p ˜Θ q (xi
+uq )|2,
+MSED
+u = 1
+Nuq
+Nuq
+∑
+i=1
+|ui −u ˜Θ q (xi
+uq )|2; MSE N
+u = 1
+Nuq
+Nuq
+∑
+i=1
+|∇u ˜Θ q(xi
+uq )|2,
+MSED
+v = 1
+Nuq
+Nuq
+∑
+i=1
+|vi −v ˜Θ q(xi
+uq )|2; MSE N
+v = 1
+Nuq
+Nuq
+∑
+i=1
+|∇v ˜Θ q (xi
+uq )|2.
+The term MSE ∇ρ = 1
+N∇q
+∑
+N∇q
+i=1 |∇ρ i −∇ ρ ˜Θ q(xi
+∇q )|2 represents the data mismatch term
+for density gradient obtained from the Schlieren photograp hy experimental technique
+traditionally used in high-speed aerodynamics. Here, the d ensity gradient is known in
+the smooth regions using exact solution, especially near di scontinuities, whose values
+are enforced in the loss function using N∇q = 1000 points in the vicinity of shock waves,
+see [23] for the implementation details. The interface cond itions include continuity of the
+mass, momentum and the energy equations as well as enforcing the average values of
+the primitive variables like density , velocities in x and y directions, and pressure along
+the interfaces. The learning rate is 0.0008. The MSE Flux term imposes the normal ﬂux
+continuity conditions. The weights for the data mismatch, r esidual and interface terms
+are taken as Wuq = 30, WFq = 1, WIFq = 1, WIq = 30 and WIFlux = 30, respectively; and the
+number of interface points on interface is 600. The number of boundary training data
+is 500. Table 9 gives the architecture of the neural network i n two subdomains. Fig. 21
+shows the contour plots of the primitive variables and Fig. 2 2 shows the comparison of
+exact and predicted solution at the y = 0.5 location for density , x,y direction velocities
+=====PAGE 34=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2035
+Figure 21: Compressible Euler equations: Contour plots of p ressure, density and velocities in x and y directions.
+Figure 22: Compressible Euler equations: Exact vs NN soluti on comparison at y = 0.5 location for all primitive
+variables.
+=====PAGE 35=====
+2036 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Table 9: Neural network architecture in two subdomains for t he two-dimensional compressible Euler equations.
+Subdomain number 1 2
+# Layers 6 6
+# Neurons 20 25
+# Residual points 12000 8000
+Adaptive activation function sin tanh
+Table 10: Compressible Euler equations: Relative L2 errors in the two subdomains.
+Density u v Pressure
+Subdomain 1 6.3287e-3 1.3674e-2 2.3101e-2 7.4893e-3
+Subdomain 2 9.2481e-3 3.1953e-2 3.2483e-2 9.3249e-3
+Figure 23: Compressible Euler equations: Loss history with number of iterations.
+and pressure. The proposed method captures both the inciden t and the reﬂected shock
+waves accurately . Fig. 23 gives the loss variation for two su b-nets in the corresponding
+subdomains up to 400k iterations. Finally , Table 10 shows the relative L2 errors in the two
+subdomains.
+4.7 Inverse problem: One-dimensional viscous Burgers equa tion
+In this section, we consider a problem of data-driven discov ery of partial differential
+equations, which is an inverse problem. The parameterized v iscous Burgers equation is
+written as
+ut +uux = λ uxx, x ∈ Ω ⊂ R, t > 0,
+where u(x,t) is the solution. Given sparse observations of the solution u(x,t), what is
+the parameter λ that accurately describes the observed data? In this exampl e, λ = ν =
+=====PAGE 36=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2037
+Table 11: One-dimensional viscous Burgers equation: Neura l network architecture in both subdomains.
+Subdomain number 1 2
+# Layers 6 6
+# Neurons 20 20
+# Residual points 7000 3000
+Adaptive Activation function tanh sin
+Figure 24: Training data points shown in black dots from the t wo subdomains.
+0.003184713 is the viscosity coefﬁcient. The computational space-time domain is divided
+into two subdomains as shown in Fig. 24, where the internal su bdomain boundary is
+given by r = 0.3+0.1 sin (2θ )+ 0.05 cos (5θ ), and the spatio-temporal interface points are
+obtained as (t,x) = (0.5+rcos(θ ),rsin(θ )). The architecture of the network is given in
+Table 11.
+Instead of providing the exact differential equation, we pr ovide a library of differen-
+tial terms given in the nonlinear operator N of the following differential equation
+ut = N
+(
+x,t,u,u2,··· ,ux,uux,u2ux,··· ,uxx,uuxx,···
+)
+,
+where
+N = c0 +c1u+c2u2 +··· +ckux +ck+1uux +ck+2u2ux +··· +ck+muxx +ck+m+1uuxx +··· .
+Here, the network’s job is to identify all the coefﬁcients ci’s present in the given differen-
+tial equation. As discussed in [41], we could use sparse regression technique to determine
+these coefﬁcients. For the viscous Burgers equation, we prov ide the additional dispersive
+term, i.e.,
+ut +uux = ν uxx +α uxxx , x ∈ Ω ⊂ R, t > 0,
+and now the aim is to identify the terms α ,ν , which represent diffusion and dispersion
+coefﬁcients, respectively in the given differential equati on. Fig. 24 shows the number of
+=====PAGE 37=====
+2038 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+Table 12: Exact and predicted coeﬃcients of viscous Burgers equation.
+Exact ν Predicted ν Exact α Predicted α
+Subdomain 1 0.003184713 0.003221345 0.0 4.3245e-7
+Subdomain 2 0.003184713 0.003229753 0.0 3.1653e-7
+training points in the entire domain. The total number of tra ining points in each sub-
+domain is [5500,3600]. The initial values of ν ,α in the two subdomains are [2, 6 ]e−3,
+[1.0, −0.5]e−3, respectively . Table 12 shows the exact and predicted valu es of diffusion
+and dispersion coefﬁcients after 300k iterations, which are quite accurate.
+5 Conclusions
+We have proposed a generalized domain decomposition approa ch namely , the eXtended
+PINN (XPINN) method. Like the PINN method, the proposed meth od can be employed
+to solve any differential equation. This is achieved by enfo rcing the residual continuity
+condition along the common interfaces of neighboring subdo mains. The residual con-
+tinuity condition can theoretically enforce the solution r egularity across the interface in
+the classical sense, i.e., the solution across the interfac e is sufﬁciently smooth such that it
+satisﬁes its governing PDE. We also enforce the average solut ion (C0 solution continuity)
+given by two different neural networks along the common inte rface between two sub-
+domains, which can increase the convergence rate. The XPINN has all the advantages
+of its predecessor, the conservative PINN (cPINN) method li ke deployment of separate
+neural network in each subdomain, efﬁcient hyper-parameter adjustment (like depth,
+width, activation function, penalizing points, optimizat ion method etc) for all networks,
+parallelization capacity , large representation capacity etc. Moreover, a key factor in the
+XPINN formulation is the ﬂexibility in the division of subdo mains for any type of dif-
+ferential equations. In particular, any irregularly shape d convex/non-convex space-time
+domain decomposition with C0 or more regular boundary can be employed in the pro-
+posed approach. Due to residual continuity property , the interface conditions are easy to
+implement. Moreover, the interface conditions are very simp le and in particular, univer-
+sal, i.e, it can be applied to large class of problems in the ﬁel d of mathematical physics. To
+verify our claim, various computational experiments show that the proposed method can
+easily and efﬁciently handle the highly irregular domains/s ubdomains for various dif-
+ferential equations. The major advantage of the XPINN is tha t it can be easily employed
+for any complex simulations involving complex domains, esp ecially in higher dimen-
+sions. Overall, the proposed XPINN method is the generaliza tion of PINN and cPINN
+approaches, both in terms of applicability as well as domain decomposition technique,
+which efﬁciently lends itself to parallelized computation. In ongoing work, we aim to
+parallelize XPINNs and measure the speed-up factor on multi -GPU platforms, which we
+expect to accelerate the training of XPINN by orders of magni tude.
+=====PAGE 38=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2039
+Acknowledgments
+This work was supported by the Department of Energy PhILMs gra nt DE-
+SC0019453, the DARPA-AIRA grant HR00111990025, and the DAR PA CompMods grant
+HR00112090062.
+References
+[1] H. Lee and I. S. Kang, Neural algorithm for solving differ ential equations, Journal of Com-
+putational Physics, 91(1) (1990) 110-131.
+[2] I.E. Lagaris, A. Likas, and D.I. Fotiadis, Artiﬁcial neu ral networks for solving ordinaryand
+partial differential equations, IEEE transactions on neur al networks, 9(5) (1998) 987-1000.
+[3] I.E. Lagaris, A.C. Likas, and D.G. Papageorgiou, Neural -network methods for boundary-
+value problems with irregular boundaries, IEEE Transactio ns on Neural Networks, 11(5)
+(2000) 1041-1049.
+[4] D.C. Psichogios and L.H. Ungar, A hybrid neural network- ﬁrst principles approach to pro-
+cess modeling, AIChE J., 38, 1499 (1992).
+[5] R. S. Beidokhti and A. Malek, Solving initial-boundary v alue problems for systems of partial
+differential equations using neural networks and optimiza tion techniques, J. Franklin Inst.,
+346, 898 (2009).
+[6] M. Hirn, S. Mallat, and N. Poilvert, W avelet scattering r egression of quantum chemical en-
+ergies, Multiscale Model. Simul., 15, 827 (2017).
+[7] S. Mallat, Understanding deep convolutional networks, Phil. Trans. R. Soc. A, 374, 20150203
+(2016).
+[8] A.G. Baydin, B.A. Pearlmutter, A.A. Radul, and J.M. Sisk ind, Automatic differentiation in
+machine learning: A survey , Journal of Machine Learning Res earch, 18 (2018) 1-43.
+[9] S. W ang, Y . T eng and P . Perdikaris, Understanding and mit igating gradient pathologies in
+physics-informed neural networks, arxiv:2001.04536v1, 2 020.
+[10] C. Basdevant et al., Spectral and ﬁnite difference solu tion of the Burgers equation, Comput.
+Fluids, 14 (1986) 23-41.
+[11] J. Han, A. Jentzen, and W . E. Solving high-dimensional p artial differential equations using
+deeplearning. Proceedings of the National Academy of Scien ces, 115(34):8505-8510, 2018.
+[12] D. Zhang, L. Guo, and G.E. Karniadakis. Learning in moda l space: Solving time-
+dependentstochastic PDEs using physics-informed neural n etworks. SIAM Journal on Sci-
+entiﬁc Computing, 42(2):A639-A665, 2020.
+[13] G. Pang, L. Lu, and G.E. Karniadakis. fpinns: Fractiona l physics-informed neural networks.
+SIAM Journal on Scientiﬁc Computing, 41(4):A2603-A2626, 2 019.
+[14] E. Kharazmi, Z. Zhang, G.E. Karniadakis, V ariational P hysics-Informed Neural Networks
+for Solving Partial Differential Equations, arXiv:1912.0 0873.
+[15] Y . Y ang and P . Perdikaris. Adversarial uncertainty quantiﬁcation in physics-informed neural
+networks. Journal of Computational Physics, 394:136-152, 2019.
+[16] Y . Zhu, N. Zabaras, P .-S. Koutsourelakis, and P . Perdik aris. Physics-constrained deeplearn-
+ing for high-dimensional surrogate modeling and uncertain ty quantiﬁcation without la-
+beled data. Journal of Computational Physics, 394:56-81, 2 019.
+[17] S. Mishra, R. Molinaro, Estimates on the generalizatio n error of Physics Informed Neural-
+Networks (PINNs) for approximating PDEs, arXiv:2006.1614 4v1, 2020.
+=====PAGE 39=====
+2040 A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys ., 28 (2020), pp. 2002-2041
+[18] S. Mishra, R. Molinaro, Estimates on the generalizatio n error of Physics Informed-
+Neural Networks (PINNs) for approximating PDEs II: A class o f inverse problems,
+arXiv:2007.01138v1, 2020.
+[19] K. Shukla, P .C.D. Leoni, J. Blackshire, D. Sparkman, G. E. Karniadakis, Physics-informed
+neural network for ultrasound nondestructive quantiﬁcati on of surface breaking cracks,
+arXiv:2005.03596v1, 2020.
+[20] D.P . Kingma, J.L. Ba, ADAM: A method for stochastic optimization, arXiv:1412.6980v9, 2017.
+[21] A.D. Jagtap, K. Kawaguchi and G.E. Karniadakis, Adapti ve activation functions accelerate
+convergence in deep and physics-informed neural networks, J. Comput. Phys., 404 (2020)
+109136.
+[22] A.D. Jagtap, K. Kawaguchi and G.E. Karniadakis, Locall y adaptive activation functions
+with slope recovery for deep and physics-informed neural ne tworks, Proc. R. Soc. A, 476:
+20200334 (2020). http://dx.doi.org/10.1098/rspa.2020. 0334
+[23] Z. Mao, A.D. Jagtap and G.E. Karniadakis, Physics-info rmed neural network for high-speed
+ﬂows, Computer Methods in Applied Mechanics and Engineerin g, 360 (2020) 112789.
+[24] K. Li, K. T ang, T. Wu, Q. Liao, D3M: A Deep Domain Decompos ition Method for Partial
+Differential Equations, in IEEE Access, vol. 8, pp. 5283-52 94, 2020.
+[25] A. Krizhevsky , I. Sutskever, and G. Hinton. Imagenet cl assiﬁcation with deep convolutional
+neural networks. In Advances in neural information process ing systems, pp. 1097-1105,
+2012.
+[26] M. Raissi, H. Babaee, and P . Givi, Deep learning of turbu lent scalar mixing, Physical Review
+Fluids, 4(12) (2019) 124501.
+[27] X. Jin, S. Cai, H. Li, G.E. Karniadakis, NSFnets (Navier -Stokes Flow nets): Physics-
+informed neural networks for the incompressible Navier-St okes equations, arXiv preprint
+arXiv:2003.06496.
+[28] C. Rao, H. Sun, Y . Liu, Physics informed deep learning fo r computational elastodynamics
+without labeled data, arXiv preprint arXiv:2006.08472, 20 20.
+[29] J.-X. W ang, J. Wu, J. Ling, G. Iaccarino, and H. Xiao, A co mprehensive physics-informed ma-
+chine learning framework for predictive turbulence modeli ng, Phys. Rev . Fluids, 3, 074602
+(2018).
+[30] A.D. Jagtap, Y . Shin, and G.E. Karniadakis, Kronecker n eural networks: A general frame-
+work for neural networks with adaptive activation function s (in preparation).
+[31] Y . Shin, J. Darbon, and G.E. Karniadakis, On the converg ence and generalization of physics
+informed neural networks, arXiv:2004.01806v1, 2020.
+[32] L.D. Landau, and E.M. Lifshits, Theory of Elasticity . P ergamon Press, Oxford, 1986.
+[33] H. Owhadi, Bayesian numerical homogenization, Multis cale Model. Simul., 13, 812-828,
+2015.
+[34] S.L. Brunton, J.L. Proctor, and J.N. Kutz. Discovering governing equations from data by
+sparseidentiﬁcation of nonlinear dynamical systems. Proc eedings of the National Academy
+of Sciences, 113, 3932-3937, 2016.
+[35] M. Abadi et al., T ensorﬂow: A system for large-scale mac hine learning, in: 12th USENIX
+Symposium on Operating Systems Design and Implementation, OSDI 16, 2016, pp. 265-283.
+[36] Q. Zheng, L. Zeng, and G.E. Karniadakis, Physics-infor med semantic inpainting: Applica-
+tion to geostatistical modeling, arXiv preprint arXiv:190 9.09459.
+[37] M. Raissi, P . Perdikaris, and G.E. Karniadakis, Physic s-informed neural network: A deep
+learning framework for solving forward and inverse problem s involving nonlinear partial
+differential equations. J. Comput. Phys., 378, 686-707, 20 19.
+=====PAGE 40=====
+A. D. Jagtap and G. E. Karniadakis / Commun. Comput. Phys., 28 (2020), pp. 2002-2041 2041
+[38] J. Sirignano and K. Spiliopoulos, DGM, A deep learning a lgorithm for solving partial differ-
+ential equations, J. Comput. Physics, 375 (2018) 1339-1364 .
+[39] J. Ling, A. Kurzawski, and J. T ompson, Reynolds average d turbulence modelling using deep
+neural networks with embedded invariance, J. Fluid Mech., 8 07 (2016) 155-166.
+[40] J. T ompson et al., Accelerating Eulerian ﬂuid simulati on wtih convolutional networks, in:
+Proceedings of Machine learning research, vol. 70, 2017, pp 3424-3433.
+[41] S. Ruder, An overview of gradient descent optimization algorithms, arXiv:1609.04747v2,
+2017.
+[42] M. Raissi, A. Y azdani, G. E. Karniadakis, Hidden ﬂuid me chanics: Learning velocity and
+pressure ﬁelds from ﬂow visualizations, Science, 367 (6481 ) (2020) 1026-1030.
+[43] G. Kissas, Y . Y ang, E. Hwuang, W . R. Witschey , J. A. Detre, and P . Perdikaris, Machine learn-
+ing in cardiovascular ﬂows modeling: Predicting arterial b lood pressure from non-invasive
+4D ﬂow MRI data using physics-informed neural networks, Com puter Methods in Applied
+Mechanics and Engineering, 358 (2020) 112623.
+[44] F . Sahli Costabal, Y . Y ang, P . Perdikaris, D. E. Hurtado, and E. Kuhl, Physics-informed neural
+networks for cardiac activation mapping, Frontiers in Phys ics, 8 (2020) 42.
+[45] M. Raissi, Z. W ang, M. S. Triantafyllou, and G. E. Karnia dakis, Deep learning of vortex-
+induced vibrations, Journal of Fluid Mechanics, 861 (2019) 119-137.
+[46] A. D. Jagtap, E. Kharazmi, and G.E. Karniadakis, Conser vative physics-informed neural
+networks on discrete domains for conservation laws: Applic ations to forward and inverse
+problems, Computer Methods in Applied Mechanics and Engine ering, 365 (2020) 113028.
+[47] X. Glorot and Y . Bengio. Understanding the difﬁculty of training deep feedforward neural
+networks. InAistats, volume 9, pages 249-256, 2010.
+[48] E. Kharazmi, Z. Zhang, and G.E. Karniadakis, hp-VPINNs : V ariational Physics-Informed
+Neural Networks with Domain Decomposition, arXiv:2003.05 385.
+[49] H.C. Y ee, R.F . W arming, and A. Harten, A high-resolution numerical technique for inviscid
+gas-dynamics problems with weak solutions, in: Proceeding s in Eight International Con-
+ference on Numerical Methods in Fluid Dynamics, in: Lecture notes in Physics, vol. 170,
+Springer, New Y ork/Berkin, 1982, pp. 546-552.

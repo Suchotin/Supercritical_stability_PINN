@@ -1,0 +1,17 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        \mathbf r_U=\frac{d\mathbf U}{dt}-\mathbf F(\mathbf U,t),\qquad
+        \mathbf U=\bigl(h_1,\dots,h_N,\ I\bigr),\\[4pt]
+        r_{G,j}=G_j-G_j(\mathbf U),\qquad j=0,\dots,N
+        \end{gathered}$
+\end{document}

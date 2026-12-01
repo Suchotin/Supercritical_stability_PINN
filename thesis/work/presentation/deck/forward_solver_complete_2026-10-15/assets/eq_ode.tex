@@ -1,0 +1,15 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria.ttc}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,FontIndex=1]
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,xcolor}
+\definecolor{ink}{HTML}{262626}
+\begin{document}
+\color{ink}$\displaystyle
+\begin{aligned}
+\frac{dh_j}{dt}&=\frac1{\rho_j}\left[q_v-\frac{G_{j-1}(h_j-h_{j-1})}{A\Delta z}\right],\\[5pt]
+\frac{dI}{dt}&=A\bigl(\Delta p-\Delta p_{\rm ch}\bigr).
+\end{aligned}$
+\end{document}

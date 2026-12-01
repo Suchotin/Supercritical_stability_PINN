@@ -1,0 +1,126 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+
+\begin{tikzpicture}[>={Stealth[length=1.8mm]}, font=\small, color=ink,
+    net/.style={circle, fill=accent, inner sep=0pt, minimum size=4.6pt},
+    inl/.style={circle, draw=accent, fill=white, line width=0.9pt, inner sep=0pt, minimum size=5.2pt},
+    lab/.style={font=\footnotesize, inner sep=1.5pt},
+    br/.style={decorate, decoration={brace, amplitude=5pt, mirror}}]
+\def\w{1.9}
+% ---------- а) канал: значения сети, потоки через грани, невязки
+\node[anchor=west, inner sep=0pt] at (-1.25,1.85) {а) значения сети в контрольных объёмах и невязки};
+\draw[thick] (-1.25,-0.9) rectangle (0,0.9);
+\node[align=center, lab] at (-0.625,0.2) {вход-\\ная\\камера};
+\node[lab] at (-0.625,-0.62) {$p_{\mathrm{in}}$};
+\draw[thick] (7*\w,-0.9) rectangle (7*\w+1.25,0.9);
+\node[align=center, lab] at (7*\w+0.625,0.2) {выход-\\ная\\камера};
+\node[lab] at (7*\w+0.625,-0.62) {$p_{\mathrm{out}}$};
+\fill[black!8] (3*\w,-0.6) rectangle (4*\w,0.6);
+\foreach \i/\lab in {0/1, 2/{j-1}, 3/j, 4/{j+1}, 6/N} {
+    \draw (\i*\w,-0.6) rectangle (\i*\w+\w,0.6);
+    \node[net] at (\i*\w+\w/2,0.12) {};
+    \node[anchor=north, inner sep=2pt] at (\i*\w+\w/2,0.04) {$\lab$};
+}
+\node at (1.5*\w,0) {$\cdots$};
+\node at (5.5*\w,0) {$\cdots$};
+\node[inl] at (0,0.12) {};
+\foreach \x/\lab in {0/{G_{\mathrm{in}},\,h_{\mathrm{in}}}, 3/{G_{j-1},\,h_{j-1}}, 4/{G_j,\,h_j}, 7/{G_N,\,h_N}} {
+    \draw[->, thick] (\x*\w-0.35,1.0) -- (\x*\w+0.35,1.0);
+    \node[anchor=south, lab] at (\x*\w,1.03) {$\lab$};
+}
+\node[anchor=north, lab] at (3*\w,-0.62) {$j-\tfrac12$};
+\node[anchor=north, lab] at (4*\w,-0.62) {$j+\tfrac12$};
+\foreach \x in {0.38,0.62} {\draw[->, black!55] (3*\w+\x*\w,-1.22) -- (3*\w+\x*\w,-0.65);}
+\node[anchor=north, lab] at (3.5*\w,-1.2) {$q_v$};
+\draw[br] (3*\w,-1.66) -- (4*\w,-1.66);
+\node[anchor=north, lab] at (3.5*\w,-1.82) {$R_{\mathrm m,j},\ R_{\mathrm E,j}$};
+\draw[br] (-0.625,-2.32) -- (7*\w+0.625,-2.32);
+\node[anchor=north, lab] at (3.5*\w,-2.48)
+    {$R_{\mathrm p}$: уравнение импульса канала, $\Delta p=p_{\mathrm{in}}-p_{\mathrm{out}}$};
+% ---------- б) моменты окна, в которых вычисляются невязки
+\node[anchor=west, inner sep=0pt] at (-1.25,-3.3) {б) моменты $t_n$ окна $k$, в которых вычисляются невязки};
+\draw[->] (0,-3.95) -- (7*\w+0.55,-3.95) node[right] {$t$};
+\draw (0.000,-3.95) -- (0.000,-3.75);
+\draw (0.416,-3.95) -- (0.416,-3.75);
+\draw (0.831,-3.95) -- (0.831,-3.75);
+\draw (1.247,-3.95) -- (1.247,-3.75);
+\draw (1.662,-3.95) -- (1.662,-3.75);
+\draw (2.078,-3.95) -- (2.078,-3.75);
+\draw (2.494,-3.95) -- (2.494,-3.75);
+\draw (2.909,-3.95) -- (2.909,-3.75);
+\draw (3.325,-3.95) -- (3.325,-3.75);
+\draw (3.741,-3.95) -- (3.741,-3.75);
+\draw (4.156,-3.95) -- (4.156,-3.75);
+\draw (4.572,-3.95) -- (4.572,-3.75);
+\draw (4.987,-3.95) -- (4.987,-3.75);
+\draw (5.403,-3.95) -- (5.403,-3.75);
+\draw (5.819,-3.95) -- (5.819,-3.75);
+\draw (6.234,-3.95) -- (6.234,-3.75);
+\draw (6.650,-3.95) -- (6.650,-3.75);
+\draw (7.066,-3.95) -- (7.066,-3.75);
+\draw (7.481,-3.95) -- (7.481,-3.75);
+\draw (7.897,-3.95) -- (7.897,-3.75);
+\draw (8.312,-3.95) -- (8.312,-3.75);
+\draw (8.728,-3.95) -- (8.728,-3.75);
+\draw (9.144,-3.95) -- (9.144,-3.75);
+\draw (9.559,-3.95) -- (9.559,-3.75);
+\draw (9.975,-3.95) -- (9.975,-3.75);
+\draw (10.391,-3.95) -- (10.391,-3.75);
+\draw (10.806,-3.95) -- (10.806,-3.75);
+\draw (11.222,-3.95) -- (11.222,-3.75);
+\draw (11.637,-3.95) -- (11.637,-3.75);
+\draw (12.053,-3.95) -- (12.053,-3.75);
+\draw (12.469,-3.95) -- (12.469,-3.75);
+\draw (12.884,-3.95) -- (12.884,-3.75);
+\draw (13.300,-3.95) -- (13.300,-3.75);
+\draw[accent, thick] (0.021,-3.95) -- (0.021,-4.15);
+\draw[accent, thick] (0.109,-3.95) -- (0.109,-4.15);
+\draw[accent, thick] (0.266,-3.95) -- (0.266,-4.15);
+\draw[accent, thick] (0.491,-3.95) -- (0.491,-4.15);
+\draw[accent, thick] (0.781,-3.95) -- (0.781,-4.15);
+\draw[accent, thick] (1.133,-3.95) -- (1.133,-4.15);
+\draw[accent, thick] (1.544,-3.95) -- (1.544,-4.15);
+\draw[accent, thick] (2.009,-3.95) -- (2.009,-4.15);
+\draw[accent, thick] (2.524,-3.95) -- (2.524,-4.15);
+\draw[accent, thick] (3.081,-3.95) -- (3.081,-4.15);
+\draw[accent, thick] (3.677,-3.95) -- (3.677,-4.15);
+\draw[accent, thick] (4.305,-3.95) -- (4.305,-4.15);
+\draw[accent, thick] (4.957,-3.95) -- (4.957,-4.15);
+\draw[accent, thick] (5.627,-3.95) -- (5.627,-4.15);
+\draw[accent, thick] (6.308,-3.95) -- (6.308,-4.15);
+\draw[accent, thick] (6.992,-3.95) -- (6.992,-4.15);
+\draw[accent, thick] (7.673,-3.95) -- (7.673,-4.15);
+\draw[accent, thick] (8.343,-3.95) -- (8.343,-4.15);
+\draw[accent, thick] (8.995,-3.95) -- (8.995,-4.15);
+\draw[accent, thick] (9.623,-3.95) -- (9.623,-4.15);
+\draw[accent, thick] (10.219,-3.95) -- (10.219,-4.15);
+\draw[accent, thick] (10.776,-3.95) -- (10.776,-4.15);
+\draw[accent, thick] (11.291,-3.95) -- (11.291,-4.15);
+\draw[accent, thick] (11.756,-3.95) -- (11.756,-4.15);
+\draw[accent, thick] (12.167,-3.95) -- (12.167,-4.15);
+\draw[accent, thick] (12.519,-3.95) -- (12.519,-4.15);
+\draw[accent, thick] (12.809,-3.95) -- (12.809,-4.15);
+\draw[accent, thick] (13.034,-3.95) -- (13.034,-4.15);
+\draw[accent, thick] (13.191,-3.95) -- (13.191,-4.15);
+\draw[accent, thick] (13.279,-3.95) -- (13.279,-4.15);
+\node[anchor=north, lab] at (0,-4.17) {$t_k$};
+\node[anchor=north, lab] at (7*\w,-4.17) {$t_k+\Delta t_k$};
+% ---------- условные обозначения
+\node[anchor=north west, lab, align=left] at (-1.25,-4.6)
+    {{\color{accent}$\bullet$} значения сети $G_j(t)$, $h_j(t)$ в центрах объёмов\qquad
+     \tikz[baseline=-0.6ex]\node[inl]{}; $G_{\mathrm{in}}(t)$ на входе\qquad
+     $\rightarrow$ потоки через грани\\[3pt]
+     \tikz[baseline=-0.1ex]\draw (0,-0.04) -- (0,0.24);\ 33 момента равномерно, включая концы окна\qquad
+     \tikz[baseline=-0.1ex]\draw[accent, thick] (0,-0.04) -- (0,0.24);\ 30 узлов квадратурной формулы Гаусса};
+\end{tikzpicture}
+
+\end{document}

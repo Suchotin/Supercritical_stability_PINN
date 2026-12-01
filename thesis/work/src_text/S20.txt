@@ -1,0 +1,2039 @@
+
+=== PAGE 1 ===
+ 
+1 
+ 
+VW-PINNs: A volume weighting method for PDE residuals in 
+physics-informed neural networks 
+Jiahao Song1, Wenbo Cao1, Fei Liao1, Weiwei Zhang1,* 
+1 School of Aeronautics, Northwestern Polytechnical University, Xi’an 710072, China 
+ 
+Abstract 
+Physics-informed neural networks (PINNs) have shown remarkable prospects in 
+the solving the forward and inverse problems involving partial differential equations 
+(PDEs). The method embeds PDEs into the neural network by calculating PDE loss at 
+a series of collocation points, providing advantages such as meshfree and more 
+convenient adaptive sampling. However, when solving PDEs using nonuniform 
+collocation points, PINNs still face challenge regarding inefficient convergence of 
+PDE residuals or even failure. In this work, we first analyze the ill-conditioning of the 
+PDE loss in PINNs under nonuniform collocation points. To address the issue, we 
+define volume-weighted residual and propose volume-weighted physics-informed 
+neural networks (VW-PINNs). Through weighting the PDE residuals by the volume 
+that the collocation points occupy within the computational domain, we embed 
+explicitly the spatial distribution characteristics of collocation points in the residual 
+evaluation. The fast and sufficient convergence of the PDE residuals for the problems 
+involving nonuniform collocation points is guaranteed. Considering the meshfree 
+characteristics of VW-PINNs, we also develop a volume approximation algorithm 
+based on kernel density estimation to calculate the volume of the collocation points. 
+We verify the universality of VW-PINNs by solving the forward problems involving 
+flow over a circular cylinder and flow over the NACA0012 airfoil under different 
+inflow conditions, where conventional PINNs fail; By solving the Burgers’ equation, 
+we verify that VW-PINNs can enhance the efficiency of existing the adaptive 
+sampling method in solving the forward problem by 3 times, and can reduce the 
+relative error of conventional PINNs in solving the inverse problem by more than one 
+order of magnitude. 
+Keywords: Physics-informed neural networks, Partial differential equations, 
+Nonuniform sampling, Computational physics, Deep learning 
+1 Intruduction 
+In recent years, physics-informed neural networks (PINNs) [1] have became a 
+research hotspot for solving the forward and inverse problems involving partial 
+
+=== PAGE 2 ===
+ 
+2 
+ 
+differential equations (PDEs). The central idea of PINNs is integrating the governing 
+equations of physical systems into the loss function of neural networks, ensuring that 
+the neural networks minimize PDE residuals while approaching the definite 
+conditions or observed data. In fact, the concept of PINNs can be traced back to the 
+20th century when Dissanayake et al. [2] pioneered the use of neural networks to 
+solve partial differential equations. Compared with mesh-based numerical methods 
+such as finite element (FEM), finite difference (FDM), and finite volume (FVM), the 
+advantage of PINNs lies in their ability to directly calculate spatiotemporal 
+derivatives through automatic differentiation (AD) [3], enabling a meshfree approach 
+that avoids mesh generation, which also indicates that PINNs can alleviate the curse 
+of dimensionality to a certain extent [4-5]. Moreover, PINNs can conveniently 
+integrate various observed data for solving the inverse problems, such as inferring 
+velocity and pressure fields based on concentration field and the Navier-Stokes 
+equations [6]. In contrast, numerical methods demand extremely high cost to achieve 
+the same process. PINNs have been demonstrated for various physics phenomena, 
+including fluid mechanics [6-9], heat transfer [10-11], fluid-structure interaction [12-
+13], electromagnetic propagation [14], and quantum chemistry [15]. 
+Although PINNs have achieved gratifying performance, it still faces challenges 
+in terms of accuracy, computational efficiency and training robustness, especially for 
+complex problems [16]. Therefore, over the past few years, numerous researchers 
+have enhanced PINNs in various aspects. For example, adaptive activation functions 
+have been designed to improve the convergence of the algorithm [17], and hp-
+VPINNs based on the weak form of PDE have been proposed to perform integral 
+transformation on the PDE residuals through Legendre basis function [18]. gPINNs 
+have been developed to embed gradient information of PDE residuals into the loss 
+function [19]. For complex spatiotemporal problems, the parallel frameworks [20-21] 
+have been built based on spatiotemporal domain decomposition to accelerate the 
+training of PINNs and improve the accuracy. In order to enhance multi-scale 
+recognition capabilities, Fourier feature network [22] that scales spatio-temporal 
+coordinates in sinusoidal space and MscaleDNN [23] that constructs multi-scale input 
+a priori were developed. Furthermore, the gradient pathologies in PINNs have been 
+addressed through adaptive weight [24-26] and hard constraints [27-29].  
+In PINNs, PDE loss is evaluated at a set of scattered collocation points. The 
+effect of collocation points on PINNs is similar to the effect of mesh points on FEM. 
+
+=== PAGE 3 ===
+ 
+3 
+ 
+Thus, the location and distribution of these collocation points should be highly 
+important to the performance of PINNs [30]. When the solution of the PDE is a 
+simple continuous smooth function, uniform sampling of the collocation points is 
+usually appropriate. However, for many practical problems, such as flow over an 
+object and shock wave capture in fluid mechanics. The gradients of the solution at the 
+object and shock wave are large, while they are small in other computational regions. 
+Thus, refining the collocation points near the object and shock wave to better capture 
+the details of flow while maintaining low-density sampling in other regions can 
+consider both computational cost and accuracy, which is already the consensus for 
+solving such problems by numerical methods. At present, although some researches 
+on PINNs have paid attention to the importance of nonuniform sampling [30-39], 
+these studies still calculate the mean squared error of PDE residuals at all collocation 
+points as PDE loss. This loss evaluation method overlooks the inconsistent 
+convergence of PDE residuals at different locations within the computational domain 
+caused by differences in sampling density. Specifically, in the PDE loss of PINNs, the 
+proportion of PDE residuals at all collocation points is equal. The reduction of local 
+PDE residuals within high-density regions brings greater benefits of loss reduction 
+compared with those within low-density regions when solving problems using 
+nonuniform collocation points. The network naturally focuses on reducing the PDE 
+residuals in these high-density sampling regions. Conversely, the residuals in low-
+density sampling regions have difficulty converging. Consequently, it diminishes the 
+efficiency of PINNs and may even lead to failing, especially when there is a 
+significant difference in sampling density. We refer to this issue as the ill-conditioning 
+of PDE loss function. 
+To address the issue, this work defines volume-weighted residual and proposes 
+volume-weighted physics-informed neural networks (VW-PINNs). The PDE loss 
+function is re-evaluated by weighting the PDE residuals based on the volume 
+occupied by the collocation points within the computational domain. To calculate the 
+volume of collocation points in meshfree scenarios such as VW-PINNs, we also 
+develop an efficient volume approximation algorithm based on kernel density 
+estimation [40-41]. By solving four forward problems and one inverse problem, we 
+verify the advantages of the proposed method in terms of universality, convergence, 
+and accuracy.  
+The remainder of the paper is organized as follows. In Section 2, we provide a 
+
+=== PAGE 4 ===
+ 
+4 
+ 
+detailed introduction to PINNs and analyze the ill-conditioning of the PDE loss 
+function in PINNs. Then, we propose VW-PINNs. In Section 3, We carry out a series 
+of numerical experiments to verify the effectiveness of VW-PINNs. Concluding 
+remarks and direction for future research are then presented in Section 4. 
+2 Methodology 
+2.1 Physics-informed neural networks（PINNs） 
+Differing from numerical methods, PINNs transform solving PDEs into an 
+optimization problem. Its input usually involves spatiotemporal coordinates ( , )
+t x , 
+corresponding to the spatiotemporal variables of the PDEs, with the output being the 
+solution ( , )
+u t x . We consider the PDE defined on a domain 
+d
+
+: 
+ 
+1
+[ ]
+[ ]
+0,     
+[0, ],
+( ,...,
+)
+(0, )
+( ),     
+[ ]
+0,     
+[0, ],
+t
+d
+u
+L u
+N u
+t
+T
+x
+x
+u
+g
+B u
+t
+T
+
+
+
++
++
+=
+
+=
+
+
+
+=
+
+
+
+=
+
+
+
+x
+x
+x
+x
+x
+ 
+(1) 
+where u denotes the solution of the PDE, 
+[ ]
+L  represents the linear differential 
+operator, 
+[ ]
+N  represents the nonlinear differential operator, and [ ]
+B  represents the 
+boundary condition operator.  
+Regarding this problem, the loss function of the PINNs is defined as follows: 
+ 
+ic
+ic
+bc
+bc
+r
+r
+da
+da
+L
+L
+L
+L
+L
+
+
+
+
+=
++
++
++
+ 
+(2) 
+where 
+ 
+2
+1
+1
+(
+,0)
+(
+)
+ic
+N
+i
+i
+ic
+ic
+ic
+i
+ic
+L
+u
+g
+N
+
+=
+=
+−
+
+x
+x
+ 
+(3) 
+ 
+2
+1
+1
+[
+(
+,
+)]
+bc
+N
+i
+i
+bc
+bc
+bc
+i
+bc
+L
+B u
+t
+N
+
+=
+=
+
+x
+ 
+(4) 
+ 
+2
+1
+1
+(
+, )
+[
+(
+, )]
+[
+(
+, )]
+r
+N
+i
+i
+i
+i
+i
+i
+r
+r
+r
+r
+r
+r
+r
+i
+r
+u
+L
+t
+L u
+t
+N u
+t
+N
+t
+
+
+
+=
+
+=
++
++
+
+
+x
+x
+x
+ 
+(5) 
+ 
+2
+1
+1
+(
+,
+)
+(
+,
+)
+da
+N
+i
+i
+i
+i
+da
+da
+da
+da
+da
+i
+da
+L
+u
+t
+u
+t
+N
+
+=
+=
+−
+
+x
+x
+ 
+(6) 
+In formulas (3)-(6),  represents the network parameters, while 
+( , )
+u
+t
+x
+ denotes 
+the solution of PINNs. 
+1
+{
+,0}
+ic
+N
+i
+ic
+i=
+x
+, 
+1
+{
+,t }
+bc
+N
+i
+i
+bc
+bc
+i=
+x
+, and 
+1
+{
+,t }
+r
+N
+i
+i
+r
+r
+i=
+x
+ are training points for the 
+initial conditions, boundary conditions, and PDE residuals, typically sampled directly 
+within the computational domain. 
+(
+,
+)
+i
+i
+da
+da
+u
+t
+x
+ represents available observed data 
+
+=== PAGE 5 ===
+ 
+5 
+ 
+obtained through experiment or other methods, and the corresponding loss function (6) 
+only exists in solving the inverse problems. During the network training, 
+ic
+L , 
+bc
+L , and 
+da
+L ensure the network outputs approach the initial conditions, boundary conditions 
+and observed data, while 
+rL constrains them to satisfy the governing equation. The 
+conventional PINNs framework is illustrated in Figure 1. 
+The weight parameters, 
+ic
+, 
+bc
+
+, 
+r
+ and 
+da
+
+, control the balance between 
+different components in the loss function. The appropriate weight can speed up the 
+convergence rate of PINNs training [42]. Due to the requirement for computing high-
+order derivatives in PINNs, the activation functions should be highly differentiable, 
+with commonly used options including hyperbolic tangent function (tanh) and sine 
+function (sin). Optimization algorithms usually employ Adam [43] and L-BFGS [44]. 
+ 
+Figure 1. A Schematic of PINNs for solving partial differential equations. 
+2.2 The ill-conditioning of PDE loss function in PINNs 
+At present, most researches on PINNs generally compute the PDE loss according 
+to formula (5), which means that the proportion of PDE residuals at all collocation 
+points is equal in the loss. It is reasonable when employing uniform sampling for 
+collocation points, because the spatial distribution pattern of the collocation points is 
+consistent with their proportion in the loss. However, when employing nonuniform 
+sampling, due to the sampling density disparities among collocation points at different 
+locations in the computational domain, computing the loss according to formula (5)  
+will lead to the domination of PDE residuals from high-density sampling regions in 
+the network training. The network parameters tend to sufficiently reduce the residuals 
+in these regions, in contrast, other low-density regions receive little attention and the 
+
+=== PAGE 6 ===
+ 
+6 
+ 
+residuals converge difficultly. In other words, the decrease of conventional PDE loss 
+can't guarantee the convergence of the total PDE residual in the entire computational 
+domain. The reason is as follows: considering the high-density and low-density 
+sampling regions that occupy the same volume within the computational domain, it is 
+evident that the former contains a greater number of collocation points than the latter. 
+Thus, when the PDE residuals at all collocation points have an equal proportion in the 
+PDE loss, the loss reduction benefits brought by reducing the local residuals in high-
+density regions are higher than those in low-density regions. Inevitably, the networks 
+naturally focus on local learning in these high-density regions. But as is well known, 
+solving partial differential equations requires an adequate reduction in the residuals 
+throughout the entire computational domain. As according to the error propagation 
+theory, erroneous results in regions with high residuals can lead to inaccuracies in the 
+solution of other regions, even if the residuals in those regions are low [38]. Therefore, 
+for nonuniform sampling problems, conventional PDE loss exhibits obvious 
+limitations, it diminishes the solving efficiency of PINNs and may even lead to 
+solving failure, especially for complex nonlinear problems with significant differences 
+in sampling density.  
+We take the flow over an object in fluid mechanics as an example to illustrate the 
+above issue, which is a typical nonuniform sampling problem. Because the gradient of 
+the flow field is large near the object, a sufficiently dense set of collocation points is 
+required to capture the flow details better. In contrast, the gradient in other regions is 
+smaller, and sparse collocation points are adequate, which is the consensus for solving 
+such problems. However, current researches using PINNs to solve the forward 
+problems involving flow over an object commonly relies on nearly uniform 
+collocation points within the channel [45-47] or within a specific local region [7,48]. 
+In these cases, PDEs are solved within small computational domains, which are only 
+several times the size of the objects. Thus, it is acceptable to use dense collocation 
+points in regions far from the object. However, for classical external flow problems at 
+subsonic or transonic speeds, the far-field boundary is infinite in principle and is at 
+least dozens of times larger than the object in practice. In such scenarios, uniformly 
+sampling according to the resolution requirement near the object would result in an 
+enormous number of collocation points, which leads to significantly high 
+computational cost in solving problems. Therefore, nonuniform sampling is necessary. 
+We use PINNs to solve the inviscid compressible flow over a circular cylinder and the 
+
+=== PAGE 7 ===
+ 
+7 
+ 
+collocation points obtained by nonuniform sampling. The governing equations for this 
+problem are: 
+ 
+2
+(
+)
+0
+(
+)
+0
+(
+)
+0
+(
+)
+(
+)
+0
+v
+u
+v
+u
+v
+x
+y
+x
+y
+u
+u
+p
+u
+v
+x
+y
+x
+v
+v
+p
+u
+v
+x
+y
+y
+T
+T
+u
+v
+c u
+v
+p
+x
+y
+x
+y
+
+
+
+
+
+
+
+
+
+
+
++
++
++
+=
+
+
+
+
+
+
+
++
++
+=
+
+
+
+
+
+
++
++
+=
+
+
+
+
+
+
+
++
++
++
+=
+
+
+
+
+ 
+(7) 
+In formula (7), 𝑢 denotes the 𝑥-component of the velocity field, 𝑣 the 𝑦-component. 
+, T and p represent density, temperature and pressure respectively, satisfying the 
+relationship:
+2
+/ (
+)
+p
+T
+Ma
+
+
+=
+( Ma is the Mach number). 
+vc is the specific heat at 
+constant volume, 
+1.4
+=
+ is the specific heat ratio, satisfying the relationship: 
+2
+/[(
+1)
+]
+vc
+Ma
+
+
+=
+−
+. We set 
+0.4
+Ma =
+, with [ , ]
+x y as the network inputs and 
+[ , , , ]
+u v T
+
+ as the network outputs. 
+The cylinder is placed at ( , )
+(0,0)
+x y =
+ with diameter 
+1
+D = , while the far field is 
+positioned at the same center with a diameter of 40. The computational domain and 
+collocation points distribution are shown in Figure 2. The total number of collocation 
+points is 
+4800
+r
+N =
+. Meanwhile, we randomly select 
+80
+bc
+N
+=
+ points on the cylinder 
+and apply the non-penetrating condition 
+
+V n = 0 . In the far field, we similarly choose 
+80
+bc
+N
+=
+ points randomly and specify the dimensionless variables as constants 
+[
+,
+,
+,
+]
+[1,1,0,1]
+u
+v
+T
+
+
+
+=
+ (Because the flow away from the object approaches the 
+uniform freestream). We solve this problem using conventional PINNs with 5 hidden 
+layers and 64 neurons per layer, the activation function chosen as tanh. For the 
+network training, we first run 3000 steps using the Adam optimizer, followed by an 
+additional 2000 steps using the L-BFGS optimizer (maximum number of inner 
+iterations is 20). 
+Figure 3 displays the convergence of loss functions obtained by PINNs. 
+Evidently, both the boundary loss and the PDE loss are decreased by more than 5 
+orders of magnitude, which usually means that the networks obtain acceptable results. 
+However, the flow field given by PINNs are wrong, as shown in Figure 4. The 
+distribution of PDE residuals shown in Figure 5 visually illustrates the reason for the 
+solving failure. While the residuals near the cylinder with high-density sampling 
+converge to the order of 
+4
+10−, the residuals in the far-field freestream region with 
+
+=== PAGE 8 ===
+ 
+8 
+ 
+low-density sampling only drop to the order of 
+1
+10− (Although the residuals in the 
+far-field freestream region are large, the averaged PDE loss remains low due to the 
+small number of collocation points in this region). Which indicates that the total PDE 
+residual across the entire computational domain insufficiently converges. The 
+information from the far-field freestream fails to propagate to the vicinity of the 
+cylinder, resulting in an inevitable failure of the solving. Our perspective receives 
+strong validation from this result.  
+ 
+Figure 2. The computational domain and the distribution of collocation points in solving inviscid 
+compressible flow over a circular cylinder. (a) Entire computational domain. (b) Near the cylinder 
+region. 
+2.3 Volume-weighted physics-informed neural networks (VW-PINNs) 
+To address the issue described in Section 2.2, based on the volume occupied by 
+collocation points within the computational domain, we define the volume-weighted 
+residual. Taking partial differential equation (1) as an example, the volume-weighted 
+residual at collocation point (
+, )
+i
+i
+r
+rt
+x
+ is: 
+ 
+{
+(
+, )
+[
+(
+, )]
+[
+(
+, )]} (
+, )
+i
+i
+i
+i
+i
+i
+i
+i
+v
+r
+r
+r
+r
+r
+r
+r
+r
+u
+Res
+t
+L u
+t
+N u
+t
+V
+t
+t
+
+
+
+
+=
++
++
+
+x
+x
+x
+x
+ 
+(8) 
+where 
+(
+, )
+i
+i
+r
+r
+V
+t
+x
+ is the volume occupied by (
+, )
+i
+i
+r
+rt
+x
+ in the computational domain. 
+Compared with the conventional calculation of only the residual of PDE at (
+, )
+i
+i
+r
+rt
+x
+, 
+we weight the residuals of PDE through the volume occupied by collocation points in 
+the computational domain, embedding explicitly the spatial distribution characteristics 
+of collocation points in the residual evaluation. Building on this, we propose volume-
+weighted physics-informed neural networks (VW-PINNs), establishing a novel 
+method for evaluating the PDE loss function. Still taking the partial differential 
+equation (1) as an example, the PDE loss of VW-PINNs is: 
+
+=== PAGE 9 ===
+ 
+9 
+ 
+ 
+2
+2
+1
+1
+{
+(
+, )
+[
+(
+, )]
+[
+(
+, )]} (
+, ) /
+[ (
+, )]
+r
+r
+N
+N
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+r
+r
+r
+r
+r
+r
+r
+r
+r
+r
+r
+i
+i
+u
+L
+t
+L u
+t
+N u
+t
+V
+t
+V
+t
+t
+
+
+
+=
+=
+
+=
++
++
+
+
+
+x
+x
+x
+x
+x
+ 
+(9) 
+Compared with the PDE loss of conventional PINNs, VW-PINNs impose PDE 
+constraint through volume-weighted residual. The residual of PDE at each collocation 
+point is weighted by the volume it occupies, and the weight satisfies a linear inverse 
+relationship with the sampling density of collocation point. Therefore, our method 
+balances the differences in residual convergence across regions with various sampling 
+densities in network optimization. In other words, the decrease of volume-weighted 
+PDE loss can ensure effective convergence of the total PDE residual across the entire 
+computational domain. The convergence level of the volume-weighted PDE loss 
+determines the convergence status of the total residual of PDE. In addition, it is 
+obvious that when uniform sampling is employed, 
+(
+, )
+/
+i
+i
+r
+r
+s
+r
+V
+t
+V
+N
+=
+x
+(
+s
+V is the volume 
+of the entire computational domain), formula (9) degenerates into formula (5). 
+ 
+Figure 3. The convergence of loss functions obtained by PINNs for solving inviscid compressible 
+flow over a circular cylinder. 
+Since VW-PINNs is meshfree, it cannot compute volume relying on mesh 
+topology as mesh-based numerical methods. Therefore, based on kernel density 
+estimation method [40-41], we develop a volume approximation algorithm suitable 
+for random sampling, allowing for the approximate calculation of volume at 
+extremely low time cost. Kernel density estimation is a non-parametric statistical 
+method. Its fundamental concept involves placing a kernel function centered at each 
+sampling point, such as the Gaussian kernel function utilized in this study. 
+Subsequently, all these kernel functions are superimposed to estimate density. This 
+method is widely applied in fields such as data analysis and machine learning.  
+
+=== PAGE 10 ===
+ 
+10 
+ 
+ 
+Figure 4. The flow field given by PINNs for solving inviscid compressible flow over a circular 
+cylinder. (a) The 𝑥-component of the velocity field. (b) Pressure field. 
+ 
+Figure 5. The residual distribution of Euler equations given by PINNs for solving inviscid 
+compressible flow over a circular cylinder. 
+Before stating the volume approximation algorithm, it is important to note that  
+PINNs solve the PDE in the entire spatiotemporal dimensions directly. Thus, we 
+choose to incorporate the time coordinate into the volume calculation. Based on the 
+collocation points coordinate
+1
+{
+, }
+r
+N
+i
+i
+r
+r
+i
+t
+=
+x
+, the probability density function 
+( , )
+p
+t
+x
+ in the 
+computational domain can be obtained: 
+ 
+2
+2
+2
+1
+1
+( , )
+exp(
+)
+2
+r
+i
+i
+N
+r
+r
+i
+r
+t
+t
+p
+t
+N
+h
+=
+−
++
+−
+=
+−
+
+x
+x
+x
+ 
+(10) 
+where 
+0
+h 
+ is the bandwidth, which controls the radial scope of the kernel functions. 
+Based on formula (10), the probability density 
+(
+, )
+i
+i
+r
+r
+p
+t
+x
+ at each collocation point can 
+be obtained. Calculate its reciprocal: 
+ 
+1
+(
+, )
+(
+, )
+i
+i
+r
+r
+i
+i
+r
+r
+a
+t
+p
+t
+=
+x
+x
+ 
+(11) 
+normalize (
+, )
+i
+i
+r
+r
+a
+t
+x
+: 
+
+=== PAGE 11 ===
+ 
+11 
+ 
+ 
+1
+(
+, )
+(
+, )
+(
+, )
+r
+i
+i
+i
+i
+r
+r
+norm
+r
+r
+N
+i
+i
+r
+r
+i
+a
+t
+a
+t
+a
+t
+=
+=
+
+x
+x
+x
+ 
+(12) 
+Finally, by multiplying 
+norm
+a
+ with the total volume 
+s
+V of the entire computational 
+domain, the approximate value of the volume occupied by each collocation point in 
+the computational domain is obtained. A schematic illustration of VW-PINNs is 
+shown in Figure 6.  
+ 
+(
+, )
+(
+, )
+i
+i
+i
+i
+r
+r
+s
+norm
+r
+r
+V
+t
+V a
+t
+=
+x
+x
+ 
+(13) 
+ 
+Figure 6. A Schematic of VW-PINNs for solving partial differential equations. 
+3 Results 
+We verify the effectiveness of VW-PINNs by solving four forward problems and 
+one inverse problem. The forward problems include: inviscid compressible flow over 
+a circular cylinder, viscous incompressible flow over a circular cylinder, viscous 
+incompressible flow over the NACA0012 airfoil at 5 degrees angle of attack, and 
+Burgers' equation based on adaptive sampling [30]. The inverse problem involves 
+Burgers' equation. To evaluate the accuracy of the solution, we calculate the relative 
+2L error: 
+ 
+2
+2
+U
+U
+U
+−
+ 
+(14) 
+where U is the predicted solution by the neural network, U represents the numerical 
+
+=== PAGE 12 ===
+ 
+12 
+ 
+solution. For three flow cases, U is obtained through finite volume method, whereas 
+for the Burgers' equation, we using spectral method to obtain numerical solution. The 
+study develops programs based on the PyTorch platform and executes the algorithm 
+on NVIDIA GeForce RTX 3080 GPU.  
+3.1 Inviscid compressible flow over a circular cylinder 
+We first validate the effect of VW-PINNs by solving the inviscid compressible 
+flow over a circular cylinder as described in Section 2.2. The governing equations are  
+formula (7). VW-PINNs maintains the same solving settings as PINNs.  
+Figure 7 shows the comparison of loss functions obtained by PINNs (Section 2.2) 
+and VW-PINNs respectively. From the curves of the training loss, we observe that the 
+boundary loss of both is reduced to the order of 
+6
+10−, indicating that the 
+approximation error of the boundary conditions is adequately low. For the PDE loss of 
+PINNs, in addition to exhibiting the conventional PDE loss that used to guide network 
+optimization, we also calculate the volume-weighted PDE loss (In the optimization 
+framework, as described in Section 2.3, the volume-weighted PDE loss better 
+represents the convergence state of the total PDE residual in the entire computational 
+domain). Obviously, the volume-weighted PDE loss of PINNs is only reduced by 3 
+orders of magnitude. Corresponding to the residual distribution (Figure 5), the total 
+residual of the Euler equations doesn’t sufficiently converge. In contrast, the volume-
+weighted PDE loss of VW-PINNs is reduced by 7 orders of magnitude, resulting in an 
+efficient convergence of the total PDE residual. In Figure 8, we plot the flow field 
+near the cylinder given by VW-PINNs, which are consistent with the physics. For the 
+problem of flow over an object, the pressure coefficient on the object is usually of 
+greater interest to researchers. Therefore, we use it to assess the accuracy of the 
+solution, as shown in Figure 9. The relative 
+2L error between the pressure coefficients 
+obtained by VW-PINNs and the finite volume method is only 1.33%, while the result 
+obtained by PINNs is obviously incorrect. 
+In Figure 10, we plot the distribution of equation residuals given by VW-PINNs. 
+Compared with the result given by PINNs (Figure 5), our method achieves consistent 
+and sufficient convergence of the residuals in the entire computational domain. 
+
+=== PAGE 13 ===
+ 
+13 
+ 
+ 
+Figure 7. The comparison of loss functions obtained by PINNs (Section 2.2) and VW-PINNs for 
+respectively solving inviscid compressible flow over a circular cylinder. (a) Boundary loss. (b) 
+PDE loss. The blue solid line represents the conventional PDE loss (formula (5)) that used to 
+guide PINNs optimization. The black dashed line represents the volume-weighted PDE loss 
+(formula (9)) when PINNs are optimized based on conventional PDE loss. The red solid line 
+represents the volume-weighted PDE loss that used to guide VW-PINNs optimization. 
+ 
+Figure 8. The flow field near the cylinder given by VW-PINNs for solving inviscid compressible 
+flow over a circular cylinder. (a) The 𝑥-component of the velocity field. (b) Pressure field. 
+3.2 Viscous incompressible flow over a circular cylinder 
+Here we verify VW-PINNs by solving the viscous incompressible flow over the 
+circular cylinder at the Reynolds number 
+40
+Re =
+. The dimensionless governing 
+equations of this problem are: 
+ 
+2
+2
+2
+2
+2
+2
+2
+2
+0
+1 (
+)
+0
+1 (
+)
+0
+u
+v
+x
+y
+u
+u
+p
+u
+u
+u
+v
+x
+y
+x
+Re
+x
+y
+v
+v
+p
+v
+v
+u
+v
+x
+y
+y
+Re
+x
+y
+
+
++
+=
+
+
+
+
+
+
+
++
++
+−
++
+=
+
+
+
+
+
+
+
+
+
+
++
++
+−
++
+=
+
+
+
+
+
+ 
+(15) 
+
+=== PAGE 14 ===
+ 
+14 
+ 
+where u denotes the x -component of the velocity field, v the y -component. p
+represents pressure. When 
+40
+Re =
+, there exist two symmetric separated vortices 
+behind the cylinder. We take [ , ]
+x y as the network inputs and [ , , ]
+u v p as the network 
+outputs. 
+ 
+Figure 9. The comparison of pressure coefficients on the cylinder obtained by finite volume 
+method (red), PINNs (blue) and VW-PINNs (black) for respectively solving inviscid compressible 
+flow over a circular cylinder. 
+ 
+Figure 10. The residual distribution of Euler equations given by VW-PINNs for solving inviscid 
+compressible flow over a circular cylinder. 
+The cylinder is placed at ( , )
+(0,0)
+x y =
+ with diameter 
+1
+D = . The computational 
+domain and the distribution of collocation points are illustrated in Figure 11. The total 
+number of collocation points is 
+12300
+r
+N =
+. At the cylinder, inflow, and outflow 
+boundaries, we randomly place 
+200
+bc
+N
+=
+, 100, and 75 points respectively and 
+impose no-slip condition V = 0 , velocity inlet condition [
+,
+]
+[1,0]
+u
+v
+
+=
+, and pressure 
+outlet condition 
+0
+p=
+. For the upper and lower boundaries, we randomly collect 
+100
+bc
+N
+=
+ points and also apply velocity inlet condition. We solve the problem 
+through PINNs and VW-PINNs respectively. The neural networks contain 5 hidden 
+layers with 64 neurons per layer, and the activation function chosen as tanh. For the 
+
+=== PAGE 15 ===
+ 
+15 
+ 
+network training, we first run 3000 steps using the Adam optimizer, followed by an 
+additional 2000 steps using the L-BFGS optimizer (maximum number of inner 
+iterations is 20).  
+ 
+Figure 11. The computational domain and the distribution of collocation points in solving viscous 
+incompressible flow over a circular cylinder. (a) Entire computational domain. The orange line 
+represents the inflow boundary, the blue line represents the outflow boundary, and the green lines 
+represent the upper and lower boundaries. (b) Near the cylinder region.  
+Figure 12 shows the flow fields given by PINNs and VW-PINNs respectively. 
+Obviously, PINNs fail to solve, while the results given by VW-PINNs are reasonable. 
+The convergence of loss functions obtained by two methods indicate the reason for 
+their different results, as shown in Figure 13. When the boundary losses of both are 
+low enough, the volume-weighted PDE loss of PINNs decreases by only two orders of 
+magnitude, meaning that the total PDE residual in the entire computational domain 
+doesn’t sufficiently converge. By comparison, VW-PINNs reduce the volume-
+weighted PDE loss by 5 additional orders of magnitude. In Figure 14, we evaluate the 
+accuracy of the solution by the pressure coefficient on the cylinder. Using the solution 
+obtained by the finite volume method as a reference, the relative 
+2L error of VW-
+PINNs is only 0.53%, whereas PINNs yield incorrect result.  
+In addition, we compare the streamline distribution near the cylinder given 
+respectively through finite volume method and VW-PINNs in Figure 15. The two 
+results exhibit strong consistency, indicating our method accurately obtains the 
+location of separation points and the scale of separation vortices.  
+
+=== PAGE 16 ===
+ 
+16 
+ 
+ 
+Figure 12. The comparison of flow fields near the cylinder given by (a) PINNs and (b) VW-PINNs 
+for respectively solving viscous incompressible flow over a circular cylinder. 
+ 
+Figure 13. The comparison of loss functions obtained by PINNs and VW-PINNs for respectively 
+solving viscous incompressible flow over a circular cylinder. (a) Boundary loss. (b) PDE loss.  
+For viscous incompressible flow, Rao et al. [45] suggested that using the 
+constitutive form of the Navier-Stokes equations with a reduced order as the 
+constraint in PINNs to enhance the accuracy. We employ this approach to reconfirm 
+
+=== PAGE 17 ===
+ 
+17 
+ 
+our perspective and evaluate the robustness of VW-PINNs. The constitutive form of 
+the Navier-Stokes equations are:  
+ 
+T
+(
+)
+1 (
+)
+/ 2
+p
+Re
+p
+tr
+
+
+
+= −
+
++ 
+= −
+V
+V
+V
+I +
+V
+V
+= 0
+=
+
+
+
+ 
+(16) 
+where  is the Nabla operator, 
+[ , ]
+u v
+=
+V
+ is the velocity vector and  is the Cauchy 
+stress tensor (For two-dimensional problems,  comprising three components). 
+Consistent with [45], we define the stream function , with [ , ]
+x y as the network 
+inputs and [ , ,
+]
+p
+
+ as the network outputs. [ , ]
+u v can be calculated from  under 
+incompressible condition: 
+ 
+,      
+u
+v
+y
+x
+
+
+
+
+=
+= −
+
+
+ 
+(17) 
+ 
+Figure 14. The comparison of pressure coefficients on the cylinder obtained by finite volume 
+method (red), PINNs (blue) and VW-PINNs (black) for respectively solving viscous 
+incompressible flow over a circular cylinder.  
+
+=== PAGE 18 ===
+ 
+18 
+ 
+ 
+Figure 15. The comparison of streamline near the cylinder given by (a) finite volume method and 
+(b) VW-PINNs for respectively solving viscous incompressible flow over a circular cylinder.  
+Except that the number of neurons in the network output layer increases from 3 
+to 5 (Due to  comprising three components), the solving settings are the same as 
+those used in solving standard Navier-Stokes equations (formula (15)). We solve the 
+problem through PINNs and VW-PINNs respectively. Figure 16 shows the 
+comparison of pressure coefficients on the cylinder obtained by the two methods. 
+Similar to Figure 14, the result obtained by VW-PINNs exhibits a high agreement 
+with the numerical solution, whereas the result obtained by PINNs is notably incorrect. 
+This is reasonable, as according to our analysis in Section 2.2, the equation form is 
+not the primary factor causing the failure of solving the problems involving 
+nonuniform collocation points. 
+ 
+Figure 16. The comparison of pressure coefficients on the cylinder obtained by finite volume 
+method (red), PINNs (blue) and VW-PINNs (black) for respectively solving the constitutive form 
+of the Navier-Stokes equations. 
+
+=== PAGE 19 ===
+ 
+19 
+ 
+3.3 Viscous incompressible flow over the NACA0012 airfoil 
+Our next example involves a scenario of the viscous incompressible flow over 
+the NACA0012 airfoil. Compared with the cylinder, the curvature of the airfoil 
+changes more rapidly. The governing equations of the problem are still formula (15). 
+We consider the angle of attack to be 5 degree, 
+400
+Re =
+, with [ , ]
+x y as the network 
+inputs and [ , , ]
+u v p as the network outputs.  
+The leading edge point of the airfoil is located at (0,0) with chord 
+1
+c = . The 
+computational domain and the distribution of collocation points are illustrated in 
+Figure 17. The total number of collocation points is 
+14640
+r
+N =
+. The setting of 
+boundary conditions is the same as Section 3.2. We solve the problem through PINNs 
+and VW-PINNs respectively. The neural networks contain 7 hidden layers with 64 
+neurons per layer, and the activation function chosen as tanh. For the network training, 
+we first run 3000 steps using the Adam optimizer, followed by an additional 10000 
+steps using the L-BFGS optimizer (maximum number of inner iterations is 20).    
+ 
+Figure 17. The computational domain and the distribution of collocation points in solving viscous 
+incompressible flow over the NACA0012 airfoil. (a) Entire computational domain. The orange 
+line represents the inflow boundary, the blue line represents the outflow boundary, the green lines 
+represent the upper and lower boundaries, and the red line represents the airfoil. (b) Near the 
+airfoil region.  
+Figure 18 shows the flow fields near the airfoil given by PINNs and VW-PINNs. 
+Similar to Sections 3.1 and 3.2, VW-PINNs successfully solve viscous incompressible 
+flow over the NACA0012 airfoil where PINNs fail. From the convergence of loss 
+functions, we observe that compared with PINNs, our approach reduces the volume-
+weighted PDE loss by 3 additional orders of magnitude, as shown in Figure 19. In 
+Figure 20, we still evaluate the accuracy of the solution through the pressure 
+coefficient on the airfoil. The relative 
+2L error between the result obtained by VW-
+
+=== PAGE 20 ===
+ 
+20 
+ 
+PINNs and the numerical solution is 3.21%, while PINNs obtain a wrong result.  
+ 
+Figure 18. The comparison of flow fields near the airfoil given by (a) PINNs and (b) VW-PINNs 
+for respectively solving viscous incompressible flow over the NACA0012 airfoil. 
+ 
+Figure 19. The comparison of loss functions obtained by PINNs and VW-PINNs for respectively 
+solving viscous incompressible flow over the NACA0012 airfoil. (a) Boundary loss. (b) PDE loss. 
+3.4 Forward problem involving Burgers’ equation based on adaptive sampling 
+In this section, we utilize the adaptive nonuniform sampling method based on the 
+PINNs proposed by Wu et al. [30] to validate the effectiveness of VW-PINNs in 
+adaptive scenarios. 
+In [30], the authors proposed an adaptive sampling method by evaluating PDE 
+
+=== PAGE 21 ===
+ 
+21 
+ 
+residuals during network training. Specifically, after every predefined number of 
+training steps, the PDE residuals (
+, )
+s
+st
+x
+ are calculated on a highly dense set of 
+uniform sampling points (
+, )
+s
+st
+x
+ within the computational domain. Then, the 
+probability density function (
+, )
+s
+s
+p
+t
+x
+ for adaptive sampling can be calculated: 
+ 
+(
+, )
+(
+, )
+[
+(
+, )]
+k
+s
+s
+s
+s
+k
+s
+s
+t
+p
+t
+c
+t
+
+
+
++
+
+x
+x
+x
+ 
+(18) 
+where [ ]
+ represents the mean operator. k and c are two hyperparameters, which 
+determine the distribution of sampling points. According to the authors' descriptions, 
+several other adaptive sampling methods [32-39] can all be summarized by formula 
+(18), differing only in the values taken by k and c . Compared with uniform 
+sampling, this method significantly enhances the solution accuracy of PINNs with 
+sparse collocation points, especially when the solution of PDE has steep gradients. 
+ 
+Figure 20. The comparison of pressure coefficients on the NACA0012 airfoil obtained by finite 
+volume method (red), PINNs (blue) and VW-PINNs (black) for respectively solving viscous 
+incompressible flow over the NACA0012 airfoil.  
+We conduct the testing by solving Burgers’ equation (formula (19)) in [30]. 
+ 
+2
+2 ,     
+[ 1,1],
+[0,1]
+( ,0)
+sin(
+)
+( 1, )
+(1, )
+0
+u
+u
+u
+u
+v
+x
+t
+t
+x
+x
+u x
+x
+u
+t
+u
+t
+
+
+
+
++
+=
+−
+
+
+
+
+= −
+−
+=
+=
+ 
+(19) 
+where u is the flow velocity and 
+0.01/
+v
+
+=
+is the viscosity of the fluid. The solution 
+of the Burgers’ equation has a sharp front when 
+0
+x =
+ and t is close to 1, as shown in 
+Figure 21. We integrate algorithm based on the author's publicly available source code 
+and adopt the solving settings as specified in the article. The number of collocation 
+
+=== PAGE 22 ===
+ 
+22 
+ 
+points is fixed at 
+2000
+r
+N =
+, and hard constraints are imposed on the definite 
+conditions. The neural networks contain 4 hidden layers with 64 neurons per layer, 
+and the the activation function chosen as tanh. When solving the equation, firstly, 
+based on uniform sampling, the neural network is trained using 15000 steps of Adam 
+and then 1000 steps of L-BFGS (maximum number of inner iterations is 1). 
+Subsequently, the adaptive sampling is employed (we use the best hyperparameter 
+setting 
+1,
+1
+k
+c
+=
+= from the original literature). Within a sampling period, the neural 
+network is trained using 1000 steps of Adam and then 1000 steps of L-BFGS. 
+ 
+Figure 21. The numerical solution of Burgers’ equation 
+Figure 22 shows the relative 
+2
+L error obtained by the original method and VW-
+PINNs. The region I represents the training process based on uniform sampling, 
+whereas region II corresponds to the adaptive sampling process. The result given by 
+the original method is in high agreement with the result in [30]. When the volume 
+weighting method is integrated, it is obvious that the solving of the new framework 
+has a faster convergence speed, with a speedup of 2.22.  If only the adaptive sampling 
+training process is considered, the speedup reaches 3.2.  
+3.5 Inverse problem involving Burgers’ equation 
+The solving of inverse problems involving PDE has been a major limitation of 
+numerical methods [6]. PINNs can conveniently incorporate various observed data 
+and achieve the solving of such problems at an extremely low cost. Therefore, we 
+finally validate the VW-PINNs by solving the inverse problem involving Burgers’ 
+equation. 
+
+=== PAGE 23 ===
+ 
+23 
+ 
+ 
+Figure 22. The relative 
+2L error obtained by original method (blue) and VW-PINNs (red) for 
+respectively solving Burgers’ equation. 
+The governing equation of this problem is: 
+ 
+2
+1
+2
+2 ,     
+[ 1,1],
+[0,1]
+u
+u
+u
+u
+x
+t
+t
+x
+x
+
+
+
+
+
++
+=
+−
+
+
+
+
+ 
+(20) 
+where 
+1 and 
+2
+ are the unknown parameters, and their exact values are 
+1
+2
+1,
+0.01/
+
+
+
+=
+=
+. The known conditions of the problem consist of only 200 
+randomly observed data in the computational domain, all other informations 
+(including initial condition and boundary condition) are unknown. The goal of solving 
+is to obtain a high-resolution u while identifying the parameters 
+1 and 
+2.  
+In addition to the observed data, we randomly sample 
+1000
+r
+N =
+ collocation 
+points. According to u having a steep gradient at 
+0
+x =
+, we perform local refinement 
+in this region (sampling density is 5 times that of other regions), as shown in Figure 
+23. The network architecture follows the setting from [1], which contains 8 hidden 
+layers with 20 neurons per layer, and the activation function chosen as tanh. For the 
+network training, we first run 2000 steps using the Adam optimizer, followed by an 
+additional 6000 steps using the L-BFGS optimizer (maximum number of inner 
+iterations is 1).   
+Figure 24 shows the relative errors of 
+1
+2
+,
+ and u obtained by PINNs and VW-
+PINNs. We observe that VW-PINNs solutions are more accurate, especially in 
+identifying the viscosity coefficient 
+2 with a relative error of only 1.48%, while 
+PINNs yield an error of 19.82%. With more accurate equation identification, it is 
+natural that our method obtains a more precise u . These results demonstrate the 
+
+=== PAGE 24 ===
+ 
+24 
+ 
+ability of VW-PINNs to solve inverse problems under nonuniform sampling. 
+ 
+Figure 23. The distribution of sampling points in solving the inverse problem involving Burgers’ 
+equation. Black circles represent collocation points. Red squares represent observed data. 
+ 
+Figure 24. The relative errors in solving the inverse problem involving Burgers’ equation. (a) 
+1. 
+(b) 
+2
+. (c) Evaluating u at a set of dense test points (the number is 
+4
+2.56 10
+
+)  
+4 Conclusions 
+In this work, we first study the ill-conditioning of the PDE loss function for 
+PINNs under nonuniform collocation points. Since the proportion of PDE residuals at 
+all sampling points in the PDE loss is equal, when employing nonuniform sampling, 
+the loss reduction benefits brought by reducing the local residuals in high-density 
+regions are higher than those in low-density regions. Inevitably, the network will 
+naturally focus on reducing residuals in high-density regions. In contrast, other low-
+density regions receive little attention and the residuals converge difficultly, resulting 
+in the poor performance of PINNs. By solving the inviscid compressible flow over a 
+circular cylinder, we analyze this problem specifically.  
+To address this limitation of PINNs, we define the volume-weighted residual and 
+propose volume-weighted physics-informed neural networks (VW-PINNs). Through 
+weighting the PDE residuals by the volume that the collocation points occupy within 
+the computational domain, we embed explicitly the spatial distribution characteristics 
+
+=== PAGE 25 ===
+ 
+25 
+ 
+of collocation points in the residual evaluation. Relying on the linear inverse 
+relationship between the sampling density of collocation points and the volume they 
+occupy, VW-PINNs balance the differences in residual convergence across regions 
+with various sampling densities in network optimization. The decrease of the volume-
+weighted PDE loss ensures efficient convergence of the total PDE residual across the 
+entire computational domain. To calculate the volume of collocation points, we also 
+develop a volume approximation algorithm suitable for random sampling based on the 
+kernel density estimation method. It only requires the coordinates of sampling points 
+to calculate the approximate volume. By solving four forward problems and one 
+inverse problem, we verify the effectiveness of the proposed method: 
+(1) VW-PINNs successfully solve the flow over a circular cylinder and the flow 
+over the NACA0012 airfoil under different inflow conditions where conventional 
+PINNs fail, with the relative errors of wall pressure coefficient only about 1% and 
+accurate capture of the flow separation behind the cylinder. 
+(2) By incorporating the volume weighting method into the existing adaptive 
+sampling approach, we triple the solving efficiency of the adaptive sampling approach. 
+(3) In solving the inverse PDE problem with nonuniform sampling, compared 
+with PINNs, VW-PINNs reduce the relative error by an order of magnitude. 
+However, our method still faces challenges in solving flows at high Reynolds 
+numbers and flow over the airfoil under compressible condition, which is possibly 
+due to the lack of fitting ability of neural networks for flow with significant scale 
+differences. These challenges may be solved in the future by using recent advances in 
+the field. 
+Acknowledgements 
+We would like to acknowledge the support of the National Natural Science 
+Foundation of China (No. 92152301).  
+References 
+[1] Raissi M, Perdikaris P, Karniadakis G E. Physics-informed neural networks: A 
+deep learning framework for solving forward and inverse problems involving 
+nonlinear partial differential equations[J]. Journal of Computational physics, 
+2019, 378: 686-707. 
+[2] Dissanayake M, Phan‐Thien N. Neural‐network‐based approximations for 
+
+=== PAGE 26 ===
+ 
+26 
+ 
+solving partial differential equations[J]. communications in Numerical Methods 
+in Engineering, 1994, 10(3): 195-201. 
+[3] Baydin A G, Pearlmutter B A, Radul A A, et al. Automatic differentiation in 
+machine learning: a survey[J]. Journal of Marchine Learning Research, 2018, 18: 
+1-43. 
+[4] Sirignano J, Spiliopoulos K. DGM: A deep learning algorithm for solving partial 
+differential equations[J]. Journal of computational physics, 2018, 375: 1339-1364. 
+[5] Cuomo S, Di Cola VS, Giampaolo F, et al. Scientific machine learning through 
+physics–informed neural networks: where we are and what’s next. Journal of 
+Scientific Computing, 2022, 92(3): 88. 
+[6] Raissi M, Yazdani A, Karniadakis G E. Hidden fluid mechanics: Learning 
+velocity and pressure fields from flow visualizations[J]. Science, 2020, 
+367(6481): 1026-1030. 
+[7] Jin X, Cai S, Li H, et al. NSFnets (Navier-Stokes flow nets): Physics-informed 
+neural networks for the incompressible Navier-Stokes equations[J]. Journal of 
+Computational Physics, 2021, 426: 109951. 
+[8] Eivazi H, Tahani M, Schlatter P, et al. Physics-informed neural networks for 
+solving Reynolds-averaged Navier–Stokes equations[J]. Physics of Fluids, 2022, 
+34(7). 
+[9] Cai S, Mao Z, Wang Z, et al. Physics-informed neural networks (PINNs) for fluid 
+mechanics: A review[J]. Acta Mechanica Sinica, 2021, 37(12): 1727-1738. 
+[10] Zobeiry N, Humfeld K D. A physics-informed machine learning approach for 
+solving heat transfer equation in advanced manufacturing and engineering 
+applications[J]. Engineering Applications of Artificial Intelligence, 2021, 101: 
+104232. 
+[11] Niaki S A, Haghighat E, Campbell T, et al. Physics-informed neural network for 
+modelling the thermochemical curing process of composite-tool systems during 
+manufacture[J]. Computer Methods in Applied Mechanics and Engineering, 2021, 
+384: 113959. 
+[12] Raissi M, Wang Z, Triantafyllou M S, et al. Deep learning of vortex-induced 
+vibrations[J]. Journal of Fluid Mechanics, 2019, 861: 119-137. 
+[13] Cheng C, Meng H, Li Y Z, et al. Deep learning based on PINN for solving 2 
+DOF vortex induced vibration of cylinder[J]. Ocean Engineering, 2021, 240: 
+109932. 
+
+=== PAGE 27 ===
+ 
+27 
+ 
+[14] Fang Z, Zhan J. Deep physical informed neural networks for metamaterial 
+design[J]. Ieee Access, 2019, 8: 24506-24513. 
+[15] Pfau D, Spencer J S, Matthews A G D G, et al. Ab initio solution of the many-
+electron Schrödinger equation with deep neural networks[J]. Physical Review 
+Research, 2020, 2(3): 033429. 
+[16] Karniadakis G E, Kevrekidis I G, Lu L, et al. Physics-informed machine 
+learning[J]. Nature Reviews Physics, 2021, 3(6): 422-440. 
+[17] Jagtap A D, Kawaguchi K, Karniadakis G E. Adaptive activation functions 
+accelerate convergence in deep and physics-informed neural networks[J]. Journal 
+of Computational Physics, 2020, 404: 109136. 
+[18] Kharazmi E, Zhang Z, Karniadakis G E. hp-VPINNs: Variational physics-
+informed neural networks with domain decomposition[J]. Computer Methods in 
+Applied Mechanics and Engineering, 2021, 374: 113547. 
+[19] Yu J, Lu L, Meng X, et al. Gradient-enhanced physics-informed neural networks 
+for forward and inverse PDE problems[J]. Computer Methods in Applied 
+Mechanics and Engineering, 2022, 393: 114823. 
+[20] Jagtap A D, Karniadakis G E. Extended Physics-informed Neural Networks 
+(XPINNs): A Generalized Space-Time Domain Decomposition based Deep 
+Learning Framework for Nonlinear Partial Differential Equations[C]//AAAI 
+spring symposium: MLPS. 2021, 10. 
+[21] Meng X, Li Z, Zhang D, et al. PPINN: Parareal physics-informed neural network 
+for time-dependent PDEs[J]. Computer Methods in Applied Mechanics and 
+Engineering, 2020, 370: 113250. 
+[22] Wang S, Wang H, Perdikaris P. On the eigenvector bias of Fourier feature 
+networks: From regression to solving multi-scale PDEs with physics-informed 
+neural networks[J]. Computer Methods in Applied Mechanics and Engineering, 
+2021, 384: 113938. 
+[23] Liu Z, Cai W, Xu Z Q J. Multi-scale deep neural network (MscaleDNN) for 
+solving Poisson-Boltzmann equation in complex domains[J]. arXiv preprint 
+arXiv:2007.11207, 2020. 
+[24] Wang S, Teng Y, Perdikaris P. Understanding and mitigating gradient flow 
+pathologies in physics-informed neural networks[J]. SIAM Journal on Scientific 
+Computing, 2021, 43(5): A3055-A3081. 
+[25] Xiang Z, Peng W, Liu X, et al. Self-adaptive loss balanced Physics-informed 
+
+=== PAGE 28 ===
+ 
+28 
+ 
+neural networks[J]. Neurocomputing, 2022, 496: 11-34. 
+[26] Yu T, Kumar S, Gupta A, et al. Gradient surgery for multi-task learning[J]. 
+Advances in Neural Information Processing Systems, 2020, 33: 5824-5836. 
+[27] Berg J, Nyström K. A unified deep artificial neural network approach to partial 
+differential equations in complex geometries[J]. Neurocomputing, 2018, 317: 28-
+41. 
+[28] Sheng H, Yang C. PFNN: A penalty-free neural network method for solving a 
+class of second-order boundary-value problems on complex geometries[J]. 
+Journal of Computational Physics, 2021, 428: 110085. 
+[29] Gao H, Sun L, Wang J X. PhyGeoNet: Physics-informed geometry-adaptive 
+convolutional neural networks for solving parameterized steady-state PDEs on 
+irregular domain[J]. Journal of Computational Physics, 2021, 428: 110079. 
+[30] Wu C, Zhu M, Tan Q, et al. A comprehensive study of non-adaptive and residual-
+based adaptive sampling for physics-informed neural networks[J]. Computer 
+Methods in Applied Mechanics and Engineering, 2023, 403: 115671. 
+[31] Mao Z, Jagtap A D, Karniadakis G E. Physics-informed neural networks for high-
+speed flows[J]. Computer Methods in Applied Mechanics and Engineering, 2020, 
+360: 112789. 
+[32] Lu L, Meng X, Mao Z, et al. DeepXDE: A deep learning library for solving 
+differential equations[J]. SIAM review, 2021, 63(1): 208-228. 
+[33] Nabian M A, Gladstone R J, Meidani H. Efficient training of physics‐informed 
+neural networks via importance sampling[J]. Computer ‐ Aided Civil and 
+Infrastructure Engineering, 2021, 36(8): 962-977. 
+[34] Gao W, Wang C. Active learning based sampling for high-dimensional nonlinear 
+partial differential equations[J]. Journal of Computational Physics, 2023, 475: 
+111848. 
+[35] Zeng S, Zhang Z, Zou Q. Adaptive deep neural networks methods for high-
+dimensional partial differential equations[J]. Journal of Computational Physics, 
+2022, 463: 111232. 
+[36] Hanna J M, Aguado J V, Comas-Cardona S, et al. Residual-based adaptivity for 
+two-phase flow simulation in porous media using physics-informed neural 
+networks[J]. Computer Methods in Applied Mechanics and Engineering, 2022, 
+396: 115100. 
+[37] Subramanian S, Kirby R M, Mahoney M W, et al. Adaptive self-supervision 
+
+=== PAGE 29 ===
+ 
+29 
+ 
+algorithms 
+for 
+physics-informed 
+neural 
+networks[J]. 
+arXiv 
+preprint 
+arXiv:2207.04084, 2022. 
+[38] Daw A, Bu J, Wang S, et al. Rethinking the importance of sampling in physics-
+informed neural networks[J]. arXiv preprint arXiv:2207.02338, 2022. 
+[39] Tang K, Wan X, Yang C. DAS: A deep adaptive sampling method for solving 
+partial differential equations[J]. arXiv preprint arXiv:2112.14038, 2021. 
+[40] Rosenblatt M. Remarks on some nonparametric estimates of a density function[J]. 
+The annals of mathematical statistics, 1956: 832-837. 
+[41] Parzen E. On estimation of a probability density function and mode[J]. The 
+annals of mathematical statistics, 1962, 33(3): 1065-1076. 
+[42] Chiu P H, Wong J C, Ooi C, et al. CAN-PINN: A fast physics-informed neural 
+network based on coupled-automatic–numerical differentiation method[J]. 
+Computer Methods in Applied Mechanics and Engineering, 2022, 395: 114909. 
+[43] Kingma D P, Ba J. Adam: A method for stochastic optimization[J]. arXiv preprint 
+arXiv:1412.6980, 2014. 
+[44] Liu D C, Nocedal J. On the limited memory BFGS method for large scale 
+optimization[J]. Mathematical programming, 1989, 45(1-3): 503-528. 
+[45] Rao C, Sun H, Liu Y. Physics-informed deep learning for incompressible laminar 
+flows[J]. Theoretical and Applied Mechanics Letters, 2020, 10(3): 207-212. 
+[46] Sun Y, Sengupta U, Juniper M. Physics-informed deep learning for simultaneous 
+surrogate modeling and PDE-constrained optimization of an airfoil geometry[J]. 
+Computer Methods in Applied Mechanics and Engineering, 2023, 411: 116042. 
+[47] Liu Y, Liu W, Yan X, et al. Adaptive transfer learning for PINN[J]. Journal of 
+Computational Physics, 2023: 112291. 
+[48] Liu L, Liu S, Xie H, et al. Discontinuity Computing Using Physics-Informed 
+Neural Networks[J]. Journal of Scientific Computing, 2024, 98(1): 22. 

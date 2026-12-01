@@ -1,0 +1,1440 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="canonical" href="https://cyberleninka.ru/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami" />
+
+    <title>Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами – тема научной статьи по строительству и архитектуре читайте бесплатно текст научно-исследовательской работы в электронной библиотеке КиберЛенинка</title>
+    <meta name="keywords" content="научная статья бесплатно на тему Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами текст научной работы по строительству и архитектуре из научного журнала Труды НГТУ им. Р. Е. Алексеева. ТЕМПЕРАТУРА, TEMPERATURE, ТОПЛИВО, FUEL, ТЕПЛОНОСИТЕЛЬ, COOLANT, ОБОЛОЧКА, СЕРДЕЧНИК, SHELL CORE" />
+    <meta name="description" content="В данной статье приведён теплогидравлический расчёт кольцевого тепловыделяющего элемента при сверхкритических параметрах теплоносителя и сделаны соответствующие выводы об условии работы этих элементов при заданных параметрах." />
+
+    <link rel="stylesheet" media="all" href="/app.css?2824926673" />
+    <link rel="preload" href="/fonts/ProximaNovaBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ProximaNovaRegular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ProximaNovaExtraCondensedLight.woff2" as="font" type="font/woff2" crossorigin>
+    
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <meta name="robots" content="NOODP" />
+  <meta name="robots" content="noyaca" />
+
+  <meta property="og:url" content="https://cyberleninka.ru/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami" />
+  <meta property="og:site_name" content="КиберЛенинка" />
+  <meta property="og:title" content="Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами" />
+  <meta property="og:description" content="В данной статье приведён теплогидравлический расчёт кольцевого тепловыделяющего элемента при сверхкритических параметрах теплоносителя и сделаны соответствующие выводы об условии работы этих элементов при заданных параметрах." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://cyberleninka.ru/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami/og" />
+  <meta property="og:image:width" content="1074" />
+  <meta property="og:image:height" content="480" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CyberLeninka" />
+
+    
+
+<link rel="preconnect" href="https://yastatic.net">
+<link rel="preconnect" href="https://securepubads.g.doubleclick.net">
+<link rel="preconnect" href="https://exchange.buzzoola.com">
+<link rel="preconnect" href="https://pb.adriver.ru">
+<link rel="preconnect" href="https://ad.mail.ru">
+<link rel="preconnect" href="https://ads.betweendigital.com">
+<script src="https://yandex.ru/ads/system/header-bidding.js" async></script>
+<script>window.yaContextCb = window.yaContextCb || []</script>
+<script src="https://yandex.ru/ads/system/context.js" async></script>
+<script src="https://content.adriver.ru/AdRiverFPS.js" async></script>
+<script src="https://cdn.skcrtxr.com/roxot-wrapper/js/roxot-manager.js?pid=1f462bba-63b2-4d05-8a2c-12cb7f02b607" async></script>
+
+<script>
+const adfoxBiddersMap = {
+  "myTarget": "763128",
+  "betweenDigital": "793538",
+  "adriver": "776589",
+  "otm": "1460822",
+  "buzzoola": "769160",
+  "sape": "1697231",
+  "mediasniper": "2297743",
+  "mediatoday": "2365797",
+  "roxot": "2723510",
+  "gnezdo":"2930570",
+  "hybrid":"2994840",
+  "smi2":"3125554",
+  "link": "3389346",
+  "adfox_yandex_adplay-adv":"3294122",
+  "ohmybid": "3434190",
+  "videonow": "2930576"
+};
+
+var biddersCpmAdjustmentMap = {
+  'myTarget': 0.46,
+  'betweenDigital': 0.84,
+  'adriver': 0.79,
+  'otm': 0.87,
+  'buzzoola': 0.77,
+  'sape': 0.79,
+  'mediasniper': 0.79,
+  'mediatoday': 0.68,
+  'gnezdo': 0.92,
+  'hybrid': 0.92,
+  'smi2': 0.9
+};
+
+if (window.innerWidth >= 768) {
+
+  
+
+
+  adUnits = [
+    {
+      "code": "adfox_head",
+      "sizes": [[970,250],[300,250],[300,300],[970,90],[728,90]],
+      "bids": [
+        {"bidder": "myTarget", "params": {"placementId": 320990}},
+        {"bidder": "betweenDigital", "params": {"placementId": 2674177}},
+        {"bidder": "adriver", "params": {
+          "placementId": "20:cyberleninka_970x250",
+          "additional": {"ext": {"query": "custom=10=20&cid=" + localStorage.getItem('adrcid')}}
+        }},
+        {"bidder": "otm", "params": {"placementId": "911"}},
+        {"bidder": "buzzoola", "params": {"placementId": 1221042}},
+        {"bidder": "sape", "params": {"placementId": 821135}},
+        {"bidder": "mediasniper", "params": {"placementId": 360005}},
+        {"bidder": "roxot", "params": {"placementId": "51768c0a-c428-4776-a4ba-1025d94c29ad", "sendTargetRef": true}},
+        {"bidder": "gnezdo", "params": {"placementId": 353101}},
+        {"bidder": "hybrid", "params": {"placementId": "661fc2a34d506e1118632ce8"}},
+        {"bidder": "smi2", "params": {"placementId": "103126"}},
+        {"bidder": "link", "params": {"placementId": "cdf306abf7023052d3eb67588de05431"}},
+        {"bidder":"videonow","params":{"placementId":"16232754"}},
+        {"bidder": "ohmybid", "params": {"placementId": "HOdayBV9B8Q9L3FV"}}
+      ]
+    },
+
+    {
+      "code": "adfox_side1",
+      "sizes": [[300,600],[300,250],[300,300],[240,400],[240,600]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320974}},
+        {"bidder":"betweenDigital","params":{"placementId":2673847}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_240x400_side1",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder": "otm","params":{"placementId":"912"}},
+        {"bidder": "buzzoola","params":{"placementId":1221043}},
+        {"bidder": "sape","params":{"placementId":821136}},
+        {"bidder": "mediasniper","params":{"placementId":360006}},
+        {"bidder": "mediatoday","params":{"placementId":9682}},
+        {"bidder": "roxot","params":{"placementId":"d82943a0-d3d0-41b5-9ce9-ecf5c59a1c2e","sendTargetRef":true}},
+        {"bidder": "hybrid","params":{"placementId":"661fc2c67bc72ff858bdcfb4"}},
+        {"bidder": "smi2","params":{"placementId":"103131"}},
+        {"bidder": "adfox_yandex_adplay-adv","params":{"p1":"dgped","p2":"jdhb"}},
+        {"bidder":"link","params":{"placementId":"b98512a98211345da7923634e913ca47"}},
+        {"bidder":"videonow","params":{"placementId":"16233892"}},
+        {"bidder":"ohmybid","params":{"placementId":"zySZorOzKZhXjdDj"}}
+      ]
+    },
+
+    {
+      "code": "adfox_side2",
+      "sizes": [[300,600],[300,250],[300,300],[240,400],[240,600]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320975}},
+        {"bidder":"betweenDigital","params":{"placementId":2673848}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_240x400_side2",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"913"}},
+        {"bidder":"buzzoola","params":{"placementId":1221044}},
+        {"bidder":"sape","params":{"placementId":821138}},
+        {"bidder":"mediasniper","params":{"placementId":360007}},
+        {"bidder":"mediatoday","params":{"placementId":9682}},
+        {"bidder":"roxot","params":{"placementId":"80dadf4c-5c8d-4bc3-b0e0-1328270a7d94","sendTargetRef":true}},
+        {"bidder":"hybrid","params":{"placementId":"661fc2f54d506e1118632cea"}},
+        {"bidder":"smi2","params":{"placementId":"103132"}},
+        {"bidder":"link","params":{"placementId":"8232acc3e5e0ffb434bce7b63999dcca"}},
+        {"bidder":"videonow","params":{"placementId":"16234941"}},
+        {"bidder":"ohmybid","params":{"placementId":"NcqadnIaACfH7uWm"}}
+      ]
+    },
+
+    {
+      "code": "adfox_top1",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320978}},
+        {"bidder":"betweenDigital","params":{"placementId":2673849}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250_1",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"914"}},
+        {"bidder":"buzzoola","params":{"placementId":1221045}},
+        {"bidder":"sape","params":{"placementId":821140}},
+        {"bidder":"mediasniper","params":{"placementId":360008}},
+        {"bidder":"mediatoday","params":{"placementId":9675}},
+        {"bidder":"roxot","params":{"placementId":"a4d837bd-166d-4cb9-8210-34688740a4ef","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353095}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3157bc72ff858bdcfb6"}},
+        {"bidder":"smi2","params":{"placementId":"103133"}},
+        {"bidder":"adfox_yandex_adplay-adv","params":{"p1":"dgpec","p2":"jbzl"}},
+        {"bidder":"link","params":{"placementId":"0b21aa98d95dcb9bf6258692583009c0"}},
+        {"bidder":"ohmybid","params":{"placementId":"9bXBoQSn0JqFIuA8"}}
+      ]
+    },
+
+    {
+      "code": "adfox_top2",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320979}},
+        {"bidder":"betweenDigital","params":{"placementId":2673850}},
+        {"bidder":"otm","params":{"placementId":"915"}},
+        {"bidder":"buzzoola","params":{"placementId":1221046}},
+        {"bidder":"sape","params":{"placementId":821142}},
+        {"bidder":"mediasniper","params":{"placementId":360009}},
+        {"bidder":"mediatoday","params":{"placementId":9676}},
+        {"bidder":"roxot","params":{"placementId":"8cc4e575-2379-4c53-9d3b-457a4abeabbc","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353096}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3334d506e1118632cec"}},
+        {"bidder":"smi2","params":{"placementId":"103134"}},
+        {"bidder":"link","params":{"placementId":"aa4cde959439c223735f8c5d1272d9d6"}},
+        {"bidder":"videonow","params":{"placementId":"16235894"}},
+        {"bidder":"ohmybid","params":{"placementId":"Mniw5psCV5bYbDPP"}}
+      ]
+    },
+
+    {
+      "code": "adfox_mid1",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320982}},
+        {"bidder":"betweenDigital","params":{"placementId":2673851}},
+        {"bidder":"otm","params":{"placementId":"916"}},
+        {"bidder":"buzzoola","params":{"placementId":1221047}},
+        {"bidder":"sape","params":{"placementId":821143}},
+        {"bidder":"mediasniper","params":{"placementId":360010}},
+        {"bidder":"mediatoday","params":{"placementId":9677}},
+        {"bidder":"roxot","params":{"placementId":"def97489-bf90-4dc2-b25d-6e98089bdbea","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353097}},
+        {"bidder":"hybrid","params":{"placementId":"661fc34d4d506e1118632cf6"}},
+        {"bidder":"smi2","params":{"placementId":"103135"}},
+        {"bidder":"link","params":{"placementId":"cc58da3f5040ed3f081281d234642f1b"}},
+        {"bidder":"videonow","params":{"placementId":"16617416"}},
+        {"bidder":"ohmybid","params":{"placementId":"hvP3ncZ9Z3IcN7kP"}}
+      ]
+    },
+
+    {
+      "code": "adfox_mid2",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320983}},
+        {"bidder":"betweenDigital","params":{"placementId":2673852}},
+        {"bidder":"otm","params":{"placementId":"917"}},
+        {"bidder":"buzzoola","params":{"placementId":1221048}},
+        {"bidder":"sape","params":{"placementId":821144}},
+        {"bidder":"mediasniper","params":{"placementId":360011}},
+        {"bidder":"mediatoday","params":{"placementId":9678}},
+        {"bidder":"roxot","params":{"placementId":"1253e1f2-f966-4c30-bb31-d73d70170b5e","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353098}},
+        {"bidder":"hybrid","params":{"placementId":"661fc59c4d506e1118632d08"}},
+        {"bidder":"smi2","params":{"placementId":"103136"}},
+        {"bidder":"link","params":{"placementId":"03db8f736f856b5a7989654cb20fb4b4"}},
+        {"bidder":"videonow","params":{"placementId":"16237809"}},
+        {"bidder":"ohmybid","params":{"placementId":"epg8ArJA41baCf0f"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot1",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320985}},
+        {"bidder":"betweenDigital","params":{"placementId":2673854}},
+        {"bidder":"otm","params":{"placementId":"918"}},
+        {"bidder":"buzzoola","params":{"placementId":1221049}},
+        {"bidder":"sape","params":{"placementId":821145}},
+        {"bidder":"mediasniper","params":{"placementId":360012}},
+        {"bidder":"mediatoday","params":{"placementId":9679}},
+        {"bidder":"roxot","params":{"placementId":"57ea14a5-a9dc-421d-8f05-7dbcf17e3619","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353099}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3817bc72ff858bdcfbe"}},
+        {"bidder":"smi2","params":{"placementId":"103137"}},
+        {"bidder":"link","params":{"placementId":"746ae63162e72a09439269ffb366a9f5"}},
+        {"bidder":"ohmybid","params":{"placementId":"Ybi2I2NcSMHFHAUL"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot2",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320988}},
+        {"bidder":"betweenDigital","params":{"placementId":2673853}},
+        {"bidder":"otm","params":{"placementId":"919"}},
+        {"bidder":"buzzoola","params":{"placementId":1221050}},
+        {"bidder":"sape","params":{"placementId":821146}},
+        {"bidder":"mediasniper","params":{"placementId":360013}},
+        {"bidder":"mediatoday","params":{"placementId":9680}},
+        {"bidder":"roxot","params":{"placementId":"10b6c096-8ccd-4d62-9e78-d7500399003d","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353100}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3a24d506e1118632cf8"}},
+        {"bidder":"smi2","params":{"placementId":"103138"}},
+        {"bidder":"link","params":{"placementId":"412c7b3a30c7a86a40df78707a0effed"}},
+        {"bidder":"videonow","params":{"placementId":"16236896"}},
+        {"bidder":"ohmybid","params":{"placementId":"tf3WAI4nf1jZxl3p"}}
+      ]
+    }
+  ];
+
+  var userTimeout = 1200;
+
+  var syncPixels = [
+    {
+      bidder: 'sape',
+      pixels: ['https://acint.net/cmatch/?dp=14&pi=1630222']
+    }
+  ];
+
+  window.YaHeaderBiddingSettings = {
+    biddersMap: adfoxBiddersMap,
+    adUnits: adUnits,
+    timeout: userTimeout,
+    syncPixels: syncPixels
+  };
+
+
+
+
+
+} else {
+
+  adUnits = [
+    {
+      "code": "adfox_top1",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320966}},
+        {"bidder":"betweenDigital","params":{"placementId":2673855}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250mob_1",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"907"}},
+        {"bidder":"buzzoola","params":{"placementId":1221037}},
+        {"bidder":"sape","params":{"placementId":821190}},
+        {"bidder":"mediasniper","params":{"placementId":360001}},
+        {"bidder":"mediatoday","params":{"placementId":9671}},
+        {"bidder":"roxot","params":{"placementId":"2735e182-e1c2-422b-b7d3-b1ee1ecbb439","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353090}},
+        {"bidder":"hybrid","params":{"placementId":"661fc22c7bc72ff858bdcfb2"}},
+        {"bidder":"smi2","params":{"placementId":"103127"}},
+        {"bidder":"link","params":{"placementId":"317a18769d3b042bcd12d87c18153cdc"}},
+        {"bidder":"videonow","params":{"placementId":"3393503"}},
+        {"bidder":"ohmybid","params":{"placementId":"oqv6s4quummeiGOn"}}
+      ]
+    },
+
+    {
+      "code": "adfox_mid1",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320968}},
+        {"bidder":"betweenDigital","params":{"placementId":2673856}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250mob_2",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"908"}},
+        {"bidder":"buzzoola","params":{"placementId":1221039}},
+        {"bidder":"sape","params":{"placementId":821191}},
+        {"bidder":"mediasniper","params":{"placementId":360002}},
+        {"bidder":"mediatoday","params":{"placementId":9672}},
+        {"bidder":"roxot","params":{"placementId":"6e1adc14-1564-4bfb-9789-1f4b4caf9bb7","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353091}},
+        {"bidder":"hybrid","params":{"placementId":"661fc24e4d506e1118632ce2"}},
+        {"bidder":"smi2","params":{"placementId":"103128"}},
+        {"bidder":"link","params":{"placementId":"d194b3f2f2b4a8b0c899fbc4b2e475d0"}},
+        {
+          "bidder": "adfox_yandex_adplay-adv",
+          "params": {
+            "p1": "dkyya",
+            "p2": "jopb"
+          }
+        },
+        {"bidder":"videonow","params":{"placementId":"16229115"}},
+        {"bidder":"ohmybid","params":{"placementId":"YHowFqVl0va3sLxs"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot1",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320969}},
+        {"bidder":"betweenDigital","params":{"placementId":2673857}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250mob_3",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"909"}},
+        {"bidder":"buzzoola","params":{"placementId":1221040}},
+        {"bidder":"sape","params":{"placementId":821192}},
+        {"bidder":"mediasniper","params":{"placementId":360003}},
+        {"bidder":"mediatoday","params":{"placementId":9673}},
+        {"bidder":"roxot","params":{"placementId":"3a70251b-7720-4736-b3a6-ea209d5feedc","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353092}},
+        {"bidder":"hybrid","params":{"placementId":"661fc26d4d506e1118632ce4"}},
+        {"bidder":"smi2","params":{"placementId":"103129"}},
+        {"bidder":"link","params":{"placementId":"1565397ffd8f126ff093e1e81b9ad40f"}},
+        {"bidder":"videonow","params":{"placementId":"16230384"}},
+        {"bidder":"ohmybid","params":{"placementId":"BUVNSDdXEDKvWKcK"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot3",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320971}},
+        {"bidder":"betweenDigital","params":{"placementId":2673858}},
+        {"bidder":"otm","params":{"placementId":"910"}},
+        {"bidder":"buzzoola","params":{"placementId":1221041}},
+        {"bidder":"sape","params":{"placementId":821193}},
+        {"bidder":"mediasniper","params":{"placementId":360004}},
+        {"bidder":"mediatoday","params":{"placementId":9674}},
+        {"bidder":"roxot","params":{"placementId":"6ddc5b2a-3e9c-4917-b29e-a5a381a58063","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353093}},
+        {"bidder":"hybrid","params":{"placementId":"661fc2844d506e1118632ce6"}},
+        {"bidder":"smi2","params":{"placementId":"103130"}},
+        {"bidder":"link","params":{"placementId":"959a5bd2b2b6eb23343b893e24d8093f"}},
+        {"bidder":"videonow","params":{"placementId":"16231837"}},
+        {"bidder":"ohmybid","params":{"placementId":"RUR2bXlUyFsYdcHx"}}
+      ]
+    }
+  ];
+
+  var userTimeout = 1300;
+
+  var syncPixels = [
+    {
+      bidder: 'sape',
+      pixels: ['https://acint.net/cmatch/?dp=14&pi=1630222']
+    }
+  ];
+
+  window.YaHeaderBiddingSettings = {
+    biddersMap: adfoxBiddersMap,
+    adUnits: adUnits,
+    timeout: userTimeout,
+    syncPixels: syncPixels
+  };
+}
+</script>
+
+
+
+  <meta name="citation_title" content="Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами" />
+  
+    <meta name="citation_author" content="Дмитриев Сергей Михайлович" />
+  
+    <meta name="citation_author" content="Комаров Алексей Владимирович" />
+  
+    <meta name="citation_author" content="Фарафонов Владимир Александрович" />
+  
+
+	
+  
+	
+
+  <meta name="citation_publication_date" content="2015" />
+  <meta name="citation_journal_title" content="Труды НГТУ им. Р. Е. Алексеева" />
+  <meta name="citation_fulltext_html_url" content="https://cyberleninka.ru/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami" />
+  <meta name="citation_abstract_html_url" content="https://cyberleninka.ru/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami" />
+  <meta name="citation_pdf_url" content="https://cyberleninka.ru/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami/pdf" />
+  <meta name="citation_publisher" content="Федеральное государственное бюджетное образовательное учреждение высшего образования «Нижегородский государственный технический университет им. Р. Е. Алексеева»" />
+  <meta name="citation_issue" content="2 (109)" />
+  <meta name="citation_volume" content="" />
+  <meta name="citation_issn" content="1816-210X" />
+  
+  <meta name="citation_keywords" content="ТЕМПЕРАТУРА, TEMPERATURE, ТОПЛИВО, FUEL, ТЕПЛОНОСИТЕЛЬ, COOLANT, ОБОЛОЧКА, СЕРДЕЧНИК, SHELL CORE" />
+  
+    <meta name="eprints.creators_name" content="Дмитриев Сергей Михайлович" />
+  
+    <meta name="eprints.creators_name" content="Комаров Алексей Владимирович" />
+  
+    <meta name="eprints.creators_name" content="Фарафонов Владимир Александрович" />
+  
+  <meta name="eprints.metadata_visibility" content="show" />
+  <meta name="eprints.ispublished" content="pub" />
+  <meta name="eprints.full_text_status" content="public" />
+  <meta name="eprints.type" content="article" />
+  <meta name="eprints.title" content="Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами" />
+  <meta name="eprints.date" content="2015" />
+  <meta name="eprints.date_type" content="published" />
+  <meta name="eprints.document_url" content="https://cyberleninka.ru/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami" />
+  <meta name="eprints.publication" content="Труды НГТУ им. Р. Е. Алексеева" />
+  <meta name="eprints.publisher" content="Федеральное государственное бюджетное образовательное учреждение высшего образования «Нижегородский государственный технический университет им. Р. Е. Алексеева»" />
+  <meta name="eprints.refereed" content="TRUE" />
+  <meta name="eprints.citation" content="Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами // Труды НГТУ им. Р. Е. Алексеева. 2015. Выпуск номер 2 (109), С.130-141" />
+  <meta name="eprints.place_of_pub" content="Россия, Нижний Новгород" />
+  <meta name="eprints.number" content="2 (109)" />
+  <meta name="eprints.volume" content="" />
+  <meta name="eprints.pagerange" content="130-141" />
+  <meta name="eprints.issn" content="1816-210X" />
+  <meta name="eprints.abstract" content="Purpose: The main purpose of the thermal-hydraulic calculation of reactors with supercritical parameters is to set the heat flux and temperature on the reactor core, to find the maximum fuel temperature to confirm the impossibility of melting in the fuel elements with high thermal load. Design/methodology/approach: All the thermal-hydraulic parameters heat flow, temperature, coolant parameters, hydraulic resistance are determined for the average over the active zone and the maximally loaded fuel element (cell).The calculation is carried out for 9 points on the core height coordinates z = -1,75; -1.50; -1.00; -0.50; 0.00; 0.50; 1.00; 1.50; 1.75 m. Calculation results are summarized in the table. Findings: The resulting temperature field of fuel rods suggests that thermal loads are within acceptable limits. Research limitations/implications: Annular fuel elements can be effectively used in the reactor units with supercritical parameters but require experimental verification of the high corrosion resistance of the membranes at high water temperatures. Originality/value: The originality of this article is to identify the benefits of the annular fuel rods in VVER reactors with supercritical parameters. Also, the working conditions of these fuel rods are determined for the given parameters." />
+  
+  <meta name="eprints.keywords" content="ТЕМПЕРАТУРА, TEMPERATURE, ТОПЛИВО, FUEL, ТЕПЛОНОСИТЕЛЬ, COOLANT, ОБОЛОЧКА, СЕРДЕЧНИК, SHELL CORE" />
+  
+  <meta name="eprints.abstract" content="В данной статье приведён теплогидравлический расчёт кольцевого тепловыделяющего элемента при сверхкритических параметрах теплоносителя и сделаны соответствующие выводы об условии работы этих элементов при заданных параметрах." />
+  
+
+
+  </head>
+
+  <body id="body">
+    <div id="vk_api_transport"></div>
+    <div id="menu" style="height: 55px;"></div>
+
+    <div class="content" style="overflow: visible;">
+      <div class="main">
+        
+
+<span itemscope="itemscope" itemtype="http://schema.org/ScholarlyArticle">
+<div class="cover mobhide">
+  <a href="/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami/viewer"><img src="/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami/cover" alt="Научная статья на тему 'Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами'" itemprop="image" /><img class="cover-overlay" src ="/images/tsvg/view.svg" /></a>
+</div>
+<div>
+  <h1><i itemprop="headline">Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами</i> <span>Текст научной статьи по специальности &laquo;<i itemprop="articleSection">Строительство и архитектура</i>&raquo;</span></h1>
+  <div class="infoblock authors visible">
+    <div id="article-authors" style="min-height: 35px;"></div>
+    <div class="top-cc" style="min-height: 20px;">
+    
+      <div class="statitem label-cc" title="Лицензия Creative Commons"><img src="/images/tsvg/cc-label.svg" />CC BY</div>
+    
+    
+      <div class="statitem views" title="Просмотры"><img src ="/images/tsvg/view.svg" />497</div><div class="statitem downloads" title="Загрузки"><img src ="/images/tsvg/download.svg" />130</div>
+    </div>
+  </div>
+
+  <div class="infoblock">
+    
+    <div id="article-controls" style="min-height: 118px;"></div>
+  </div>
+
+	
+  <div class="infoblock">
+    <div class="full">
+      <div style="font-size: 0; text-align: center; height: 350px;">
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+          <div id="adfox_top1"></div>
+        </div>
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+          <div id="adfox_top2"></div>
+        </div>
+        <div id="crt-4f158b60" style="width:720px;height:250px;" class="mobhide"></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'top');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=top"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+  <div class="infoblock">
+    <div class="half">
+			
+      <div class="title">Журнал</div>
+      <span><a href="/journal/n/trudy-ngtu-im-r-e-alekseeva">Труды НГТУ им. Р. Е. Алексеева</a></span>
+      <div class="labels">
+	      <div class="label year"><time itemprop="datePublished" datetime="2015">2015</time></div>
+        
+  
+
+      </div>
+    </div>
+    <div class="half-right">
+      <div class="title">Область наук</div>
+      <ul>
+        <li><a href="/article/c/civil-engineering">Строительство и архитектура</a></li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="infoblock visible">
+    <div class="full keywords">
+      <div class="title" >Ключевые слова</div>
+      <i itemprop="keywords">
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">ТЕМПЕРАТУРА</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">TEMPERATURE</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">ТОПЛИВО</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">FUEL</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">ТЕПЛОНОСИТЕЛЬ</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">COOLANT</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">ОБОЛОЧКА</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">СЕРДЕЧНИК</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">SHELL CORE</span>
+        
+      </i>
+    </div>
+  </div>
+  
+
+  
+  <div class="infoblock">
+    <div class="full abstract">
+      <h2>Аннотация <span>научной статьи по строительству и архитектуре, автор научной работы — Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович</span></h2>
+      <p itemprop="description">В данной статье приведён теплогидравлический расчёт кольцевого тепловыделяющего элемента при сверхкритических параметрах <span class="hl to-search">теплоносителя</span> и сделаны соответствующие выводы об условии работы этих элементов при заданных параметрах.</p>
+    </div>
+  </div>
+  
+
+	
+	<div class="infoblock">
+		<div class="full">
+			<div style="font-size: 0; text-align: center; height: 350px;">
+			        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+					<div id="adfox_mid1"></div>
+				</div>
+			        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+					<div id="adfox_mid2"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'mid');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=mid"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+	<div class="infoblock visible">
+    <div class="full">
+      <h2 class="right-title">Похожие темы <span>научных работ по строительству и архитектуре , автор научной работы — Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович</span></h2>
+      <ul class="list">
+        
+        <li>
+          <a class="similar" href="/article/n/raschet-teplovoy-moschnosti-koltsevyh-tvelov-dlya-reaktorov-vver-sravnenie-teplovoy-moschnosti-aktivnoy-zony-pri-ispolzovanii-koltsevyh">
+            <div class="title">Расчет тепловой мощности кольцевых ТВЭЛов для реакторов ВВЭР. Сравнение тепловой мощности активной зоны при использовании кольцевых и стержневых топливных элементов</div>
+            <span>2015 / Фарафонов Владимир Александрович, Зинин Александр Владимирович, Семёнова Елена Игоревна, Комаров Алексей Владимирович</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/vybor-optimalnogo-razmera-vnutrennego-diametra-koltsevogo-teplovydelyayuschego-elementa-dlya-reaktorov-s-natrievym-teplonositelem">
+            <div class="title">Выбор оптимального размера внутреннего диаметра кольцевого тепловыделяющего элемента для реакторов с натриевым теплоносителем</div>
+            <span>2016 / Комаров Алексей Владимирович, Фарафонов Владиир Александрович</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/reaktornaya-ustanovka-vver-skd-so-spektralnym-regulirovaniem-i-petlevoy-komponovkoy">
+            <div class="title">Реакторная установка ВВЭР-СКД со спектральным регулированием и петлевой компоновкой</div>
+            <span>2012 / Лощаков Игорь Иванович, Сироткина Александра Львовна</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd">
+            <div class="title">Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД</div>
+            <span>2014 / Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/temperaturnye-rezhimy-raboty-tvelov-reaktora-irt-t">
+            <div class="title">Температурные режимы работы твэлов реактора ИРТ-Т</div>
+            <span>2010 / Чертков Юрий Борисович, Иванов Анатолий Александрович, Наймушин Артем Георгиевич</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann"><i>i</i><span>Не можете найти то, что вам нужно? Попробуйте сервис <a target="_blank" onclick="ga('send', 'event', 'user', 'b_ocr_click');" href="https://bibloid.ru/?utm_source=cyberleninka.ru&amp;utm_medium=article&amp;utm_campaign=similar">подбора литературы</a>.</span></div>
+    </div>
+  </div>
+
+  <div class="infoblock visible">
+    <div id="viewer-inline"></div>
+  </div>
+
+	
+  <div class="infoblock">
+    <div class="full">
+      <div style="font-size: 0; text-align: center; height: 350px;">
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+          <div id="adfox_bot1"></div>
+        </div>
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+          <div id="adfox_bot2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'bot');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=bot"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+  
+  <div class="infoblock">
+    <div class="full abstract">
+      <h2>THE USE OF ANNULAR FUEL ELEMENTS IN VVER REACTORS WITH SUPERCRITICAL PARAMETERS</h2>
+      <p itemprop="description">Purpose: The main purpose of the thermal-hydraulic calculation of reactors with supercritical parameters is to set the heat flux and <span class="hl to-search">temperature</span> on the reactor core, to find the maximum <span class="hl to-search">fuel</span> <span class="hl to-search">temperature</span> to confirm the impossibility of melting in the <span class="hl to-search">fuel</span> elements with high thermal load. Design/methodology/approach: All the thermal-hydraulic parameters heat flow, <span class="hl to-search">temperature</span>, <span class="hl to-search">coolant</span> parameters, hydraulic resistance are determined for the average over the active zone and the maximally loaded <span class="hl to-search">fuel</span> element (cell).The calculation is carried out for 9 points on the core height coordinates z = -1,75; -1.50; -1.00; -0.50; 0.00; 0.50; 1.00; 1.50; 1.75 m. Calculation results are summarized in the table. Findings: The resulting <span class="hl to-search">temperature</span> field of <span class="hl to-search">fuel</span> rods suggests that thermal loads are within acceptable limits. Research limitations/implications: Annular <span class="hl to-search">fuel</span> elements can be effectively used in the reactor units with supercritical parameters but require experimental verification of the high corrosion resistance of the membranes at high water temperatures. Originality/value: The originality of this article is to identify the benefits of the annular <span class="hl to-search">fuel</span> rods in VVER reactors with supercritical parameters. Also, the working conditions of these <span class="hl to-search">fuel</span> rods are determined for the given parameters.</p>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+      <h2 class="right-title">Текст научной работы <span>на тему «Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами»</span></h2>
+      <div class="ocr" itemprop="articleBody">
+        <div class="ocr-banner">
+          <div id="ad-sidebar" class="ad-adaptive"></div>
+        </div>
+				
+        <p>﻿УДК 621.039.546</p>
+        <p>С.М. Дмитриев, А.В. Комаров, В.А. Фарафонов</p>
+        <p>ПРИМЕНЕНИЕ КОЛЬЦЕВЫХ ТЕПЛОВЫДЕЛЯЮЩИХ ЭЛЕМЕНТОВ</p>
+        <p>В РЕАКТОРАХ ВВЭР СО СВЕРХКРИТИЧЕСКИМИ ПАРАМЕТРАМИ</p>
+        <p>Нижегородский государственный технический университет им. Р.Е. Алексеева</p>
+        <p>В данной статье приведён теплогидравлический расчёт кольцевого тепловыделяющего элемента при сверхкритических параметрах теплоносителя и сделаны соответствующие выводы об условии работы этих элементов при заданных параметрах.</p>
+        <p>Ключевые слова: температура, топливо, теплоноситель, оболочка, сердечник.</p>
+        <p>Введение</p>
+        <p>В настоящее время реакторы ВВЭР занимают ведущее место в ядерной энергетике и будут сохранять это положение в ближайшие 20 лет. За предшествующие 50 лет создана технология изготовления оборудования и строительства реакторных установок, накоплен значительный опыт эксплуатации. Но к сожалению из-за особенностей физических свойств воды в докритическом состоянии, а именно - слабой зависимости температуры насыщения от давления в интервале свыше 12 МПа - изменения температуры теплоносителя на выходе из реакторов ВВЭР не столь значительны, от 292 до 325°С. Вследствие низкой температуры выхода из реактора КПД установок ограничен ~ 33% [1] .</p>
+        <p>Наряду с указанным эволюционным путем развития ВВЭР намечается новое научно-техническое направление - разработка корпусных водоохлаждаемых реакторов со сверхкритическим давлением (ВВЭР СКД). Повышение давления до 25 МПа и температуры теплоносителя на выходе из реактора до 540 °С позволяют повысить КПД установок (до 45%) и снизить экологическое воздействие путем уменьшения потерь тепла в термодинамическом цикле от 67 (ВВЭР-1000) до 55% (ВВЭР СКД)[1].</p>
+        <p>В реакторах ВВЭР-СКД предлагается применить тепловыделяющие элементы (ТВЭЛы) кольцевого типа в которых теплосъём осуществляется как с наружней, так и с внутренней стороны. При использовании кольцевых ТВЭЛов снижается температура топлива и улучшается его теплопроводность, за счет уменьшения толщины топливного слоя [1]. В качестве материала оболочки ТВЭЛА используется нержавеющая сталь Х18Н10Т аустенитного класса [2].</p>
+        <p>Расчет кольцевого тепловыделяющего элемента реактора ВВЭР-СКД-И</p>
+        <p>Основная цель теплогидравлического расчёта кольцевого твэл реактора ВВЭР-СКД со сверхкритическими параметрами является определение максимальных температур топливного сердечника и определение условий работы топлива. В качестве прототипа выбрана двухконтурная установка ВВЭР-СКД-И со встроенным парогенератором.</p>
+        <p>Исходные данные и методика расчета</p>
+        <p>Все расчетные параметры - тепловые потоки, температуры, параметры теплоносителя - определяются для усредненного по активной зоне и максимально нагруженного тепловыделяющего элемента; последние из таких обозначаются индексом max. Расчет проводится для 9 точек по высоте активной зоны с координатами z = -1,75; -1,50; -1,00; -0,50; 0,00; 0,50; 1,00; 1,50; 1,75 м Результаты расчета сведены в таблицы и представлены графически.</p>
+        <p>© Дмитриев С.М., Комаров А.В., Фарафонов В.А., 2015.</p>
+        <p>Далее приведены основные характеристики реактора используемые в расчете:</p>
+        <p>1.	Активная зона Тепловая мощность реактора Qт = 2500 МВт</p>
+        <p>Высота активной зоны	Н0 = 3,5 м</p>
+        <p>Экстраполированная добавка к размерам зоны 5 = 0,08 м</p>
+        <p>2.	Теплоноситель</p>
+        <p>Среднее давление в активной зоне Температура воды на входе в реактор Температура воды на выходе из реактора 3. Тепловыделяющая сборка Материал оболочки твэл Ядерное топливо</p>
+        <p>Расположение твэлов в решетке (упаковка) Доля энерговыделения в твэле Количество ТВС: Количество ТВЭЛ: Наружный диаметр ТВЭЛ: Внутренний диаметр ТВЭЛ:</p>
+        <p>p = 24,5 МПа tвх = 390°С Гвых = 540°С</p>
+        <p>Нержавеющая сталь Диоксид урана (UO2) Треугольная к- 0,94 итвс=163</p>
+        <p>Итвэл-312</p>
+        <p>d2 = 11 мм d1 = 6,5 мм</p>
+        <p>Параметры теплоносителя на входе и на выходе активной зоны</p>
+        <p>Таблица 1</p>
+        <p>Параметр		Вход в активную зону	Выход из активной зоны</p>
+        <p>Температура	t, 0C	390	540</p>
+        <p>Энтальпия	i, кДж/кг	2449	3312</p>
+        <p>Удельный объем	v, 10-3 м3/кг	5,119	12,741</p>
+        <p>Плотность	р, кг/м3	195,314	78,488</p>
+        <p>Теплогидравлический расчет кольцевого ТВЭЛ для реактора ВВЭР-СКД-И[3], [4]</p>
+        <p>Геометрические характеристики активной зоны ТВЭЛ и ТВС приведены в табл. 2, 3.</p>
+        <p>Таблица 2</p>
+        <p>Геометрические характеристики активной зоны</p>
+        <p>Параметр	Значение</p>
+        <p>Площадь сечения шестиугольной ячей- г 2 ки /яч, м	0,04742</p>
+        <p>Эквивалентный диаметр активно зоны Д,, м	3,138</p>
+        <p>Высота активной зоны с учетом экстраполированной добавки Н, м	3,66</p>
+        <p>Объем активной зоны V, м3	28,29</p>
+        <p>Таблица 3</p>
+        <p>Геометрические характеристики ТВЭЛ и ТВС</p>
+        <p>Параметр		Наружная сторона ТВЭЛа	Внутренняя сторона ТВЭЛа</p>
+        <p>Диаметр оболочки твэла	da6, мм	9,6	7,9</p>
+        <p>Диаметр топливного сердечника твэла	de, мм	9,4	8,1</p>
+        <p>Площадь сечения стержней ТВС	f 2 Уст, м	0,02168</p>
+        <p>Проходное сечение ячейки	^яч ,м2	0,02574</p>
+        <p>Гидравлический Периметр ТВС	Пг, м2	17,907</p>
+        <p>Площадь сечения стержней	2 Уст, м	0,03203</p>
+        <p>Проходное сечение теплоносителя	Sяч ,м2	0,01539	0,1035</p>
+        <p>Гидравлический периметр сечения для прохода теплоносителя	Пг, м	11,536</p>
+        <p>Гидравлический диаметр сечения для прохода теплоносителя	dr, м	0,005335	0,0065</p>
+        <p>Гидравлический диаметр ТВС	dr, м	0,05749</p>
+        <p>Тепловой периметр сечения для прохода теплоносителя	Пт, м	10,7895	6,371</p>
+        <p>Тепловой периметр оболочки твэла	Поб, м	9,410	7,743</p>
+        <p>Тепловой периметр газового зазора твэла	П3, м	9,214	7,939</p>
+        <p>Тепловой диаметр теплоносителя	dx, м	0,0654</p>
+        <p>Расчет тепловых потоков и параметров теплоносителя по высоте активной зоны</p>
+        <p>Коэффициент неравномерности энерговыделения по объему активной зоны принят (по стандартному проекту ВВЭР), KV :</p>
+        <p>Kv = 2,6.</p>
+        <p>Коэффициент неравномерности энерговыделения по высоте</p>
+        <p>Kz	=-= &#39;-51 •	(1)</p>
+        <p>. жИ „ „ ^ .ж- 3,5	v &#39;</p>
+        <p>2H sin-0 2 - 3,66 sin-—</p>
+        <p>2И	2 - 3,66</p>
+        <p>Линейный тепловой поток в центральной плоскости реактора приходящийся на одну ТВС:</p>
+        <p>Линейный тепловой поток в центральной плоскости реактора в расчете на средненагружен-</p>
+        <p>ный твэл q 0, кВт/м</p>
+        <p>0т г 25000000-103	(2)</p>
+        <p>q,n = - K7 =--1,51 = 6617 .	w</p>
+        <p>0 NH0 Z 163 - 3,5</p>
+        <p>Линейный тепловой поток в центральной плоскости реактора в расчете на максимально нагруженный твэл ^о^, кВт/м</p>
+        <p>max_ Q</p>
+        <p>q&#39; •» &#34; NH,</p>
+        <p>т .Ку = 250000000&#39;I03 .2,6 = „394.</p>
+        <p>О</p>
+        <p>163 • 3,5</p>
+        <p>(3)</p>
+        <p>Расход теплоносителя через активную зону G, кг/с</p>
+        <p>Q	2500</p>
+        <p>G =■</p>
+        <p>h„„ - h</p>
+        <p>3312 - 2449</p>
+        <p>= 2897.</p>
+        <p>(4)</p>
+        <p>(5)</p>
+        <p>^^ кг / с</p>
+        <p>Средний расход теплоносителя через одну ТВ С ТВС&#39;</p>
+        <p>—	9Я07</p>
+        <p>—	= —^ = = 17.775 . ТВС 2 63</p>
+        <p>Расход теплоносителя в расчете на один твэл —, кг/с</p>
+        <p>-	= —^ = 17.775 = 0 57 .</p>
+        <p>тюл «твэл 312</p>
+        <p>Значения линейных тепловых потоков в расчетных точках по высоте активной зоны определяются по следующим формулам:</p>
+        <p>(6)</p>
+        <p>Чх (z) = Чх,о cos ^; qmax(z) = q^ cos ^.</p>
+        <p>H	H</p>
+        <p>Распределение тепловой нагрузки на единицу поверхности твэла:</p><div class="bibloid_serp bibloid_serp_ocr"><i>i</i><span>Не можете найти то, что вам нужно? Попробуйте сервис <a target="_blank" onclick="ga('send', 'event', 'user', 'b_ocr_click');" href="https://bibloid.ru/?utm_source=cyberleninka.ru&amp;utm_medium=article&amp;utm_campaign=ocr">подбора литературы</a>.</span></div>
+        <p>(7)</p>
+        <p>(8)</p>
+        <p>* %(ё1 &#43; ё2)</p>
+        <p>В таблице 4 приведены численные значения тепловых потоков, приходящихся на одну ТВС и твэл усреднённые по высоте:</p>
+        <p>Таблица 4</p>
+        <p>Значения тепловых потоков для твэла и тепловыделяющей сборки</p>
+        <p>z, м	-1,75	-1,50	-1,00	-0,50	0,00	0,50	1,00	1,50	1,75</p>
+        <p>ql, кВт/м	454	1849	4325	6017	6617	6017	4325	1849	454</p>
+        <p>gima, КВт/м	783	3192	7465	10384	11419	10384	7465	3192	783</p>
+        <p>Расчет расходов теплоносителя, омывающего наружную и внутреннюю сторону твэла</p>
+        <p>Так как теплоноситель поступает во внутренний и внешний каналы из общего объёма и выходит в общий объём, то распределение расходов 01 и 02 находим из уравнения неравенства перепадов давления:</p>
+        <p>Ар1 = Др2.	(9)</p>
+        <p>Следует иметь в виду, что перепад давления АР в свою очередь зависит от температуры, особенно при значительном подогреве теплоносителя. При использовании водного теплоносителя, подогрев сравнительно невелик, влиянием температуры можно пренебречь, в этом случае:</p>
+        <p>и — 2</p>
+        <p>(10)</p>
+        <p>Ар = (£м	•-</p>
+        <p>H0 ч Р•w &#39;м &#39; ътр dz } 2 Для приближенных расчётов принимаем ^=0,016.</p>
+        <p>Коэффициент местного сопротивления для теплоносителя, омывающего наружную строну твэла, складывается из сопротивлений 15 дистанционирующих решёток, коэффициент местного сопротивления которых равен 0,6, поэтому = 9.</p>
+        <p>Коэффициент местного сопротивления для теплоносителя, омывающего внутреннюю сторону твэла, складывается из сопротивлений на входе во внутренний канал (внезапное сужение) и из сопротивления на выходе из внутреннего канала (внезапное расширение), поэтому ^м1=1,5.</p>
+        <p>Тогда</p>
+        <p>— 2</p>
+        <p>АРх = (5 м &#43; 5 ^-Т0) •</p>
+        <p>а„</p>
+        <p>Н 0 р • wi</p>
+        <p>2</p>
+        <p>л ^ с Н0 р • w22</p>
+        <p>АР2 = (5м &#43; 5тр-Т^) ■ 2</p>
+        <p>Р dг2</p>
+        <p>(11)</p>
+        <p>(12)</p>
+        <p>2</p>
+        <p>Плотность в этих выражениях р=584,954 берётся при средней температуре теплоносителя.</p>
+        <p>Расходы теплоносителя, охлаждающего внутреннюю и наружную строну твэла, соответственно равны:</p>
+        <p>= ^ • р • £ят, (13)</p>
+        <p>С2 = • р • £яч2 .	(14)</p>
+        <p>Дополнив эти уравнения очевидным неравенством G=G1&#43;G2, получим систему уравнений, из которой находим	1)</p>
+        <p>G = 8.542—, с</p>
+        <p>G2 = 9,233 —, с</p>
+        <p>^ „ ^ ^ м W = 6,346—, с</p>
+        <p>w2 = 4,782—.</p>
+        <p>с</p>
+        <p>Nu( z) =</p>
+        <p>Re(z) = w( z) = -</p>
+        <p>a(z)• dz</p>
+        <p>Ц z)</p>
+        <p>w(z) • dr V( z) G</p>
+        <p>Numax =</p>
+        <p>Remax =</p>
+        <p>a</p>
+        <p>x( z) • dr</p>
+        <p>X max( z) max( z) • dr</p>
+        <p>w</p>
+        <p>• P( z)</p>
+        <p>w</p>
+        <p>X/ \ (z) =■</p>
+        <p>V max( z)</p>
+        <p>G</p>
+        <p>I4 • Pmax(z)</p>
+        <p>(15)</p>
+        <p>Расчет среднего коэффициента теплоотдачи</p>
+        <p>Средние значения коэффициентов теплоотдачи a(z) на участках вокруг расчетных точек могут быть рассчитаны по формулам</p>
+        <p>Nu(z) = A • (Re(z))0,8 (Pr(z))0,4.</p>
+        <p>Nu(z)max = A • (Remax(z))0,8(Prmax(z))0,4. где А - коэффициент, зависящий от способа упаковки твэлов в ТВС; Nu(z), Numax(z) - средние на расчетных участках значения чисел Нуссельта; Re(z), Remax(z) - на расчетных участках средние числа Рейнольдса. При треугольной упаковке твэлов А рассчитывается по формуле</p>
+        <p>A = 0,0165 &#43; 0,02-(1 - 0,91х-2&gt;х0,15 = 0,0278 Для чисел Нуссельта и Рейнольдса имеют место соотношения:</p>
+        <p>(16) (17)</p>
+        <p>(18)</p>
+        <p>(19)</p>
+        <p>где w(z) и wmax(z) - скорость теплоносителя в расчетных точках в ячейке со средненагру-женным и максимально нагруженным твэлами соответственно. Значения коэффициентов теплоотдачи, определяемые по формулам:</p>
+        <p>a( z) = ^ • Nu( z), d„</p>
+        <p>s</p>
+        <p>s</p>
+        <p>яч</p>
+        <p>л max/ \</p>
+        <p>а max( z ) = --z • Numax( z)</p>
+        <p>(21)</p>
+        <p>Расчет температурного поля твэлов</p>
+        <p>На рис. 1 представлен разрез твэла и распределение поля температур в нем</p>
+        <p>Рис. 1. Распределение температур в кольцевом твэле</p>
+        <p>Теплоноситель общим расходом О поступает на вход в канал с температурой Т\, омывает кольцевой твэл как внутри, так и снаружи и на выходе из твэла после смещения имеет температуру Т2 . Поскольку теплоотвод идёт в обе стороны, внутри топливного сердечника устанавливается нейтральная поверхность, представляющая собой для любого сечения окружность радиусом г0 , на которой температура сердечника Тс максимальна. При этом тепловой поток разделяется на два ^(х^-направленный внутрь и ^(х^-направленный наружу.</p>
+        <p>В общем случае нейтральный радиус г0 зависит от г. На входе в твэл Тт1(х)= Тт2(х) = Т1з соответственно известны теплофизические параметры теплоносителя для этого сечения. По известным данным можно найти в конечном итоге коэффициенты теплоотдачи от стенки к теплоносителю во внутреннем и наружном каналах.</p>
+        <p>Распределение температуры наружной поверхности оболочки твэла по высоте активной зоны</p>
+        <p>ди (z)</p>
+        <p>П„ а(^• с/	(22)</p>
+        <p>10нб (z) = t ( z) &#43; *•</p>
+        <p>(с Г( z)</p>
+        <p>„тах/ \</p>
+        <p>(^ = с ах( z) &#43; К---.	(23 )</p>
+        <p>Пт атах(z) • ср1 тах</p>
+        <p>По среднему значению температуры наружной поверхности оболочки твэла, равному примерно 600°С, из таблиц теплофизических свойств циркония определяем теплопроводность оболочки твэла: ^об = 24,6 Вт/м-К.</p>
+        <p>Температура внутренней поверхности оболочки твэла</p>
+        <p>Ч, (2)5 об</p>
+        <p>* о&#34; (*) = &#39;об, (*) &#43; ^</p>
+        <p>ПобЛ об</p>
+        <p>(* об, г (г)=(с, гч г)^Г521.</p>
+        <p>Побг ^ об</p>
+        <p>(24)</p>
+        <p>(25)</p>
+        <p>Коэффициент теплоотдачи (проводимость) контактного слоя для внутренней стороны твэла::</p>
+        <p>5заз^вн1 = 0,0127, = /(§заз /¿вн!) = 3-103 Вт/(м2-К).</p>
+        <p>а</p><div class="bibloid_serp bibloid_serp_ocr"><i>i</i><span>Не можете найти то, что вам нужно? Попробуйте сервис <a target="_blank" onclick="ga('send', 'event', 'user', 'b_ocr_click');" href="https://bibloid.ru/?utm_source=cyberleninka.ru&amp;utm_medium=article&amp;utm_campaign=ocr">подбора литературы</a>.</span></div>
+        <p>заз!</p>
+        <p>Коэффициент теплоотдачи (проводимость) контактного слоя для наружной стороны</p>
+        <p>твэла:</p>
+        <p>а</p>
+        <p>заз2</p>
+        <p>&amp;аз^вн2 = 0,0104, = /(5заз /¿вн2) = 2,2-103 Вт/(м2-К).</p>
+        <p>Температура наружной поверхности топливного сердечника</p>
+        <p>Ч1(г)</p>
+        <p>* сн (г) = &#39;о8! (г) &#43; к</p>
+        <p>Пз а заз</p>
+        <p>/ \	/ \	шах/ ч</p>
+        <p>(&#39;Г )ШаХ( Г) = (С )ШаХ( Г) &#43; К-	.</p>
+        <p>Пза заз</p>
+        <p>(26)</p>
+        <p>(27)</p>
+        <p>Для определения температуры внутренней поверхности топливного сердечника в расчетных точках необходимо знать теплопроводность топливного сердечника. Так как теплопроводность диоксида урана обратно пропорциональна температуре топлива, то теплопроводность будем рассчитывать по максимальной температуре, которая устанавливается на нейтральной поверхности, расположенной на радиусе г0, так как теплопроводность при этой температуре будет наименьшая.</p>
+        <p>Теплопроводность топливного сердечника при температуре ^ рассчитывается по зависимости:</p>
+        <p>4 (&#39;с ) =</p>
+        <p>4-103</p>
+        <p>130 &#43; (*с &#43; 273)</p>
+        <p>&#43; 3,4 -10-14 -(&#39;с &#43; 273)4.</p>
+        <p>(28)</p>
+        <p>Температура топливного сердечника с наружной стороны</p>
+        <p>*е2( Г) = £ (г) &#43; К. Ч2(</p>
+        <p>4пХ с (г)</p>
+        <p>¿2 ^</p>
+        <p>1 -</p>
+        <p>2&lt;(-2</p>
+        <p>()2 - Г02(!)</p>
+        <p>&gt;0( 2)</p>
+        <p>2</p>
+        <p>Максимальная температура топливного сердечника с наружной стороны:</p>
+        <p>(*с2 )ШаХ( г) = (&#39;сн2 )ШаХ(!) &#43;	-</p>
+        <p>4пХ Шах( г)</p>
+        <p>1 --</p>
+        <p>2г0шах( г)</p>
+        <p>- 1п-</p>
+        <p>^</p>
+        <p>2</p>
+        <p>(|)2 - -0шах2(г) Г0шах(г)</p>
+        <p>(29)</p>
+        <p>(30)</p>
+        <p>Температура топливного сердечника с внутренней стороны:</p>
+        <p>(г) = £ (г) &#43; К- Ч»( 2)</p>
+        <p>4пХ с ( г)</p>
+        <p>2Г2( г)</p>
+        <p>- (¿1)2 &#43; гЛ г)</p>
+        <p>- 1п</p>
+        <p>г0( г ) 2</p>
+        <p>-1</p>
+        <p>(31)</p>
+        <p>Максимальная температура топливного сердечника с внутренней стороны:</p>
+        <p>( \</p>
+        <p>/ \	/ \	max/ \</p>
+        <p>У&#34; г&gt;4«rx( z)-</p>
+        <p>m,ax( z)</p>
+        <p>2r0max( z)</p>
+        <p>&#34; (Ь2 &#43; &gt;0max2(Z)</p>
+        <p>V 2</p>
+        <p>• ln</p>
+        <p>r0max( z) di</p>
+        <p>~2 J</p>
+        <p>(32)</p>
+        <p>Очевидно, что температура топливного сердечника одна, и не важно с какой строны мы будем её находить, поэтому можно записать очевидное равенство:</p>
+        <p>Td(z)= Td(z), (ТсФ)ГХ=(Тс2&amp;Г</p>
+        <p>(33)</p>
+        <p>Вполне очевидно, что сумма тепловых потоков qu(z) и qi2(z) равна общему тепловому потоку</p>
+        <p>qi(z)</p>
+        <p>qi(z)= qii(z)&#43; qi2(z), qi(z)max= qil(z)max&#43; qi2(z) max.</p>
+        <p>(34)</p>
+        <p>Если предположить, что объёмное тепловыделение по сечению кольцевого твэла постоянно, то получаем:</p>
+        <p>Чп(z) - hi (z) •</p>
+        <p>hi 2 (z) = hi (z) •</p>
+        <p>^ z) - (d1)2</p>
+        <p>(4т )2 - (т)2</p>
+        <p>V	2 2 J r02( z)&#43;(^</p>
+        <p>(dr)2 - (т)2</p>
+        <p>V	2 2</p>
+        <p>(</p>
+        <p>max/ \ _ max/ ч</p>
+        <p>q/i (z) - q (z) ■</p>
+        <p>q7max( z) - 4l (z) •</p>
+        <p>r0max(z) ( dl ) (^)2 - (^</p>
+        <p>2 2 J</p>
+        <p>^ rb2nar(z) &#43; (df)2 ^ (35) (^)2 - (^</p>
+        <p>V 2	2</p>
+        <p>Решая систему уравнений, в конечном итоге находим ди(г) и Далее находим энтальпию теплоносителя в следующей точке по уравнениям</p>
+        <p>h(z) - hlBx &#43; h(z) - h2Bx &#43;</p>
+        <p>q ,1 • ^ Gi</p>
+        <p>4l 2 •Az G</p>
+        <p>h(z)max - hiBxmax &#43; h(z)max - h2Bxmax &#43;</p>
+        <p>max</p>
+        <p>q/i</p>
+        <p>Gi	(36)</p>
+        <p>max</p>
+        <p>G &#39;</p>
+        <p>Полученные значения энтальпий и теплофизические параметры теплоносителя, омывающего внутреннюю стенку твэла, приведены в табл. 5:</p>
+        <p>Таблица 5</p>
+        <p>Теплофизические параметры теплоносителя, омывающего внутреннюю стенку твэла</p>
+        <p>Координата расчетной точки	z, м	-1,75	-1,50	-1,00	-0,50	0,00	0,50	1,00	1,50	1,75</p><div class="bibloid_serp bibloid_serp_ocr"><i>i</i><span>Не можете найти то, что вам нужно? Попробуйте сервис <a target="_blank" onclick="ga('send', 'event', 'user', 'b_ocr_click');" href="https://bibloid.ru/?utm_source=cyberleninka.ru&amp;utm_medium=article&amp;utm_campaign=ocr">подбора литературы</a>.</span></div>
+        <p>Энтальпия	h\, кДж/кг	2449	2476	2599	2771	2960	3131	3255	3308	3315</p>
+        <p>himax, кДж/кг	2449	2540	2753	3050	3372	3668	3880	3971	3982</p>
+        <p>Температура	txi, C	389,8	391,1	399,2	417,7	449,6	489	522,9	538,7	540,6</p>
+        <p>V max öf\ 1т\ , C	389,8	394,8	415,3	468,7	558,4	659,2	737,4	771,6	775,8</p>
+        <p>Окончание табл. 5</p>
+        <p>Координата расчетной точки	z, м	-1,75	-1,50	-1,00	-0,50	0,00	0,50	1,00	1,50	1,75</p>
+        <p>Удельный объем	v1, 10-3 м3/кг	5,12	5,316	6,287	7,743	9,449	11,05	12,21	12,7	12,77</p>
+        <p>^тах,10&#34;3 м3/кг	5,12	5,814	7,585	10,27	13,33	16,01	17,89	18,68	18,78</p>
+        <p>Плотность	рь кг/м3	195,3	188,1	159,1	129,1	105,8	90,5	81,9	78,71	78,34</p>
+        <p>max / 3 Р1 , кг/м	195,3	172,1	131,8	97,35	75,21	62,46	55,88	53,53	53,25</p>
+        <p>Изобарная теплоемкость	cp\, кДж/кг-К	22,63	19,97	12,21	7,364	4,976	3,891	3,433	3,29	3,275</p>
+        <p>cp1max,кДж/кгК	22,63	15,15	7,414	4,334	3,151	2,783	2,675	2,649	2,647</p>
+        <p>Теплопроводность	А,ь Вт/м-К	0,2027	0,1921	0,1533	0,1216	0,1044	0,0984	0,0976	0,0980	0,0980</p>
+        <p>ЯЛ31, Вт/м-К	0,2027	0,1697	0,124	0,1005	0,0988	0,1068	0,115	0,1192	0,1197</p>
+        <p>Динамическая вязкость	10-6 Па-с	3,036	2,997	2,871	2,818	2,88	3,014	3,142	3,203	3,211</p>
+        <p>^1тахД0-б Па-с	3,036	2,921	2,818	2,942	3,28	3,672	3,967	4,093	4,108</p>
+        <p>Кинематическая вязкость	VI, 10-6 м2/с	1,555	1,593	1,805	2,182	2,721	3,333	3,837	4,07	4,099</p>
+        <p>уГх, 10-6 м2/с	1,555	1,698	2,137	3,022	4,362	5,879	7,099	7,647	7,715</p>
+        <p>Число Прандтля	Prl	3,39	3,117	2,286	1,707	1,372	1,191	1,104	1,075	1,072</p>
+        <p>Pr1max	3,39	2,606	1,753	1,269	1,046	0,9572	0,9214	0,91	0,9088</p>
+        <p>Полученные значения энтальпий и теплофизические параметры теплоносителя, омывающего наружную стенку твэла, приведены в табл. 6.</p>
+        <p>Таблица 6</p>
+        <p>Теплофизические параметры теплоносителя, омывающего наружную стенку твэла</p>
+        <p>Координата расчетной точки	z, м	-1,75	-1,50	-1,00	-0,50	0,00	0,50	1,00	1,50	1,75</p>
+        <p>Энтальпия	h2, кДж/кг	2449	2501	2620	2727	2970	3137	3257	3308	3315</p>
+        <p>h2max,кДж/г	2449	2538	2745	3034	3351	3640	3847	3936	3947</p>
+        <p>Температура	¿г2, С	389,8	392,4	400,9	419,9	451,8	490,3	523,4	538,6	540,6</p>
+        <p>^ тах 0/-1 tг2 , С	389,8	394,7	414,4	465,3	551,9	649,3	725,1	758,3	762,4</p>
+        <p>Удельный объем	V2,10&#34;3м3/кг	5,12	5,506	6,455	7,88	9,542	11,1	12,22	12,7	12,76</p>
+        <p>тах 1 п-3 3 / V2 ,10 м /кг	5,12	5,797	7,519	10,13	13,11	15,76	17,61	18,83	18,47</p>
+        <p>Плотность	р2, кг/м3	195,3	181,6	154,9	126,9	104,8	90,12	81,81	78,72	78,35</p>
+        <p>тах / 3 р1 , кг/м	195,3	172,1	131,8	97,35	75,21	62,46	55,88	53,53	53,25</p>
+        <p>Изобарная теплоемкость	cp2, кДж/кг-К	22,63	17,86	11,41	7,085	4,893	3,868	3,429	3,291	3,275</p>
+        <p>^г^нДж/кг-К	22,63	15,28	7,869	4,428	3,192	2,804	2,687	2,658	2,655</p>
+        <p>Окончание табл. 6</p>
+        <p>Координата расчетной точки	z, м	-1,75	-1,50	-1,00	-0,50	0,00	0,50	1,00	1,50	1,75</p>
+        <p>Теплопроводность	А,2, Вт/м-К	0,2027	0,1828	0,1484	0,1196	0,1039	0,0985	0,0978	0,098	0,0987</p>
+        <p>А,2шах, Вт/м-К	0,2027	0,1704	0,1251	0,101	0,0981	0,1058	0,1138	0,117	0,1181</p>
+        <p>Динамическая вязкость	М2, 10-6 Па-с	3,036	2,965	2,858	2,819	2,886	3,019	3,144	3,203	3,211</p>
+        <p>ц,2шах,10&#34;6 Па-с	3,036	2,923	2,818	2,93	3,255	3,634	3,921	4,044	4,059</p>
+        <p>Кинематическая вязкость	У2, 10-6 м2/с	1,555	1,632	1,845	2,221	2,754	3,35	3,843	4,069	4,098</p>
+        <p>у2шах, 10-6 м2/с	1,555	1,694	2,119	2,969	4,267	5,727	6,904	7,433	7,499</p>
+        <p>Число Прандтля	Pr2	3,39	2,895	2,198	1,671	1,359	1,187	1,104	1,076	1,072</p>
+        <p>Pr2шax	3,39	2,621	1,773	1,285	1,055	0,9632	0,926	0,914	0,9129</p>
+        <p>Расчётные скорости теплоносителя, числа Рейнольдса, числа Нуссельта, а также коэффициент теплоотдачи занесём в табл. 7.</p>
+        <p>Таблица 7</p>
+        <p>Сводная таблица</p>
+        <p>х, м	-1,75	-1,50	-1,00	-0,50	0,00	0,50	1,00	1,50	1,75</p>
+        <p>wh м/с	4,147	4,305	5,090	6,273	7,655	8,949	9,888	10,289	10,3378</p>
+        <p>max 1 w1 , м/с	4,147	4,706	6,145	8,319	10,768	12,966	14,492	15,1289	15,208</p>
+        <p>W2, м/с	3,0718	3,304	3,873	4,728	5,724	6,657	7,333	7,621	7,657</p>
+        <p>w2шax, м/с	3,0718	3,486	4,552	6,163	7,977	9,605	10,736	11,207	11,2663</p>
+        <p>Re1, 105	1,747	1,770	1,847	1,883	1,843	1,759	1,688	1,656	1,652</p>
+        <p>Re1шax, 105	1,747	1,815	1,883	1,803	1,617	1,445	1,337	1,296	1,291</p>
+        <p>Re 2, 105	1,053	1,079	1,119	1,135	1,108	1,059	1,017	0,998	0,996</p>
+        <p>707,779	691,791	632,232	571,258	514,439	468,318	439,674	428,378	427,083</p>
+        <p>№!шаХ	707,779	657,020	577,432	490,054	415,726	366,640	339,453	329,389	328,267</p>
+        <p>472,111	451,961	416,757	377,653	341,144	311,744	293,168	285,875	284,904</p>
+        <p>472,111	440,090	389,544	333,207	283,199	250,365	231,990	225,174	224,399</p>
+        <p>аь кВт/м2 К	21,903	20,289	14,797	10,605	8,200	7,038	6,558	6,410	6,396</p>
+        <p>«1шах, кВт/м2 К	21,903	17,022	10,932	7,519	6,272	5,978	5,960	5,994	5,999</p>
+        <p>а2, кВт/м2 К	17,954	15,501	11,604	8,474	6,650	5,752	5,372	5,257	5,242</p>
+        <p>а2шах, кВт/м2 К	17,954	14,070	9,143	6,314	5,234	4,970	4,953	4,968	4,972</p>
+        <p>Результаты расчёта температурного поля твэлов в расчётных точках по высоте активной зоны даны в табл. 8.</p>
+        <p>Таблица 8</p>
+        <p>Результаты расчёта температурного поля твэлов в расчётных точках</p>
+        <p>z, м	-1,75	-1,50	-1,00	-0,50	0,00	0,50	1,00	1,50	1,75</p>
+        <p>ди, кВт/м	221,5	902,4	2110,6	2935,6	3228,8	2935,6	2110,6	902,4	221,5</p>
+        <p>дпшах, кВт/м	381,5	1553,8	3634,1	5055,3	5559,5	5055,3	3634,1	1553,8	381,5</p>
+        <p>кВт/м	232,5	947,0	2214,8	3080,9	3388,2	3080,9	2214,8	947,0	232,5</p>
+        <p>д12шах, кВт/м	402,1	1637,8	3830,6	5328,5	5860,0	5328,5	3830,6	1637,8	402,1</p>
+        <p>^об1н, 0С	389,800	391,100	399,202	417,706	449,612	489,016	522,914	538,706	540,602</p>
+        <p>(&#43; н\ шах 0(-л (Гоб1 ) , С	389,800	394,801	415,307	468,723	558,442	659,245	737,434	771,614	775,804</p>
+        <p>¿об2н, °С	389,800	392,400	400,901	419,904	451,809	490,312	523,410	538,605	540,601</p>
+        <p>(¿0б2нГХ, °С	389,800	394,701	414,405	465,317	551,931	649,333	725,125	758,311	762,403</p>
+        <p>V вн 0/-Ч «об1 5 С	390,566	394,221	406,501	427,858	460,778	499,168	530,213	541,827	541,368</p>
+        <p>вн\ шах °/-ч (&#39;об1 ) 5 С	390,220	396,509	419,303	474,282	564,555	664,804	741,430	773,323	776,223</p>
+        <p>V вн 0/-ч Гоб2 5 С	390,461	395,092	407,197	428,662	461,440	499,070	529,706	541,296	541,262</p>
+        <p>(^об2вн)ШаХ, °С	390,943	399,356	425,293	480,463	568,588	664,480	736,013	762,966	763,546</p>
+        <p>1с1н5 °С	399,342	429,967	490,106	544,142	588,678	615,452	613,819	577,573	550,144</p>
+        <p>(1с1н)ШаХ, °С	405,275	457,834	562,733	673,802	783,975	864,324	884,860	834,648	791,278</p>
+        <p>1с2н, °С	402,973	446,057	526,397	594,476	643,792	664,884	648,906	592,261	553,774</p>
+        <p>/&#43; н\ шах (*с2 ) 5 С	409,588	475,303	602,924	727,558	840,328	911,575	913,645	838,914	782,191</p>
+        <p>Яс, Вт/м-К	4,969	4,718	4,291	3,980	3,784	3,712	3,784	4,020	4,193</p>
+        <p>Ясшах, Вт/м-К	4,916	4,503	3,848	3,369	3,058	2,922	2,960	3,186	3,367</p>
+        <p>Го 0С	403,204	446,473	532,427	607,409	661,765	683,244	661,597	596,798	554,673</p>
+        <p>^ шах	411,992	487,497	643,505	801,648	938,645	1011,60	989,554	876,258	801,003</p>
+        <p>Выводы</p>
+        <p>1.	Температурный уровень теплоносителя и твэлов, а также тепловые нагрузки лежат в пределах допустимых величин. Максимальная температура топливного сердечника твэла в наиболее энергонапряженном твэле не превышает 1011°С; следовательно в реакторе существует запас по температуре топлива. Сравнивая с тем же параметром для стержневого твэла, можно сделать вывод что топливо в кольцевом твэле работает в более благоприятных условиях, что значительно улучшает его свойства.</p>
+        <p>2.	Снижение температуры топлива способствует уменьшению температурных градиентов в топливе и увеличению теплопроводности.</p>
+        <p>3.	Кольцевые твэлы могут быть эффективно использованы в реакторных установках со сверхкритическими параметрами, однако требуется экспериментально проверить корро-</p>
+        <p>зионную стойкость данной оболочки при высоких температурах теплоносителя. Также рекомендуется оребрение твэл и-за высоких скоростей на выходе из активной зоны реактора.</p>
+        <p>Библиографический список</p>
+        <p>1.	Кириллов, П.Л. Водоохлаждаемые реакторы со сверхкритическими параметрами (ВВЭР-СКД) // Водо-водяные энергетические реакторы сверхкритического давления. 2006. С. 16-27.</p>
+        <p>2.	Герасимов, В.В. Материалы ядерной техники: учебник для вузов / В.В.Герасимов, А.С. Монахов. - 2-е изд., перераб. и доп. - М.: Энергоатомиздат, 1982. - 288 с.</p>
+        <p>3.	Кириллов, П.Л. Справочник по теплогидравлическим расчётам / П.Л. Кириллов, Ю.С. Юрьев, В.П. Бобков. - М.: Энергоатомиздат, 1990. - 360 с.</p>
+        <p>4.	Дмитриев, С.М. Краткий курс тепломассообмена: учеб. пособие / С.М Дмитриев, А.Е. Хробостов; Нижегород. гос. техн. ун-т. - Н. Новгород, 2008. -144 с.</p>
+        <p>Дата поступления в редакцию 29.04.2015</p>
+        <p>S. M. Dmitriev, A. V. Komarov, V. A. Farafonov</p>
+        <p>THE USE OF ANNULAR FUEL ELEMENTS IN VVER REACTORS WITH SUPERCRITICAL PARAMETERS</p><div class="bibloid_serp bibloid_serp_ocr"><i>i</i><span>Не можете найти то, что вам нужно? Попробуйте сервис <a target="_blank" onclick="ga('send', 'event', 'user', 'b_ocr_click');" href="https://bibloid.ru/?utm_source=cyberleninka.ru&amp;utm_medium=article&amp;utm_campaign=ocr">подбора литературы</a>.</span></div>
+        <p>Nizhniy Novgorod state technical university n. a. R.E. Alexeev</p>
+        <p>Purpose: The main purpose of the thermal-hydraulic calculation of reactors with supercritical parameters is to set the heat flux and temperature on the reactor core, to find the maximum fuel temperature to confirm the impossibility of melting in the fuel elements with high thermal load.</p>
+        <p>Design/methodology/approach: All the thermal-hydraulic parameters - heat flow, temperature, coolant parameters, hydraulic resistance - are determined for the average over the active zone and the maximally loaded fuel element (cell).The calculation is carried out for 9 points on the core height coordinates z = -1,75; -1.50; -1.00; -0.50; 0.00; 0.50; 1.00; 1.50; 1.75 m. Calculation results are summarized in the table.</p>
+        <p>Findings: The resulting temperature field of fuel rods suggests that thermal loads are within acceptable limits. Research limitations/implications: Annular fuel elements can be effectively used in the reactor units with supercritical parameters but require experimental verification of the high corrosion resistance of the membranes at high water temperatures.</p>
+        <p>Originality/value: The originality of this article is to identify the benefits of the annular fuel rods in VVER reactors with supercritical parameters. Also, the working conditions of these fuel rods are determined for the given parameters.</p>
+        <p>Key words: temperature, fuel, coolant, shell core.</p></div>
+    </div>
+  </div>
+
+	
+  <div class="infoblock visible">
+    <div class="full">
+      <div style="font-size: 0; text-align: center; height: 350px;">
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+          <div id="adfox_bot3"></div>
+        </div>
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+          <div id="adfox_bot4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'bot2');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=bot2"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+</div>
+</span>
+
+
+<div class="left-banner" style="width: 300px; margin-left: -320px; height: 4096px; display: flex; justify-content: space-around; align-items: flex-start;">
+  <div id="ad-left" class="ad-adaptive" style="position: -webkit-sticky; position: sticky; top: 40px; background: transparent; max-width: 310px;">
+    <div id="adfox_side1"></div>
+    <div id="crt-4f158390" style="width:300px;height:600px;" class="mobhide"></div>
+  </div>
+</div>
+
+<div class="right-banner" style="margin-left: 740px; height: 4096px; display: flex; justify-content: space-around; align-items: flex-start;">
+  <div id="ad-right" class="ad-adaptive" style="position: -webkit-sticky; position: sticky; top: 40px; background: transparent; max-width: 310px;">
+    <div id="adfox_side2"></div>
+    <div id="crt-4f158390-1" style="width:300px;height:600px;" class="mobhide"></div>
+  </div>
+</div>
+
+
+
+
+        <div class="footer">
+          <hr />
+          <div class="half">
+            <a href="/terms.html" target="_blank">Пользовательское соглашение</a>
+            <a href="/policy.html" target="_blank">Политика конфиденциальности</a>
+          </div>
+          <div class="half-right">
+            <a style="margin-top: 5px;" class="openscience" href="http://open-science.ru/" target="_blank"><img src="/images/openscience.svg" alt="Открытая наука" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script type="text/javascript" src="/app.js?2862416399" defer></script>
+    
+    <script type="text/javascript">
+      
+
+      window.__cl = function (f) {
+        if (!window.__cl_callbacks) {
+          window.__cl_callbacks = [];
+        }
+        window.__cl_callbacks.push(f);
+      };
+
+      window.__cl(function(app) {
+        var app = app.element(app.elm.Menu, 'menu', { user: window.__cl_user, id: "", path: "/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami" });
+        if (app == null) { return; }
+        window.notify.login = function() {
+          app.ports.showLoginSub.send();
+        }
+      });
+      window.__cl(function(app) {
+        app.element(app.elm.Notification.Persist, 'notification-persist', {
+          cookie: document.cookie
+        });
+      })
+    </script>
+
+    
+  
+  <script type="text/javascript">(window.Image ? (new Image()) : document.createElement('img')).src = 'https://vk.com/rtrg?p=VK-RTRG-113217-3vhqF';</script>
+  <script type="text/javascript">
+    (window.Image ? (new Image()) : document.createElement('img')).src = location.protocol + '//vk.com/rtrg?r=pBktsqObaAtvToEtTxQbb/cxSGdswTMQ5wcdtediEFrGEy1Rbzr/IMae3Notd2g/GdggCzMzIdcwjWAsDf7M*I1hGYLGK2Uho4KO3yct6a3PDEHu/PU3m87/qEKB5u005s5BZOxtV0KGfmxRfV5X4n3kmNOYtnudE89WXjBuKsQ-';
+  </script>
+  
+
+
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(15765706, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/15765706" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+
+  
+  <script type="text/javascript">
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-33095299-1', 'auto');
+    ga('send', 'pageview');
+  </script>
+  
+
+
+    
+
+<script>
+  var adfox = function(id, params) {
+        window.yaContextCb.push(()=>{
+            Ya.adfoxCode.create({
+              ownerId: 254948,
+              containerId: id,
+              params: params
+            });
+          });
+  }
+
+  adfox('adfox_bot3', {
+    pp: 'nol',
+    ps: 'czgi',
+    p2: 'ganf',
+    puid1: ''
+  });
+  if (window.innerWidth >= 768) {
+    adfox('adfox_top1', {
+        pp: 'noj',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_top2', {
+        pp: 'noj',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_mid1', {
+        pp: 'nok',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_bot1', {
+        pp: 'nol',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_mid2', {
+        pp: 'nok',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_bot2', {
+        pp: 'nol',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_bot4', {
+        pp: 'nol',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+  } else {
+      adfox('adfox_top1', {
+          pp: 'noj',
+          ps: 'czgi',
+          p2: 'fwbj',
+          puid1: ''
+      });
+      adfox('adfox_mid1', {
+          pp: 'nok',
+          ps: 'czgi',
+          p2: 'fwbj',
+          puid1: ''
+      });
+      adfox('adfox_bot1', {
+          pp: 'nol',
+          ps: 'czgi',
+          p2: 'fwbj',
+          puid1: ''
+      });
+  }
+  if (window.innerWidth >= 1360) {
+    adfox('adfox_side1',{
+      pp: 'noj',
+      ps: 'czgi',
+      p2: 'fvyf',
+      puid1: ''
+    });
+    adfox('adfox_side2', {
+      pp: 'nok',
+      ps: 'czgi',
+      p2: 'fvyf',
+      puid1: ''
+    });
+  }
+</script>
+
+
+<script type="text/javascript">
+window.__cl(function(app) {
+  app.element(app.elm.Viewer.Inline, "viewer-inline", {
+    id:  18085791 ,
+    pages:  12 ,
+    link: "primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami",
+    doi: ""
+  })
+  var authors = app.element(app.elm.Article.Authors, "article-authors", {
+    is_author:  false ,
+    authors: [{"id":23251363,"name":"Дмитриев Сергей Михайлович","link":"","status":""},{"id":23251364,"name":"Комаров Алексей Владимирович","link":"","status":""},{"id":23251365,"name":"Фарафонов Владимир Александрович","link":"","status":""}] || [],
+    user: window.__cl_user
+  });
+  var controls = app.element(app.elm.Article.Controls, "article-controls", {
+    quotes: {
+      gost_electronic: "Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами \/\/ Труды НГТУ им. Р. Е. Алексеева. 2015. №2 (109). URL: https:\/\/cyberleninka.ru\/article\/n\/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami (дата обращения: 11.10.2026).",
+      gost_print: "Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами \/\/ Труды НГТУ им. Р. Е. Алексеева. 2015. №2 (109). С.130-141",
+      wiki: "{{статья|автор=Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович|заглавие=Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами|издание=Труды НГТУ им. Р. Е. Алексеева|год=2015|ссылка=https:\/\/cyberleninka.ru\/article\/n\/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami|номер=2 (109)}}",
+      apa: "Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, \u0026 Фарафонов Владимир Александрович (2015). Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами. Труды НГТУ им. Р. Е. Алексеева,  (2 (109)), 130-141.",
+      ama: "Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович. Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами. Труды НГТУ им. Р. Е. Алексеева.  2015;(2 (109)):130-141.",
+      mla: "Дмитриев Сергей Михайлович, Комаров Алексей Владимирович,  and Фарафонов Владимир Александрович. \u0022Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами\u0022 Труды НГТУ им. Р. Е. Алексеева, no. 2 (109), 2015, pp. 130-141."
+    },
+    pages:  12 ,
+    id:  18085791 ,
+    link: "primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami",
+    doi: "",
+    authors: [{"id":23251363,"name":"Дмитриев Сергей Михайлович","link":"","status":""},{"id":23251364,"name":"Комаров Алексей Владимирович","link":"","status":""},{"id":23251365,"name":"Фарафонов Владимир Александрович","link":"","status":""}] || [],
+    likes: {"likes":"0","dislikes":"0","user":0},
+    user: window.__cl_user
+  });
+
+  var claim = document.getElementById('claim')
+  if (claim) {
+    claim.onclick = function(e) {
+      e.preventDefault();
+      controls.ports.claim.send(true);
+    }
+  }
+
+  var searchFromSelector = function(sel) {
+    var els = document.querySelectorAll(sel);
+    els.forEach(function(el) {
+      var t = el.innerText;
+      el.onclick = function(e) {
+        e.preventDefault();
+        window.location.href = "/search?q=" + encodeURIComponent(t);
+      }
+    });
+  }
+  searchFromSelector(".to-search");
+});
+</script>
+
+
+    <div id="notification-flash"></div>
+    <div class="info"><div id="notification-persist"></div></div>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "input": "/Users/suchotin/Downloads/\u0412\u041a\u0420_\u0434\u043e\u0440\u0430\u0431\u043e\u0442\u0430\u043d\u043d\u0430\u044f_Word.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 1467
+  },
+  "direct_run_formatting_runs": 1046,
+  "direct_paragraph_formatting_paragraphs": 188,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 1139,
+      "text": "\u041e\u0441\u043e\u0431\u0435\u043d\u043d\u043e\u0441\u0442\u044c",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1140,
+      "text": "\u041c\u043e\u0434\u0435\u043b\u044c \u043d\u0430\u0441\u0442\u043e\u044f\u0449\u0435\u0439 \u0440\u0430\u0431\u043e\u0442\u044b",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1141,
+      "text": "\u0420\u0430\u0441\u0447\u0451\u0442\u044b \u0422\u0415\u041c\u041f\u0410-\u0421\u041a",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1157,
+      "text": "Kout",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1158,
+      "text": "NSPC",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1159,
+      "text": "\u0394p, \u043a\u041f\u0430",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1160,
+      "text": "hin, \u043a\u0414\u0436/\u043a\u0433",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1161,
+      "text": "Q\u2081, \u043a\u0412\u0442",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1202,
+      "text": "\u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440",
+      "style": "Normal"
+    },
+    {
+      "para_index": 1203,
+      "text": "\u0417\u043d\u0430\u0447\u0435\u043d\u0438\u0435",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 12,
+        "text": "\u0410\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 16,
+        "text": "\u041e\u0431\u044a\u0435\u043a\u0442 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 18,
+        "text": "\t\u041f\u0440\u0435\u0434\u043c\u0435\u0442 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 20,
+        "text": "\u0426\u0435\u043b\u044c \u0440\u0430\u0431\u043e\u0442\u044b",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 22,
+        "text": "\u0417\u0430\u0434\u0430\u0447\u0438 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f:",
+        "style": "Heading 2"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 12,
+        "run_text": "\u0410\u043a\u0442\u0443\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 16,
+        "run_text": "\u041e\u0431\u044a\u0435\u043a\u0442 \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 18,
+        "run_text": "\u041f\u0440\u0435\u0434\u043c\u0435\u0442",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 18,
+        "run_text": " \u0438\u0441\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u044f",
+        "style": "Heading 2"
+      },
+      {
+        "para_index": 20,
+        "run_text": "\u0426\u0435\u043b\u044c",
+        "style": "Heading 2"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

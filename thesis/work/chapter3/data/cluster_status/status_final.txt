@@ -1,0 +1,54 @@
+2026-10-03 18:46:34 MSK
+## churkin_matrix_20260929/K20_N0p5/blasius/results
+  "status": "optimizing",  "pid": 3954456,  "accepted_churkin_s": 1503.864013671779,  "windows": 7900,    "current_target": 0.005,    "physical_failure": null,
+churkin_matrix_20260929/K20_N0p5/blasius/results/superseded_by.json
+## churkin_matrix_20260929/K20_N1p0/blasius/results
+  "status": "optimizing",  "pid": 827010,  "accepted_churkin_s": 1496.8310546875684,  "windows": 2037,    "current_target": 0.0005,    "physical_failure": null,
+churkin_matrix_20260929/K20_N1p0/blasius/results/superseded_by.json
+## churkin_matrix_20260929/K20_N1p5/blasius/results
+  "status": "optimizing",  "pid": 3954455,  "accepted_churkin_s": 1199.286005924323,  "windows": 615,    "current_target": 2e-05,    "physical_failure": null,
+churkin_matrix_20260929/K20_N1p5/blasius/results/superseded_by.json
+## cold_plenum_iapws95_20260929/results_cold_plena_eos95
+  "status": "stopped",  "pid": 827015,  "accepted_churkin_s": 1723.1120481491419,  "windows": 658,    "current_target": 2e-07,    "physical_failure": "forward_flow",
+cold_plenum_iapws95_20260929/results_cold_plena_eos95/superseded_by.json
+## churkin_matrix_20260929/K20_N2p5/blasius/results
+  "status": "stopped",  "pid": 827016,  "accepted_churkin_s": 1433.6584472656264,  "windows": 224,    "current_target": 1e-07,    "physical_failure": "forward_flow",
+churkin_matrix_20260929/K20_N2p5/blasius/results/superseded_by.json
+## grid61_cold_20261003/K20_N2p0/blasius/results
+  "status": "accepted",  "pid": 1678502,  "accepted_churkin_s": 54.611328125,  "windows": 3329,    "current_target": 0.0001,    "physical_failure": null,
+grid61_cold_20261003/K20_N2p0/blasius/results/superseded_by.json
+## grid61_cold_20261003/K20_N2p0/kirillov/results
+  "status": "optimizing",  "pid": 1678503,  "accepted_churkin_s": 104.40966796875,  "windows": 979,    "current_target": 5e-07,    "physical_failure": null,
+grid61_cold_20261003/K20_N2p0/kirillov/results/superseded_by.json
+## grid61_cold_20261003/K20_N2p5/blasius/results
+  "status": "optimizing",  "pid": 3954458,  "accepted_churkin_s": 177.4306847043358,  "windows": 3087,    "current_target": 2e-05,    "physical_failure": null,
+grid61_cold_20261003/K20_N2p5/blasius/results/superseded_by.json
+## grid61_cold_20261003/K20_N2p5/kirillov/results
+  "status": "optimizing",  "pid": 1678505,  "accepted_churkin_s": 104.84550476074219,  "windows": 1732,    "current_target": 1e-06,    "physical_failure": null,
+grid61_cold_20261003/K20_N2p5/kirillov/results/superseded_by.json
+## deployments
+-rw-rw-r--   1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 71002 2026-10-03 18:38:23.404554697 +0300 deployment.json
+drwxrwxr-x  22 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  4096 2026-10-03 18:30:20.834530955 +0300 runs
+active_causal_runs.json
+inlet_backflow_20261003
+1091680     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091681     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091683     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091684     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091685     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091687     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091688     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091689     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091690     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091691     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091692     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091693     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091695     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/cold
+1091697     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1091700     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid
+1091701     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid
+1091702     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid
+1091703     972 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid
+1149732     492 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/run_fast.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/chur
+1176993     284 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/inlet_backflow_20261003/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercr
+1176994     284 /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/inlet_backflow_20261003/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercr

@@ -1,0 +1,1283 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/6osa79",
+    "id": "6osa79",
+    "slide": 1,
+    "layoutId": "2ffa1beb-dc81-41ed-b6dd-f61b83e7025f",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "4ca4caf5-dfb4-47c4-9ff2-0cc5ff683951",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Montserrat"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "2ffa1beb-dc81-41ed-b6dd-f61b83e7025f",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "4ca4caf5-dfb4-47c4-9ff2-0cc5ff683951",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "4ca4caf5-dfb4-47c4-9ff2-0cc5ff683951",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bu9kjalk",
+      "id": "1",
+      "name": "point-heading",
+      "bbox": [
+        68,
+        129,
+        640,
+        27
+      ],
+      "geometry": "rect",
+      "text": "Поточечная невязка в точке коллокации",
+      "textPreview": "Поточечная невязка в точке коллокации",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Поточечная невязка в точке коллокации"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Поточечная невязка в точке коллокации",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Поточечная невязка",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " в точке коллокации",
+              "anchor": 1,
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/p8jip4vq",
+      "id": "2",
+      "bbox": [
+        80,
+        168,
+        387.85,
+        63.07
+      ],
+      "alt": "Формула: point. Исходник eq_point.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "6d982fee-a4a5-42d9-b634-a94eaf9aa812",
+        "contentType": "image/png",
+        "byteLength": 24201
+      }
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xwr2lk3q",
+      "id": "3",
+      "name": "point-def",
+      "bbox": [
+        68,
+        235,
+        640,
+        26
+      ],
+      "geometry": "rect",
+      "text": "r_E — невязка уравнения энергии в точке, Вт/м³.",
+      "textPreview": "r_E — невязка уравнения энергии в точке, Вт/м³.",
+      "resolvedFontSize": 15.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "r_E — невязка уравнения энергии в точке, Вт/м³."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "r_E — невязка уравнения энергии в точке, Вт/м³.",
+          "resolvedTextStyle": {
+            "fontSize": 15.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "r_E — невязка уравнения энергии в точке, Вт/м³.",
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/m5gj65k3",
+      "id": "4",
+      "name": "point-limit",
+      "bbox": [
+        68,
+        267,
+        640,
+        43
+      ],
+      "geometry": "rect",
+      "text": "Малость невязки в отдельных точках не гарантирует\nвыполнения баланса между ними.",
+      "textPreview": "Малость невязки в отдельных точках не гарантирует | выполнения баланса между ними.",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Малость невязки в отдельных точках не гарантирует"
+          },
+          {
+            "index": 2,
+            "text": "выполнения баланса между ними."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Малость невязки в отдельных точках не гарантирует",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Малость невязки в отдельных точках не гарантирует",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "выполнения баланса между ними.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "выполнения баланса между ними.",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n69kfal8",
+      "id": "5",
+      "name": "fv-heading",
+      "bbox": [
+        68,
+        326,
+        650,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Конечно-объёмная невязка для объёма j",
+      "textPreview": "Конечно-объёмная невязка для объёма j",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Конечно-объёмная невязка для объёма j"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Конечно-объёмная невязка для объёма j",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Конечно-объёмная невязка",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " для объёма j",
+              "anchor": 1,
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/dwjitovm",
+      "id": "6",
+      "bbox": [
+        80,
+        368,
+        453.58,
+        53.34
+      ],
+      "alt": "Формула: fv. Исходник eq_fv.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "7ab33079-9d18-471d-accf-23bc38db49d2",
+        "contentType": "image/png",
+        "byteLength": 23125
+      }
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9sr2hk3e",
+      "id": "7",
+      "name": "fv-def",
+      "bbox": [
+        68,
+        428,
+        650,
+        24
+      ],
+      "geometry": "rect",
+      "text": "Rⱼ — невязка баланса энергии объёма j, Вт; N — число объёмов.",
+      "textPreview": "Rⱼ — невязка баланса энергии объёма j, Вт; N — число объёмов.",
+      "resolvedFontSize": 15.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Rⱼ — невязка баланса энергии объёма j, Вт; N — число объёмов."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Rⱼ — невязка баланса энергии объёма j, Вт; N — число объёмов.",
+          "resolvedTextStyle": {
+            "fontSize": 15.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Rⱼ — невязка баланса энергии объёма j, Вт; N — число объёмов.",
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/7yxgfadc",
+      "id": "8",
+      "bbox": [
+        80,
+        459,
+        331.54,
+        47.02
+      ],
+      "alt": "Формула: definitions. Исходник eq_definitions.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "74b2181b-e1fa-4093-a542-eeb979d071e4",
+        "contentType": "image/png",
+        "byteLength": 20617
+      }
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z2pkbqlc",
+      "id": "9",
+      "name": "variable-defs",
+      "bbox": [
+        68,
+        505,
+        650,
+        53
+      ],
+      "geometry": "rect",
+      "text": "Φf — поток энергии, Вт; h — удельная энтальпия, Дж/кг.\nG — массовый расход, кг/с; qᵥ — источник нагрева, Вт/м³.\nA — площадь проходного сечения; L — длина; Q̇ — тепловая мощность, Вт.",
+      "textPreview": "Φf — поток энергии, Вт; h — удельная энтальпия, Дж/кг. | G — массовый расход, кг/с; qᵥ — источник нагрева, Вт/м³. | A — площадь проходног...",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 14,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Φf — поток энергии, Вт; h — удельная энтальпия, Дж/кг."
+          },
+          {
+            "index": 2,
+            "text": "G — массовый расход, кг/с; qᵥ — источник нагрева, Вт/м³."
+          },
+          {
+            "index": 3,
+            "text": "A — площадь проходного сечения; L — длина; Q̇ — тепловая мощность, Вт."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Φf — поток энергии, Вт; h — удельная энтальпия, Дж/кг.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Φf — поток энергии, Вт; h — удельная энтальпия, Дж/кг.",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "G — массовый расход, кг/с; qᵥ — источник нагрева, Вт/м³.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "G — массовый расход, кг/с; qᵥ — источник нагрева, Вт/м³.",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "A — площадь проходного сечения; L — длина; Q̇ — тепловая мощность, Вт.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "A — площадь проходного сечения; L — длина; Q̇ — тепловая мощность, Вт.",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ril4zuxw",
+      "id": "10",
+      "name": "shared-heading",
+      "bbox": [
+        755,
+        129,
+        475,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Одна грань, один поток",
+      "textPreview": "Одна грань, один поток",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Одна грань, один поток"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Одна грань, один поток",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Одна грань, один поток",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/h0vihcza",
+      "id": "11",
+      "bbox": [
+        754,
+        168,
+        476,
+        175
+      ],
+      "alt": "Два смежных контрольных объёма j и j+1. Один поток Φf через общую грань входит с противоположными знаками в их энергетические невязки.",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "49fa019f-5e3f-4946-8cb3-b2ef131ec06e",
+        "contentType": "image/png",
+        "byteLength": 26400
+      }
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d43m14f2",
+      "id": "12",
+      "name": "shared-caption",
+      "bbox": [
+        755,
+        347,
+        475,
+        36
+      ],
+      "geometry": "rect",
+      "text": "Рисунок 10 — Общий поток через внутреннюю грань",
+      "textPreview": "Рисунок 10 — Общий поток через внутреннюю грань",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 14,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "center",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Рисунок 10 — Общий поток через внутреннюю грань"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Рисунок 10 — Общий поток через внутреннюю грань",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Рисунок 10 — Общий поток через внутреннюю грань",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/s3ul8zyh",
+      "id": "13",
+      "name": "shared-explanation",
+      "bbox": [
+        755,
+        390,
+        475,
+        45
+      ],
+      "geometry": "rect",
+      "text": "Поток вычисляется один раз и используется\nв двух соседних балансах с разными знаками.",
+      "textPreview": "Поток вычисляется один раз и используется | в двух соседних балансах с разными знаками.",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Поток вычисляется один раз и используется"
+          },
+          {
+            "index": 2,
+            "text": "в двух соседних балансах с разными знаками."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Поток вычисляется один раз и используется",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Поток вычисляется один раз и используется",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "в двух соседних балансах с разными знаками.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "в двух соседних балансах с разными знаками.",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/f6543uxs",
+      "id": "14",
+      "name": "training-heading",
+      "bbox": [
+        755,
+        451,
+        475,
+        27
+      ],
+      "geometry": "rect",
+      "text": "Как эта невязка обучает PINN",
+      "textPreview": "Как эта невязка обучает PINN",
+      "resolvedFontSize": 17.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 17.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Как эта невязка обучает PINN"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Как эта невязка обучает PINN",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Как эта невязка обучает PINN",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e5w3a9gn",
+      "id": "15",
+      "name": "training-body",
+      "bbox": [
+        755,
+        486,
+        475,
+        90
+      ],
+      "geometry": "rect",
+      "text": "Сеть задаёт G и h в узлах. Производные по времени вычисляются автоматическим дифференцированием.\nНевязки балансов нормируются и входят в функцию потерь.",
+      "textPreview": "Сеть задаёт G и h в узлах. Производные по времени вычисляются автоматическим дифференцированием. | Невязки балансов нормируются и входят ...",
+      "resolvedFontSize": 15.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Сеть задаёт G и h в узлах. Производные по времени"
+          },
+          {
+            "index": 2,
+            "text": "вычисляются автоматическим дифференцированием."
+          },
+          {
+            "index": 3,
+            "text": "Невязки балансов нормируются и входят в функцию потерь."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Сеть задаёт G и h в узлах. Производные по времени вычисляются автоматическим дифференцированием.",
+          "resolvedTextStyle": {
+            "fontSize": 15.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Сеть задаёт G и h в узлах. Производные по времени вычисляются автоматическим дифференцированием.",
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Невязки балансов нормируются и входят в функцию потерь.",
+          "resolvedTextStyle": {
+            "fontSize": 15.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Невязки балансов нормируются и входят в функцию потерь.",
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/18nm54fy",
+      "id": "16",
+      "name": "global-heading",
+      "bbox": [
+        68,
+        561,
+        660,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Сумма невязок и общий баланс энергии",
+      "textPreview": "Сумма невязок и общий баланс энергии",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Сумма невязок и общий баланс энергии"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Сумма невязок и общий баланс энергии",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Сумма невязок и общий баланс энергии",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/32d0j2h0",
+      "id": "17",
+      "bbox": [
+        80,
+        595,
+        473.64,
+        77.75
+      ],
+      "alt": "Формула: global. Исходник eq_global.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "eb88412b-b91e-43b4-94d0-d004f95d0ae7",
+        "contentType": "image/png",
+        "byteLength": 33912
+      }
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/va1kraxo",
+      "id": "18",
+      "name": "global-defect",
+      "bbox": [
+        68,
+        681,
+        1145,
+        23
+      ],
+      "geometry": "rect",
+      "text": "Внутренние потоки сокращаются. Сумма невязок равна дефекту общего баланса энергии.",
+      "textPreview": "Внутренние потоки сокращаются. Сумма невязок равна дефекту общего баланса энергии.",
+      "resolvedFontSize": 15.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Внутренние потоки сокращаются. Сумма невязок равна дефекту общего баланса энергии."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Внутренние потоки сокращаются. Сумма невязок равна дефекту общего баланса энергии.",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 15.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Внутренние потоки сокращаются.",
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB"
+            },
+            {
+              "index": 2,
+              "text": " Сумма невязок равна дефекту общего баланса энергии.",
+              "anchor": 1,
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

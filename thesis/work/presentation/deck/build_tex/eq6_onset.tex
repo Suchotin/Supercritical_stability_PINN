@@ -1,0 +1,17 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        N_{\mathrm{TPC}}(t)=\frac{\beta_{\mathrm{pc}}}{c_{p,\mathrm{pc}}}\,\frac{\dot Q(t)}{G_{\mathrm{in}}(t)},\\[4pt]
+        \frac{dN_{\mathrm{TPC}}}{dt}\bigg|_{t_{\mathrm{on}}}=0,\qquad
+        \frac{d^2N_{\mathrm{TPC}}}{dt^2}\bigg|_{t_{\mathrm{on}}}<0
+        \end{gathered}$
+\end{document}

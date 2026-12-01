@@ -1,0 +1,62 @@
+page 7/20 size=612x792 rotation=0
+DRAWING cluster=(108,72,183,131)
+DRAWING cluster=(197,72,256,131)
+DRAWING cluster=(270,72,345,131)
+DRAWING cluster=(356,72,415,131)
+DRAWING cluster=(429,72,504,131)
+TEXT (133,127,136,131) 1
+TEXT (121,118,153,132) 1.0 0.5 0.0 0.5 1.0
+TEXT (167,121,171,125) 2
+TEXT (155,127,160,131) 1.0
+TEXT (159,111,174,127) 0.5 0.0 0.5 1.0
+TEXT (175,102,178,107) 50
+TEXT (174,97,180,102) 100
+TEXT (175,93,180,97) 150
+TEXT (175,88,180,92) 200
+TEXT (121,135,167,145) (a) β = 1.0
+TEXT (214,126,216,131) 1
+TEXT (201,118,233,132) 1.0 0.5 0.0 0.5 1.0
+TEXT (247,121,251,125) 2
+TEXT (236,111,255,131) 1.0 0.5 0.0 0.5 1.0
+TEXT (257,87,259,109) 1 2 3 4 5 6
+TEXT (255,80,262,85) ×103
+TEXT (199,135,251,145) (b) β = 10.0
+TEXT (294,125,296,129) 1
+TEXT (280,117,314,129) 1.0 0.5 0.0 0.5 1.0
+TEXT (328,121,332,125) 2
+TEXT (315,113,337,129) 1.0 0.5 0.0 0.5 1.0
+TEXT (338,105,340,110) 1
+TEXT (338,100,340,105) 2
+TEXT (338,95,340,100) 3
+TEXT (339,90,340,95) 4
+TEXT (339,85,340,90) 5
+TEXT (336,80,343,85) ×103
+TEXT (280,135,331,145) (c) β = 20.0
+TEXT (372,126,375,130) 1
+TEXT (360,117,392,132) 1.0 0.5 0.0 0.5 1.0
+TEXT (406,121,410,125) 2
+TEXT (394,111,414,131) 1.0 0.5 0.0 0.5 1.0
+TEXT (415,87,420,109) 0.5 1.0 1.5 2.0 2.5 3.0
+TEXT (414,80,421,85) ×104
+TEXT (359,135,410,145) (d) β = 30.0
+TEXT (453,126,456,130) 1
+TEXT (441,117,472,132) 1.0 0.5 0.0 0.5 1.0
+TEXT (487,121,491,125) 2
+TEXT (475,112,495,131) 1.0 0.5 0.0 0.5 1.0
+TEXT (496,85,501,110) 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+TEXT (495,80,502,85) ×105
+TEXT (440,135,490,145) (e) β = 40.0
+TEXT (146,154,472,164) β 1 10 20 30 40
+TEXT (121,169,492,188) Relative error 7.84 × 10−3 1.08 × 10−2 7.50 × 10−1 8.97 × 10−1 9.61 × 10−1
+TEXT (120,181,492,200) Absolute error 3.17 × 10−3 6.03 × 10−3 4.32 × 10−1 5.42 × 10−1 5.82 × 10−1
+TEXT (118,203,494,253) Figure 3: Loss landscapes for varying values of β, for the 1D convection example in §3.1. The loss landscape i
+TEXT (108,275,504,329) demonstrate that one of the underlying reasons for this arises due to the PDE-based soft constraint of LF, whi
+TEXT (108,344,354,353) 4.1 Soft PDE regularization and optimization difﬁculties
+TEXT (108,364,504,429) Here, we analyze how the loss landscape changes for different regimes for the convection problem in §3.1 with/
+TEXT (108,435,504,478) Figure 3 shows the loss landscape for the convection problem (discussed in §3.1), for different β values. Inte
+TEXT (108,485,505,539) Finally, we study the impact of changing the weight/multiplier for the soft regularization term (i.e., the λ p
+TEXT (108,555,340,567) 5 Expressivity versus optimization difﬁculty
+TEXT (108,580,506,667) In this section, we ﬁrst show that the failure modes we observed are not necessarily due to the speciﬁc NN arc
+TEXT (108,681,274,691) 5.1 Curriculum PINN Regularization
+TEXT (108,701,504,722) One may contend that the failure modes shown in §3 may be because the NN does not have enough capacity. Here, 
+TEXT (304,742,308,752) 7

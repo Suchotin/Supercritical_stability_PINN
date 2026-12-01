@@ -1,0 +1,54 @@
+page 7/35 size=612x792 rotation=0
+IMAGE bbox=(119,72,493,170) 5284x1379px
+DRAWING cluster=(142,171,470,264)
+DRAWING cluster=(95,322,517,420)
+TEXT (405,36,540,46) A PREPRINT - MARCH 16, 2022
+TEXT (170,246,245,262) −1 0 1 x
+TEXT (154,238,168,251) −1.0
+TEXT (154,211,168,224) −0.5
+TEXT (160,184,168,192) 0.0
+TEXT (145,203,153,223) u(t, x)
+TEXT (200,173,218,181) t = 0
+TEXT (280,246,355,262) −1 0 1 x
+TEXT (264,238,278,251) −1.0
+TEXT (264,213,278,225) −0.5
+TEXT (270,187,278,194) 0.0
+TEXT (255,203,263,223) u(t, x)
+TEXT (307,173,331,181) t = 0.5
+TEXT (390,246,466,262) −1 0 1 x
+TEXT (380,238,388,251) −1
+TEXT (385,210,388,217) 0
+TEXT (385,181,388,188) 1
+TEXT (370,203,378,223) u(t, x)
+TEXT (417,173,441,181) t = 1.0
+TEXT (72,271,540,303) Figure 3: Allen-Cahn equation: Top: Reference solution versus the prediction of a trained physics-informed neu
+TEXT (120,405,216,422) 0 1 2 3 Iteration ×105
+TEXT (104,384,115,392) 10−7
+TEXT (104,364,115,371) 10−5
+TEXT (104,344,115,351) 10−3
+TEXT (104,324,115,331) 10−1
+TEXT (97,358,104,370) Loss
+TEXT (204,330,211,349) Lic Lr
+TEXT (242,405,342,418) 0.00 0.25 0.50 0.75 1.00 t
+TEXT (230,381,241,388) 10−5
+TEXT (230,359,241,366) 10−3
+TEXT (230,337,241,345) 10−1
+TEXT (222,355,233,373) L(t, θ)
+TEXT (368,405,467,418) 0.00 0.25 0.50 0.75 1.00 t
+TEXT (359,398,366,404) 0.0
+TEXT (359,383,366,389) 0.2
+TEXT (359,369,366,375) 0.4
+TEXT (359,354,366,360) 0.6
+TEXT (359,340,366,346) 0.8
+TEXT (359,326,366,332) 1.0
+TEXT (352,338,358,390) Temproal weights w
+TEXT (484,345,513,360) Iter = 0 Iter = 1 × 103
+TEXT (484,358,513,366) Iter = 1 × 104
+TEXT (484,365,513,373) Iter = 1 × 105
+TEXT (484,372,513,380) Iter = 3 × 105
+TEXT (71,427,540,459) Figure 4: Allen-Cahn equation: Left: Loss convergence of training a physics-informed neural network using Algo
+TEXT (72,488,540,553) Lr(t0, θ) will be minimized at the beginning of training. Throughout the rest of the training, more temporal w
+TEXT (72,573,540,656) Sensitivity on the causality parameter ϵ: Here we must note that the results obtained using the proposed weigh
+TEXT (72,639,540,670) i=1, which gradually increases the strength with which the PDE residual constraint is enforced. As we will see
+TEXT (72,691,542,722) Fitting the initial data: In the spirit of respecting causality, one may recognize that all temporal residuals
+TEXT (303,742,308,752) 7

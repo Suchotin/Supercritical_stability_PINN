@@ -1,0 +1,15 @@
+{"kind":"deck","id":"pr/tm66dg","name":"Deck"}
+{"kind":"layout","layoutId":"2d3444aa-8987-4c26-b64c-980f6ca776d8","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"2830909e-8642-40e4-90a6-872fd31f53d4","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/69swwo","slide":1,"title":"x","textShapes":1}
+{"kind":"textbox","id":"sh/dor2dgfy","slide":1,"name":"testmath","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[60,100,1160,520]}
+{"kind":"notes","id":"nt/69swwo","slide":1,"text":""}
+{"kind":"slide","id":"sl/smcund","slide":2,"title":"x","textShapes":1}
+{"kind":"textbox","id":"sh/ojqpcn65","slide":2,"name":"testmath","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[60,100,1160,520]}
+{"kind":"notes","id":"nt/smcund","slide":2,"text":""}
+{"kind":"slide","id":"sl/q7mrh4","slide":3,"title":"x","textShapes":1}
+{"kind":"textbox","id":"sh/36dkb2l8","slide":3,"name":"testmath","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[60,100,1160,520]}
+{"kind":"notes","id":"nt/q7mrh4","slide":3,"text":""}
+{"kind":"slide","id":"sl/w4y4mu","slide":4,"title":"x","textShapes":1}
+{"kind":"textbox","id":"sh/m503qp0n","slide":4,"name":"testmath","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[60,100,1160,520]}
+{"kind":"notes","id":"nt/w4y4mu","slide":4,"text":""}

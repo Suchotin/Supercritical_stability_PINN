@@ -1,0 +1,18 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{aligned}
+        R_{\mathrm m,j}&=A\Delta z\,\rho'(h_j)\,\frac{dh_j}{dt}+G_j-G_{j-1},\\
+        R_{\mathrm E,j}&=A\Delta z\,\bigl[\rho_j+h_j\,\rho'(h_j)\bigr]\frac{dh_j}{dt}+G_jh_j-G_{j-1}h_{j-1}
+            -q_vA\Delta z,\\
+        R_{\mathrm p}&=\frac{\Delta z}{A}\sum_{j=1}^{N}\frac{dG_j}{dt}-\Delta p+\Delta p_{\mathrm{ch}}
+        \end{aligned}$
+\end{document}

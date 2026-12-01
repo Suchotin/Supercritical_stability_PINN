@@ -1,0 +1,47 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\small, color=ink,
+    box/.style={draw=ink, rounded corners=2pt, align=center, minimum height=13mm, inner sep=3pt, fill=white,
+        font={\small\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+    lab/.style={font=\footnotesize, align=center}]
+% область (t, x): точки коллокации и точки начального и граничных условий
+\begin{scope}
+    \def\W{3.2}\def\H{2.2}
+    \fill[accent!6] (0,0) rectangle (\W,\H);
+    \draw[ink] (0,0) rectangle (\W,\H);
+    \pgfmathsetseed{7}
+    \foreach \i in {1,...,70} {\fill[accent] ({0.12+rnd*(\W-0.24)},{0.12+rnd*(\H-0.24)}) circle (0.9pt);}
+    \foreach \y in {0.15,0.45,...,2.1} {\node[ink, font=\scriptsize, inner sep=0pt] at (0,\y) {$\times$};}
+    \foreach \x in {0.3,0.75,...,3.1} {\node[ink, font=\scriptsize, inner sep=0pt] at (\x,0) {$\times$};
+                                         \node[ink, font=\scriptsize, inner sep=0pt] at (\x,\H) {$\times$};}
+    \draw[->] (0,-0.35) -- (\W+0.35,-0.35) node[right] {$t$};
+    \draw[->] (-0.35,0) -- (-0.35,\H+0.35) node[above] {$x$};
+    \node[lab, anchor=north] at (\W/2,-0.6) {$\times$ начальные и граничные точки $(t_u^i,x_u^i)$\\
+        {\color{accent}$\bullet$} точки коллокации $(t_f^i,x_f^i)$};
+    \coordinate (D) at (\W+0.15,\H/2);
+\end{scope}
+% вычисления
+\node[box, text width=27mm, anchor=west] (net) at (4.35,1.1) {Нейронная сеть\\$u_\theta(t,x)$};
+\node[box, text width=37mm, right=6mm of net] (ad) {Автоматическое\\дифференцирование\\
+    $\dfrac{\partial u_\theta}{\partial t},\ \dfrac{\partial u_\theta}{\partial x},\ \dfrac{\partial^2u_\theta}{\partial x^2}$};
+\node[box, text width=33mm, right=6mm of ad] (loss) {Невязка $f_\theta$ в точках\\и функционал\\$\mathcal L(\theta)$};
+\node[box, text width=28mm, below=9mm of ad] (opt) {Оптимизатор\\
+    $\theta\leftarrow\theta-\eta\,\nabla_{\theta}\mathcal L$};
+\draw[->] (D) -- node[above, lab] {$(t,x)$} (net);
+\draw[->] (net) -- (ad);
+\draw[->] (ad) -- (loss);
+\draw[->] (loss.south) |- (opt.east);
+\draw[->] (opt.west) -| node[pos=0.25, below, lab] {новые веса $\theta$} (net.south);
+\end{tikzpicture}
+
+\end{document}

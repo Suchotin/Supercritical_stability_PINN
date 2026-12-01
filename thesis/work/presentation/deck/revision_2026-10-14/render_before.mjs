@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import {FileBlob, PresentationFile} from '@oai/artifact-tool';
+const source='/Users/suchotin/pinn/thesis/work/presentation/Prezentatsiya_VKR.pptx';
+const p=await PresentationFile.importPptx(await FileBlob.load(source));
+const s=p.slides.getItem(7);
+const png=await s.export({format:'png',scale:1.5});
+await fs.writeFile(new URL('./before-slide8.png',import.meta.url),new Uint8Array(await png.arrayBuffer()));
+const layout=await s.export({format:'layout'});
+await fs.writeFile(new URL('./before-slide8.layout.json',import.meta.url),await layout.text());
+console.log('Rendered source slide 8');

@@ -1,0 +1,17 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+\color{ink}$\displaystyle \mathcal L(\theta)=
+        \underbrace{\frac{1}{N_u}\sum_{i=1}^{N_u}\bigl|u_\theta(t_u^i,x_u^i)-u^i\bigr|^2}_{\text{начальное и граничные
+        условия}}
+        +\underbrace{\frac{1}{N_f}\sum_{i=1}^{N_f}\bigl|f_\theta(t_f^i,x_f^i)\bigr|^2}_{\text{уравнение в точках
+        коллокации}}\ \to\ \min_\theta$
+\end{document}

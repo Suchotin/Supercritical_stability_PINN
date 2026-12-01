@@ -1,0 +1,36 @@
+{
+  "message": "native-quantitative-chart validator did not pass\n{\"claim_boundary\":\"OOXML/workbook structural validation only; source provenance and native PowerPoint opening remain separate checks.\",\"expected_quantitative_chart_slides\":[6],\"failed_slide_count\":1,\"failed_slides\":[6],\"formal_human_reviewed\":false,\"native_application_open_verified\":false,\"package_sha256\":\"2f3594475babbfbd4402917634517355f4da09da289c4ba1e8654a4ebfb4eda7\",\"passed\":false,\"results\":[{\"approved_source_figure_exception\":false,\"failure_codes\":[\"native_chart_workbook_contract_failed\"],\"failure_detail\":\"Expected quantitative chart does not resolve its embedded Excel package relationship\",\"native_chart_count\":2,\"raster_picture_count\":0,\"required_native_chart_count\":1,\"slide_number\":6,\"status\":\"failed\"}],\"schema_version\":\"owner-private.quantitative-chart-native-gate.v1\",\"slide_count\":9,\"source_attachments_accessed\":false,\"validated_slide_count\":1}",
+  "validator": "native-quantitative-chart",
+  "report": {
+    "claim_boundary": "OOXML/workbook structural validation only; source provenance and native PowerPoint opening remain separate checks.",
+    "expected_quantitative_chart_slides": [
+      6
+    ],
+    "failed_slide_count": 1,
+    "failed_slides": [
+      6
+    ],
+    "formal_human_reviewed": false,
+    "native_application_open_verified": false,
+    "package_sha256": "2f3594475babbfbd4402917634517355f4da09da289c4ba1e8654a4ebfb4eda7",
+    "passed": false,
+    "results": [
+      {
+        "approved_source_figure_exception": false,
+        "failure_codes": [
+          "native_chart_workbook_contract_failed"
+        ],
+        "failure_detail": "Expected quantitative chart does not resolve its embedded Excel package relationship",
+        "native_chart_count": 2,
+        "raster_picture_count": 0,
+        "required_native_chart_count": 1,
+        "slide_number": 6,
+        "status": "failed"
+      }
+    ],
+    "schema_version": "owner-private.quantitative-chart-native-gate.v1",
+    "slide_count": 9,
+    "source_attachments_accessed": false,
+    "validated_slide_count": 1
+  }
+}

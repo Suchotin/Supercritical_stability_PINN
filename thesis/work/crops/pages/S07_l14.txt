@@ -1,0 +1,85 @@
+page 14/20 size=612x792 rotation=0
+IMAGE bbox=(257,87,353,144) 655x386px
+IMAGE bbox=(354,87,359,144) 32x385px
+IMAGE bbox=(381,87,477,144) 655x386px
+IMAGE bbox=(478,87,483,144) 32x385px
+DRAWING cluster=(145,79,213,143)
+DRAWING cluster=(247,86,365,155)
+DRAWING cluster=(381,88,477,144)
+TEXT (147,144,217,150) 100 101
+TEXT (133,111,144,118) 10−1
+TEXT (136,81,144,87) 100
+TEXT (221,130,231,136) 10−2
+TEXT (221,103,231,110) 10−1
+TEXT (221,78,228,84) 100
+TEXT (181,149,184,155) ρ
+TEXT (126,88,131,134) Relative error u(x, t)
+TEXT (233,87,239,135) Absolute error u(x, t)
+TEXT (154,73,213,78) Relative error Absolute error
+TEXT (140,159,224,168) (a) Error for different ρ
+TEXT (254,144,355,156) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (254,142,256,146) 0
+TEXT (254,133,256,137) 1
+TEXT (254,124,256,128) 2
+TEXT (254,115,256,119) 3
+TEXT (254,106,256,110) 4
+TEXT (254,97,256,101) 5
+TEXT (254,88,256,92) 6
+TEXT (245,114,254,118) x
+TEXT (360,131,365,135) 0.2
+TEXT (360,119,365,124) 0.4
+TEXT (360,108,365,112) 0.6
+TEXT (360,97,365,101) 0.8
+TEXT (360,85,365,90) 1.0
+TEXT (255,159,357,168) (b) Exact solution for ρ = 5
+TEXT (378,144,479,156) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (378,142,380,146) 0
+TEXT (378,133,380,137) 1
+TEXT (378,124,380,128) 2
+TEXT (378,115,380,119) 3
+TEXT (378,106,380,110) 4
+TEXT (378,97,380,101) 5
+TEXT (378,88,380,92) 6
+TEXT (369,114,378,118) x
+TEXT (484,131,488,135) 0.2
+TEXT (484,119,488,124) 0.4
+TEXT (484,108,488,112) 0.6
+TEXT (484,97,488,101) 0.8
+TEXT (484,85,488,90) 1.0
+TEXT (380,159,479,168) (c) PINN predicted solution
+TEXT (413,169,447,178) for ρ = 5
+TEXT (118,186,494,215) Figure A.1: Prediction error for 1D reaction ( §A) problem, when ρ is changed. The PINN has difﬁculty predicti
+TEXT (108,238,220,250) A Learning reaction
+TEXT (108,263,504,284) We include an additional example studying the reaction case, to complement the additional studies in §3.
+TEXT (108,297,505,329) Problem formulation. We consider an example of a one-dimensional reaction equation, which is commonly used to 
+TEXT (220,351,232,361) ∂u
+TEXT (221,357,504,382) ∂t −ρu(1 −u) = 0, x ∈Ω, t ∈(0, T], (14)
+TEXT (258,376,361,393) u(x, 0) = h(x), x ∈Ω.
+TEXT (108,400,504,421) Here, ρ is the reaction coefﬁcient and h(x) is the initial condition. The reaction problem has a simple analyt
+TEXT (229,427,354,446) uanalytical(x, t) = h(x)eρt
+TEXT (299,435,504,459) h(x)eρt + 1 −h(x). (15)
+TEXT (108,459,285,469) The general loss function for this problem is
+TEXT (168,482,214,506) L(θ) = 1 Nu
+TEXT (218,479,232,496) Nu X
+TEXT (218,503,231,510) i=1
+TEXT (234,485,240,495) 
+TEXT (240,487,266,506) ˆu −ui
+TEXT (263,482,278,501) 0 2
+TEXT (280,482,301,499) + 1
+TEXT (292,496,303,506) Nf
+TEXT (308,477,322,496) Nf X
+TEXT (308,503,321,510) i=1
+TEXT (324,489,332,500) λi
+TEXT (333,482,351,495) ∂ˆu
+TEXT (341,489,406,513) ∂t −ρˆu(1 −ˆu)
+TEXT (406,482,416,495) 2
+TEXT (419,489,504,506) + LB, (16)
+TEXT (108,516,506,538) where LB is the boundary loss (same as in Eq. 8). We consider the following initial and boundary con- ditions:
+TEXT (265,550,311,560) u(x, 0) = e
+TEXT (311,543,342,553) −(x−π)2
+TEXT (272,546,347,574) 2(π/4)2 , u(0, t) = u(2π, t).
+TEXT (487,554,504,564) (17)
+TEXT (108,594,504,649) Observations. We report the relative/absolute error of the PINN with respect to the ground truth in Fig. A.1. 
+TEXT (108,666,391,678) B A PDE perspective on ill-conditioned regularization
+TEXT (108,690,505,722) One of the difﬁculties with PINNs arises from the soft regularization term that includes differential operator
+TEXT (301,742,311,752) 14

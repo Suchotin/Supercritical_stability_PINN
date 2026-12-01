@@ -1,0 +1,57 @@
+{
+  "case": "K20_N1p5",
+  "random_states": 12,
+  "parity_max": [
+    1.0689184232283004e-15,
+    1.20199985051898e-15,
+    2.220446049250313e-16
+  ],
+  "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K20_N1p5",
+  "friction": "filonenko_kirillov74_db_fast",
+  "cold_mdot": 0.09152381383233066,
+  "checked_t": 998.203497958338,
+  "stationary_residual": 7.105427357601002e-14,
+  "sigma": 5.515537857694204e-14,
+  "period": 4.110254803123679,
+  "jacobian_directional_relative_error": {
+    "0.0001": 1.773741395875524e-09,
+    "1e-05": 6.002407073640975e-11,
+    "1e-06": 5.270985307719561e-10
+  },
+  "normalization_error": 1.1750906497389265e-16,
+  "fixed_eigenvalue": {
+    "sigma": -0.05141641392732034,
+    "period": 4.126693095399904,
+    "power_W": 84234.52799999999
+  },
+  "fixed": [
+    {
+      "file": "fixed_amp0_step0.05.npz",
+      "amp": 0.0,
+      "step": 0.05,
+      "status": "complete",
+      "fitted_sigma_2_12": -0.003095336747050299,
+      "max_modal_amplitude": 1.95332530130219e-14,
+      "seconds": 1.5790159702301025
+    },
+    {
+      "file": "fixed_amp5e-05_step0.05.npz",
+      "amp": 5e-05,
+      "step": 0.05,
+      "status": "complete",
+      "fitted_sigma_2_12": -0.051415962232509556,
+      "max_modal_amplitude": 0.0009001954264016305,
+      "seconds": 3.058974027633667
+    },
+    {
+      "file": "fixed_amp5e-05_step0.025.npz",
+      "amp": 5e-05,
+      "step": 0.025,
+      "status": "complete",
+      "fitted_sigma_2_12": -0.051415962230553294,
+      "max_modal_amplitude": 0.0009001954254547563,
+      "seconds": 3.426017999649048
+    }
+  ],
+  "seconds": 19.018054008483887
+}

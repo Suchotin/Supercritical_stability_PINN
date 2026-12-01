@@ -1,0 +1,16 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        \mathcal L_p=\mathrm{MSE}_{u}+\mathrm{MSE}_{\mathcal F}+\mathrm{MSE}_{\mathrm{flux}}+\mathrm{MSE}_{u_{\mathrm{avg}}},\\[2pt]
+        \mathrm{MSE}_{\mathrm{flux}}=\frac{1}{N_I}\sum_{i=1}^{N_I}\bigl|f(u_p)\cdot\mathbf n-f(u_{p^+})\cdot\mathbf n\bigr|^2
+        \end{gathered}$
+\end{document}

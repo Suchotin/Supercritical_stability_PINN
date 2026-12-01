@@ -1,0 +1,17 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\definecolor{body}{HTML}{404040}\newcommand{\mt}[1]{{\fontspec{Montserrat-Regular.ttf}[Path=/Users/suchotin/pinn/thesis/work/presentation/deck/fonts/]\color{body}#1}}\color{ink}\begin{tabular}{@{}l@{\ \ }l@{}}
+    \mt{где} & $\boldsymbol\xi=\bigl(\zeta,\ \hat h_{k-1},\ \rho^*_{k-1}/2,\ \chi_{k-1}/2\bigr)$
+        \mt{– вектор входов подсети координаты;}\\[1pt]
+    & $\zeta=2\ln(1+64z^*)/\ln65-1$ \mt{– преобразованная координата}
+    \end{tabular}
+\end{document}

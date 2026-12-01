@@ -1,0 +1,30 @@
+{
+  "status": "optimizing",
+  "pid": 3954456,
+  "updated_unix": 1791041260.894067,
+  "accepted_tau_s": 1501.684326171779,
+  "accepted_churkin_s": 1503.684326171779,
+  "windows": 7877,
+  "target_tau_s": 2549.100022,
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N0p5",
+  "candidate_tau_end": 1501.692138671779,
+  "window_s": 0.0078125,
+  "nt": 32,
+  "attempt": 0,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 0.005,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 253,
+    "promotions": 14,
+    "window_t0": 1501.676513671779,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "0752267789c7693554bada13a0e9c1105735afa6a7e4493b0f43967e09cc0700"
+  },
+  "acceptance_target": 0.005
+}

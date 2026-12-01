@@ -1,0 +1,24 @@
+{
+  "source_chart_limitation": {
+    "exitCode": 1,
+    "stdout": "{\"claim_boundary\":\"OOXML/workbook structural validation only; source provenance and native PowerPoint opening remain separate checks.\",\"expected_quantitative_chart_slides\":[7],\"failed_slide_count\":1,\"failed_slides\":[7],\"formal_human_reviewed\":false,\"native_application_open_verified\":false,\"package_sha256\":\"65a6c360d0f4fdbf253731f185539081e5b9c9a7d0c17d622f59332ea396f713\",\"passed\":false,\"results\":[{\"approved_source_figure_exception\":false,\"failure_codes\":[\"native_chart_workbook_contract_failed\"],\"failure_detail\":\"Expected quantitative chart does not resolve its embedded Excel package relationship\",\"native_chart_count\":2,\"raster_picture_count\":0,\"required_native_chart_count\":1,\"slide_number\":7,\"status\":\"failed\"}],\"schema_version\":\"owner-private.quantitative-chart-native-gate.v1\",\"slide_count\":10,\"source_attachments_accessed\":false,\"validated_slide_count\":1}\n",
+    "stderr": ""
+  },
+  "package_integrity": {
+    "exitCode": 0,
+    "stdout": "{\n  \"chart_count\": 2,\n  \"claim_boundary\": \"Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.\",\n  \"finding_count\": 0,\n  \"findings\": [],\n  \"notes_parts_skipped\": 0,\n  \"relationship_part_count\": 22,\n  \"slide_count\": 10,\n  \"status\": \"pass\"\n}\n",
+    "stderr": ""
+  },
+  "layout": {
+    "exitCode": 0,
+    "stdout": "{\n  \"finding_count\": 0,\n  \"findings\": [],\n  \"slide_count\": 10,\n  \"slide_size_in\": [\n    13.3333,\n    7.5\n  ],\n  \"warning_count\": 0,\n  \"warnings\": []\n}\n",
+    "stderr": ""
+  },
+  "fullFinalization": {
+    "passed": false,
+    "reason": "Pre-existing charts on slide 7 link to an unavailable external workbook; preserve source charts because only slide 3 text was requested."
+  },
+  "changedParts": [
+    "ppt/slides/slide3.xml"
+  ]
+}

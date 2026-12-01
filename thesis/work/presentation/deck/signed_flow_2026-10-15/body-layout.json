@@ -1,0 +1,1096 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/bipeqw",
+    "id": "bipeqw",
+    "slide": 1,
+    "layoutId": "345d5d31-ce30-4502-a362-6bc319177617",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "ca200da6-e56f-4d57-9539-73923453f23c",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Montserrat"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "345d5d31-ce30-4502-a362-6bc319177617",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "ca200da6-e56f-4d57-9539-73923453f23c",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "ca200da6-e56f-4d57-9539-73923453f23c",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/snyx8vyl",
+      "id": "1",
+      "name": "scope",
+      "bbox": [
+        66,
+        115,
+        1150,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Замкнутое обобщение на прямое и обратное течение",
+      "textPreview": "Замкнутое обобщение на прямое и обратное течение",
+      "resolvedFontSize": 17.33,
+      "resolvedTextStyle": {
+        "fontSize": 17.33,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Замкнутое обобщение на прямое и обратное течение"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Замкнутое обобщение на прямое и обратное течение",
+          "resolvedTextStyle": {
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#0055BB"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Замкнутое обобщение на прямое и обратное течение",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rmpwzqhg",
+      "id": "2",
+      "name": "unknowns",
+      "bbox": [
+        66,
+        157,
+        550,
+        27
+      ],
+      "geometry": "rect",
+      "text": "Данные и неизвестные",
+      "textPreview": "Данные и неизвестные",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Данные и неизвестные"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Данные и неизвестные",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Данные и неизвестные",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qlgf65gv",
+      "id": "3",
+      "name": "unknown-description",
+      "bbox": [
+        66,
+        192,
+        550,
+        48
+      ],
+      "geometry": "rect",
+      "text": "Неизвестные: энтальпии h₁…hN, интеграл I\nи расходы на гранях. G > 0 направлен вверх.",
+      "textPreview": "Неизвестные: энтальпии h₁…hN, интеграл I | и расходы на гранях. G > 0 направлен вверх.",
+      "resolvedFontSize": 15.47,
+      "resolvedTextStyle": {
+        "fontSize": 15.47,
+        "typeface": "Montserrat",
+        "color": "#4A4A4A",
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Неизвестные: энтальпии h₁…hN, интеграл I"
+          },
+          {
+            "index": 2,
+            "text": "и расходы на гранях. G > 0 направлен вверх."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Неизвестные: энтальпии h₁…hN, интеграл I",
+          "resolvedTextStyle": {
+            "fontSize": 15.47,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Неизвестные: энтальпии h₁…hN, интеграл I",
+              "fontSize": 15.47,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "и расходы на гранях. G > 0 направлен вверх.",
+          "resolvedTextStyle": {
+            "fontSize": 15.47,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "и расходы на гранях. G > 0 направлен вверх.",
+              "fontSize": 15.47,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/grq94n25",
+      "id": "4",
+      "bbox": [
+        70,
+        245,
+        416.69,
+        23.49
+      ],
+      "alt": "data",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "6c2f38b3-56ca-4a3d-bbd2-7f0d8a07a70d",
+        "contentType": "image/png",
+        "byteLength": 16449
+      }
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/1szqdsja",
+      "id": "5",
+      "bbox": [
+        70,
+        283,
+        322.84,
+        46.11
+      ],
+      "alt": "boundary",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "e8ca65b8-7be0-4d3d-9c15-9297c0215942",
+        "contentType": "image/png",
+        "byteLength": 17812
+      }
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fqpw3ahc",
+      "id": "6",
+      "name": "data-explanation",
+      "bbox": [
+        66,
+        339,
+        550,
+        40
+      ],
+      "geometry": "rect",
+      "text": "Заданы Δp(t) между камерами, Q̇(t), hL(t), hR(t),\nгеометрия, свойства воды при 25 МПа и закон трения.",
+      "textPreview": "Заданы Δp(t) между камерами, Q̇(t), hL(t), hR(t), | геометрия, свойства воды при 25 МПа и закон трения.",
+      "resolvedFontSize": 14.13,
+      "resolvedTextStyle": {
+        "fontSize": 14.13,
+        "typeface": "Montserrat",
+        "color": "#4A4A4A",
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Заданы Δp(t) между камерами, Q̇(t), hL(t), hR(t),"
+          },
+          {
+            "index": 2,
+            "text": "геометрия, свойства воды при 25 МПа и закон трения."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Заданы Δp(t) между камерами, Q̇(t), hL(t), hR(t),",
+          "resolvedTextStyle": {
+            "fontSize": 14.13,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Заданы Δp(t) между камерами, Q̇(t), hL(t), hR(t),",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "геометрия, свойства воды при 25 МПа и закон трения.",
+          "resolvedTextStyle": {
+            "fontSize": 14.13,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "геометрия, свойства воды при 25 МПа и закон трения.",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/epgfa5gr",
+      "id": "7",
+      "name": "fluxes",
+      "bbox": [
+        666,
+        157,
+        550,
+        27
+      ],
+      "geometry": "rect",
+      "text": "Общие потоки через грани",
+      "textPreview": "Общие потоки через грани",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Общие потоки через грани"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Общие потоки через грани",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Общие потоки через грани",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/wvmps32l",
+      "id": "8",
+      "bbox": [
+        670,
+        198,
+        550,
+        55.65
+      ],
+      "alt": "upwind",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "a32e2b6d-fc42-42a2-8e3e-ae87b238b55b",
+        "contentType": "image/png",
+        "byteLength": 41138
+      }
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wved0bit",
+      "id": "9",
+      "name": "flux-explanation",
+      "bbox": [
+        666,
+        276,
+        550,
+        43
+      ],
+      "geometry": "rect",
+      "text": "Индекс j относится к объёму, j ± ½ — к его граням.\nG — массовый расход, кг/с. Φ — поток энтальпии, Вт.",
+      "textPreview": "Индекс j относится к объёму, j ± ½ — к его граням. | G — массовый расход, кг/с. Φ — поток энтальпии, Вт.",
+      "resolvedFontSize": 15.07,
+      "resolvedTextStyle": {
+        "fontSize": 15.07,
+        "typeface": "Montserrat",
+        "color": "#4A4A4A",
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Индекс j относится к объёму, j ± ½ — к его граням."
+          },
+          {
+            "index": 2,
+            "text": "G — массовый расход, кг/с. Φ — поток энтальпии, Вт."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Индекс j относится к объёму, j ± ½ — к его граням.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Индекс j относится к объёму, j ± ½ — к его граням.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "G — массовый расход, кг/с. Φ — поток энтальпии, Вт.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "G — массовый расход, кг/с. Φ — поток энтальпии, Вт.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/hofmxcby",
+      "id": "10",
+      "bbox": [
+        670,
+        328,
+        468.86,
+        42.44
+      ],
+      "alt": "face",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "bd5a21e4-ce91-4889-b211-a995067ffd1f",
+        "contentType": "image/png",
+        "byteLength": 22359
+      }
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zqp4bixw",
+      "id": "11",
+      "name": "dynamic-heading",
+      "bbox": [
+        66,
+        393,
+        560,
+        27
+      ],
+      "geometry": "rect",
+      "text": "N + 1 дифференциальных уравнений",
+      "textPreview": "N + 1 дифференциальных уравнений",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "N + 1 дифференциальных уравнений"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "N + 1 дифференциальных уравнений",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "N + 1 дифференциальных уравнений",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/vmx4v2t8",
+      "id": "12",
+      "bbox": [
+        70,
+        431,
+        453.93,
+        54.46
+      ],
+      "alt": "psi",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "5d26ec3c-e92e-44fb-a8fa-395fe9f5bc30",
+        "contentType": "image/png",
+        "byteLength": 21597
+      }
+    },
+    {
+      "order": 13,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/ulonmhcn",
+      "id": "13",
+      "bbox": [
+        70,
+        492,
+        303.51,
+        29.83
+      ],
+      "alt": "dynamics",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "3deedd13-d589-4bcf-83ac-f10a13696f50",
+        "contentType": "image/png",
+        "byteLength": 12789
+      }
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mt0nmdg7",
+      "id": "14",
+      "name": "algebraic-heading",
+      "bbox": [
+        666,
+        393,
+        550,
+        27
+      ],
+      "geometry": "rect",
+      "text": "N + 1 уравнений для расходов",
+      "textPreview": "N + 1 уравнений для расходов",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "N + 1 уравнений для расходов"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "N + 1 уравнений для расходов",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "N + 1 уравнений для расходов",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/4r65srap",
+      "id": "15",
+      "bbox": [
+        670,
+        429,
+        395.37,
+        85.43
+      ],
+      "alt": "constraints",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "88619533-27de-4305-9f28-4f7232c50f8a",
+        "contentType": "image/png",
+        "byteLength": 27834
+      }
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ofi5onyd",
+      "id": "16",
+      "name": "initial",
+      "bbox": [
+        666,
+        523,
+        550,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Заданы hⱼ(0), I(0). Начальные расходы находят из этих уравнений.",
+      "textPreview": "Заданы hⱼ(0), I(0). Начальные расходы находят из этих уравнений.",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "Montserrat",
+        "color": "#4A4A4A",
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Заданы hⱼ(0), I(0). Начальные расходы находят из этих уравнений."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Заданы hⱼ(0), I(0). Начальные расходы находят из этих уравнений.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Заданы hⱼ(0), I(0). Начальные расходы находят из этих уравнений.",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9grmhsfy",
+      "id": "17",
+      "name": "pressure-heading",
+      "bbox": [
+        66,
+        556,
+        1150,
+        27
+      ],
+      "geometry": "rect",
+      "text": "Перепад давления с учётом направления течения",
+      "textPreview": "Перепад давления с учётом направления течения",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Перепад давления с учётом направления течения"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Перепад давления с учётом направления течения",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Перепад давления с учётом направления течения",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 18,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/dgz65wb6",
+      "id": "18",
+      "bbox": [
+        70,
+        595,
+        865.57,
+        55.04
+      ],
+      "alt": "pressure",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "c5912d8c-7108-4250-8a93-20f799ccb8c2",
+        "contentType": "image/png",
+        "byteLength": 56938
+      }
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bi94j2xo",
+      "id": "19",
+      "name": "pressure-defs",
+      "bbox": [
+        66,
+        652,
+        1150,
+        31
+      ],
+      "geometry": "rect",
+      "text": "K — коэффициенты потерь каждого соединения с камерой для обоих направлений. ξⱼ — заданный закон трения.\nПри Ḡⱼ = 0 сила трения равна нулю. Свойства воды и корреляции используют в их области применимости.",
+      "textPreview": "K — коэффициенты потерь каждого соединения с камерой для обоих направлений. ξⱼ — заданный закон трения. | При Ḡⱼ = 0 сила трения равна н...",
+      "resolvedFontSize": 13.6,
+      "resolvedTextStyle": {
+        "fontSize": 13.6,
+        "typeface": "Montserrat",
+        "color": "#4A4A4A",
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "K — коэффициенты потерь каждого соединения с камерой для обоих направлений. ξⱼ — заданный закон трения."
+          },
+          {
+            "index": 2,
+            "text": "При Ḡⱼ = 0 сила трения равна нулю. Свойства воды и корреляции используют в их области применимости."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "K — коэффициенты потерь каждого соединения с камерой для обоих направлений. ξⱼ — заданный закон трения.",
+          "resolvedTextStyle": {
+            "fontSize": 13.6,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "K — коэффициенты потерь каждого соединения с камерой для обоих направлений. ξⱼ — заданный закон трения.",
+              "fontSize": 13.6,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "При Ḡⱼ = 0 сила трения равна нулю. Свойства воды и корреляции используют в их области применимости.",
+          "resolvedTextStyle": {
+            "fontSize": 13.6,
+            "typeface": "Montserrat",
+            "color": "#4A4A4A"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "При Ḡⱼ = 0 сила трения равна нулю. Свойства воды и корреляции используют в их области применимости.",
+              "fontSize": 13.6,
+              "typeface": "Montserrat",
+              "color": "#4A4A4A"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7mt472dw",
+      "id": "20",
+      "name": "method",
+      "bbox": [
+        66,
+        686,
+        1150,
+        23
+      ],
+      "geometry": "rect",
+      "text": "Радо IIA: дифференциальные и алгебраические уравнения на стадиях решаются совместно методом Ньютона.",
+      "textPreview": "Радо IIA: дифференциальные и алгебраические уравнения на стадиях решаются совместно методом Ньютона.",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "fontSize": 14,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "alignment": "left",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Радо IIA: дифференциальные и алгебраические уравнения на стадиях решаются совместно методом Ньютона."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Радо IIA: дифференциальные и алгебраические уравнения на стадиях решаются совместно методом Ньютона.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#0055BB"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Радо IIA: дифференциальные и алгебраические уравнения на стадиях решаются совместно методом Ньютона.",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#0055BB"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

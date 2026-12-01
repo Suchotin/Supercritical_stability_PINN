@@ -1,0 +1,9 @@
+{
+  "constant_period_max_error_s": 1.4210854715202004e-14,
+  "constant_amplitude_max_error_kg_s": 7.19910242530375e-17,
+  "exponential_growth_max_error_per_s": 1.5508427875232655e-15,
+  "constant_1pct_detected": true,
+  "flat_no_cycles": true,
+  "monotone_no_cycles": true,
+  "small_oscillation_no_1pct_detection": true
+}

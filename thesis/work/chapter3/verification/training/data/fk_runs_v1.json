@@ -1,0 +1,147 @@
+{
+ "K20_N0p5": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791083271.6195393,
+  "wall_h": 2.9010054275724624,
+  "t_reached": 7.0390625,
+  "windows": 56,
+  "attempts": 75,
+  "rejected": 19,
+  "accepted_after_random": 1,
+  "opt_h": 2.898123405708207,
+  "rejected_time_share": 0.7699389585499188,
+  "last_failure_reasons": [
+   "loss"
+  ],
+  "last_window_s": 0.0078125
+ },
+ "K20_N1p0": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791085391.1876857,
+  "wall_h": 3.489774357146687,
+  "t_reached": 13.3828125,
+  "windows": 94,
+  "attempts": 118,
+  "rejected": 24,
+  "accepted_after_random": 7,
+  "opt_h": 3.485867365996043,
+  "rejected_time_share": 0.5978588467563699,
+  "last_failure_reasons": [
+   "loss"
+  ],
+  "last_window_s": 0.0078125
+ },
+ "K20_N1p5": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791103967.3649673,
+  "wall_h": 8.649823602040609,
+  "t_reached": 314.15625,
+  "windows": 2620,
+  "attempts": 2724,
+  "rejected": 104,
+  "accepted_after_random": 72,
+  "opt_h": 7.98303825934728,
+  "rejected_time_share": 0.27476015025453704,
+  "last_failure_reasons": [
+   "loss"
+  ],
+  "last_window_s": 0.0078125
+ },
+ "K20_N2p0": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791097072.6420898,
+  "wall_h": 6.734622802734375,
+  "t_reached": 1740.6650390625,
+  "windows": 1378,
+  "attempts": 1430,
+  "rejected": 52,
+  "accepted_after_random": 22,
+  "opt_h": 6.537340319421556,
+  "rejected_time_share": 0.46156061433596984,
+  "last_failure_reasons": [
+   "loss"
+  ],
+  "last_window_s": 0.25
+ },
+ "K20_N2p5": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791097420.1895196,
+  "wall_h": 6.831163755456607,
+  "t_reached": 1442.5908203125,
+  "windows": 2996,
+  "attempts": 3048,
+  "rejected": 52,
+  "accepted_after_random": 27,
+  "opt_h": 5.949862312078476,
+  "rejected_time_share": 0.31171210916420516,
+  "last_failure_reasons": [
+   "loss",
+   "wall"
+  ],
+  "last_window_s": 0.0078125
+ },
+ "K10_N1p5": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791087694.103605,
+  "wall_h": 4.129473223619991,
+  "t_reached": 12.796875,
+  "windows": 97,
+  "attempts": 130,
+  "rejected": 33,
+  "accepted_after_random": 11,
+  "opt_h": 4.1255521549118885,
+  "rejected_time_share": 0.5665408762282275,
+  "last_failure_reasons": [
+   "loss"
+  ],
+  "last_window_s": 0.015625
+ },
+ "K05_N1p5": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791086521.3547533,
+  "wall_h": 3.803709653682179,
+  "t_reached": 5.1796875,
+  "windows": 100,
+  "attempts": 127,
+  "rejected": 27,
+  "accepted_after_random": 6,
+  "opt_h": 3.799759749505255,
+  "rejected_time_share": 0.6673874399360116,
+  "last_failure_reasons": [
+   "loss"
+  ],
+  "last_window_s": 0.0078125
+ },
+ "K02_N1p5": {
+  "status": "stopped",
+  "failure": "RuntimeError: Minimum window failed after warm and random starts; accepted history preserved",
+  "started": "2026-10-04T03:13:48+03:00",
+  "stopped_unix": 1791085633.350488,
+  "wall_h": 3.5570418022076287,
+  "t_reached": 8.8828125,
+  "windows": 80,
+  "attempts": 105,
+  "rejected": 25,
+  "accepted_after_random": 6,
+  "opt_h": 3.553570250471433,
+  "rejected_time_share": 0.6959289710306613,
+  "last_failure_reasons": [
+   "loss"
+  ],
+  "last_window_s": 0.0078125
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "version": "causal-fast-c1-archive-v1",
+  "base_physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1",
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1::causal-fast-c1-archive-v1",
+  "source_signature": {
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "d0a438560242f18ebb38fef639462d5fc70793df32278fd4115da4eebe16fb00",
+    "full_momentum.py": "6f7705cfdb62f21d8166d64133cda1dba002da3ac37da33396b4108d665a2805",
+    "run_cold.py": "387e9c8c21773adefb121700645cb7534a27f1460521e93ca42e825447c7a9b9",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc2.0-Transient-Water-Vertical.xlsx": "c7972aa6f76a944928d65b876a37f284801ad8f45e655bde8478ed828239ddeb"
+  },
+  "source_sha256": "0d01081f250daaba761abd9446831b9e6fde73e6f5af4676aeb5de1e02fb1b6b",
+  "source_path": "/home/suchotin/pinn/Supercritical_stability_PINN/causal_fast_20261003/runs/128_K20_N2p0_blasius/legacy_snapshot/continuous_networks.pt",
+  "base_windows": 658,
+  "n_control_volumes": 128,
+  "source_end_churkin_s": 1723.112048149142,
+  "gpu": "3",
+  "pid": 1149731,
+  "duration": 1848.0,
+  "window": 0.25,
+  "max_window": 1.0,
+  "min_window": 0.001953125,
+  "eos_table_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "architecture": "C1 continuous space/time neural correction; exact cached terminal value and slope",
+  "prefix": "immutable original networks, no interpolation or fitted replacement",
+  "optimizer": "bounded quick L-BFGS, conditional full L-BFGS and NNCG",
+  "budgets": [
+    15.0,
+    35.0,
+    20.0
+  ],
+  "code_sha256": {
+    "run_fast.py": "9d4d507078ea7fa146eaed4f976d857ca5c4b18de39b3dd14cb4c2a6ccf0b935",
+    "v13_nncg.py": "ff927a3f28bf52ad6e49518fb924d1da2b23417b84a80220c974e9be07135bc8",
+    "retry_stopped.py": "e29b1ca46f6c390a73b1d90aaaf7b28d86366197f06c44b8f919d5e6696a033c",
+    "manage.py": "b9de9fd6822f389bbcfed7664f7f590550adec32887903c26815e594622e2727",
+    "adaptive_gate.py": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "audit_running.py": "ee0c13eb0a17a04923d7f6188fea64b3b4ed5c1df17cd2e97be9b27d6db22384",
+    "verify_restart.py": "a5023d5a453159d6a1f4236f9f028871fd59de188e7aef50a591659a3697888b",
+    "fast_core.py": "31e66a3aa770a2fbe842a39dba0dd44909c960a1dda550cf8fbf1c35892bf8b1",
+    "c1_network.py": "c0c05de130d57527ce26f795ee536efe2eda5e2a3fd0b21103457b090139de50"
+  }
+}

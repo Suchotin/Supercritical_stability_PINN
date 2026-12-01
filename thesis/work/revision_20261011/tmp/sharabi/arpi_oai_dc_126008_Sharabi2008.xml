@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="static/CINECAstyle.xsl"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2026-10-11T18:55:56Z</responseDate><request verb="GetRecord" identifier="oai:arpi.unipi.it:11568/126008" metadataPrefix="oai_dc">https://arpi.unipi.it/oai/request</request><GetRecord><record><header><identifier>oai:arpi.unipi.it:11568/126008</identifier><datestamp>2022-06-09T13:24:31Z</datestamp><setSpec>com_11568_748710</setSpec><setSpec>com_11568_748709</setSpec><setSpec>col_11568_748671</setSpec></header><metadata><oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:doc="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dc="http://purl.org/dc/elements/1.1/" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
+<dc:title>Prediction of unstable behaviour in a heated channel with water at supercritical pressure by CFD models</dc:title>
+<dc:creator>M. B. SHARABI</dc:creator>
+<dc:creator>AMBROSINI, WALTER</dc:creator>
+<dc:creator>S. HE</dc:creator>
+<dc:contributor>M. B., Sharabi</dc:contributor>
+<dc:contributor> Ambrosini, Walter</dc:contributor>
+<dc:contributor> S., He</dc:contributor>
+<dc:description>The paper presents the results of the application of computational fluid dynamics in the prediction of unstable behaviour in heated&#xd;
+&#xd;
+channels containing supercritical fluids. The work is conceived to extend and discuss previous work made with one-dimensional codes,&#xd;
+&#xd;
+taking profit of the greater detail provided by CFD.&#xd;
+&#xd;
+In particular, a single channel with cross section area and heating power similar to those proposed for typical supercritical reactor&#xd;
+&#xd;
+core subchannels is addressed. To search for unstable behaviour, constant pressure drop boundary conditions are imposed across the&#xd;
+&#xd;
+flow duct and the heating power is slowly increased up to the point at which inlet and outlet flow rates are seen to oscillate, with a pattern&#xd;
+&#xd;
+typical of density wave instabilities.&#xd;
+&#xd;
+Two different turbulence models are adopted, being the standard k–e model equipped with wall functions and a low-Reynolds number&#xd;
+&#xd;
+model. The effect of inlet and outlet singular pressure drops is also assessed. Recently introduced dimensionless numbers are adopted to&#xd;
+&#xd;
+define the threshold of the unstable behaviour. Comparison with the results from one-dimensional models is also made to ascertain the&#xd;
+&#xd;
+level of agreement or discrepancy.&#xd;
+&#xd;
+These first results on the prediction of instability in heated channels at supercritical pressure by CFD also provide information about&#xd;
+&#xd;
+the possibility of cyclic occurrence of heat transfer deterioration and restoration during flow oscillations.</dc:description>
+<dc:date>2008</dc:date>
+<dc:type>info:eu-repo/semantics/article</dc:type>
+<dc:identifier>http://hdl.handle.net/11568/126008</dc:identifier>
+<dc:identifier>10.1016/j.anucene.2007.09.019</dc:identifier>
+<dc:identifier>info:eu-repo/semantics/altIdentifier/scopus/2-s2.0-41749092563</dc:identifier>
+<dc:language>eng</dc:language>
+<dc:relation>volume:35</dc:relation>
+<dc:relation>firstpage:767</dc:relation>
+<dc:relation>lastpage:782</dc:relation>
+<dc:relation>numberofpages:16</dc:relation>
+<dc:relation>journal:ANNALS OF NUCLEAR ENERGY</dc:relation>
+</oai_dc:dc></metadata></record></GetRecord></OAI-PMH>

@@ -1,0 +1,264 @@
+{
+  "checked_on": "2026-09-27",
+  "scope": "Дополнительная загрузка открытых версий по существующей карте S01-S27. Не лицензия на распространение и не подтверждение эквивалентности препринта журнальной статье.",
+  "downloaded": [
+    {
+      "code": "S01",
+      "file": "S01_Raissi_2019_PINN_Journal.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Журнальная версия, JCP 378 (2019), 686-707",
+      "landing_page": "https://doi.org/10.1016/j.jcp.2018.10.045",
+      "requested_url": "https://faculty.sites.iastate.edu/hliu/files/inline-files/PINN_RPK_2019_1.pdf",
+      "effective_url": "https://faculty.sites.iastate.edu/hliu/files/inline-files/PINN_RPK_2019_1.pdf",
+      "http_status": 200,
+      "pdf_pages": 22,
+      "bytes": 6405891,
+      "sha256": "d76375e7834b3381da5d53a4238378b5d5e5b63fb9f9e5fa7210a89f551a5a59"
+    },
+    {
+      "code": "S03",
+      "file": "S03_Jagtap_2020_cPINN_Journal.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Журнальная версия, CMA 365 (2020), 113028; авторский репозиторий",
+      "landing_page": "https://github.com/AmeyaJagtap/Conservative_PINNs",
+      "requested_url": "https://raw.githubusercontent.com/AmeyaJagtap/Conservative_PINNs/main/cPINN_Paper.pdf",
+      "effective_url": "https://raw.githubusercontent.com/AmeyaJagtap/Conservative_PINNs/main/cPINN_Paper.pdf",
+      "http_status": 200,
+      "pdf_pages": 27,
+      "bytes": 21961858,
+      "sha256": "15c9360dccf712aa2eb728d0c18c02d8d79ceb62fdb6911ead08dce87673b062"
+    },
+    {
+      "code": "S05",
+      "file": "S05_Jagtap_2020_XPINN_Journal.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Журнальная версия, Communications in Computational Physics 28 (2020), 2002-2041; авторский репозиторий",
+      "landing_page": "https://github.com/AmeyaJagtap/XPINNs",
+      "requested_url": "https://raw.githubusercontent.com/AmeyaJagtap/XPINNs/master/XPINNs_Paper.pdf",
+      "effective_url": "https://raw.githubusercontent.com/AmeyaJagtap/XPINNs/master/XPINNs_Paper.pdf",
+      "http_status": 200,
+      "pdf_pages": 40,
+      "bytes": 14992418,
+      "sha256": "a9df3bbd6af9df2335a48c2357daea9ea2056645cc99d8c382136fb8f7190f72"
+    },
+    {
+      "code": "S06",
+      "file": "S06_Wang_2022_Causal_PINN_arXiv_2203.07404v1.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2203.07404v1, 14.03.2022; журнальная публикация 2024 года",
+      "landing_page": "https://arxiv.org/abs/2203.07404v1",
+      "requested_url": "https://arxiv.org/pdf/2203.07404",
+      "effective_url": "https://arxiv.org/pdf/2203.07404",
+      "http_status": 200,
+      "pdf_pages": 35,
+      "bytes": 6977623,
+      "sha256": "ac6bae92b77a01e8a291c7fd532171b6e734fce74c5b2b1cb353ff7df58eb964"
+    },
+    {
+      "code": "S07",
+      "file": "S07_Krishnapriyan_2021_Failure_Modes_arXiv_2109.01050v2.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2109.01050v2, 11.11.2021",
+      "landing_page": "https://arxiv.org/abs/2109.01050v2",
+      "requested_url": "https://arxiv.org/pdf/2109.01050v2",
+      "effective_url": "https://arxiv.org/pdf/2109.01050v2",
+      "http_status": 200,
+      "pdf_pages": 20,
+      "bytes": 2192012,
+      "sha256": "677417a271d24f3927090dfc3a1f5430baeb8d9d2943652d06639cd4db7fc30a"
+    },
+    {
+      "code": "S12",
+      "file": "S12_Lagaris_1998_Neural_DE_Journal.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Журнальная версия, IEEE Transactions on Neural Networks 9(5) (1998), 987-1000",
+      "landing_page": "https://doi.org/10.1109/72.712178",
+      "requested_url": "https://faculty.sites.iastate.edu/hliu/files/inline-files/Anns_lagaris1998_0.pdf",
+      "effective_url": "https://faculty.sites.iastate.edu/hliu/files/inline-files/Anns_lagaris1998_0.pdf",
+      "http_status": 200,
+      "pdf_pages": 14,
+      "bytes": 325947,
+      "sha256": "14fc68b067fbf7fc296a2bd464fbb24f8c1f4d43db1be8b1f711b292775cc090"
+    },
+    {
+      "code": "S13",
+      "file": "S13_Rathore_2024_Loss_Landscape_arXiv_2402.01868v2.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Версия arXiv:2402.01868v2, 03.06.2024; работа ICML 2024",
+      "landing_page": "https://arxiv.org/abs/2402.01868v2",
+      "requested_url": "https://arxiv.org/pdf/2402.01868v2",
+      "effective_url": "https://arxiv.org/pdf/2402.01868v2",
+      "http_status": 200,
+      "pdf_pages": 33,
+      "bytes": 1814778,
+      "sha256": "2f94074f9451b22a6141478b4d25a01a57614e3e0231cac9412dbbc545244722"
+    },
+    {
+      "code": "S16",
+      "file": "S16_Liu_2024_BsPINN_arXiv_2401.12806v2.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2401.12806v2, 25.01.2024",
+      "landing_page": "https://arxiv.org/abs/2401.12806v2",
+      "requested_url": "https://arxiv.org/pdf/2401.12806",
+      "effective_url": "https://arxiv.org/pdf/2401.12806",
+      "http_status": 200,
+      "pdf_pages": 25,
+      "bytes": 4751574,
+      "sha256": "922a6f2ba1f7a7d899714acd5bcfff8fe0f2cfb8b7bc44166ad516d37710cbb0"
+    },
+    {
+      "code": "S17",
+      "file": "S17_Shukla_2024_NeuroSEM_arXiv_2407.21217v2.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2407.21217v2, 15.10.2024; журнальная публикация 2025 года",
+      "landing_page": "https://arxiv.org/abs/2407.21217v2",
+      "requested_url": "https://arxiv.org/pdf/2407.21217v2",
+      "effective_url": "https://arxiv.org/pdf/2407.21217v2",
+      "http_status": 200,
+      "pdf_pages": 36,
+      "bytes": 16780095,
+      "sha256": "420a9ca06150ba3831e9b091405a78118dead42df510feef065b0593a0939c50"
+    },
+    {
+      "code": "S18",
+      "file": "S18_Li_2023_PINO_arXiv_2111.03794v4.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2111.03794v4, 29.07.2023; журнальная публикация 2024 года",
+      "landing_page": "https://arxiv.org/abs/2111.03794v4",
+      "requested_url": "https://arxiv.org/pdf/2111.03794",
+      "effective_url": "https://arxiv.org/pdf/2111.03794",
+      "http_status": 200,
+      "pdf_pages": 27,
+      "bytes": 8382546,
+      "sha256": "bc7fbaddfc6f87d5afeb8af7fe757d2224b30ff0d7e9e8f5be38495f46b9985d"
+    },
+    {
+      "code": "S19",
+      "file": "S19_Song_2024_LA_PINN_Journal.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Журнальная версия, JCP 501 (2024), 112781; CC BY 4.0",
+      "landing_page": "https://eprints.whiterose.ac.uk/id/eprint/208404/",
+      "requested_url": "https://eprints.whiterose.ac.uk/id/eprint/208404/1/1-s2.0-S0021999124000305-main.pdf",
+      "effective_url": "https://eprints.whiterose.ac.uk/id/eprint/208404/1/1-s2.0-S0021999124000305-main.pdf",
+      "http_status": 200,
+      "pdf_pages": 24,
+      "bytes": 14773109,
+      "sha256": "beaf07c34b7f2d83e5d69644018352d16096517392176b8d3c4c0aa3daa8c4e2"
+    },
+    {
+      "code": "S20",
+      "file": "S20_Song_2024_VW_PINN_arXiv_2401.06196v1.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2401.06196v1, 11.01.2024; журнальная публикация 2025 года",
+      "landing_page": "https://arxiv.org/abs/2401.06196v1",
+      "requested_url": "https://arxiv.org/pdf/2401.06196",
+      "effective_url": "https://arxiv.org/pdf/2401.06196",
+      "http_status": 200,
+      "pdf_pages": 29,
+      "bytes": 1989553,
+      "sha256": "5f4efe1e04bfacd51bf24355efd79f7c7217e383a68ecc082fab952bc1f49f74"
+    },
+    {
+      "code": "S21",
+      "file": "S21_Wang_2020_Gradient_Pathologies_arXiv_2001.04536v1.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2001.04536v1, 13.01.2020; журнальная публикация 2021 года",
+      "landing_page": "https://arxiv.org/abs/2001.04536v1",
+      "requested_url": "https://arxiv.org/pdf/2001.04536",
+      "effective_url": "https://arxiv.org/pdf/2001.04536",
+      "http_status": 200,
+      "pdf_pages": 28,
+      "bytes": 7367775,
+      "sha256": "937e4f3610d52f283e124492ec836740dba6cdb0390ff3919a583d25be2b3881"
+    },
+    {
+      "code": "S22",
+      "file": "S22_IAPWS_IF97_Official.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Официальный документ IAPWS R7-97(2012): обозначение проверено визуально в правом верхнем углу обложки. Основная дата August 2007 относится к базовой редакции; на обложке перечислены редакционные уточнения 2009, 2010 и 2012 годов.",
+      "landing_page": "https://iapws.org/technical-guidance/release/IF97-Rev",
+      "requested_url": "https://iapws.org/technical-guidance/release/IF97-Rev.download",
+      "effective_url": "https://iapws.org/public/documents/UWTF-/IF97-Rev.pdf",
+      "http_status": 200,
+      "pdf_pages": 49,
+      "bytes": 406950,
+      "sha256": "c92f887e989cbf074af1fa982083dc54195d57691eab4fbc950ef6098d4cf1f4"
+    },
+    {
+      "code": "S23",
+      "file": "S23_Oberkampf_Trucano_2002_VV_SAND2002_0529.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Технический отчёт SAND2002-0529, March 2002, DOI 10.2172/793406. Не журнальный PDF по DOI 10.1016/S0376-0421(02)00005-2.",
+      "landing_page": "https://digital.library.unt.edu/ark:/67531/metadc734067/",
+      "requested_url": "https://digital.library.unt.edu/ark:/67531/metadc734067/m2/1/high_res_d/793406.pdf",
+      "effective_url": "https://digital.library.unt.edu/ark:/67531/metadc734067/m2/1/high_res_d/793406.pdf",
+      "http_status": 200,
+      "pdf_pages": 124,
+      "bytes": 1036001,
+      "sha256": "0f53a3b097fbf59f4d3a7216c14a36317e1b03ef171ef88e99dbd9db8ff01ba6"
+    },
+    {
+      "code": "S25",
+      "file": "S25_Li_2026_Deep_Eigenspace_arXiv_2512.20058v2.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2512.20058v2, 12.03.2026; первая версия 2025 года",
+      "landing_page": "https://arxiv.org/abs/2512.20058v2",
+      "requested_url": "https://arxiv.org/pdf/2512.20058",
+      "effective_url": "https://arxiv.org/pdf/2512.20058",
+      "http_status": 200,
+      "pdf_pages": 26,
+      "bytes": 3078923,
+      "sha256": "65f92ef6a111a899e564a858e38eed70a8979c30f6f0a2196c4b8bf2826fc855"
+    },
+    {
+      "code": "S26",
+      "file": "S26_Sitzmann_2020_SIREN_arXiv_2006.09661v1.pdf",
+      "downloaded_on": "2026-09-27",
+      "version": "Препринт arXiv:2006.09661v1, 17.06.2020",
+      "landing_page": "https://arxiv.org/abs/2006.09661v1",
+      "requested_url": "https://arxiv.org/pdf/2006.09661",
+      "effective_url": "https://arxiv.org/pdf/2006.09661",
+      "http_status": 200,
+      "pdf_pages": 35,
+      "bytes": 7047671,
+      "sha256": "35e460d4bbf083d63291fc4d04e0bf7eff545e7dc4dc608dad6326af00f25286"
+    }
+  ],
+  "not_downloaded": [
+    {
+      "code": "S09",
+      "title": "Testing the Modified Subchannel TEMPA-SC Code in Comparison With Experiments and Other Computer Codes",
+      "status": "Полный открытый PDF не найден; запись МИФИ содержит метаданные без вложенного полного текста.",
+      "checked_urls": [
+        "https://doi.org/10.1115/1.4053049",
+        "https://openrepository.mephi.ru/entities/publication/2c525547-dc33-49e6-8265-aaa5bdc925ed"
+      ]
+    },
+    {
+      "code": "S10",
+      "title": "International Steam Tables",
+      "status": "На сайте Springer полный текст по подписке; ознакомительные страницы не скачивались как полная книга.",
+      "checked_urls": [
+        "https://link.springer.com/book/10.1007/978-3-540-74234-0"
+      ]
+    },
+    {
+      "code": "S15",
+      "title": "Physics-Informed Neural Networks for Heat Transfer Problems",
+      "status": "Найдена авторская accepted manuscript, но ResearchGate и издатель вернули HTTP 403. PDF не получен. Это не доказательство отсутствия открытой версии.",
+      "checked_urls": [
+        "https://asmedigitalcollection.asme.org/heattransfer/article-pdf/143/6/060801/6688635/ht_143_06_060801.pdf",
+        "https://www.researchgate.net/profile/Zhicheng-Wang-6/publication/350146453_Physics-Informed_Neural_Networks_PINNs_for_Heat_Transfer_Problems/links/605d85fd458515e83470017d/Physics-Informed-Neural-Networks-PINNs-for-Heat-Transfer-Problems.pdf"
+      ]
+    },
+    {
+      "code": "S27",
+      "title": "Physics-informed neural networks in heat transfer-dominated multiphysics systems: A comprehensive review",
+      "status": "Издатель предлагает доступ через организацию/покупку; открытый полный текст не найден.",
+      "checked_urls": [
+        "https://www.sciencedirect.com/science/article/pii/S0952197625010991",
+        "https://doi.org/10.1016/j.engappai.2025.111098"
+      ]
+    }
+  ]
+}

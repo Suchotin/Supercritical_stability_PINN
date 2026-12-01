@@ -1,0 +1,17 @@
+# ssh cvh100: state.json 16 расчётов, 03.10.2026 22:39:21 МСК (только чтение)
+['cold_plenum_iapws95_20260929', 'results_cold_plena_eos95'] stopped 1723.112 658 2e-07
+['cold_kirillov74_iapws95_20260929', 'results_cold_kirillov74'] optimizing 1565.794 2639 0.001
+['K02_N1p5', 'blasius', 'results'] optimizing 882.355 1243 0.0002
+['K02_N1p5', 'kirillov', 'results'] optimizing 1273.248 1098 4.9999999999999996e-06
+['K05_N1p5', 'blasius', 'results'] optimizing 174.652 11374 0.005
+['K05_N1p5', 'kirillov', 'results'] optimizing 852.056 940 2e-06
+['K10_N1p5', 'blasius', 'results'] optimizing 806.178 5879 0.005
+['K10_N1p5', 'kirillov', 'results'] optimizing 525.823 775 1e-06
+['K20_N0p5', 'blasius', 'results'] optimizing 1520.028 9969 0.005
+['K20_N0p5', 'kirillov', 'results'] optimizing 1569.925 1081 4.9999999999999996e-06
+['K20_N1p0', 'blasius', 'results'] optimizing 1497.104 2072 0.0005
+['K20_N1p0', 'kirillov', 'results'] optimizing 1353.257 942 1e-06
+['K20_N1p5', 'blasius', 'results'] optimizing 1199.793 657 2e-05
+['K20_N1p5', 'kirillov', 'results'] optimizing 1175.779 809 1e-06
+['K20_N2p5', 'blasius', 'results'] stopped 1433.658 224 1e-07
+['K20_N2p5', 'kirillov', 'results'] optimizing 1376.329 813 4.9999999999999996e-06

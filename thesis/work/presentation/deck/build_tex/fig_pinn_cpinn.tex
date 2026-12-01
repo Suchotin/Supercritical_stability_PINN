@@ -1,0 +1,64 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+
+\begin{tikzpicture}[>={Stealth[length=1.8mm]}, font=\small, color=ink,
+    ipt/.style={diamond, fill=Goldenrod, draw=ink, line width=0.3pt, inner sep=1.3pt},
+    tpt/.style={font=\scriptsize, inner sep=0pt}]
+\def\W{11.0}\def\H{2.6}
+% ---------- а) PINN
+\begin{scope}[yshift=4.35cm]
+  \node[anchor=south west, inner sep=0pt] at (0,\H+0.15) {а) PINN: одна сеть $u_\theta(z,t)$ на всю область};
+  \fill[accent!6] (0,0) rectangle (\W,\H);
+  \draw (0,0) rectangle (\W,\H);
+  \pgfmathsetseed{3}
+  \foreach \i in {1,...,80} {\fill[accent] ({0.3+rnd*(\W-0.6)},{0.25+rnd*(\H-0.5)}) circle (1.1pt);}
+  \foreach \z in {0.6,1.4,...,10.5} {\node[tpt] at (\z,0) {$\times$};}
+  \foreach \t in {0.45,1.0,...,2.3} {\node[tpt] at (0,\t) {$\times$}; \node[tpt] at (\W,\t) {$\times$};}
+  \draw[->] (0,-0.25) -- (\W+0.35,-0.25) node[right] {$z$};
+  \draw[->] (-0.25,0) -- (-0.25,\H+0.3) node[above] {$t$};
+\end{scope}
+% ---------- б) cPINN
+\begin{scope}
+  \node[anchor=south west, inner sep=0pt] at (0,\H+0.15) {б) cPINN: подобласти $\Omega_p$, в каждой своя сеть $u_p(z,t)$};
+  \fill[accent!6] (0,0) rectangle (3.6,\H);
+  \fill[OliveGreen!10] (3.6,0) rectangle (7.4,\H);
+  \fill[Peach!18] (7.4,0) rectangle (\W,\H);
+  \draw (0,0) rectangle (\W,\H);
+  \pgfmathsetseed{3}
+  \foreach \i in {1,...,70} {\fill[accent] ({0.3+rnd*(\W-0.6)},{0.25+rnd*(\H-0.85)}) circle (1.1pt);}
+  \node[anchor=north] at (1.8,\H-0.06) {$\Omega_1$: сеть $u_1$};
+  \node[anchor=north] at (5.5,\H-0.06) {$\Omega_2$: сеть $u_2$};
+  \node[anchor=north] at (9.2,\H-0.06) {$\Omega_3$: сеть $u_3$};
+  \foreach \z in {0.6,1.4,...,10.5} {\node[tpt] at (\z,0) {$\times$};}
+  \foreach \t in {0.45,1.0,1.55} {\node[tpt] at (0,\t) {$\times$}; \node[tpt] at (\W,\t) {$\times$};}
+  \foreach \x in {3.6,7.4} {
+      \draw[thick, dashed] (\x,0) -- (\x,\H);
+      \foreach \t in {0.3,0.75,1.2,1.65} {\node[ipt] at (\x,\t) {};}
+  }
+  \draw[thick] (3.6,0.75) circle (5.5pt);
+  \draw[->, thick] (3.6,0.75) -- (4.45,0.75) node[above] {$n$};
+  \draw[black!60] (3.47,0.62) -- (3.0,-0.62);
+  \node[anchor=north east, align=right, font=\footnotesize] at (3.25,-0.55)
+      {точка $(z_I,\,t^i)$ на общей границе $\Omega_1$ и $\Omega_2$:};
+  \node[anchor=north west, align=left, font=\footnotesize] at (3.35,-0.55)
+      {$f(u_1)\,n=f(u_2)\,n$\ \ (штраф $\mathrm{MSE}_{\mathrm{flux}}$),\quad
+       $u_1=u_2=\{\!\{u\}\!\}$\ \ (штраф $\mathrm{MSE}_{u_{\mathrm{avg}}}$)};
+  \draw[->] (0,-0.25) -- (\W+0.35,-0.25) node[right] {$z$};
+  \draw[->] (-0.25,0) -- (-0.25,\H+0.3) node[above] {$t$};
+\end{scope}
+% ---------- условные обозначения
+\node[anchor=north west, font=\footnotesize] at (0,-1.25)
+    {{\color{accent}$\bullet$} точки невязки\qquad $\times$ начальные и граничные данные\qquad
+     \tikz[baseline=-0.6ex]\node[ipt]{}; точки на границах подобластей};
+\end{tikzpicture}
+
+\end{document}

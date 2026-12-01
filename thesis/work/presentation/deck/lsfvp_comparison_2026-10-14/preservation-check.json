@@ -1,0 +1,45 @@
+{
+  "source": "/Users/suchotin/pinn/thesis/work/presentation/deck/lsfvp_comparison_2026-10-14/source-current.pptx",
+  "source_sha256": "c20093cad8f02fb7c4faa5a8a9fd411dc4f717baa6e69b223151533ee279a5f8",
+  "changed_original_parts": [
+    "[Content_Types].xml",
+    "ppt/_rels/presentation.xml.rels",
+    "ppt/presentation.xml",
+    "docProps/app.xml",
+    "ppt/slides/slide17.xml"
+  ],
+  "added_parts": [
+    "ppt/media/lsfvp_compare_image.png",
+    "ppt/media/lsfvp_compare_image2.png",
+    "ppt/media/lsfvp_compare_image3.png",
+    "ppt/notesSlides/lsfvp_compare_notesSlide1.xml",
+    "ppt/notesMasters/lsfvp_compare_notesMaster1.xml",
+    "ppt/notesMasters/theme/lsfvp_compare_theme3.xml",
+    "ppt/notesMasters/_rels/lsfvp_compare_notesMaster1.xml.rels",
+    "ppt/notesSlides/_rels/lsfvp_compare_notesSlide1.xml.rels",
+    "ppt/slides/slide18.xml",
+    "ppt/slides/_rels/slide18.xml.rels"
+  ],
+  "slide_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    10,
+    7,
+    8,
+    9,
+    18,
+    17,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "slide_count": 18,
+  "original_artwork_layouts_masters_fonts_preserved": true
+}

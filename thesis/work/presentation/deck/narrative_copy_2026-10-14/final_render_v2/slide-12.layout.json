@@ -1,0 +1,1683 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/14bup87q",
+    "id": "14bup87q",
+    "slide": 12,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Шапка с логотипом без коня (белая)",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Другая 7",
+    "colors": {
+      "accent1": "#0055BB",
+      "accent2": "#00BBEE",
+      "accent3": "#FF5000",
+      "accent4": "#00B050",
+      "accent5": "#00FFCC",
+      "accent6": "#FF66CC",
+      "dk1": "#171616",
+      "lt1": "#FFFFFF",
+      "dk2": "#0055BB",
+      "lt2": "#E2E2E2",
+      "hlink": "#00BBEE",
+      "folHlink": "#FFAE89"
+    },
+    "fontScheme": {
+      "name": "Стандартная",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Montserrat",
+      "Times New Roman"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Шапка с логотипом без коня (белая)",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": [
+        {
+          "order": 1,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/17",
+          "id": "17",
+          "name": "Рисунок 4",
+          "bbox": [
+            0,
+            133.31,
+            103.18,
+            158.06
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.8678,
+            "top": 0.32381,
+            "right": 0,
+            "bottom": 0.4068
+          },
+          "asset": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          }
+        },
+        {
+          "order": 2,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/18",
+          "id": "18",
+          "name": "Рисунок 8",
+          "bbox": [
+            0,
+            661,
+            103.18,
+            59
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.61576,
+            "top": 0.01513,
+            "right": 0.20843,
+            "bottom": 0.88431
+          },
+          "asset": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          }
+        },
+        {
+          "order": 3,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/19",
+          "id": "19",
+          "name": "Рисунок 9",
+          "bbox": [
+            1228.71,
+            355.09,
+            51.57,
+            135.25
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.05148,
+            "top": 0.45097,
+            "right": 0.86065,
+            "bottom": 0.31852
+          },
+          "asset": {
+            "assetId": "/ppt/media/image3.png",
+            "contentType": "image/png",
+            "byteLength": 85338
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image3.png",
+            "contentType": "image/png",
+            "byteLength": 85338
+          }
+        },
+        {
+          "order": 4,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/15",
+          "id": "15",
+          "name": "Заголовок 14",
+          "bbox": [
+            58.75,
+            37.7,
+            965.87,
+            54.93
+          ],
+          "geometry": "rect",
+          "text": "Образец заголовка",
+          "textPreview": "Образец заголовка",
+          "resolvedTextStyle": {
+            "anchor": 2,
+            "verticalAlignment": "middle",
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Образец заголовка",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Образец заголовка"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/20",
+          "id": "20",
+          "name": "Рисунок 10",
+          "bbox": [
+            1048.31,
+            17.89,
+            173.86,
+            92.72
+          ],
+          "contentType": "image/png",
+          "asset": {
+            "assetId": "/ppt/media/image4.png",
+            "contentType": "image/png",
+            "byteLength": 14348
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image4.png",
+            "contentType": "image/png",
+            "byteLength": 14348
+          }
+        },
+        {
+          "order": 6,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/14",
+          "id": "14",
+          "name": "Текст 19",
+          "bbox": [
+            58.75,
+            181.55,
+            141.57,
+            35.54
+          ],
+          "geometry": "rect",
+          "text": "Заголовок",
+          "textPreview": "Заголовок",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Заголовок",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Заголовок"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/16",
+          "id": "16",
+          "name": "Текст 26",
+          "bbox": [
+            58.75,
+            252.92,
+            173.21,
+            32.31
+          ],
+          "geometry": "rect",
+          "text": "Образец текста",
+          "textPreview": "Образец текста",
+          "resolvedTextStyle": {
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Образец текста",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Образец текста"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/12",
+          "id": "12",
+          "name": "Прямоугольник 11",
+          "bbox": [
+            1222.17,
+            677.5,
+            43.62,
+            32.31
+          ],
+          "geometry": "rect",
+          "text": "12",
+          "textPreview": "12",
+          "resolvedTextStyle": {
+            "wrap": "none",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "12",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "12",
+                  "fontSize": 18.67,
+                  "typeface": "Montserrat",
+                  "color": "#8F9092"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1c7e50ni",
+      "id": "2",
+      "name": "deck:lsfvp_reconstruction",
+      "bbox": [
+        54.72,
+        5.76,
+        994.56,
+        113.28
+      ],
+      "text": "PINN: вычисление потоков на гранях",
+      "textPreview": "PINN: вычисление потоков на гранях",
+      "resolvedFontSize": 37.33,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 37.33,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "resizeShapeToFitText",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "PINN: вычисление потоков на гранях"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "PINN: вычисление потоков на гранях",
+          "runs": [
+            {
+              "index": 1,
+              "text": "PINN: вычисление потоков на гранях"
+            }
+          ],
+          "bulletCharacter": "",
+          "lineSpacingPercent": 100000
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gj61g7mp",
+      "id": "1017",
+      "name": "reconstruction-title",
+      "bbox": [
+        68,
+        129,
+        565,
+        28
+      ],
+      "geometry": "rect",
+      "text": "МНК-реконструкция расхода",
+      "textPreview": "МНК-реконструкция расхода",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "МНК-реконструкция расхода"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "МНК-реконструкция расхода",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "МНК-реконструкция расхода",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/c3ydk3q9",
+      "id": "1018",
+      "bbox": [
+        68,
+        171.38,
+        565,
+        339.24
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/narrative_actual_pinn_profile.png",
+        "contentType": "image/png",
+        "byteLength": 155166
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/narrative_actual_pinn_profile.png",
+        "contentType": "image/png",
+        "byteLength": 155166
+      }
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/zqh0fm18",
+      "id": "1003",
+      "name": "reconstruction-caption",
+      "bbox": [
+        68,
+        522,
+        565,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Рисунок 10 — Фрагмент расчёта PINN: Kout = 20, NSPC = 1,5",
+      "textPreview": "Рисунок 10 — Фрагмент расчёта PINN: Kout = 20, NSPC = 1,5",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Рисунок 10 — Фрагмент расчёта PINN: Kout = 20, NSPC = 1,5"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Рисунок 10 — Фрагмент расчёта PINN: Kout = 20, NSPC = 1,5",
+          "resolvedTextStyle": {
+            "fontSize": 13.73,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Рисунок 10 — Фрагмент расчёта PINN: ",
+              "fontSize": 13.73,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "K",
+              "fontSize": 13.73,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": "out",
+              "fontSize": 10.29,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 4,
+              "text": " = 20, ",
+              "fontSize": 13.73,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 5,
+              "text": "N",
+              "fontSize": 13.73,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 6,
+              "text": "SPC",
+              "fontSize": 10.29,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 7,
+              "text": " = 1,5",
+              "fontSize": 13.73,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/x4rut87u",
+      "id": "1019",
+      "bbox": [
+        76.16,
+        562,
+        347.5,
+        46.73
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/flow_explain_image7.png",
+        "contentType": "image/png",
+        "byteLength": 15098
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/flow_explain_image7.png",
+        "contentType": "image/png",
+        "byteLength": 15098
+      }
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dozidcj2",
+      "id": "1005",
+      "name": "poly-defs",
+      "bbox": [
+        68,
+        611,
+        565,
+        60
+      ],
+      "geometry": "rect",
+      "text": "zk — координата узла; zf — координата грани;\nre — радиус окрестности; rs — масштаб координаты;\na0, a1, a2 — коэффициенты полинома.",
+      "textPreview": "zk — координата узла; zf — координата грани; | re — радиус окрестности; rs — масштаб координаты; | a0, a1, a2 — коэффициенты полинома.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "zk — координата узла; zf — координата грани;"
+          },
+          {
+            "index": 2,
+            "text": "re — радиус окрестности; rs — масштаб координаты;"
+          },
+          {
+            "index": 3,
+            "text": "a0, a1, a2 — коэффициенты полинома."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "zk — координата узла; zf — координата грани;",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "z",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "k",
+              "fontSize": 11.31,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": " — координата узла; ",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "z",
+              "fontSize": 15.07,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 5,
+              "text": "f",
+              "fontSize": 11.31,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 6,
+              "text": " — координата грани;",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "re — радиус окрестности; rs — масштаб координаты;",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "r",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "e",
+              "fontSize": 11.31,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": " — радиус окрестности; r",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "s",
+              "fontSize": 11.31,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 5,
+              "text": " — масштаб координаты;",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "a0, a1, a2 — коэффициенты полинома.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "a",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "0",
+              "fontSize": 11.31,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": ", a",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "1",
+              "fontSize": 11.31,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 5,
+              "text": ", a",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 6,
+              "text": "2",
+              "fontSize": 11.31,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 7,
+              "text": " — коэффициенты полинома.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qloz2h0r",
+      "id": "1006",
+      "name": "lsmps-source",
+      "bbox": [
+        68,
+        673,
+        565,
+        27
+      ],
+      "geometry": "rect",
+      "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+      "textPreview": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rmx0bm1c",
+      "id": "1007",
+      "name": "step-one",
+      "bbox": [
+        680,
+        129,
+        550,
+        28
+      ],
+      "geometry": "rect",
+      "text": "1. Значения в узлах",
+      "textPreview": "1. Значения в узлах",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1. Значения в узлах"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1. Значения в узлах",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1. Значения в узлах",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4z6h07il",
+      "id": "1008",
+      "name": "network-values",
+      "bbox": [
+        680,
+        166,
+        550,
+        49
+      ],
+      "geometry": "rect",
+      "text": "В момент t сеть выдаёт расходы Gk(t) и энтальпии hk(t). Из соседних узлов выбирается окрестность грани.",
+      "textPreview": "В момент t сеть выдаёт расходы Gk(t) и энтальпии hk(t). Из соседних узлов выбирается окрестность грани.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "В момент t сеть выдаёт расходы Gk(t) и энтальпии hk(t). Из"
+          },
+          {
+            "index": 2,
+            "text": "соседних узлов выбирается окрестность грани."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "В момент t сеть выдаёт расходы Gk(t) и энтальпии hk(t). Из соседних узлов выбирается окрестность грани.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "В момент t сеть выдаёт расходы G",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "k",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": "(t) и энтальпии h",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "k",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 5,
+              "text": "(t). Из соседних узлов выбирается окрестность грани.",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/pkfi9cj6",
+      "id": "1009",
+      "name": "step-two",
+      "bbox": [
+        680,
+        237,
+        550,
+        28
+      ],
+      "geometry": "rect",
+      "text": "2. МНК-реконструкция из LSMPS",
+      "textPreview": "2. МНК-реконструкция из LSMPS",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "2. МНК-реконструкция из LSMPS"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "2. МНК-реконструкция из LSMPS",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "2. МНК-реконструкция из LSMPS",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/lknux8zy",
+      "id": "1020",
+      "bbox": [
+        688.48,
+        276,
+        289.57,
+        51.4
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/flow_explain_image8.png",
+        "contentType": "image/png",
+        "byteLength": 21907
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/flow_explain_image8.png",
+        "contentType": "image/png",
+        "byteLength": 21907
+      }
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6t4jax4n",
+      "id": "1011",
+      "name": "fit-explanation",
+      "bbox": [
+        680,
+        338,
+        550,
+        46
+      ],
+      "geometry": "rect",
+      "text": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ωk.",
+      "textPreview": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ωk.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Подбираются коэффициенты полинома. Ближние узлы имеют"
+          },
+          {
+            "index": 2,
+            "text": "больший вес ωk."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ωk.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ω",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "k",
+              "fontSize": 12,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": ".",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/kjed43id",
+      "id": "1021",
+      "bbox": [
+        688,
+        393.01,
+        162.38,
+        31.97
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/flow_explain_image9.png",
+        "contentType": "image/png",
+        "byteLength": 9608
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/flow_explain_image9.png",
+        "contentType": "image/png",
+        "byteLength": 9608
+      }
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/svm1c7md",
+      "id": "1013",
+      "name": "step-three",
+      "bbox": [
+        680,
+        452,
+        550,
+        28
+      ],
+      "geometry": "rect",
+      "text": "3. Донорные потоки в работе",
+      "textPreview": "3. Донорные потоки в работе",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "3. Донорные потоки в работе"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "3. Донорные потоки в работе",
+          "resolvedTextStyle": {
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "3. Донорные потоки в работе",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/jilcvyhs",
+      "id": "1022",
+      "bbox": [
+        688.72,
+        493,
+        461.69,
+        66.08
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/flow_explain_image10.png",
+        "contentType": "image/png",
+        "byteLength": 35706
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/flow_explain_image10.png",
+        "contentType": "image/png",
+        "byteLength": 35706
+      }
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/uxojeh4j",
+      "id": "1015",
+      "name": "donor-explanation",
+      "bbox": [
+        680,
+        566,
+        550,
+        71
+      ],
+      "geometry": "rect",
+      "text": "Знак G̃f выбирает объём со стороны притока.\nИз него используются Gf и Φf = Gf hf.\nКвадратичная МНК здесь определяет только знак.",
+      "textPreview": "Знак G̃f выбирает объём со стороны притока. | Из него используются Gf и Φf = Gf hf. | Квадратичная МНК здесь определяет только знак.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Знак G̃f выбирает объём со стороны притока."
+          },
+          {
+            "index": 2,
+            "text": "Из него используются Gf и Φf = Gf hf."
+          },
+          {
+            "index": 3,
+            "text": "Квадратичная МНК здесь определяет только знак."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Знак G̃f выбирает объём со стороны притока.",
+          "resolvedTextStyle": {
+            "fontSize": 15.6,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Знак ",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "G̃",
+              "fontSize": 15.6,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": "f",
+              "fontSize": 11.71,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 4,
+              "text": " выбирает объём со стороны притока.",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Из него используются Gf и Φf = Gf hf.",
+          "resolvedTextStyle": {
+            "fontSize": 15.6,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Из него используются ",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "G",
+              "fontSize": 15.6,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 3,
+              "text": "f",
+              "fontSize": 11.71,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 4,
+              "text": " и ",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 5,
+              "text": "Φ",
+              "fontSize": 15.6,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 6,
+              "text": "f",
+              "fontSize": 11.71,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 7,
+              "text": " = ",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 8,
+              "text": "G",
+              "fontSize": 15.6,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 9,
+              "text": "f",
+              "fontSize": 11.71,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 10,
+              "text": " ",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 11,
+              "text": "h",
+              "fontSize": 15.6,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 12,
+              "text": "f",
+              "fontSize": 11.71,
+              "typeface": "Times New Roman",
+              "color": "#404040",
+              "italic": true
+            },
+            {
+              "index": 13,
+              "text": ".",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Квадратичная МНК здесь определяет только знак.",
+          "resolvedTextStyle": {
+            "fontSize": 15.6,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Квадратичная МНК здесь определяет только знак.",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/hkf2pc3a",
+      "id": "1016",
+      "name": "fixed-weights",
+      "bbox": [
+        680,
+        651,
+        550,
+        49
+      ],
+      "geometry": "rect",
+      "text": "Матрица МНК фиксирована. Обучение изменяет G и h.\nЭнтальпия в потоке используется из донорного объёма.",
+      "textPreview": "Матрица МНК фиксирована. Обучение изменяет G и h. | Энтальпия в потоке используется из донорного объёма.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Матрица МНК фиксирована. Обучение изменяет G и h."
+          },
+          {
+            "index": 2,
+            "text": "Энтальпия в потоке используется из донорного объёма."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Матрица МНК фиксирована. Обучение изменяет G и h.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Матрица МНК фиксирована. Обучение изменяет G и h.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Энтальпия в потоке используется из донорного объёма.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Энтальпия в потоке используется из донорного объёма.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

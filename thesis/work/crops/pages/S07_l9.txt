@@ -1,0 +1,46 @@
+page 9/20 size=612x792 rotation=0
+IMAGE bbox=(131,86,297,193) 767x496px
+IMAGE bbox=(321,84,489,192) 1554x1005px
+IMAGE bbox=(166,247,442,426) 767x496px
+DRAWING cluster=(115,76,310,210)
+DRAWING cluster=(321,84,489,192)
+DRAWING cluster=(139,232,464,455)
+TEXT (128,193,300,211) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (126,189,129,197) 0
+TEXT (126,172,129,180) 1
+TEXT (126,155,129,163) 2
+TEXT (126,138,129,146) 3
+TEXT (126,121,129,129) 4
+TEXT (126,104,129,112) 5
+TEXT (126,87,129,95) 6
+TEXT (113,137,127,142) x
+TEXT (161,213,256,222) (a) Regular PINN training
+TEXT (338,192,494,209) t 2 t 3 t 4 t 5 t 6 t 7 t 8 t 9 t 10 t t
+TEXT (317,189,320,196) 0
+TEXT (317,172,320,178) 1
+TEXT (317,155,320,161) 2
+TEXT (317,137,320,144) 3
+TEXT (317,120,320,127) 4
+TEXT (317,103,320,109) 5
+TEXT (317,86,320,92) 6
+TEXT (304,135,318,141) x
+TEXT (324,213,477,222) (b) Sequence-to-sequence learning (model
+TEXT (369,223,432,232) trained every ∆t)
+TEXT (170,234,459,245) Initial condition points Boundary points Collocation points
+TEXT (118,252,494,312) Figure 5: Schematic outlining seq2seq learning. In contrast to regular PINN training, the solution in seq2seq 
+TEXT (134,329,477,358) Entire state space ∆t = 0.05 ∆t = 0.1 ν = 2, ρ = 5 Relative error 5.07 × 10−1 2.04 × 10−2 1.18 × 10−2
+TEXT (199,351,477,369) Absolute error 2.70 × 10−1 1.06 × 10−2 6.41 × 10−3
+TEXT (134,368,477,386) ν = 3, ρ = 5 Relative error 7.98 × 10−1 1.92 × 10−2 1.56 × 10−2
+TEXT (199,379,477,398) Absolute error 4.79 × 10−1 1.01 × 10−2 8.17 × 10−3
+TEXT (134,397,477,415) ν = 4, ρ = 5 Relative error 8.84 × 10−1 2.37 × 10−2 1.59 × 10−2
+TEXT (199,408,477,427) Absolute error 5.74 × 10−1 1.15 × 10−2 8.01 × 10−3
+TEXT (134,425,474,444) ν = 5, ρ = 5 Relative error 9.35 × 10−1 2.36 × 10−2 2.39 × 10−2
+TEXT (199,437,474,456) Absolute error 6.46 × 10−1 1.09 × 10−2 1.15 × 10−2
+TEXT (134,454,477,473) ν = 6, ρ = 5 Relative error 9.60 × 10−1 2.81 × 10−2 2.69 × 10−2
+TEXT (199,466,474,484) Absolute error 6.84 × 10−1 1.17 × 10−2 1.28 × 10−2
+TEXT (117,489,495,518) Table 2: Predicting the entire state space versus discretizing the state space (i.e., seq2seq learning) for 1D
+TEXT (108,542,506,585) This way, we can use a marching-in-time scheme to predict different sequences/time points. Note that the only 
+TEXT (108,592,505,657) We test this scheme by using the exact same NN architecture as in previous sections, and we report the results
+TEXT (108,663,480,673) We explore the following cases where the PINN does poorly, varying β, ρ, and ν coefﬁcients:
+TEXT (108,681,504,722) 4To have a fair comparison between the two methods (time marching versus predicting entire state space at once
+TEXT (304,742,308,752) 9

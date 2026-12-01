@@ -1,0 +1,15 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria.ttc}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,FontIndex=1]
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,xcolor}
+\definecolor{ink}{HTML}{262626}
+\begin{document}
+\color{ink}$\displaystyle
+\begin{aligned}
+a_0&=1,\quad b_0=0,\\
+a_j&=c_ja_{j-1},\qquad b_j=c_jb_{j-1}+d_j.
+\end{aligned}$
+\end{document}

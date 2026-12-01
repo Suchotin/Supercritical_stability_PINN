@@ -1,0 +1,422 @@
+[
+  {
+    "part": "[Content_Types].xml",
+    "bytes": 2839,
+    "sha256": "a228841463d0d1bad9e4021939ffb4d20bed0b99621ef5fd76d3efbf75e8eb4e",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "_rels/.rels",
+    "bytes": 590,
+    "sha256": "e19238d7a71fa7a2490776252686f70e2de6238c87cd509b5e3a3cc07c2ea4df",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/_rels/document.xml.rels",
+    "bytes": 8602,
+    "sha256": "47f7f6e831cc845317b114e7bf141197c1b23b60f3f33b2f1f4e772512f0c3c2",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/document.xml",
+    "bytes": 1907517,
+    "sha256": "a62bbf80f31ac8da468d83d4e6812c40758deb7f9c98879a0e14d851f5517fe1",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/footer1.xml",
+    "bytes": 2968,
+    "sha256": "0a732523810f08f4575e3a8972bb985b9df5b619d08afa93d643453afa048ee8",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/header1.xml",
+    "bytes": 3067,
+    "sha256": "0d97bf158ba1e083f349262e66f28bf02816818420bfbcdd59dc21b632ff195f",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/endnotes.xml",
+    "bytes": 3128,
+    "sha256": "bd92747d4adc75f98ede6a85d394d255130672bcdd3c2c2d0c2ad8937e027bc5",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/footnotes.xml",
+    "bytes": 3018,
+    "sha256": "87eddfdf902ef836f779373a09a14669eceb4c111d6625fc6f84b00ba63f8b1c",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/media/image18.png",
+    "bytes": 74102,
+    "sha256": "15f2d5d655643c5c80748e8621fddb06a63a4a36090d499618ef674222019da5",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image1.png",
+    "bytes": 94694,
+    "sha256": "8fd84b59ae328f11b77a47af9cdff29513ca8e243134f49af7ddb922c01fdb7d",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image2.png",
+    "bytes": 76698,
+    "sha256": "37295825080fa0a03900754b0893c9fee0025f286a22dbd846302668f34bc49b",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/comments.xml",
+    "bytes": 6096,
+    "sha256": "7ca29969be63cdc58ae2749436c852fd7998a90cdadf8e07167b0fc9fdb2d2e8",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/media/image32.png",
+    "bytes": 1217610,
+    "sha256": "093d6bad89a8bac7070db9910c47457fa7fdccf55bb52097f476e92e2cc2ec42",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image31.png",
+    "bytes": 749652,
+    "sha256": "a33ec3cb971ed0cc46e9207de04b2c9e50d7332c60fac14d074daac64bede83c",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image30.png",
+    "bytes": 2198397,
+    "sha256": "c1002f442c79fbb553c752d4b32fab46bd3742d56aaabb2efef0038ed604c7ab",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image3.png",
+    "bytes": 590745,
+    "sha256": "34ff24c46faccf47e2b9c5ae3cd19aed37c2cfd8d5fbde11c8055ebfd8e4ab88",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image4.png",
+    "bytes": 197613,
+    "sha256": "7805ffa799cac23f1fd1a3a4558df3efbf039d49831a6e6bc9d6346b245ce892",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image5.png",
+    "bytes": 177980,
+    "sha256": "84899044195c262739d50afe80c58bac7a610b67bed37ffc14fbd3ded5ff588b",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image6.png",
+    "bytes": 117064,
+    "sha256": "1eb834b3c320a86196831cbaecffb8671f3010bda7fabbe3da0f3d70174adc8d",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image7.png",
+    "bytes": 326711,
+    "sha256": "f86848309999b55a8b0fddadbb5c49094ff3ec36dfbad59f1111935d7546b61a",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image8.png",
+    "bytes": 2400337,
+    "sha256": "3da4ef203be807ebec7ec29d460f216b2792999730cef5f3815e2ae887d01db9",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image9.png",
+    "bytes": 224848,
+    "sha256": "f21d9a4ed69f147bb7c3ba2989e83c64dfc99482abc45262536b47a08c993bbb",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image10.png",
+    "bytes": 851774,
+    "sha256": "d53257b52f14929c4c2707706f7010f58e19bdbb4bb559597728d4ea42d0cce0",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image11.png",
+    "bytes": 117476,
+    "sha256": "11633e335cacb900a9223d4d3fa20b64b089893b374f95b0fc1051081af7f638",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image12.png",
+    "bytes": 57635,
+    "sha256": "359896492df1b985d5f931ee57ea4f1ede41e8bb0f900c34af6a7402a18eafe5",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image13.png",
+    "bytes": 68867,
+    "sha256": "d64e49913cf52fca39feb6f5414bb469103a3d175a48a15e898c91b914b9f8c3",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image14.png",
+    "bytes": 68116,
+    "sha256": "adf1fd97981641a9ee04eefab421c35bf221bef677887f1bed8409a857475532",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image15.png",
+    "bytes": 148075,
+    "sha256": "7b3244708a0f56e0b2e39f8a9273f2034652b2d16dd2d9579bb712c7b05ccf5c",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image16.png",
+    "bytes": 84048,
+    "sha256": "b63da66a7ca72a9541ae27fea4dd34ad16b7a5672b898bbaa9eef5338cbfd930",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image29.png",
+    "bytes": 635205,
+    "sha256": "4c116c4ee2eabf0aec22c28f1eaffe43f04b61ebf100e1363d55c69555cf0f0a",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image28.png",
+    "bytes": 202452,
+    "sha256": "93039a17416ee6c6e39246e0e87ef686241a4db5932067904f62c77e81162e15",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image19.png",
+    "bytes": 225692,
+    "sha256": "98d0e5d07a05b92ebb0847b0fad915303584f0b64de3ead3bc0725e4f957c4dd",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image20.png",
+    "bytes": 183945,
+    "sha256": "f618b245049a1340b3091423e3153e35a858f0d9792a026393dade66b44bdf49",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image21.png",
+    "bytes": 235196,
+    "sha256": "2833c474830e7ef940761f41c7fed09ed099d91bcaa8c40989322c0f5c4bb3b6",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image22.png",
+    "bytes": 139135,
+    "sha256": "6c696a3f0ced88326de5a2a2d8b80d2d266b55f9ee4b7df7d93a4663b94975fe",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image23.png",
+    "bytes": 147548,
+    "sha256": "83f3a70c8df7f721bdb042795a2c4a330b9e3d495117f6078e49b4fb97834f5c",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image24.png",
+    "bytes": 105287,
+    "sha256": "404c0873cbcca9196e227e312ee1ef299f3b752dc8212629541686e58f966f53",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image25.png",
+    "bytes": 77726,
+    "sha256": "5080284f67cca03780ff338602b86233079fefb26ac5df73ca54f8a7532822aa",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image26.png",
+    "bytes": 313696,
+    "sha256": "7ce3665e9d9b99e428c1faec659bc50fdf60ce84ac2de1f8fb3d9547a84ee60a",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image27.png",
+    "bytes": 546046,
+    "sha256": "0cf1318dd23371bdaf36904d96324aed60b2e153547b69b73858993c7e35a11f",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/theme/theme1.xml",
+    "bytes": 8391,
+    "sha256": "528355fa158defe686071a1587973c41cdba3057256df13b2f270f0d8f1896fc",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/media/image33.png",
+    "bytes": 330010,
+    "sha256": "bb73d766beb72fdbdd2994ac4f20a9f0919ed04f86940c246ffc2b8d23026de1",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/image17.png",
+    "bytes": 112768,
+    "sha256": "6f7f59828304ba0151cd94736ac3e601d71fe4f8f4373446d299f396bf3e6c9c",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/settings.xml",
+    "bytes": 8653,
+    "sha256": "cfc687cf00576620a117a078bd17b50cc5ae746850888a53f3d7be63648a8ae5",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "customXml/_rels/item1.xml.rels",
+    "bytes": 296,
+    "sha256": "80482f86e196171d66001e0e74d1900408a3aaf2463e54005d251b5f2db9a0b0",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/commentsExtensible.xml",
+    "bytes": 2832,
+    "sha256": "6e0c3ebba7bb62bd2eb5ad5481575072d3b57142dc245903d537d388ff9de605",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/commentsIds.xml",
+    "bytes": 2723,
+    "sha256": "2306d5632b10be17d3b2dddc1f77598301b50c21f8e80f18b406637e5c10cd9d",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/commentsExtended.xml",
+    "bytes": 2694,
+    "sha256": "91016a2cbf61810579845bda2cf8c1fae1fa632b47b201eb6701169ea3470f6f",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/webSettings.xml",
+    "bytes": 1046,
+    "sha256": "18d9935b5bf84144ea6dbe16afaa9f458a5dc76e76751866c33f99262187cc47",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/fontTable.xml",
+    "bytes": 2370,
+    "sha256": "3547391ed55da56280dc39271b4ef212059bb329f3dc27aaeb9e97792e8b90ab",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/people.xml",
+    "bytes": 2755,
+    "sha256": "188704e3f6ea3a0e4c4352a49c5acccc720acc9ec435e60d2ae72956423a159c",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "docProps/core.xml",
+    "bytes": 1198,
+    "sha256": "b7ccfdb3c291d9b8f7f91602a062c0b9cdc13a34c862f58eee1da3b4023d1a28",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "docProps/app.xml",
+    "bytes": 732,
+    "sha256": "c22e4272691c9a505f0dbd35c30cfb9225dc7978500c5d3eb733eabce9e8948b",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "customXml/itemProps1.xml",
+    "bytes": 341,
+    "sha256": "0883485ef873cdb91dbc7c9c7703964f83bd681dd58bc9083a82fd3366f04cb5",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "customXml/item1.xml",
+    "bytes": 289,
+    "sha256": "b9a06f1b3b84034d2125023651cce968563ed095317077cf187e08f768235072",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/numbering.xml",
+    "bytes": 7357,
+    "sha256": "17a9747d234ea30427eb4a791bb7ace2ce12b0191032bceb853d65a968c380d3",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/styles.xml",
+    "bytes": 37234,
+    "sha256": "22d7826cb3af7f82f86acfd338a0fd6ee939b3e07d225424bd3ebd76a0b343fb",
+    "policy": "preserve by default"
+  },
+  {
+    "part": "word/media/revision_fig19_panel0.png",
+    "bytes": 35472,
+    "sha256": "d704e3f9b8ebe1506e7bc1eeec7734b638efbbde6200a09fa07d466ae463aae7",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig19_panel1.png",
+    "bytes": 36424,
+    "sha256": "2a21cc6e871486ea1d5d095411d519e981562f94e1fad223aa8b4c56868100dd",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig19_panel2.png",
+    "bytes": 28065,
+    "sha256": "4f2ed35da70ba8c3d6c141b534692a2ed86a4da03f6aace78b4afa721e8817e1",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig20_panel0.png",
+    "bytes": 26262,
+    "sha256": "05a6e097fd91b023c246cedc7544007f43b7266bb43c2b56dfd299bff8c7eba0",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig20_panel1.png",
+    "bytes": 27567,
+    "sha256": "016449e2facc8afc63aab93eac29d7030a6444aaa2f1f9095e8b5e1b3c7aa665",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig21_panel0.png",
+    "bytes": 29438,
+    "sha256": "c93dc4ec320041372a56f28d13d76357d03ff6ee2aaa09c42268663ef20b3a08",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig21_panel1.png",
+    "bytes": 44101,
+    "sha256": "b8851c968c374d4340a29a000dcb73c50b04748fdfdde700a5457faba03d49d5",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig22_panel0.png",
+    "bytes": 45604,
+    "sha256": "647b726251b3a59bf5fc01cc13b2de1e32e634a026fce3acdfbaaec09ed78519",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig22_panel1.png",
+    "bytes": 38076,
+    "sha256": "b049ac6c3848424ec08f13d36d2cad85d887de0362f507b1f79289f9102a3fe8",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig22_panel2.png",
+    "bytes": 32976,
+    "sha256": "d0bc54c4a2bf8416e1fee750fd33222b1f2de107209d3c355a670e7809b101e8",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig22_panel3.png",
+    "bytes": 42997,
+    "sha256": "90c476636ea3cb8145d9c2798ffad696b6e383023e2478a56aa18ce5f91a1729",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig24_panel0.png",
+    "bytes": 72212,
+    "sha256": "20256757c0227a85e06e54bd243d3be54463ce76b470f80623c169c7635f91cb",
+    "policy": "edit only when required for new content"
+  },
+  {
+    "part": "word/media/revision_fig24_panel1.png",
+    "bytes": 56826,
+    "sha256": "233a513760700881cf623a6da7709687fbe3155784538f769a750a9494a30965",
+    "policy": "edit only when required for new content"
+  }
+]

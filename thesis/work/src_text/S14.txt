@@ -1,0 +1,1506 @@
+
+=== PAGE 1 ===
+Computer code TEMPA-SC: Computational results of the Benchmark Exercise on Flow 
+Stability in Heated Channels with Supercritical Fluids 
+ 
+Andrey N. Churkin 
+ 
+OKB “Gidropress” 
+Ordzhonikidze st., 21 
+Podolsk, Russian Federation, 142103 
+E-mail: churkin@grpress.podolsk.ru 
+ 
+Churkin – TEMPA-SC 
+Model Description 
+ 
+TEMPA-SC  
+Computer code TEMPA-SC [1,2] has been developed in OKB “GIDROPRESS” for steady-
+state and transient thermal-hydraulic analyses of supercritical water-cooled FA. The code is 
+based on the TEMPA-1F code [3]. 
+TEMPA-SC mathematical model is based on the 3D conservation equations written in an 
+integral form for the sets of control volumes fixed in the space. These equations are: mass 
+conservation, energy conservation and momentum conservation. 
+Discretization is typical for the sub-channel analysis. Cross section of the FA is divided into 
+sets of parallel channels. The set of main channels (Figure 1a) is used for the mass, energy 
+and longitudinal momentum conservation equations. The set of link channels (Figure 1b) is 
+used for a transverse momentum conservation equation. A link channel connects two main 
+channels. For example, the link channel ij connects main channel i and main channel j 
+(Figure 1). 
+In the longitudinal direction the channels are divided into layers (Figure 2). The set of main 
+layers is used for mass, energy and transverse momentum conservation equations. The set 
+of link layers, placed between main layers, is used for a longitudinal momentum equation. 
+ 
+
+=== PAGE 2 ===
+ 
+Figure 1. Fragmentation of FA cross-section 
+ 
+ 
+ 
+ 
+Figure 2. Fragmentation of the FA in longitudinal direction 
+
+=== PAGE 3 ===
+Crossings of the channels and layers form three sets of control volumes: 
+ - set of control volumes for mass and energy conservation equations; 
+ - set of control volumes for longitudinal momentum conservation equation; 
+ - set of control volumes for transverse momentum conservation equations. 
+For these sets of the control volumes the base conservation equations are written as: 
+mass conservation equation: 
+ 
+ 
+(1) 
+energy conservation equation: 
+ 
+ 
+(2) 
+longitudinal momentum conservation equation: 
+ 
+ 
+(3) 
+transverse momentum conservation equations: 
+ 
+ (i = x, y). 
+(4) 
+were 
+ – is surface of the control volume 
+ ; 
+ – is surface of the control volume 
+ ; 
+ – 
+is surface of the control volume 
+ . 
+After some conversions the system of equations (1) – (4) is transformed into: 
+ 
+ 
+(5) 
+ 
+ 
+(6) 
+ 
+ 
+(7) 
+ 
+ 
+(8) 
+ 
+Basic decision variables 
+, 
+, 
+ и 
+ are average for the control volumes. 
+!
+" !
+"
+!
+"
+# !
+"
+!
+!
+" !
+"
+!
+"
+#$
+%
+#&
+#'
+#
+(
+(
+(
+)*+
+$
+,
+,
+&
+=
+ρ
++
+ρ
+∫
+∫
+(
+) !
+"
+#
+$%
+&
+$%
+'
+&
+$%
+E
+$)
+*
+&
+$%
+#
+&
+$)
+#
+$+
+$
+,
+%
+-
+.
+.-
+.
+%
+.
+%
+.
+.
+)
+.
+.
+.
+%
+.
+)
+,
+,
+,
+,
+,
+,
+!
+"#
+$
+$"#
++
+σ
++
+−
+−
+ρ
+=
+ρ
++
+ρ
+∫
+∫
+∫
+∫
+∫
+∫
+!
+"
+"
+"
+"
+"
+∫
+∫
+∫
+∫
+∫
+σ
++
+−
+ρ
+=
+ρ
++
+ρ
+!
+!
+!
+!
+!
+"
+#
+$#
+"
+$
+%
+$
+"
+#
+$
+%
+$
+&"
+&"
+'
+&%
+(
+&"
+)
+)
+&%
+)
+&*
+&
+!
+!
+!
+!
+!
+!
+∫
+∫
+∫
+∫
+∫
++
+−
+=
++
+!
+!
+!
+!
+!
+"
+#
+$#
+"
+$
+%
+$
+"
+#
+#
+$
+%
+$
+&"
+&"
+'
+&%
+(
+&"
+)
+)
+&%
+)
+&*
+&
+σ
+ρ
+ρ
+ρ
+!
+"
+!
+"
+!
+"!
+!
+"!
+!
+"!
+!
+"!
+(
+)
+!
+"
+"
+#$
+#$
+%
+&'
+&
+()
+G+
+()
+,
+(,)
+()
+()
+()
+()
+!
+"
+=
+Θ
++
++
+−
++
+ρ
+ρ
+−
+∑
+(
+)
+(
+) !
+"
+#
+$
+%
+#
+"
+#&
+'&
+#&
+'&
+(
+#
+)G
+)
++,
+-
+-
++,
+-
++,
+#
++,
++.,
+.
++.,
++,
++,
++,
++,
++,
++,
++,
+!"#
+!"#
+$
+$
++
++
+=
+Θ
++
++
+−
++
+ρ
+∑
+∑
+−
+−
+(
+)
+(
+)
+!
+"
+"
+"
+"
+"
+"
+"
+"
+"
+"
+#
+#
+#
+#
+#
+!
+"#
+"#
+"#
+"#
+"#
+"#
+"#
+"#
+"#
+"#
+$
+"#
+%
+"#
+&
+"&#
+"&#
+"#
+"#
+"#
+"#
+#
+"#
+'
+(
+(
+F
+(
+F
+(
+F
+G
++
+!
+,
+!
+%
+!
+%
+-
+%
+./
+.
+τ
+−
+−
+−
+−
++
++
+ρ
+=
+Θ
++
++
+−
++
++
++
++
++
++
+∑
+(
+)
+(
+)
+(
+)
+(
+)
+(
+)
+!
+"
+"
+"
+"
+#
+#
+$
+$
+!
+"#$
+"#$
+"#$
+#$
+"$
+"#$
+"#
+"#$
+"#$
+"#
+"$
+"$
+"#
+#$
+#$
+"#$
+"#$
+"#$
+"#$
+"#
+"#$
+%
+%
+&
+&
+'
+(
+)
+%
+(
+G
+(
+G
+G
++
+G
++
+,
+-
+./
+.
+τ
+−
+−
++
+ρ
+=
+=
+ρ
+−
+ρ
++
+−
++
+−
+−
+!
+!
+!
+!
+!
+!
+!"
+ρ
+!"
+#
+!"
+#!
+!"#
+$
+
+=== PAGE 4 ===
+The following assumptions are used to get equations (5) – (8): 
+− all decision variables refer to the centres of control volumes; 
+− fluid velocity at the wall is equal to zero; 
+− in the centre of the transverse link control volume the fluid velocity projection onto the line 
+between the centres of rods is equal to zero; 
+− longitudinal diffusion is neglected; 
+− transverse diffusion of the transverse momentum in the equation (8) is neglected; 
+− the conversion of internal energy E into enthalpy h. 
+To solve the system of equations (5) – (8) boundary conditions should be given for each main 
+channels. Inlet boundary conditions are: 
+− pressure or flowrate; 
+− enthalpy or temperature. 
+Outlet boundary conditions are: 
+− pressure; 
+− enthalpy or temperature. 
+ 
+The user can select different correlations for the calculation of the friction factor and heat 
+transfer coefficients. 
+Two thermophysical properties of water ρ and h are solutions of the equations (5) – (8). Two 
+different methods can be used to calculate p and T. First method uses table of properties 
+ρ=ρ(p,T) and h=h(p,T). This method applies special algorithm for finding p and T on the known 
+values of ρ and h. The ranges of key parameters are: 23 MPa < p < 49 MPa; 0 < T < 800ºС. 
+This method has high accuracy, but significantly increases the calculation time. 
+Second method is based on approximation of the thermophysical properties of water. This 
+method is faster than the first method, but its ranges of key parameters are narrower: 
+23.5 MPa < p < 26 MPa; 20ºС < T < 800ºС. Also second method is less accurate than the first 
+method. 
+For the numerical solution of differential equations (5) – (8) used technique based on the FLIC 
+method [4]. 
+Additional information about the code TEMPA-SC is in [1-3]. 
+ 
+
+=== PAGE 5 ===
+Methodology of the analysis 
+The transient calculations were used to define the stability threshold. Of the cases presented 
+in the [5] were considered only the cases with water. 
+In the calculation of one case, the fluid boundary conditions (pressure and temperature) were 
+constant. Heat flux to the coolant was assigned as a function of time. The boundary 
+conditions for the considered cases are provided in Table 1. 
+In accordance with [6] for the cases at Kout=20 the pressure drop is assigned to be equal to 
+0.12 MPa. At this, for the subcase with NSPC=1.5 coolant flowrate through the channel when it 
+is not heated, is equal to 0.091 kg/s. For cases with other values of Kout the pressure drop was 
+chosen proceeding from the condition that the flowrate is equal to 0.091 kg/s at NSPC=1.5. 
+ 
+Table 1. Boundary conditions for the calculations cases 
+Cases 
+Boundary conditions 
+Kout 
+NSPC 
+Tin , ºС 
+Δpch *), Pa 
+20 
+0.5 
+375 
+0.12·106 
+1.0 
+340 
+1.5 
+286 
+2.0 
+223 
+2.5 
+154 
+10 
+1.5 
+286 
+0.10·106 
+5 
+1.5 
+286 
+0.93·105 
+2 
+0.5 
+375 
+0.87·105 
+1.0 
+340 
+1.5 
+286 
+2.0 
+223 
+2.5 
+154 
+*  pout = 25 MPa; pin = pout + Δpch 
+ 
+In the course of the transient as the fluid temperature increased at the channel outlet, the 
+flowrate through the channels decreased, which caused a still greater temperature increase. 
+At a certain moment the flow became unstable and oscillations of the coolant flowrate arose. 
+Close to the instability threshold the rate of power increasing was 21,3 W/s, but at the 
+
+=== PAGE 6 ===
+beginning of the transient within 10 s (from the 2nd to the 12th seconds) a considerable power 
+surge was assigned which reduced the calculation time. The plot of the power increasing is 
+schematically presented in Figure 3. 
+ 
+Figure 3. Scheme of the power increasing 
+ 
+The pipe was modeled as one channel, divided into 61 nodes. 
+Close to the instability threshold next formal criteria was used to define the beginning of 
+instability: 
+. 
+ 
+Obtained results for the base cases with water 
+ 
+The plots of heating power, inlet and outlet flow rate, NTPC as a function of time for the 
+different cases are presented in Figures 4 – 11. 
+For cases with Kout=2 all calculations were automatically interrupted before the instability 
+threshold because outlet water temperature amount to 800ºС (code limitation) (see 
+Figure 12). 
+All calculation results are summarized in Stability Map (see Table 2 and Figure 13). 
+ 
+!"#$%&'(
+)*+$,%&-(
+!
+=
+!"
+!#$%C
+
+=== PAGE 7 ===
+Table 2. Results of calculations: instability threshold 
+Cases 
+Results 
+Kout 
+NSPC 
+NTPC 
+20 
+0.5 
+3.21 
+1.0 
+2.8 
+1.5 
+2.93 
+2.0 
+3.35 
+2.5 
+3.73 
+10 
+1.5 
+3.53 
+5 
+1.5 
+4.28 
+2 
+0.5 
+- 
+1.0 
+- 
+1.5 
+- 
+2.0 
+- 
+2.5 
+- 
+ 
+The plots of the period of oscillations and ratio of transit time to the period of oscillations are 
+presented in Figures 14, 15. 
+
+=== PAGE 8 ===
+ 
+ 
+ 
+Figure 4. Calculation results for the case with Kout=20 and Nspc=0.5 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!
+'!!!!
+E!!!!
+)!!!!
+!
+C!!
+"!!!
+"C!!
+#!!!
+#C!!
+A!!!
+*+,-./MN
+2P4-5./SN
+ST8-5V.W.;.#C.<2TV.=[2?.;.!]C.
+?AB5C+a.E.*c<2GE[?.
+e-58+ITJ.?ATaa-J.
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+'!!
+#!!!
+#'!!
+A!!!
+A'!!
+%!!!
+I-./MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGM!"'M
+hiBa<-]MMMIk4elMghM
+m/a;-nRTMhiR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+C!!
+"!!!
+"C!!
+#!!!
+#C!!
+A!!!
+)*+,-./M
+N)2P
+45S,T8-V-W-#C-;258-N<2P-W-!=C-
+P[?T]*A-B-)C;2aB<P-
+E,TS*c5G-P[5AA,G-
+
+=== PAGE 9 ===
+ 
+ 
+ 
+Figure 5. Calculation results for the case with Kout=20 and Nspc=1.0 
+ 
+ 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!
+'!!!!
+E!!!!
+)!!!!
+*!!!!
+!
+#!!
+%!!
+'!!
+)!!
+"!!!
+"#!!
+"%!!
+"'!!
+")!!
++,-./MN2
+P45.S/MT2
+T8V.SW/;/</#C/=P8W/[?P]/</"A!/
+]BCSa,E/c/+G=Pec?]/
+I.SV,J8h/]B8EE.h/
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+A!!
+C!!
+E!!
+*!!
+#!!!
+#A!!
+#C!!
+#E!!
+#*!!
+I-./MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGM#"!M
+hiBa<-]MMMIk4elMghM
+m/a;-nRTMhiR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+#!!
+%!!
+'!!
+)!!
+"!!!
+"#!!
+"%!!
+"'!!
+")!!
+*+,-./MN
+2*P4
+5ST-8V.W.;.#C.<PSV.2=P4.;."[!.
+4?]8A+B.C.*a<PEC=4.
+c-8T+GSe.4?SBB-e.
+
+=== PAGE 10 ===
+ 
+ 
+ 
+Figure 6. Calculation results for the case with Kout=20 and Nspc=1.5 
+ 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!
+'!!!!
+E!!!!
+)!!!!
+*!!!!
+"!!!!!
+!
+#!!
+%!!
+'!!
+)!!
+"!!!
+"#!!
+"%!!
++,-./MN2
+P45.S/MT2
+T8V.SW/;/</#C/=P8W/[?P]/</"AC/
+]BCSa,E/c/+G=Pec?]/
+I.SV,J8h/]B8EE.h/
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+A!!
+C!!
+E!!
+*!!
+#!!!
+#A!!
+#C!!
+I-./MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGM#"'M
+hiBa<-]MMMIk4elMghM
+m/a;-nRTMhiR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+#!!
+%!!
+'!!
+)!!
+"!!!
+"#!!
+"%!!
+*+,-./MN
+2*P4
+5ST-8V.W.;.#C.<PSV.2=P4.;."[C.
+4?]8A+B.C.*a<PEC=4.
+c-8T+GSe.4?SBB-e.
+
+=== PAGE 11 ===
+ 
+ 
+ 
+Figure 7. Calculation results for the case with Kout=20 and Nspc=2.0 
+ 
+ 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!!
+C"!!!!
+!
+"!!
+#!!
+A!!
+%!!
+C!!!
+C"!!
+C#!!
+CA!!
+C%!!
+"!!!
+'E)*+,-.
+/MN*2+,P.
+P45*2S+T+8+"V+W/4S+;</=+8+"[!+
+=?]2AEB+C+'aW/EC<=+
+c*25EG4e+=?4BB*e+
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+A!!
+C!!
+E!!
+*!!
+#!!!
+#A!!
+#C!!
+#E!!
+#*!!
+A!!!
+I-./MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGMA"!M
+hiBa<-]MMMIk4elMghM
+m/a;-nRTMhiR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+C!!
+"!!!
+"C!!
+#!!!
+)*+,-./M
+N)2P
+45S,T8-V-W-#C-;258-N<2P-W-#=!-
+P[?T]*A-B-)C;2aB<P-
+E,TS*c5G-P[5AA,G-
+
+=== PAGE 12 ===
+ 
+ 
+ 
+Figure 8. Calculation results for the case with Kout=20 and Nspc=2.5 
+ 
+ 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!!
+C"!!!!
+C#!!!!
+!
+"!!
+#!!
+A!!
+%!!
+C!!!
+C"!!
+C#!!
+CA!!
+'E)*+,-.
+/MN*2+,P.
+P45*2S+T+8+"V+W/4S+;</=+8+"[V+
+=?]2AEB+C+'aW/EC<=+
+c*25EG4e+=?4BB*e+
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+A!!
+C!!
+E!!
+*!!
+#!!!
+#A!!
+#C!!
+#E!!
+I-./MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGMA"'M
+hiBa<-]MMMIk4elMghM
+m/a;-nRTMhiR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+#!!
+%!!
+'!!
+)!!
+"!!!
+"#!!
+"%!!
+"'!!
+*+,-./MN
+2*P4
+5ST-8V.W.;.#C.<PSV.2=P4.;.#[C.
+4?]8A+B.C.*a<PEC=4.
+c-8T+GSe.4?SBB-e.
+
+=== PAGE 13 ===
+ 
+ 
+ 
+Figure 9. Calculation results for the case with Kout=10 and Nspc=1.5 
+ 
+ 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!!
+C"!!!!
+!
+"!!
+#!!
+A!!
+%!!
+C!!!
+C"!!
+C#!!
+'E)*+,-K
+/MN*2+,PK
+P45*2S+T+8+"V+W/4S+;</=+8+C[VS+?!"#+8+C!+
+=]A2BEC+a+'EW/ca<=+
+G*25Ee4I+=]4CC*I+
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+A!!
+C!!
+E!!
+*!!
+#!!!
+#A!!
+#C!!
+I-K/MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGM#"'EMi!"#MGM#!M
+hMBa<-]MkMIl4emkghM
+n/a;-oRTMhMR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+#!!
+%!!
+'!!
+)!!
+"!!!
+"#!!
+"%!!
+*+,-K/MN
+2*P4
+5ST-8VKWK;K#CK<PSVK2=P4K;K"[CVK?!"#$;K"!K
+4]A8B+CKaK*E<Pca=4K
+G-8T+eSIK4]SCC-IK
+
+=== PAGE 14 ===
+ 
+ 
+ 
+Figure 10. Calculation results for the case with Kout=5 and Nspc=1.5 
+ 
+ 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!!
+C"!!!!
+C#!!!!
+CA!!!!
+!
+"!!
+#!!
+A!!
+%!!
+C!!!
+C"!!
+C#!!
+CA!!
+'E)*+,-K
+/MN*2+,PK
+P45*2S+T+8+"V+W/4S+;</=+8+C[VS+?!"#+8+V+
+=]A2BEC+a+'EW/ca<=+
+G*25Ee4I+=]4CC*I+
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+A!!
+C!!
+E!!
+*!!
+#!!!
+#A!!
+#C!!
+#E!!
+I-K/MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGM#"'EMi!"#MGM'M
+hMBa<-]MkMIl4emkghM
+n/a;-oRTMhMR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+#!!
+%!!
+'!!
+)!!
+"!!!
+"#!!
+"%!!
+"'!!
+*+,-K/MN
+2*P4
+5ST-8VKWK;K#CK<PSVK2=P4K;K"[CVK?!"#$;KCK
+4]A8B+CKaK*E<Pca=4K
+G-8T+eSIK4]SCC-IK
+
+=== PAGE 15 ===
+ 
+ 
+ 
+Figure 11. Calculation results for the case with Kout=2 and Nspc=1.5 
+ 
+ 
+!
+"!!!!
+#!!!!
+A!!!!
+%!!!!
+C!!!!!
+C"!!!!
+C#!!!!
+CA!!!!
+C%!!!!
+!
+'!!
+C!!!
+C'!!
+"!!!
+"'!!
+E!!!
+E'!!
+#!!!
+)*+,-K/M
+N2P,4-K5M
+5ST,48-V-W-"'-;NS8-<=N[-W-C?'8-]!"#-W-"-
+[AB4C*a-E-)c;NGE=[-
+e,4T*ISJ-[ASaa,J-
+!"!!
+!"!#
+!"!A
+!"!%
+!"!C
+!"!'
+!"!E
+!"!F
+!"!*
+!"!+
+!"#!
+!
+'!!
+#!!!
+#'!!
+A!!!
+A'!!
+%!!!
+%'!!
+C!!!
+I-K/MNOP
+4ROOMST8VMWR;/MN<=[OP
+?]T/;
+AB;T/;
+CR;/aEMcMGMA'M4eREMIgehMGM#"'EMi!"#MGMAM
+hMBa<-]MkMIl4emkghM
+n/a;-oRTMhMR]]/TM
+!
+"
+#
+A
+%
+C
+'
+E
+!
+C!!
+"!!!
+"C!!
+#!!!
+#C!!
+A!!!
+AC!!
+%!!!
+)*+,-K/M
+N)2P
+45S,T8-V-W-#C-;258-N<2P-W-"=C8-[!"#$W-#-
+P?]TA*B-C-)a;2EC<P-
+c,TS*G5e-P?5BB,e-
+
+=== PAGE 16 ===
+ 
+Figure 12. Output fluid temperature for the case with Kout=2 and Nspc=1.5 
+ 
+ 
+Figure 13. Stability Map for the vertical channel with water 
+ 
+!""
+#""
+$""
+%""
+C""
+'""
+(""
+)""
+"
+%""
+*"""
+*%""
+!"""
+!%""
+#"""
+#%""
+$"""
++,-./012
++.-3.456T4./0/892
+!"!
+!"#
+A"!
+A"#
+%"!
+%"#
+C"!
+!"!
+A"!
+%"!
+C"!
+'"!
+#"!
+E"!
+)"!
+*"!
++"!
+A!"!
+,-K/
+,MK/
+N2P45S5%!
+N2P45S5A!
+N2P45S5#
+/TP8V:;5<5-=>K?<M/
+@A84:BCa5/TC;;Aa5
+
+=== PAGE 17 ===
+ 
+Figure 14. Period of oscillations as function of NSPC 
+ 
+ 
+Figure 15. Ratio of transit time to the period of oscillations as function of NSPC 
+ 
+!
+"
+#
+$
+%
+&!
+!
+!"#
+A
+A"#
+%
+%"#
+C
+! "#$
+'E)*+,-+.-+/M*112P*+4/-5/S-
+!"#$%&'
+!"#$%('
+!"#$%)
+T8V):*4-;-<=['?;]T
+AE)P*M21-T8244E1-
+!"#
+!"A
+!"%
+!"C
+!"'
+!"E
+!
+!"C
+)
+)"C
+#
+#"C
+A
+! "#$
+*+,-./.M/,1+2P-,/,-4R/,./,SR/TR1-.8/.M/.PV-::+,-.2P/
+!"#$%&'
+!"#$%('
+!"#$%)
+;S<1=-2/>/?@ABC>a;
+ER1,-V+:/;S+22R:/
+
+=== PAGE 18 ===
+Sensitive analysis and inaccuracy estimation 
+It will be submitted at the 3rd RCM. 
+ 
+References 
+1. Yagov, P.V., Churkin, A.N., Mokhov, V.A., Computer code TEMPA-SC and first experience 
+of its application // Scientific and Technical Seminar “Reactors with supercritical parameters of 
+water” 6-7 September 2007, IPPI, Obninsk, pp.151-160. 
+2. Churkin, A.N., Yagov, P.V., Mokhov, V.A., Shchekin, I.G., Computer code TEMPA-SC: 
+simulation of thermal-hydraulic processes in the core of VVER-SCP reactor // 4th International 
+Symposium on Supercritical Water-Cooled Reactors, March 8-11, 2009, Heidelberg, 
+Germany, Paper No. 02 (http://www.hplwr.eu/public/Symposium/Proceedings_01-20.zip). 
+3. Churkin, A.N., Mathematical simulation of processes of heat-and-mass transfer in the 
+heating rods bundle, Abstract of Ph.D. Thesis, OKB “Gidropress”, 2006. 
+4. Gentry, R.A., Martin, R.E., Daly, B.J., An Eulerian differencing method for unsteady 
+compressible flow problems // J. of Comput. Phys, 1966, V.1, P.87–118. 
+5. Ambrosini, W., Specifications for a Benchmark Exercise on Flow Stability in Heated 
+Channels with Supercritical Fluids for the IAEA Coordinated Research Programme on Heat 
+Transfer Behaviour and Thermo-hydraulics Codes Testing for SCWRs. Rev.3. Pisa, March 
+16th, 2009. 
+6. Ambrosini, W., On the effect of the total pressure drop across the channel in the proposed 
+stability benchmark exercise. Addendum to the Report Specifications for a Benchmark 
+Exercise on Flow Stability in Heated Channels with Supercritical Fluids. Rev. 2. Pisa, 
+November 14th, 2009. 
+Nomenclature 
+E – internal energy per unit mass, J/kg; 
+F – cross section area, m2; 
+f – body force per unit mass, m/s2; 
+G – longitudinal coolant flowrate, kg/s; 
+g – acceleration of gravity, m/s2; 
+h – enthalpy, J/kg; 
+l – length, m; 
+М – transfer coolant flowrate, kg/s; 
+
+=== PAGE 19 ===
+NSPC – sub-pseudocritical number; 
+NTPC – trans-pseudocritical number; 
+n –outward unit vector to the surface S; 
+p – pressure, Pa; 
+q – heat flux, W/m2; 
+S – surface area, m2; 
+T – temperature, ºC; 
+t – time, s; 
+V – volume, m3; 
+v – transverse velocity, m/s; 
+w –longitudinal velocity, m/s; 
+z – axial distance, m. 
+Greek letters 
+ΘG – turbulent flux of the longitudinal momentum, kg∙m/s2; 
+Θh – turbulent flux of the enthalpy, W; 
+Θρ – turbulent flux of the mass, kg/s; 
+ρ – density, kg/m3; 
+τ – wall shear stress, N/m2; 
+σ – viscous stress tensor, N/m2. 
+Subscripts 
+ch – channel; 
+i, j – channel number; summation index of coordinate in equations (1) – (4); 
+k – layer number; 
+n – control volume number; 
+w – wall; 
+z – in axial direction; 
+in – inlet; 
+out – outlet; 
+src – coolant source. 
+ 

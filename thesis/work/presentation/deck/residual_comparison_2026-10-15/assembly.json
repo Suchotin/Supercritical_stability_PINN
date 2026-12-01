@@ -1,0 +1,10 @@
+{
+  "slide_count": 17,
+  "replaced_slide": 8,
+  "existing_parts_changed": [
+    "[Content_Types].xml",
+    "ppt/slides/slide8.xml",
+    "ppt/slides/_rels/slide8.xml.rels"
+  ],
+  "source_sha256": "4127f435014714b29ea9de505a1f5bede1abe2fdda5cc9b9dba691953acbe55c"
+}

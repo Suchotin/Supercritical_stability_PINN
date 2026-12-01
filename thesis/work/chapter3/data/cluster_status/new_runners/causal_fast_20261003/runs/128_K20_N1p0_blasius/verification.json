@@ -1,0 +1,10 @@
+{
+  "value_join": 0.0,
+  "derivative_join": 5.551115123125783e-17,
+  "residual_parity": 1.0963452368173421e-13,
+  "shortened_window_error": 0.0,
+  "hvp_fd_relative": 7.242204719269921e-11,
+  "direct_call_seconds": 0.028837778295079868,
+  "factorized_call_seconds": 0.011393466653923193,
+  "passed": true
+}

@@ -1,0 +1,1120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="canonical" href="https://cyberleninka.ru/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd" />
+
+    <title>Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД – тема научной статьи по физике читайте бесплатно текст научно-исследовательской работы в электронной библиотеке КиберЛенинка</title>
+    <meta name="keywords" content="научная статья бесплатно на тему Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД текст научной работы по физике из научного журнала Глобальная ядерная безопасность. СВЕРХКРИТИЧЕСКИЕ ПАРАМЕТРЫ, SUPERCRITICAL PARAMETERS, ТЕПЛОНОСИТЕЛЬ, COOLANT, ТЕПЛОВЫДЕЛЯЮЩАЯ СБОРКА, FUEL ASSEMBLY, ТЕПЛООБМЕН, HEAT TRANSFER, РАСЧЕТНЫЙ КОД, NUMERICAL SIMULATION CODE" />
+    <meta name="description" content="В статье представлены результаты численного моделирования теплообмена в ТВС реактора на сверхкритических параметрах теплоносителя. Расчет проводился с целью верификации расчетного кода ANSYS CFX. Верификация кода проводилась с использованием эмпирических зависимостей для критерия Нуссельта. В результате расчета были получены поля температур и скоростей теплоносителя. Результаты расчета в целом согласуются с экспериментальными данными." />
+
+    <link rel="stylesheet" media="all" href="/app.css?2824926673" />
+    <link rel="preload" href="/fonts/ProximaNovaBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ProximaNovaRegular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ProximaNovaExtraCondensedLight.woff2" as="font" type="font/woff2" crossorigin>
+    
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <meta name="robots" content="NOODP" />
+  <meta name="robots" content="noyaca" />
+
+  <meta property="og:url" content="https://cyberleninka.ru/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd" />
+  <meta property="og:site_name" content="КиберЛенинка" />
+  <meta property="og:title" content="Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД" />
+  <meta property="og:description" content="В статье представлены результаты численного моделирования теплообмена в ТВС реактора на сверхкритических параметрах теплоносителя. Расчет проводился с целью верификации расчетного кода ANSYS CFX. Верификация кода проводилась с использованием эмпирических зависимостей для критерия Нуссельта. В результате расчета были получены поля температур и скоростей теплоносителя. Результаты расчета в целом согласуются с экспериментальными данными." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://cyberleninka.ru/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd/og" />
+  <meta property="og:image:width" content="1074" />
+  <meta property="og:image:height" content="480" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@CyberLeninka" />
+
+    
+
+<link rel="preconnect" href="https://yastatic.net">
+<link rel="preconnect" href="https://securepubads.g.doubleclick.net">
+<link rel="preconnect" href="https://exchange.buzzoola.com">
+<link rel="preconnect" href="https://pb.adriver.ru">
+<link rel="preconnect" href="https://ad.mail.ru">
+<link rel="preconnect" href="https://ads.betweendigital.com">
+<script src="https://yandex.ru/ads/system/header-bidding.js" async></script>
+<script>window.yaContextCb = window.yaContextCb || []</script>
+<script src="https://yandex.ru/ads/system/context.js" async></script>
+<script src="https://content.adriver.ru/AdRiverFPS.js" async></script>
+<script src="https://cdn.skcrtxr.com/roxot-wrapper/js/roxot-manager.js?pid=1f462bba-63b2-4d05-8a2c-12cb7f02b607" async></script>
+
+<script>
+const adfoxBiddersMap = {
+  "myTarget": "763128",
+  "betweenDigital": "793538",
+  "adriver": "776589",
+  "otm": "1460822",
+  "buzzoola": "769160",
+  "sape": "1697231",
+  "mediasniper": "2297743",
+  "mediatoday": "2365797",
+  "roxot": "2723510",
+  "gnezdo":"2930570",
+  "hybrid":"2994840",
+  "smi2":"3125554",
+  "link": "3389346",
+  "adfox_yandex_adplay-adv":"3294122",
+  "ohmybid": "3434190",
+  "videonow": "2930576"
+};
+
+var biddersCpmAdjustmentMap = {
+  'myTarget': 0.46,
+  'betweenDigital': 0.84,
+  'adriver': 0.79,
+  'otm': 0.87,
+  'buzzoola': 0.77,
+  'sape': 0.79,
+  'mediasniper': 0.79,
+  'mediatoday': 0.68,
+  'gnezdo': 0.92,
+  'hybrid': 0.92,
+  'smi2': 0.9
+};
+
+if (window.innerWidth >= 768) {
+
+  
+
+
+  adUnits = [
+    {
+      "code": "adfox_head",
+      "sizes": [[970,250],[300,250],[300,300],[970,90],[728,90]],
+      "bids": [
+        {"bidder": "myTarget", "params": {"placementId": 320990}},
+        {"bidder": "betweenDigital", "params": {"placementId": 2674177}},
+        {"bidder": "adriver", "params": {
+          "placementId": "20:cyberleninka_970x250",
+          "additional": {"ext": {"query": "custom=10=20&cid=" + localStorage.getItem('adrcid')}}
+        }},
+        {"bidder": "otm", "params": {"placementId": "911"}},
+        {"bidder": "buzzoola", "params": {"placementId": 1221042}},
+        {"bidder": "sape", "params": {"placementId": 821135}},
+        {"bidder": "mediasniper", "params": {"placementId": 360005}},
+        {"bidder": "roxot", "params": {"placementId": "51768c0a-c428-4776-a4ba-1025d94c29ad", "sendTargetRef": true}},
+        {"bidder": "gnezdo", "params": {"placementId": 353101}},
+        {"bidder": "hybrid", "params": {"placementId": "661fc2a34d506e1118632ce8"}},
+        {"bidder": "smi2", "params": {"placementId": "103126"}},
+        {"bidder": "link", "params": {"placementId": "cdf306abf7023052d3eb67588de05431"}},
+        {"bidder":"videonow","params":{"placementId":"16232754"}},
+        {"bidder": "ohmybid", "params": {"placementId": "HOdayBV9B8Q9L3FV"}}
+      ]
+    },
+
+    {
+      "code": "adfox_side1",
+      "sizes": [[300,600],[300,250],[300,300],[240,400],[240,600]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320974}},
+        {"bidder":"betweenDigital","params":{"placementId":2673847}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_240x400_side1",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder": "otm","params":{"placementId":"912"}},
+        {"bidder": "buzzoola","params":{"placementId":1221043}},
+        {"bidder": "sape","params":{"placementId":821136}},
+        {"bidder": "mediasniper","params":{"placementId":360006}},
+        {"bidder": "mediatoday","params":{"placementId":9682}},
+        {"bidder": "roxot","params":{"placementId":"d82943a0-d3d0-41b5-9ce9-ecf5c59a1c2e","sendTargetRef":true}},
+        {"bidder": "hybrid","params":{"placementId":"661fc2c67bc72ff858bdcfb4"}},
+        {"bidder": "smi2","params":{"placementId":"103131"}},
+        {"bidder": "adfox_yandex_adplay-adv","params":{"p1":"dgped","p2":"jdhb"}},
+        {"bidder":"link","params":{"placementId":"b98512a98211345da7923634e913ca47"}},
+        {"bidder":"videonow","params":{"placementId":"16233892"}},
+        {"bidder":"ohmybid","params":{"placementId":"zySZorOzKZhXjdDj"}}
+      ]
+    },
+
+    {
+      "code": "adfox_side2",
+      "sizes": [[300,600],[300,250],[300,300],[240,400],[240,600]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320975}},
+        {"bidder":"betweenDigital","params":{"placementId":2673848}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_240x400_side2",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"913"}},
+        {"bidder":"buzzoola","params":{"placementId":1221044}},
+        {"bidder":"sape","params":{"placementId":821138}},
+        {"bidder":"mediasniper","params":{"placementId":360007}},
+        {"bidder":"mediatoday","params":{"placementId":9682}},
+        {"bidder":"roxot","params":{"placementId":"80dadf4c-5c8d-4bc3-b0e0-1328270a7d94","sendTargetRef":true}},
+        {"bidder":"hybrid","params":{"placementId":"661fc2f54d506e1118632cea"}},
+        {"bidder":"smi2","params":{"placementId":"103132"}},
+        {"bidder":"link","params":{"placementId":"8232acc3e5e0ffb434bce7b63999dcca"}},
+        {"bidder":"videonow","params":{"placementId":"16234941"}},
+        {"bidder":"ohmybid","params":{"placementId":"NcqadnIaACfH7uWm"}}
+      ]
+    },
+
+    {
+      "code": "adfox_top1",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320978}},
+        {"bidder":"betweenDigital","params":{"placementId":2673849}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250_1",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"914"}},
+        {"bidder":"buzzoola","params":{"placementId":1221045}},
+        {"bidder":"sape","params":{"placementId":821140}},
+        {"bidder":"mediasniper","params":{"placementId":360008}},
+        {"bidder":"mediatoday","params":{"placementId":9675}},
+        {"bidder":"roxot","params":{"placementId":"a4d837bd-166d-4cb9-8210-34688740a4ef","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353095}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3157bc72ff858bdcfb6"}},
+        {"bidder":"smi2","params":{"placementId":"103133"}},
+        {"bidder":"adfox_yandex_adplay-adv","params":{"p1":"dgpec","p2":"jbzl"}},
+        {"bidder":"link","params":{"placementId":"0b21aa98d95dcb9bf6258692583009c0"}},
+        {"bidder":"ohmybid","params":{"placementId":"9bXBoQSn0JqFIuA8"}}
+      ]
+    },
+
+    {
+      "code": "adfox_top2",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320979}},
+        {"bidder":"betweenDigital","params":{"placementId":2673850}},
+        {"bidder":"otm","params":{"placementId":"915"}},
+        {"bidder":"buzzoola","params":{"placementId":1221046}},
+        {"bidder":"sape","params":{"placementId":821142}},
+        {"bidder":"mediasniper","params":{"placementId":360009}},
+        {"bidder":"mediatoday","params":{"placementId":9676}},
+        {"bidder":"roxot","params":{"placementId":"8cc4e575-2379-4c53-9d3b-457a4abeabbc","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353096}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3334d506e1118632cec"}},
+        {"bidder":"smi2","params":{"placementId":"103134"}},
+        {"bidder":"link","params":{"placementId":"aa4cde959439c223735f8c5d1272d9d6"}},
+        {"bidder":"videonow","params":{"placementId":"16235894"}},
+        {"bidder":"ohmybid","params":{"placementId":"Mniw5psCV5bYbDPP"}}
+      ]
+    },
+
+    {
+      "code": "adfox_mid1",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320982}},
+        {"bidder":"betweenDigital","params":{"placementId":2673851}},
+        {"bidder":"otm","params":{"placementId":"916"}},
+        {"bidder":"buzzoola","params":{"placementId":1221047}},
+        {"bidder":"sape","params":{"placementId":821143}},
+        {"bidder":"mediasniper","params":{"placementId":360010}},
+        {"bidder":"mediatoday","params":{"placementId":9677}},
+        {"bidder":"roxot","params":{"placementId":"def97489-bf90-4dc2-b25d-6e98089bdbea","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353097}},
+        {"bidder":"hybrid","params":{"placementId":"661fc34d4d506e1118632cf6"}},
+        {"bidder":"smi2","params":{"placementId":"103135"}},
+        {"bidder":"link","params":{"placementId":"cc58da3f5040ed3f081281d234642f1b"}},
+        {"bidder":"videonow","params":{"placementId":"16617416"}},
+        {"bidder":"ohmybid","params":{"placementId":"hvP3ncZ9Z3IcN7kP"}}
+      ]
+    },
+
+    {
+      "code": "adfox_mid2",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320983}},
+        {"bidder":"betweenDigital","params":{"placementId":2673852}},
+        {"bidder":"otm","params":{"placementId":"917"}},
+        {"bidder":"buzzoola","params":{"placementId":1221048}},
+        {"bidder":"sape","params":{"placementId":821144}},
+        {"bidder":"mediasniper","params":{"placementId":360011}},
+        {"bidder":"mediatoday","params":{"placementId":9678}},
+        {"bidder":"roxot","params":{"placementId":"1253e1f2-f966-4c30-bb31-d73d70170b5e","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353098}},
+        {"bidder":"hybrid","params":{"placementId":"661fc59c4d506e1118632d08"}},
+        {"bidder":"smi2","params":{"placementId":"103136"}},
+        {"bidder":"link","params":{"placementId":"03db8f736f856b5a7989654cb20fb4b4"}},
+        {"bidder":"videonow","params":{"placementId":"16237809"}},
+        {"bidder":"ohmybid","params":{"placementId":"epg8ArJA41baCf0f"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot1",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320985}},
+        {"bidder":"betweenDigital","params":{"placementId":2673854}},
+        {"bidder":"otm","params":{"placementId":"918"}},
+        {"bidder":"buzzoola","params":{"placementId":1221049}},
+        {"bidder":"sape","params":{"placementId":821145}},
+        {"bidder":"mediasniper","params":{"placementId":360012}},
+        {"bidder":"mediatoday","params":{"placementId":9679}},
+        {"bidder":"roxot","params":{"placementId":"57ea14a5-a9dc-421d-8f05-7dbcf17e3619","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353099}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3817bc72ff858bdcfbe"}},
+        {"bidder":"smi2","params":{"placementId":"103137"}},
+        {"bidder":"link","params":{"placementId":"746ae63162e72a09439269ffb366a9f5"}},
+        {"bidder":"ohmybid","params":{"placementId":"Ybi2I2NcSMHFHAUL"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot2",
+      "sizes": [[300,250]],
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320988}},
+        {"bidder":"betweenDigital","params":{"placementId":2673853}},
+        {"bidder":"otm","params":{"placementId":"919"}},
+        {"bidder":"buzzoola","params":{"placementId":1221050}},
+        {"bidder":"sape","params":{"placementId":821146}},
+        {"bidder":"mediasniper","params":{"placementId":360013}},
+        {"bidder":"mediatoday","params":{"placementId":9680}},
+        {"bidder":"roxot","params":{"placementId":"10b6c096-8ccd-4d62-9e78-d7500399003d","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353100}},
+        {"bidder":"hybrid","params":{"placementId":"661fc3a24d506e1118632cf8"}},
+        {"bidder":"smi2","params":{"placementId":"103138"}},
+        {"bidder":"link","params":{"placementId":"412c7b3a30c7a86a40df78707a0effed"}},
+        {"bidder":"videonow","params":{"placementId":"16236896"}},
+        {"bidder":"ohmybid","params":{"placementId":"tf3WAI4nf1jZxl3p"}}
+      ]
+    }
+  ];
+
+  var userTimeout = 1200;
+
+  var syncPixels = [
+    {
+      bidder: 'sape',
+      pixels: ['https://acint.net/cmatch/?dp=14&pi=1630222']
+    }
+  ];
+
+  window.YaHeaderBiddingSettings = {
+    biddersMap: adfoxBiddersMap,
+    adUnits: adUnits,
+    timeout: userTimeout,
+    syncPixels: syncPixels
+  };
+
+
+
+
+
+} else {
+
+  adUnits = [
+    {
+      "code": "adfox_top1",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320966}},
+        {"bidder":"betweenDigital","params":{"placementId":2673855}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250mob_1",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"907"}},
+        {"bidder":"buzzoola","params":{"placementId":1221037}},
+        {"bidder":"sape","params":{"placementId":821190}},
+        {"bidder":"mediasniper","params":{"placementId":360001}},
+        {"bidder":"mediatoday","params":{"placementId":9671}},
+        {"bidder":"roxot","params":{"placementId":"2735e182-e1c2-422b-b7d3-b1ee1ecbb439","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353090}},
+        {"bidder":"hybrid","params":{"placementId":"661fc22c7bc72ff858bdcfb2"}},
+        {"bidder":"smi2","params":{"placementId":"103127"}},
+        {"bidder":"link","params":{"placementId":"317a18769d3b042bcd12d87c18153cdc"}},
+        {"bidder":"videonow","params":{"placementId":"3393503"}},
+        {"bidder":"ohmybid","params":{"placementId":"oqv6s4quummeiGOn"}}
+      ]
+    },
+
+    {
+      "code": "adfox_mid1",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320968}},
+        {"bidder":"betweenDigital","params":{"placementId":2673856}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250mob_2",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"908"}},
+        {"bidder":"buzzoola","params":{"placementId":1221039}},
+        {"bidder":"sape","params":{"placementId":821191}},
+        {"bidder":"mediasniper","params":{"placementId":360002}},
+        {"bidder":"mediatoday","params":{"placementId":9672}},
+        {"bidder":"roxot","params":{"placementId":"6e1adc14-1564-4bfb-9789-1f4b4caf9bb7","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353091}},
+        {"bidder":"hybrid","params":{"placementId":"661fc24e4d506e1118632ce2"}},
+        {"bidder":"smi2","params":{"placementId":"103128"}},
+        {"bidder":"link","params":{"placementId":"d194b3f2f2b4a8b0c899fbc4b2e475d0"}},
+        {
+          "bidder": "adfox_yandex_adplay-adv",
+          "params": {
+            "p1": "dkyya",
+            "p2": "jopb"
+          }
+        },
+        {"bidder":"videonow","params":{"placementId":"16229115"}},
+        {"bidder":"ohmybid","params":{"placementId":"YHowFqVl0va3sLxs"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot1",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320969}},
+        {"bidder":"betweenDigital","params":{"placementId":2673857}},
+        {"bidder":"adriver","params":{
+          "placementId":"20:cyberleninka_300x250mob_3",
+          "additional":{"ext":{"query":"custom=10=20&cid="+localStorage.getItem('adrcid')}}
+        }},
+        {"bidder":"otm","params":{"placementId":"909"}},
+        {"bidder":"buzzoola","params":{"placementId":1221040}},
+        {"bidder":"sape","params":{"placementId":821192}},
+        {"bidder":"mediasniper","params":{"placementId":360003}},
+        {"bidder":"mediatoday","params":{"placementId":9673}},
+        {"bidder":"roxot","params":{"placementId":"3a70251b-7720-4736-b3a6-ea209d5feedc","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353092}},
+        {"bidder":"hybrid","params":{"placementId":"661fc26d4d506e1118632ce4"}},
+        {"bidder":"smi2","params":{"placementId":"103129"}},
+        {"bidder":"link","params":{"placementId":"1565397ffd8f126ff093e1e81b9ad40f"}},
+        {"bidder":"videonow","params":{"placementId":"16230384"}},
+        {"bidder":"ohmybid","params":{"placementId":"BUVNSDdXEDKvWKcK"}}
+      ]
+    },
+
+    {
+      "code": "adfox_bot3",
+      "sizes": [[300,250],[300,300]],
+      "codeType": "combo",
+      "bids": [
+        {"bidder":"myTarget","params":{"placementId":320971}},
+        {"bidder":"betweenDigital","params":{"placementId":2673858}},
+        {"bidder":"otm","params":{"placementId":"910"}},
+        {"bidder":"buzzoola","params":{"placementId":1221041}},
+        {"bidder":"sape","params":{"placementId":821193}},
+        {"bidder":"mediasniper","params":{"placementId":360004}},
+        {"bidder":"mediatoday","params":{"placementId":9674}},
+        {"bidder":"roxot","params":{"placementId":"6ddc5b2a-3e9c-4917-b29e-a5a381a58063","sendTargetRef":true}},
+        {"bidder":"gnezdo","params":{"placementId":353093}},
+        {"bidder":"hybrid","params":{"placementId":"661fc2844d506e1118632ce6"}},
+        {"bidder":"smi2","params":{"placementId":"103130"}},
+        {"bidder":"link","params":{"placementId":"959a5bd2b2b6eb23343b893e24d8093f"}},
+        {"bidder":"videonow","params":{"placementId":"16231837"}},
+        {"bidder":"ohmybid","params":{"placementId":"RUR2bXlUyFsYdcHx"}}
+      ]
+    }
+  ];
+
+  var userTimeout = 1300;
+
+  var syncPixels = [
+    {
+      bidder: 'sape',
+      pixels: ['https://acint.net/cmatch/?dp=14&pi=1630222']
+    }
+  ];
+
+  window.YaHeaderBiddingSettings = {
+    biddersMap: adfoxBiddersMap,
+    adUnits: adUnits,
+    timeout: userTimeout,
+    syncPixels: syncPixels
+  };
+}
+</script>
+
+
+
+  <meta name="citation_title" content="Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД" />
+  
+    <meta name="citation_author" content="Грузинцев Даниил Сергеевич" />
+  
+    <meta name="citation_author" content="Шелегов Алексей Сергеевич" />
+  
+
+	
+  
+	
+
+  <meta name="citation_publication_date" content="2014" />
+  <meta name="citation_journal_title" content="Глобальная ядерная безопасность" />
+  <meta name="citation_fulltext_html_url" content="https://cyberleninka.ru/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd" />
+  <meta name="citation_abstract_html_url" content="https://cyberleninka.ru/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd" />
+  <meta name="citation_pdf_url" content="https://cyberleninka.ru/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd/pdf" />
+  <meta name="citation_publisher" content="Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский ядерный университет «МИФИ»" />
+  <meta name="citation_issue" content="2 (11)" />
+  <meta name="citation_volume" content="" />
+  <meta name="citation_issn" content="2305-414X" />
+  
+    <meta name="citation_eissn" content="2499-9733" />
+  
+  <meta name="citation_keywords" content="СВЕРХКРИТИЧЕСКИЕ ПАРАМЕТРЫ, SUPERCRITICAL PARAMETERS, ТЕПЛОНОСИТЕЛЬ, COOLANT, ТЕПЛОВЫДЕЛЯЮЩАЯ СБОРКА, FUEL ASSEMBLY, ТЕПЛООБМЕН, HEAT TRANSFER, РАСЧЕТНЫЙ КОД, NUMERICAL SIMULATION CODE" />
+  
+    <meta name="eprints.creators_name" content="Грузинцев Даниил Сергеевич" />
+  
+    <meta name="eprints.creators_name" content="Шелегов Алексей Сергеевич" />
+  
+  <meta name="eprints.metadata_visibility" content="show" />
+  <meta name="eprints.ispublished" content="pub" />
+  <meta name="eprints.full_text_status" content="public" />
+  <meta name="eprints.type" content="article" />
+  <meta name="eprints.title" content="Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД" />
+  <meta name="eprints.date" content="2014" />
+  <meta name="eprints.date_type" content="published" />
+  <meta name="eprints.document_url" content="https://cyberleninka.ru/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd" />
+  <meta name="eprints.publication" content="Глобальная ядерная безопасность" />
+  <meta name="eprints.publisher" content="Федеральное государственное автономное образовательное учреждение высшего образования «Национальный исследовательский ядерный университет «МИФИ»" />
+  <meta name="eprints.refereed" content="TRUE" />
+  <meta name="eprints.citation" content="Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД // Глобальная ядерная безопасность. 2014. Выпуск номер 2 (11), С.59-63" />
+  <meta name="eprints.place_of_pub" content="Россия, Москва" />
+  <meta name="eprints.number" content="2 (11)" />
+  <meta name="eprints.volume" content="" />
+  <meta name="eprints.pagerange" content="59-63" />
+  <meta name="eprints.issn" content="2305-414X" />
+  <meta name="eprints.abstract" content="The article is devoted to the results of numerical simulation of heat transfer characteristics of a fuel assembly cooled by a water of super critical parameters. It also corresponds about the calculation done for verification of ANSYS CFX code. The authors tell about the verification carried out with the use of empirical correlations for Nusselt criterion. The flow velocity field and temperature distribution are obtained. The results of a simulation in a whole are in agreement with experimental data." />
+  
+    <meta name="eprints.eissn" content="2499-9733" />
+  
+  <meta name="eprints.keywords" content="СВЕРХКРИТИЧЕСКИЕ ПАРАМЕТРЫ, SUPERCRITICAL PARAMETERS, ТЕПЛОНОСИТЕЛЬ, COOLANT, ТЕПЛОВЫДЕЛЯЮЩАЯ СБОРКА, FUEL ASSEMBLY, ТЕПЛООБМЕН, HEAT TRANSFER, РАСЧЕТНЫЙ КОД, NUMERICAL SIMULATION CODE" />
+  
+  <meta name="eprints.abstract" content="В статье представлены результаты численного моделирования теплообмена в ТВС реактора на сверхкритических параметрах теплоносителя. Расчет проводился с целью верификации расчетного кода ANSYS CFX. Верификация кода проводилась с использованием эмпирических зависимостей для критерия Нуссельта. В результате расчета были получены поля температур и скоростей теплоносителя. Результаты расчета в целом согласуются с экспериментальными данными." />
+  
+
+
+  </head>
+
+  <body id="body">
+    <div id="vk_api_transport"></div>
+    <div id="menu" style="height: 55px;"></div>
+
+    <div class="content" style="overflow: visible;">
+      <div class="main">
+        
+
+<span itemscope="itemscope" itemtype="http://schema.org/ScholarlyArticle">
+<div class="cover mobhide">
+  <a href="/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd/viewer"><img src="/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd/cover" alt="Научная статья на тему 'Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД'" itemprop="image" /><img class="cover-overlay" src ="/images/tsvg/view.svg" /></a>
+</div>
+<div>
+  <h1><i itemprop="headline">Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД</i> <span>Текст научной статьи по специальности &laquo;<i itemprop="articleSection">Физика</i>&raquo;</span></h1>
+  <div class="infoblock authors visible">
+    <div id="article-authors" style="min-height: 35px;"></div>
+    <div class="top-cc" style="min-height: 20px;">
+    
+      <div class="statitem label-cc" title="Лицензия Creative Commons"><img src="/images/tsvg/cc-label.svg" />CC BY</div>
+    
+    
+      <div class="statitem views" title="Просмотры"><img src ="/images/tsvg/view.svg" />646</div><div class="statitem downloads" title="Загрузки"><img src ="/images/tsvg/download.svg" />185</div>
+    </div>
+  </div>
+
+  <div class="infoblock">
+    
+    <div id="article-controls" style="min-height: 118px;"></div>
+  </div>
+
+	
+  <div class="infoblock">
+    <div class="full">
+      <div style="font-size: 0; text-align: center; height: 350px;">
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+          <div id="adfox_top1"></div>
+        </div>
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+          <div id="adfox_top2"></div>
+        </div>
+        <div id="crt-4f158b60" style="width:720px;height:250px;" class="mobhide"></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'top');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=top"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+  <div class="infoblock">
+    <div class="half">
+			
+      <div class="title">Журнал<a href="https://scholar.google.com/citations?view_op=list_hcore&amp;venue=SB4SVZeDz3MJ.2019&amp;hl=ru" class="scholar" target="_blank"><img src="/images/scholar.svg" /></a></div>
+      <span><a href="/journal/n/globalnaya-yadernaya-bezopasnost">Глобальная ядерная безопасность</a></span>
+      <div class="labels">
+	      <div class="label year"><time itemprop="datePublished" datetime="2014">2014</time></div>
+        
+  <div class="label vak">ВАК</div>
+
+      </div>
+    </div>
+    <div class="half-right">
+      <div class="title">Область наук</div>
+      <ul>
+        <li><a href="/article/c/physical-sciences">Физика</a></li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="infoblock visible">
+    <div class="full keywords">
+      <div class="title" >Ключевые слова</div>
+      <i itemprop="keywords">
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">СВЕРХКРИТИЧЕСКИЕ ПАРАМЕТРЫ</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">SUPERCRITICAL PARAMETERS</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">ТЕПЛОНОСИТЕЛЬ</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">COOLANT</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">ТЕПЛОВЫДЕЛЯЮЩАЯ СБОРКА</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">FUEL ASSEMBLY</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">ТЕПЛООБМЕН</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">HEAT TRANSFER</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">РАСЧЕТНЫЙ КОД</span> / 
+        
+          <span class="hl to-search" title="Найти все статьи с этим ключевым словом">NUMERICAL SIMULATION CODE</span>
+        
+      </i>
+    </div>
+  </div>
+  
+
+  
+  <div class="infoblock">
+    <div class="full abstract">
+      <h2>Аннотация <span>научной статьи по физике, автор научной работы — Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич</span></h2>
+      <p itemprop="description">В статье представлены результаты численного моделирования <span class="hl to-search">теплообмена</span> в ТВС реактора на <span class="hl to-search">сверхкритических параметрах</span> <span class="hl to-search">теплоносителя</span>. Расчет проводился с целью верификации <span class="hl to-search">расчетного кода</span> ANSYS CFX. Верификация кода проводилась с использованием эмпирических зависимостей для критерия Нуссельта. В результате расчета были получены поля температур и скоростей <span class="hl to-search">теплоносителя</span>. Результаты расчета в целом согласуются с экспериментальными данными.</p>
+    </div>
+  </div>
+  
+
+	
+	<div class="infoblock">
+		<div class="full">
+			<div style="font-size: 0; text-align: center; height: 350px;">
+			        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+					<div id="adfox_mid1"></div>
+				</div>
+			        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+					<div id="adfox_mid2"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'mid');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=mid"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+	<div class="infoblock visible">
+    <div class="full">
+      <h2 class="right-title">Похожие темы <span>научных работ по физике , автор научной работы — Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич</span></h2>
+      <ul class="list">
+        
+        <li>
+          <a class="similar" href="/article/n/primenenie-koltsevyh-teplovydelyayuschih-elementov-v-reaktorah-vver-so-sverhkriticheskimi-parametrami">
+            <div class="title">Применение кольцевых тепловыделяющих элементов в реакторах ВВЭР со сверхкритическими параметрами</div>
+            <span>2015 / Дмитриев Сергей Михайлович, Комаров Алексей Владимирович, Фарафонов Владимир Александрович</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/vybor-optimalnogo-razmera-vnutrennego-diametra-koltsevogo-teplovydelyayuschego-elementa-dlya-reaktorov-s-natrievym-teplonositelem">
+            <div class="title">Выбор оптимального размера внутреннего диаметра кольцевого тепловыделяющего элемента для реакторов с натриевым теплоносителем</div>
+            <span>2016 / Комаров Алексей Владимирович, Фарафонов Владиир Александрович</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/analiz-effektivnosti-primeneniya-peremeshivayuschih-reshetok-intensifikatorov-teploobmena-v-teplovydelyayuschih-sborkah">
+            <div class="title">Анализ эффективности применения перемешивающих решеток-интенсификаторов теплообмена в тепловыделяющих сборках альтернативной конструкции реакторов ВВЭР-1000</div>
+            <span>2010 / Дмитриев С. М., Самойлов О. Б., Лукьянов В. Е., Морозкин N. О. Н.</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/k-voprosu-o-chislennom-raschete-teplootdachi-ot-sterzhnevyh-teplovydelyayuschih-elementov-yadernyh-reaktorov-vver">
+            <div class="title">К вопросу о численном расчете теплоотдачи от стержневых тепловыделяющих элементов ядерных реакторов ВВЭР</div>
+            <span>2014 / Марков П. В.</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="similar" href="/article/n/verifikatsiya-cfd-programmy-logos-na-baze-eksperimentalnyh-issledovaniy-ngtu-po-izucheniyu-lokalnogo-massoobmena-potoka-teplonositelya">
+            <div class="title">Верификация cfd-программы Логос на базе экспериментальных исследований НГТУ по изучению локального массообмена потока теплоносителя в ТВС</div>
+            <span>2016 / Дмитриев Сергей Михайлович, Добров Александр Алексеевич, Легчанов Максим Александрович, Хробостов Александр Евгеньевич</span>
+          </a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann"><i>i</i><span>Не можете найти то, что вам нужно? Попробуйте сервис <a target="_blank" onclick="ga('send', 'event', 'user', 'b_ocr_click');" href="https://bibloid.ru/?utm_source=cyberleninka.ru&amp;utm_medium=article&amp;utm_campaign=similar">подбора литературы</a>.</span></div>
+    </div>
+  </div>
+
+  <div class="infoblock visible">
+    <div id="viewer-inline"></div>
+  </div>
+
+	
+  <div class="infoblock">
+    <div class="full">
+      <div style="font-size: 0; text-align: center; height: 350px;">
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+          <div id="adfox_bot1"></div>
+        </div>
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+          <div id="adfox_bot2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'bot');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=bot"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+  
+  <div class="infoblock">
+    <div class="full abstract">
+      <h2>Numerical Simulation of Heat Transfer Characteristics of SCWR Fuel Assembly</h2>
+      <p itemprop="description">The article is devoted to the results of numerical simulation of <span class="hl to-search">heat transfer</span> characteristics of a <span class="hl to-search">fuel assembly</span> cooled by a water of super critical parameters. It also corresponds about the calculation done for verification of ANSYS CFX code. The authors tell about the verification carried out with the use of empirical correlations for Nusselt criterion. The flow velocity field and temperature distribution are obtained. The results of a simulation in a whole are in agreement with experimental data.</p>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+      <h2 class="right-title">Текст научной работы <span>на тему «Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД»</span></h2>
+      <div class="ocr" itemprop="articleBody">
+        <div class="ocr-banner">
+          <div id="ad-sidebar" class="ad-adaptive"></div>
+        </div>
+				
+        <p>﻿ГЛОБАЛЬНАЯ ЯДЕРНАЯ БЕЗОПАСНОСТЬ, 2014 №2(11), С. 59-63</p>
+        <p>ИЗЫСКАНИЕ, ПРОЕКТИРОВАНИЕ, ^	СТРОИТЕЛЬСТВО И МОНТАЖ</p>
+        <p>ТЕХНОЛОГИЧЕСКОГО ОБОРУДОВАНИЯ АЭС</p>
+        <p>УДК 621.039.517.6</p>
+        <p>ЧИСЛЕННОЕ МОДЕЛИРОВАНИЕ ТЕПЛООБМЕНА В ТВС РЕАКТОРА ВВЭР-СКД</p>
+        <p>© 2014 г. Д.С. Грузинцев, А.С. Шелегов</p>
+        <p>Обнинский институт атомной энергетики - филиал Национального исследовательского ядерного университета «МИФИ», Обнинск, Калужская обл.</p>
+        <p>В статье представлены результаты численного моделирования теплообмена в ТВС реактора на сверхкритических параметрах теплоносителя. Расчет проводился с целью верификации расчетного кода ANSYS CFX. Верификация кода проводилась с использованием эмпирических зависимостей для критерия Нуссельта. В результате расчета были получены поля температур и скоростей теплоносителя. Результаты расчета в целом согласуются с экспериментальными данными.</p>
+        <p>Ключевые слова: сверхкритические параметры, теплоноситель, тепловыделяющая сборка, теплообмен, расчетный код.</p>
+        <p>Поступила в редакцию 02.06.2014 г.</p>
+        <p>В стратегическом документе Минатома России «Облик атомной науки в XXI веке» реакторные установки на закритических параметрах отнесены к перспективным. Их основное назначение - усовершенствование действующих водоохлаждаемых реакторов на тепловых нейтронах со сравнительно низким КПД. Эту задачу должен решать ВВЭР-СКД, КПД энергоблока с которым может достигать 40 - 45% [1]. ОКБ «Гидропресс» предлагает несколько концептуальных проектов реактора ВВЭР-СКД с различным спектром нейтронов и схемами циркуляции теплоносителя [2]. Каждый проект реактора обладает своими преимуществами и своими недостатками, которые необходимо устранить путем проведения комплекса расчетно-экспериментальных работ.</p>
+        <p>ЧИС ЛЕННОЕ МОДЕЛИРОВАНИЕ ТЕПЛООБМЕНА ТВС РЕАКТОРА ВВЭР-СКД</p>
+        <p>Численное моделирование теплообмена при сверхкритических параметрах теплоносителя проводилось для тепловыделяющей сборки реактора ВВЭР-СКД, конструкция которой предложена ОКБ «Гидропресс» [2]. Поперечное сечение ТВС данной конструкции представлено на рисунке 1а. Тепловыделяющие элементы с наружным диаметром dнар=10,7 мм расположены в ТВС треугольной упаковки (шахматное расположение) с шагом 12 мм.</p>
+        <p>Для численного моделирования теплообмена ТВС реактора ВВЭР-СКД была выбрана расчетная область тепловыделяющей сборки, состоящая из 6 регулярных элементарных ячеек, образованных семью ТВЭЛами. Расчетная область представлена на рисунке 1б.</p>
+        <p>По известным геометрическим размерам для проведения расчетов была разработана твердотельная расчетная модель выбранной области ТВС. Разработка модели проводилась при помощи Design Modeler, входящего в состав программного комплекса ANSYS Workbench. Расчетная сетка, сгенерированная в приложении CFX-Mesh, для модели представлена на рисунке 1в.</p>
+        <p>©Издательство Национального исследовательского ядерного университета «МИФИ», 2014</p>
+        <p>а)</p>
+        <p>б)</p>
+        <p>в)</p>
+        <p>Рис. 1. Геометрия ТВС реактора ВВЭР-СКД: а) поперечное сечение; б) расчетная область; в) расчетная сетка</p>
+        <p>Сетка является частично структурируемой. Детализация сетки проводилась путем ee сгущения в области течений теплоносителя на границе с поверхностью ТВЭЛов. Сгущение проводилось по гиперболическому закону. Для центрального ТВЭЛа также проводилось сгущение сетки на границе стенка-жидкость. Количество элементов сетки составило порядка 12 млн. штук.</p>
+        <p>Ввиду неопределенности значений расхода по ТВС активной зоны, по элементарным ячейкам ТВС на входе задавалось средние значение скорости теплоносителя W = 0,78 м/с (pW = 606,06 кг/м2с), рассчитанное по техническим характеристикам реактора ВВЭР-СКД. Температура на входе tвх = 280 °С, давление Pref = 25 МПа, энерговыделение qv соответствует реакторному и задавалось для двух вариантов:</p>
+        <p>-	средне нагруженной qv= 1,07-108 Вт/м3;</p>
+        <p>-	максимально нагруженной qv = 1,39-108 Вт/м3.</p>
+        <p>Длина энерговыделения составляет 4050 мм.</p>
+        <p>С целью экономии вычислительных ресурсов, оболочка тепловыделяющих элементов, ввиду ее тонкостенности, была исключена из расчетной модели, но учитывалась программно, путем задания в ТВЭЛах на границе стенка-жидкость термического сопротивления, а именно задавалась толщина оболочки 5 = 0,55 мм и ее теплопроводность X = 16,5 Вт/м-К [2]. Теплофизические свойства воды рассчитывались с использованием стандартной библиотеки ANSYS-CFX (IAPWS Ш97). Теплофизические свойства топлива задавались постоянными, соответствующими UO2.</p>
+        <p>РЕЗУЛЬТАТЫ РАСЧЕТА И ИХ АНАЛИЗ</p>
+        <p>Расчеты проводились при вариации энерговыделения с использованием двух моделей турбулентности ^е и ^О. В результате расчета были получены распределение температуры; поле температур; поле скоростей теплоносителя.</p>
+        <p>На рисунке 2а показано распределение температур в поперечном сечении участка на высоте 0,03 м. Максимальное значение температуры выявлено в центре ТВЭЛов и составляет для данного сечения 410 °С. Температура стенки - 364 °С. Градиент температур в ТВЭЛе равен 10°С/мм. Такой большой градиент температур в топливе объясняется чрезвычайно низкой теплопроводностью керамики UO2 (X = 8,68 Вт/мК). Градиент температур по радиусу ТВЭЛа представлен на рисунке 2б.</p>
+        <p>а)	б)</p>
+        <p>Рис. 2. Распределение температур в поперечном сечении 1,07108 Вт/м3) участка на высоте 0,03 м: а) поле температур; б) градиент температур в сечении А-А</p>
+        <p>На рисунке 3 представлено распределение скоростей в трех характерных участках. На рисунке 3а представлено распределение скоростей на участке 0,5 м. Данный участок характеризуется не сильно изменяющимися свойствами теплоносителя. Профиль скорости имеет классическую форму скорости. Максимум скорости наблюдается в центре элементарной ячейки и составляет 1 м/с. Во второй зоне (рис. 3б) происходит перераспределение профиля скорости ввиду сильно изменяющихся свойств теплоносителя: вязкость, плотность. При формировании профиля скорости на данном участке большое значение имеют архимедовы силы, возникающие ввиду больших градиентов плотностей по сечению элементарной ячейки. Можно отметить, что максимум скорости находится в узком сечении ячейки. Уменьшение градиентов плотности и вязкости приводит профиль скорости к классическому виду с максимумом скорости в центре элементарной ячейки (см рис. 3в). Скорость теплоносителя от сечения к сечению увеличивается, что связано с уменьшением плотности теплоносителя.</p>
+        <p>а)</p>
+        <p>8-35«е-001 |т в&#34;-!]</p>
+        <p>б)</p>
+        <p>в)</p>
+        <p>Рис. 3. Распределение скоростей теплоносителя: а) 0,5 м; б) 1,48 м; в) 3м</p>
+        <p>ВЕРИФИКАЦИЯ РАСЧЕТНОГО КОДА ANSYS-CFX</p>
+        <p>Верификация расчетного кода ANSYS-CFX проводилась с использованием экспериментальных данных. Использовались следующие эмпирические зависимости [3]:</p>
+        <p>-	Бишопа: Ш = 6,9 -10-3- Re0&#39;9•Pr0&#39;66• (^)0,43;</p>
+        <p>Pf</p>
+        <p>„« П7 Р 0,43 м 0,43 ^ 0,43</p>
+        <p>-	Дидякин-Попова: Nu =0,021^е0,8 •Рг0,7 •	■	•	;</p>
+        <p>Pf •</p>
+        <p>&#39;Кх</p>
+        <p>вх	^вх</p>
+        <p>- ФЭИ: № = 0,021^е0,8^г0,75^ (^)0Д ■ (-)0^ (—/ .</p>
+        <p>pf сР{.</p>
+        <p>Ввиду того, что имеет место теплообмен с сильно изменяющимися теплофизическими свойствами теплоносителя, необходимо для расчета теплоотдачи учитывать неизетермичность потока теплоносителя. Неизетермичность учитывается введением соответствующих поправок на изменение теплофизических свойств теплоносителя:</p>
+        <p>Pw/Pf, СрУСРГ К/</p>
+        <p>где pw; Cpw; - плотность, теплоемкость, вязкость теплоносителя по температуре</p>
+        <p>стенки;</p>
+        <p>Р£ Cpf; [ - плотность, теплоемкость, вязкость теплоносителя в потоке.</p>
+        <p>При нахождении температуры стенки учитывалось падение давления по длине [4] и изменение теплофизических свойств воды [5].</p>
+        <p>Верификация кода АКБУБ-СЕХ проводилась по температуре стенки тепловыделяющего элемента. На рисунке 4 представлены распределения температуры стенки по длине в широком зазоре элементарной ячейки.</p>
+        <p>удт</p>
+        <p>Т*м11 [БииоЩ 1 &#39;.&#39;■.ч [Одоякин-Лопое)</p>
+        <p>Т™а11 (ФЭИ)</p>
+        <p>а)яУ= 1,07-108 Вт/м3, pW = 606,06 кг/м2с, к-8</p>
+        <p>б) Яу = 1,39108 Вт/м3, pW = 606,06 кг/м2с, к-8</p>
+        <p>-	Тлв11</p>
+        <p>-	I.&#39;. I Б* ч|м 1</p>
+        <p>-	ТчтаИ [Додякин-Попоа)</p>
+        <p>-	Ти.,&#39; I [ФДИ]</p>
+        <p>&#34;Г</p>
+        <p>в)яУ= 1,07-108 Вт/м3, pW = 606,06 кг/м2с, к-й</p>
+        <p>г) Яу = 1,39 108 Вт/м3, pW = 606,06 кг/м2с, к-й</p>
+        <p>Рис. 4. Распределения температуры стенки по длине</p>
+        <p>Хорошее совпадение результатов расчета по коду АКБУБ-СЕХ и экспериментальных данных наблюдается в первой зоне, которая характеризуется малым изменением свойств теплоносителя.</p>
+        <p>Различия результатов расчета и экспериментальных данных на втором и третьем участках, по всей видимости, связано с крупой расчетной сеткой. Для детального описания процессов тепломассообмена в этой области необходимо использовать более мелкую сетку.</p>
+        <p>С учетом погрешности в экспериментах, которая составляет ±20-25% по определению критериев Нуссельта, результаты расчета являются вполне приемлемыми. В ходе анализа результатов расчета выявлена сеточная зависимость решения.</p>
+        <p>ЗАКЛЮЧЕНИЕ</p>
+        <p>Разработана расчетная модель, которая состоит из 6 регулярных элементарных ячеек, образованных семью ТВЭЛами. Модель разработана на основе тепловыделяющей сборки реактора ВВЭР-СКД, конструкция которой предложена ОКБ «Гидропресс». Длина энерговыделения составляет 4050 мм, относительный шаг решетки S/d = 1,12. Расчет проводился для различных режимов при вариации энерговыделения и с использованием двух моделей турбулентности k-s и k-Q.</p>
+        <p>В результате расчета были получены распределение температур в ТВС и поле скоростей теплоносителя. Было проведено сравнение значений температуры оболочки тепловыделяющего элемента, рассчитанной в программе ANSYS-CFX, с температурой оболочки, рассчитанной по эмпирическим зависимостям. В ходе анализа результатов расчета выявлена сеточная зависимость решения. С учетом погрешности в экспериментах, которая составляет ±20-25 % по определению критериев Нуссельта, результаты расчета являются вполне приемлемыми.</p>
+        <p>СПИСОК ЛИТЕРАТУРЫ</p>
+        <p>1.	Кириллов, П.Л. Сверхкритические параметры - будущее реакторов с водяным теплоносителем и АЭС [Текст] / П.Л. Кириллов // Атомная техника за рубежом. - 2001. - №6.</p>
+        <p>2.	Васильченко, И.Н. и др. Концепция активной зоны ВВЭР-СКД; выбор конструкционных материалов и конструкция ТВС. Годовой отчет «Об основных научно-технических работах ОКБ «Гидропресс» за 2007 год» [Текст] / И.Н. Васильченко, С.Н. Кобелев, В.М. Махин и др. // Научно-технический и рекламный сборник №8. - Подольск, 2008.</p>
+        <p>3.	Grahm Richards, Igor Pioro, Glenn Harvel, Alexsei Shelegov, Pavel Kirillov. Temperature Profiles of a Vertical, 7-Element Bundle Cooled with Supercritical Freon-12 // Journal of Energy and Power Engineering. - 2013. - №2. - Volume 7.</p>
+        <p>4.	Кириллов, П.Л. и др. Справочник по теплогидравлическим расчетам [Текст] / П.Л. Кириллов, Ю.С. Юрьев, В.П. Бобков. - М.: Энергоатомиздат, 1990.</p>
+        <p>5.	Ривкин, С.Л. и др. Теплофизические свойства воды и водяного пара [Текст] / С.Л. Ривкин, А.А. Александров. - М., 1975.</p>
+        <p>Numerical Simulation of Heat Transfer Characteristics of SCWR Fuel Assembly</p>
+        <p>D.S. Grusintsev*, A.S. Shelegov**</p>
+        <p>Obninsk Institute of nuclear power engineering the Branch of National Research Nuclear University «MEPhI», 1 Studgorodok, Obninsk, Kaluzhskaya region, Russia 249040 * e-mail: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d8bfaaada2b1b6acabbdaef6bc98bfb5b9b1b4f6bbb7b5">[email&#160;protected]</a> ; ** e-mail: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d1b08ea2b9b4bdb4b6bea791bcb0b8bdffa3a4">[email&#160;protected]</a></p>
+        <p>Abstract - The article is devoted to the results of numerical simulation of heat transfer characteristics of a fuel assembly cooled by a water of super critical parameters. It also corresponds about the calculation done for verification of ANSYS CFX code. The authors tell about the verification carried out with the use of empirical correlations for Nusselt criterion. The flow velocity field and temperature distribution are obtained. The results of a simulation in a whole are in agreement with experimental data.</p>
+        <p>Keywords: supercritical parameters, coolant, fuel assembly, heat transfer, numerical simulation code.</p></div>
+    </div>
+  </div>
+
+	
+  <div class="infoblock visible">
+    <div class="full">
+      <div style="font-size: 0; text-align: center; height: 350px;">
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; max-width: 310px;">
+          <div id="adfox_bot3"></div>
+        </div>
+        <div style="display: inline-flex; vertical-align: top; text-align: center; justify-content: center; margin-left: 50px; max-width: 310px;">
+          <div id="adfox_bot4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="infoblock visible">
+    <div class="full">
+       <div class="bibloid_serp bibloid_serp_ann">
+         <i>i</i>
+         <span>Надоели баннеры? Вы всегда можете
+           <a
+            onclick="window.__cl_f.gaEvent('donate', 'click', 'bot2');"
+            href="/donate?utm_source=cyberleninka.ru&utm_medium=article&utm_campaign=bot2"
+           >отключить рекламу</a>.</span>
+       </div>
+    </div>
+  </div>
+
+	
+
+</div>
+</span>
+
+
+<div class="left-banner" style="width: 300px; margin-left: -320px; height: 4096px; display: flex; justify-content: space-around; align-items: flex-start;">
+  <div id="ad-left" class="ad-adaptive" style="position: -webkit-sticky; position: sticky; top: 40px; background: transparent; max-width: 310px;">
+    <div id="adfox_side1"></div>
+    <div id="crt-4f158390" style="width:300px;height:600px;" class="mobhide"></div>
+  </div>
+</div>
+
+<div class="right-banner" style="margin-left: 740px; height: 4096px; display: flex; justify-content: space-around; align-items: flex-start;">
+  <div id="ad-right" class="ad-adaptive" style="position: -webkit-sticky; position: sticky; top: 40px; background: transparent; max-width: 310px;">
+    <div id="adfox_side2"></div>
+    <div id="crt-4f158390-1" style="width:300px;height:600px;" class="mobhide"></div>
+  </div>
+</div>
+
+
+
+
+        <div class="footer">
+          <hr />
+          <div class="half">
+            <a href="/terms.html" target="_blank">Пользовательское соглашение</a>
+            <a href="/policy.html" target="_blank">Политика конфиденциальности</a>
+          </div>
+          <div class="half-right">
+            <a style="margin-top: 5px;" class="openscience" href="http://open-science.ru/" target="_blank"><img src="/images/openscience.svg" alt="Открытая наука" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/javascript" src="/app.js?2862416399" defer></script>
+    
+    <script type="text/javascript">
+      
+
+      window.__cl = function (f) {
+        if (!window.__cl_callbacks) {
+          window.__cl_callbacks = [];
+        }
+        window.__cl_callbacks.push(f);
+      };
+
+      window.__cl(function(app) {
+        var app = app.element(app.elm.Menu, 'menu', { user: window.__cl_user, id: "", path: "/article/n/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd" });
+        if (app == null) { return; }
+        window.notify.login = function() {
+          app.ports.showLoginSub.send();
+        }
+      });
+      window.__cl(function(app) {
+        app.element(app.elm.Notification.Persist, 'notification-persist', {
+          cookie: document.cookie
+        });
+      })
+    </script>
+
+    
+  
+  <script type="text/javascript">(window.Image ? (new Image()) : document.createElement('img')).src = 'https://vk.com/rtrg?p=VK-RTRG-113217-3vhqF';</script>
+  <script type="text/javascript">
+    (window.Image ? (new Image()) : document.createElement('img')).src = location.protocol + '//vk.com/rtrg?r=pBktsqObaAtvToEtTxQbb/cxSGdswTMQ5wcdtediEFrGEy1Rbzr/IMae3Notd2g/GdggCzMzIdcwjWAsDf7M*I1hGYLGK2Uho4KO3yct6a3PDEHu/PU3m87/qEKB5u005s5BZOxtV0KGfmxRfV5X4n3kmNOYtnudE89WXjBuKsQ-';
+  </script>
+  
+
+
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(15765706, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/15765706" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+
+  
+  <script type="text/javascript">
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+    ga('create', 'UA-33095299-1', 'auto');
+    ga('send', 'pageview');
+  </script>
+  
+
+
+    
+
+<script>
+  var adfox = function(id, params) {
+        window.yaContextCb.push(()=>{
+            Ya.adfoxCode.create({
+              ownerId: 254948,
+              containerId: id,
+              params: params
+            });
+          });
+  }
+
+  adfox('adfox_bot3', {
+    pp: 'nol',
+    ps: 'czgi',
+    p2: 'ganf',
+    puid1: ''
+  });
+  if (window.innerWidth >= 768) {
+    adfox('adfox_top1', {
+        pp: 'noj',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_top2', {
+        pp: 'noj',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_mid1', {
+        pp: 'nok',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_bot1', {
+        pp: 'nol',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_mid2', {
+        pp: 'nok',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_bot2', {
+        pp: 'nol',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+    adfox('adfox_bot4', {
+        pp: 'nol',
+        ps: 'czgi',
+        p2: 'ganf',
+        puid1: ''
+    });
+  } else {
+      adfox('adfox_top1', {
+          pp: 'noj',
+          ps: 'czgi',
+          p2: 'fwbj',
+          puid1: ''
+      });
+      adfox('adfox_mid1', {
+          pp: 'nok',
+          ps: 'czgi',
+          p2: 'fwbj',
+          puid1: ''
+      });
+      adfox('adfox_bot1', {
+          pp: 'nol',
+          ps: 'czgi',
+          p2: 'fwbj',
+          puid1: ''
+      });
+  }
+  if (window.innerWidth >= 1360) {
+    adfox('adfox_side1',{
+      pp: 'noj',
+      ps: 'czgi',
+      p2: 'fvyf',
+      puid1: ''
+    });
+    adfox('adfox_side2', {
+      pp: 'nok',
+      ps: 'czgi',
+      p2: 'fvyf',
+      puid1: ''
+    });
+  }
+</script>
+
+
+<script type="text/javascript">
+window.__cl(function(app) {
+  app.element(app.elm.Viewer.Inline, "viewer-inline", {
+    id:  16788984 ,
+    pages:  5 ,
+    link: "chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd",
+    doi: ""
+  })
+  var authors = app.element(app.elm.Article.Authors, "article-authors", {
+    is_author:  false ,
+    authors: [{"id":20500752,"name":"Грузинцев Даниил Сергеевич","link":"","status":""},{"id":20500753,"name":"Шелегов Алексей Сергеевич","link":"","status":""}] || [],
+    user: window.__cl_user
+  });
+  var controls = app.element(app.elm.Article.Controls, "article-controls", {
+    quotes: {
+      gost_electronic: "Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД \/\/ Глобальная ядерная безопасность. 2014. №2 (11). URL: https:\/\/cyberleninka.ru\/article\/n\/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd (дата обращения: 11.10.2026).",
+      gost_print: "Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД \/\/ Глобальная ядерная безопасность. 2014. №2 (11). С.59-63",
+      wiki: "{{статья|автор=Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич|заглавие=Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД|издание=Глобальная ядерная безопасность|год=2014|ссылка=https:\/\/cyberleninka.ru\/article\/n\/chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd|номер=2 (11)}}",
+      apa: "Грузинцев Даниил Сергеевич, \u0026 Шелегов Алексей Сергеевич (2014). Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД. Глобальная ядерная безопасность,  (2 (11)), 59-63.",
+      ama: "Грузинцев Даниил Сергеевич, Шелегов Алексей Сергеевич. Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД. Глобальная ядерная безопасность.  2014;(2 (11)):59-63.",
+      mla: "Грузинцев Даниил Сергеевич,  and Шелегов Алексей Сергеевич. \u0022Численное моделирование теплообмена в ТВС реактора ВВЭР-СКД\u0022 Глобальная ядерная безопасность, no. 2 (11), 2014, pp. 59-63."
+    },
+    pages:  5 ,
+    id:  16788984 ,
+    link: "chislennoe-modelirovanie-teploobmena-v-tvs-reaktora-vver-skd",
+    doi: "",
+    authors: [{"id":20500752,"name":"Грузинцев Даниил Сергеевич","link":"","status":""},{"id":20500753,"name":"Шелегов Алексей Сергеевич","link":"","status":""}] || [],
+    likes: {"likes":"0","dislikes":"0","user":0},
+    user: window.__cl_user
+  });
+
+  var claim = document.getElementById('claim')
+  if (claim) {
+    claim.onclick = function(e) {
+      e.preventDefault();
+      controls.ports.claim.send(true);
+    }
+  }
+
+  var searchFromSelector = function(sel) {
+    var els = document.querySelectorAll(sel);
+    els.forEach(function(el) {
+      var t = el.innerText;
+      el.onclick = function(e) {
+        e.preventDefault();
+        window.location.href = "/search?q=" + encodeURIComponent(t);
+      }
+    });
+  }
+  searchFromSelector(".to-search");
+});
+</script>
+
+
+    <div id="notification-flash"></div>
+    <div class="info"><div id="notification-persist"></div></div>
+  </body>
+</html>

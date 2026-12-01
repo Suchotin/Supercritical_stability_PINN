@@ -1,0 +1,16 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        R_i=\frac{du_{\theta,i}}{dt}+\frac{1}{|V_i|}\sum_{f\in\partial V_i}F_f\,n_f\,S_f,\\[2pt]
+        F_f=f\bigl(p_f(z_f)\bigr),\qquad\mathcal L=\frac{1}{N_r}\sum_{i=1}^{N_r}R_i^2
+        \end{gathered}$
+\end{document}

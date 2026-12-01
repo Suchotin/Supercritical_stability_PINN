@@ -1,0 +1,17 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        \frac{d\mathbf U}{dt}=\mathbf F(\mathbf U,t),\qquad\mathbf U=\bigl(h_1,\dots,h_N,\ I\bigr)^{\mathsf T},\\[2pt]
+        \frac{dh_j}{dt}=\frac{1}{\rho_j}\Bigl[q_v-\frac{G_{j-1}}{A}\,\frac{h_j-h_{j-1}}{\Delta z}\Bigr],\qquad
+        \frac{dI}{dt}=A\bigl(\Delta p-\Delta p_{\mathrm{ch}}\bigr)
+        \end{gathered}$
+\end{document}

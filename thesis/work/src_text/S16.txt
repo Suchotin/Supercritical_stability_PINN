@@ -1,0 +1,1256 @@
+
+=== PAGE 1 ===
+Binary structured physics-informed neural networks for solving
+equations with rapidly changing solutions
+Yanzhi Liu1, Ruifan Wu1, and Ying Jiang ∗1
+1School of Computer Science and Engineering, Guangdong Province Key Laboratory of
+Computational Science, Guangzhou, 510006, People’s Republic of China
+January 26, 2024
+Abstract
+Physics-informed neural networks (PINNs), rooted in deep learning, have emerged as a promising
+approach for solving partial differential equations (PDEs).
+By embedding the physical information
+described by PDEs into feedforward neural networks, PINNs are trained as surrogate models to ap-
+proximate solutions without the need for label data.
+Nevertheless, even though PINNs have shown
+remarkable performance, they can face difficulties, especially when dealing with equations featuring
+rapidly changing solutions. These difficulties encompass slow convergence, susceptibility to becoming
+trapped in local minima, and reduced solution accuracy. To address these issues, we propose a binary
+structured physics-informed neural network (BsPINN) framework, which employs binary structured neu-
+ral network (BsNN) as the neural network component. By leveraging a binary structure that reduces
+inter-neuron connections compared to fully connected neural networks, BsPINNs excel in capturing the
+local features of solutions more effectively and efficiently. These features are particularly crucial for
+learning the rapidly changing in the nature of solutions. In a series of numerical experiments solving
+Burgers equation, Euler equation, Helmholtz equation, and high-dimension Poisson equation, BsPINNs
+exhibit superior convergence speed and heightened accuracy compared to PINNs. From these experi-
+ments, we discover that BsPINNs resolve the issues caused by increased hidden layers in PINNs resulting
+in over-smoothing, and prevent the decline in accuracy due to non-smoothness of PDEs solutions.
+1
+Introduction
+Partial differential equations (PDEs) are essential mathematical tools that describe physical phenomena
+such as electricity [46], heat [2], and fluid flow [1]. They are crucial for understanding and solving natural
+phenomena and engineering problems. However, acquiring analytical solutions for PDEs can be exceedingly
+challenging, especially when dealing with highly nonlinear, unconventional boundary conditions, or intricate
+geometric shapes [36]. Therefore, computing numerical approximations for PDEs quickly and accurately
+holds significant importance. In the field of numerical methods for solving PDEs, there are many widely
+used methods, such as the finite element method [11], the finite volume method [13], the spectral method
+[37], and the finite difference method [6], often referred to as traditional numerical methods. However,
+to achieve higher accuracy, traditional numerical methods often require sufficiently fine grids of solution
+domains, which can result in significant computational costs [43].
+Additionally, when addressing PDEs
+characterized by state or parameter spaces with high dimensions, traditional numerical methods necessitate
+the subdivision of high-dimensional grids. Consequently, as the dimensionality increases, the computational
+cost will increase exponentially [21], occasionally rendering the computations infeasible. This challenging
+computational issue is commonly referred to as the “curse of dimensionality” [8].
+∗Corresponding author: jiangy32@mail.sysu.edu.cn
+1
+arXiv:2401.12806v2  [cs.LG]  25 Jan 2024
+
+=== PAGE 2 ===
+To address the aforementioned challenges related to conventional numerical methods, machine learning
+techniques have been employed for solving PDEs since the 1990s [10]. In particular, neural networks such as
+fully connected neural networks (FNNs), recurrent neural networks (RNNs), and residual neural networks
+(ResNets) are widely used in solving PDEs [22, 29, 32, 39]. These neural network-based methods require
+a substantial amount of accurately resolved or experimentally measured data for training. However, the
+cost of data acquisition in the fields of physics or biology modeling is prohibitively high. Consequently, we
+are often compelled to draw conclusions and make decisions in scenarios where only a limited amount of
+data or no data is available [30]. With the explosive growth of scientific machine learning [3] and automatic
+differentiation techniques [4] in recent years, a novel deep learning-based approach called physics-informed
+neural networks (PINNs) [30] has been proposed to overcome the reliance on training data by leveraging
+prior knowledge, such as physical laws. PINNs perform well in solving a wide range of PDEs, including
+the Navier-Stokes equations for incompressible flow, the Korteweg-de Vries equation involving third-order
+derivatives, and the Schr¨odinger equation with periodic boundary conditions. Building upon the PINNs,
+numerous variations have been subsequently proposed.
+For instance, spline-PINN [40], which combines
+Hermite splines with convolutional neural networks, and NSFnets [19], employed for solving the Navier-
+Stokes equations, among others.
+Nevertheless, PINNs encounter challenges related to convergence and accuracy degradation, especially
+when dealing with solutions that exhibit rapid changes at specific locations [5, 41]. To address this is-
+sue, researchers have introduced numerous enhancement techniques building upon PINNs to accelerate the
+training of PINNs while enhancing their accuracy [15, 17, 23, 25, 26, 42, 45].
+In [15], the problem of fitting d-dimensional discontinuous functions is transformed into the problem of
+fitting (d + 1)-dimensional continuous functions, allowing neural networks to achieve a good fit. However,
+knowing the precise locations of the discontinuities is required, and in practice, this information is often
+unknown.
+In [25], an approach is introduced to enhance the performance of PINNs in solving the Euler equations
+that model high-speed aerodynamic flows. This enhancement is achieved by employing clustered training
+points instead of the commonly used randomly distributed training points. The clustered training points are
+created by densely placing training points near the locations where the solution changes rapidly. However,
+determining the precise locations of numerical singularities can still be a challenge, especially when these
+regions have complex distributions.
+To solve ’stiff’ PDEs, which have solutions containing sharp spatial transitions or fast temporal evolution,
+an adaptive algorithm is proposed in [26]. This algorithm assigns a trainable weight parameter to each
+training point. During the training process, the weights of training points in challenging-to-solve regions
+increase, directing PINNs to pay more attention to these difficult areas.
+To address the issues of slow convergence or convergence difficulties for trainning PINNs, an optimization
+algorithm with adaptive weights is proposed [42]. In this algorithm, the loss weights corresponding to the
+partial differential equations and boundary conditions are computed using the eigenvalues of the neural
+tangent kernel matrix at each iteration.
+In [17, 23, 45], adaptive techniques including adaptive loss functions, adaptive activation functions, and
+adaptive sampling are employed to accelerate the training of PINNs while enhancing their accuracy.
+The aforementioned techniques for enhancing the performance of PINNs often require prior information
+about equation solutions, or an increase in the number of parameters. The adaptive techniques often result
+in higher memory consumption and additional training parameters for PINNs.
+In order to address the challenges associated with using PINNs to solve PDEs with rapidly changing
+solutions, we propose a framework called binary structured physics-informed neural network (BsPINN). In
+contrast to PINNs, BsPINNs can address equations with rapidly changing solutions using fewer parameters
+and without requiring knowledge about the locations of challenging-to-solve regions To evaluate the per-
+formance of BsPINNs, we employ them to tackle a wide range of PDEs, including Burgers equation, Euler
+equation, Helmholtz equation, and high-dimension Poisson equation, and conduct comparative analyses
+with PINNs.
+Our experimental findings reveal that, in contrast to PINNs, BsPINNs exhibit notable advantages, such
+as enhanced convergence speed and superior solution accuracy, particularly in scenarios involving PDEs with
+rapidly-changing solutions. Additionally, based on our experimental findings, we observe that BsPINNs
+overcome the issue of “over-smoothing” encountered by PINNs (refer to [28]).
+2
+
+=== PAGE 3 ===
+Moreover, BsPINNs also address the problem of low accuracy in solving PDEs with discontinuous so-
+lutions, a challenge faced by PINNs. When neural networks are used to solve PDEs with discontinuous
+solutions, the training points near the discontinuity region often exhibit significant training losses [25], ex-
+erting a substantial impact on the accuracy of the solution. These points are commonly referred to as
+transition points [34]. In practice, when sampling piecewise continuous functions, it is observed that the
+proportion of transition points among the sampled points is typically very low, and this proportion tends
+to decrease as the number of sampled points increases. In other words, the distribution of training points
+exhibits a long-tailed phenomenon and transition points belong to the “tail category” of the training points,
+making them more likely to be neglected by fully connected neural networks during the training process
+[31]. Consequently, this leads to low approximation accuracy of PINNs when dealing with discontinuous
+solution functions. Conversely, the proposed BsPINNs in this paper, due to its emphasis on local variations
+in functions, achieve higher accuracy when solving PDEs with discontinuous solutions.
+The rest of the paper is organized as follows. In Section 2, we provide a brief review of the mechanism
+employed by PINNs for solving PDEs. In Section 3, we introduce the motivations and inspirations behind the
+binary network structure in BsPINNs and present its mathematical representation, followed by an example
+of function approximation to confirm its accuracy. Section 4 is dedicated to utilizing BsPINNs to solve a
+wide range of PDEs and assessing their performance by comparing them with the corresponding PINNs in
+terms of both convergence speed and solution accuracy. Finally, some concluding remarks and future work
+are presented in Section 5.
+2
+Physics-Informed Neural Networks
+In this section, we review the mechanism of PINNs used to tackle PDEs. Further elaboration can be
+found in [30]. Consider the following initial-boundary value problem
+L(u(x, t)) = 0,
+x ∈Ω, t ∈(0, T],
+(1)
+B(u(x, t)) = ψ(x, t),
+x ∈∂Ω, t ∈(0, T],
+(2)
+u(x, t) = φ(x),
+x ∈¯Ω, t = 0.
+(3)
+In this context, (1), (2), and (3) correspond to the governing equations, boundary conditions, and initial
+conditions, respectively. The function u represents the solution of the PDE over the domain ¯Ω× [0, T]. To
+construct the loss function for PINNs, we introduce the following notations:
+RL(u(x, t)) := L(u(x, t)) −0,
+x ∈Ω, t ∈(0, T],
+(4)
+RB(u(x, t)) := B(u(x, t)) −ψ(x, t),
+x ∈∂Ω, t ∈(0, T],
+(5)
+RI(u(x, t)) := u(x, t) −φ(x),
+x ∈¯Ω, t = 0.
+(6)
+These three quantities can be interpreted as the residuals originating from the governing equations, boundary
+conditions, and initial conditions.
+Let uθ represent the output obtained by using PINNs parameterized by θ, which encompasses the
+network’s weights and biases.
+By replacing u in (4), (5), and (6) with uθ, we derive the foundational
+principle for constructing the loss function utilized during the training process of PINNs. These are denoted
+as RL (uθ (x, t)), RB (uθ (x, t)), and RI (uθ (x, t)), respectively. Here, the following partial derivatives
+∂uθ(x, t)
+∂x
+, ∂uθ(x, t)
+∂t
+, ∂2uθ(x, t)
+∂x2
+, ∂2uθ(x, t)
+∂t2
+, . . .
+are calculated by utilizing the approach of automatic differentiation [4]. In order to satisfy the PDEs, the
+ideal uθ should make the values of RL (uθ (x, t)), RB (uθ (x, t)), and RI (uθ (x, t)) equal to 0.
+For training uθ, the first step is to generate training points. Since (1), (2), and (3) respectively describe
+the governing equations, boundary conditions, and initial conditions of the initial-boundary value problem,
+the selection of training points must be conducted separately. Specifically, for the governing equations (1),
+training points need to be chosen within Ω× (0, T], denoted as
+n
+xj
+L, tj
+L
+oNL
+j=1. Similarly, for the boundary
+3
+
+=== PAGE 4 ===
+Figure 2.1: The architecture of a FNN. The purple arrows depict the fully connected relationships between
+different components.
+conditions (2) and the initial conditions (3), training points are selected on ∂Ω× (0, T] and ¯Ω× {0} respec-
+tively, denoted as
+n
+xj
+B, tj
+B
+oNB
+j=1 and
+n
+xj
+I, tj
+I
+oNI
+j=1. Here, NL, NB, and NI represent the respective numbers
+of training points chosen for the governing equations, boundary conditions, and initial conditions.
+In the training process of PINNs, we minimize the following loss function
+loss := lossL + λBlossB + λIlossI,
+where λB and λI represent the loss weights for boundary conditions and initial conditions, respectively,
+lossL :=
+1
+NL
+NL
+X
+j=1
+
+RL
+
+uθ
+
+xj
+L, tj
+L
+2
+, lossB :=
+1
+NB
+NB
+X
+j=1
+
+RB
+
+uθ
+
+xj
+B, tj
+B
+2
+,
+and
+lossI := 1
+NI
+NI
+X
+j=1
+
+RI
+
+uθ
+
+xj
+I, tj
+I
+2
+.
+The neural network architecture employed in PINNs consists of fully connected layers, illustrated in Fig.
+2.1. In this representation, wi, bi, and σi correspond to the weight, bias, and activation function of the i-th
+hidden layer (i = 0, 1, . . . , n −2). Here, x0 represents the input to the neural network, xn is the output,
+and xi signifies the output of the i-th hidden layer (i = 0, 1, . . . , n −2). It’s important to note that xi
+(i = 0, 1, . . . , n) is not necessarily a scalar, but can also denote a high-dimensional vector. The forward
+propagation process of the FNN can be expressed as follows:
+xi = σi−1 (wi−1xi−1 + bi−1 ),
+i = 1, 2, . . . , n.
+(7)
+When the solutions of partial differential equations do not exhibit drastic changes, indicating gradual
+variations, PINNs constructed with regular FNNs are effective in solving the problems. However, challenges
+arise when dealing with PDEs characterized by rapidly-changing solutions. In such cases, PINNs face issues,
+including slow initial convergence of the loss function during training, abrupt spikes in the loss function that
+are hard to reduce, and a susceptibility to becoming trapped in local minima, ultimately resulting in reduced
+solution accuracy. We propose BsPINNs, which are introduced in detail in the following section, to address
+these challenges encountered by PINNs.
+3
+Binary Structured Physics-Informed Neural Networks
+In this section, we will introduce binary structured physical information embedding neural networks,
+which can be used to solve the PDEs characterized by rapidly-changing solutions. To do so, we will first
+clarify the motivation and key ideas behind addressing such challenging problems. Subsequently, we will
+explore an innovative network structure - binary structured neural networks (BsNNs), which is an internal
+neural network component of BsPINNs. Finally, we will illustrate the characteristics of BsNNs through
+a specific example.
+It is important to note that, apart from the difference in neural network structure
+compared to PINNs, all other aspects of BsPINNs remain unchanged, including the construction of the loss
+function, parameter update methods, and more.
+4
+
+=== PAGE 5 ===
+3.1
+Motivations and inspirations
+A substantial body of existing literature indicates that PINNs are not suitable for solving PDEs charac-
+terized by rapidly-changing solutions [7, 18, 44, 45].
+Indeed, the network parameters of FNNs are globally correlated with the training data used during
+the network’s training. This correlation implies that any modification in a set of training data will induce
+changes in all network parameters. Consequently, when employing an FNN to approximate a target function,
+adjustments in the network parameters that enhance the accuracy of approximation in a localized region
+may simultaneously increase the overall error in approximating the entire target function. This behavior
+can result in the training process of an FNN getting stuck in a local minimum while optimizing the loss
+function. This phenomenon becomes particularly evident when the target function exhibits rapid changes.
+For instance, let’s consider the use of a FNN with four hidden layers, each comprising 32 neurons, to
+approximate the following function:
+f(x, y) =
+
+
+
+e
+−
+
+(x+0.5)2
+0.02
++ y2
+0.02
+
++ e
+−
+
+x2
+0.08 + y2
+0.08
+
++ e
+−
+
+(x−0.5)2
+0.02
++ y2
+0.02
+
+,
+(x, y) ∈Ω1,
+0.5,
+(x, y) ∈Ω\Ω1,
+(8)
+where
+Ω= [−1, 1]2,
+Ω1 = [−0.9, 0.9] × [−0.6, 0.6].
+We employ 15, 000 randomly sampled training points within Ω, utilize the sigmoid activation function,
+and terminate the training after 10, 000 iterations. As depicted in image (b) of Fig. 3.2, the FNN-based
+approximation of function f captures the general trend of the peaks but fails to represent the three distinct
+peaks individually. Instead, it forms a single, larger peak. Similarly, in areas where the function f exhibits
+discontinuities, the FNN-based approximation portrays the function f smoothly, but it fails to capture the
+jumps at the discontinuity points. This example illustrates that FNNs tend to perform poorly in accurately
+learning local features located in rapidly changing regions of functions.
+(a)
+(b)
+Figure 3.2: Function f on Ω(a) and the FNN-based approximation of function f (b).
+This observation naturally leads us to draw an analogy with approximating functions using Fourier
+series, a global approximation method renowned for capturing the overall characteristics of functions but
+limited in its ability to represent local features [38]. As demonstrated by the Gibbs phenomenon [14], the
+Fourier series of a function with a jump discontinuity tends to perform poorly. To better capture the local
+characteristics of functions, many researchers turn to wavelet series [9] which excel at approximating non-
+stationary functions or functions with rapidly changing local behaviors [24]. This is because the coefficients
+of wavelet series are only related to the local values of functions. When approximating a function using
+5
+
+=== PAGE 6 ===
+wavelet series, a change in the function’s value at a specific point affects only a subset of the coefficients of
+wavelet series, rather than all of them.
+This insight guides us in designing neural network structures suitable for capturing local features: neurons
+in the subsequent layer should be connected only to a subset of neurons in the previous layer.
+The aim to design a network for learning the local features of functions also brings to mind the idea of a
+“mixture of experts” (MoEs) model [16], where the model comprises multiple independent expert networks.
+Each expert specializes in solving a subproblem within a complex task, and their collective knowledge is
+combined to address the overall complex problem. In this context, we can design a neural network model
+similar to MoE, composed of multiple sub-networks, with each sub-network dedicated to learning a specific
+local feature of the solution. The collective knowledge gained by these sub-networks represents the complete
+set of solution features. Simultaneously, to facilitate coordination among the sub-networks and ensure the
+sensible allocation of the task of learning local features, we arrange for the sub-networks to share some
+parameters in the initial hidden layers.
+By amalgamating these concepts, we establish the BsNNs within BsPINNs. In the next subsection, we
+provide a detailed presentation of this architecture.
+3.2
+Binary structured network architecture
+(a)
+(b)
+Figure 3.3: (a) The general network structure of a BsNN. (b) The structure of a BsNN consists of 4 hidden
+layers, each with 8 neurons.
+Building upon the FNN architecture in equation (7), we introduce a novel network structure known as the
+Binary Structured Neural Network (BsNN), illustrated in Fig. 3.3(a). Each xi,j in Fig. 3.3(a) contains one
+or more neurons, and such xi,j is referred to as a “neuron block”. The purple arrows indicate fully connected
+relationship between two neuron blocks, reflecting trainable weight parameters connecting every neuron pair
+from the two neural blocks. Within the final layer, the outputs of each neuron block are concatenated and
+fully connected to the output xn. This structure resembles a binary tree, where the neuron blocks in each
+hidden layer, except the first and the last, are fully connected to two neuron blocks in the next hidden layer.
+In this network, wi,j, bi,j, and σi,j represent the weight, bias, and activation function, respectively, for
+the j-th branch of the i-th hidden layer (j = 0, 1, . . . , 2i −1, i = 0, 1, . . . , n −2). Correspondingly, wn−1,
+bn−1, and σn−1 denote the weight, bias, and activation function for the final layer. Each neuron block within
+the same hidden layer contains the same number of neurons, and this quantity is known as the “block size”
+of that hidden layer. In this paper, the number of neuron blocks for the i-th layer with 1 ≤i < n is 2i−1,
+and for 1 < i < n, the block size in the (i −1)-th layer is twice that of the i-th layer. Throughout this
+paper, we will consistently use the terms “neuron block” and “block size”.
+With these notations, the forward propagation of the BsNN can be mathematically expressed as follows:
+xi,j = σi−1,j
+
+wi−1,jxi−1,⌊j
+2⌋+ bi−1,j
+
+, i = 1, . . . , (n −1), j = 0, . . . ,
+ 2i−2 −1
+
+.
+6
+
+=== PAGE 7 ===
+The outputs xn−1,j (where j = 0, 1, . . . , (2n−2 −1)) are concatenated along the last dimension to create a
+variable referred to as xn−1. Subsequently, the final output of the BsNN is obtained as follows
+xn = σn−1(wn−1xn−1 + bn−1).
+Notably, when the network possesses substantial depth, the parameter count of a BsNN is notably lower
+than that of an equivalently sized FNN featuring the same quantity of neurons.
+To provide a more intuitive explanation of this architecture, let’s consider a BsNN comprising four
+hidden layers, each containing eight neurons, as depicted in Fig. 3.3 (b). In this diagram, the variables x
+and y represent the network inputs, while f represents the network output. The block size for each hidden
+layer is 8, 4, 2, and 1, respectively. The black squares symbolize the previously defined neuron blocks. The
+corresponding FNN with four hidden layers, each containing eight neurons, has 3, 297 trainable parameters.
+In contrast, the BsNN in Fig. 3.3(b) has 2, 017 trainable parameters. Therefore, the BsNN has only 61.1%
+of the parameters of the corresponding FNN, which significantly improves training speed and conserves
+memory. In subsequent discussions, the BsNN shown in Fig. 3.3 (b) will be denoted as “8-1”, and the
+corresponding FNN will be denoted as “4*8”. We will use this abbreviation notation throughout this paper.
+To validate the performance of the BsNN, we approximate the function f defined in (8) using the BsNN.
+This BsNN has the same number of neurons and hidden layers as the FFN in subsection 3.1, which consists
+of 4 hidden layers with block sizes of 32, 16, 8, and 4, respectively. All other hyperparameters remain
+consistent with those in subsection 3.1.
+Figure 3.4: The BsNN-based approximation of function f.
+Comparing Fig. 3.2(b) and Fig. 3.4, we can observe that the BsNN effectively captures the presence of
+three peaks, as shown in Fig. 3.2(a), and provides a good approximation for numerical discontinuities. This
+performance is significantly better than that of the FNN.
+To facilitate a clearer comparison of the approximation performance of the two neural networks, we
+generate cross-sectional plots at x = 0 and y = 0, as shown in Fig. 3.5. In Fig. 3.5, the blue solid lines
+represent the true values of f, the green dashed lines represent the predicted values by the FNN, and the
+green dot-dashed lines represent the predicted values by the BsNN. As depicted in Fig. 3.5(a) and (b), the
+FNN fails to precisely capture the discontinuities. The BsNN exhibits more significant variations in areas
+of function discontinuities and can more accurately represent the function’s discontinuities. Additionally,
+in Fig. 3.5(b), we also observe that the FNN approximates the three central peaks in a relatively smooth
+manner and does not capture the oscillatory nature between the peaks. In contrast, the BsNN performs
+much better in approximating the three peaks.
+The advantages of the BsNN become even more apparent when examining the error comparison in Fig.
+3.6, where the left image presents the differences between f and the predicted values of the FNN, and the
+right image illustrates the differences between f and the predicted values of the BsNN. It’s evident that the
+7
+
+=== PAGE 8 ===
+truth
+FNN
+BsNN
+(a) Cross-sections by the plane x = 0
+(b) Cross-sections by the plane y = 0
+Figure 3.5: Cross-sections of the function f and its approximations by the FNN and BsNN on the planes
+x = 0 (a) and y = 0 (b). The blue solid lines represent the true values of f , the green dashed lines represent
+the predicted values by the FNN, and the green dot-dashed lines represent the predicted values by the
+BsNN.
+differences between f and the predicted values of the BsNN are much smaller than the differences between
+f and the predicted values of the FNN. In particular, near the discontinuity points, the error of the BsNN
+is significantly smaller than that of the FNN.
+Figure 3.6: Point-wise errors in function approximation for the FNN (left) and the BsNN (right).
+In the following sections, we will explore the performance of BsPINNs with BsNNs in solving various
+PDEs.
+4
+Numerical Examples
+In this section, we evaluate the performance of BsPINNs on various PDEs, and also employ PINNs to
+solve the same set of PDEs for comparison. In subsection 4.1, we solve the one-dimensional Burgers equation
+with a continuous solution that exhibits rapid changes. In subsection 4.2, we solve the Euler equation with
+discontinuous solution and analyze the results from the perspective of long-tailed distribution. In subsection
+4.3, we resolve the two-dimensional Helmholtz equation and analyze the outputs of each channel in a BsPINN
+to investigate how BsPINNs utilize mechanisms similar to MoEs to achieve improved solving performance.
+In subsection 4.4, we solve the three-dimensional Helmholtz equation in a 3D M¨obius knot and explore
+the impact of varying numbers of training points on model performance. In subsection 4.5, we resolve the
+8
+
+=== PAGE 9 ===
+high-dimensional oscillatory Poisson equation and delve into the impact of various network architectures on
+the model performance.
+Our deep learning framework of choice is PyTorch version 1.10.0+cu113, and we adopt the Adam op-
+timizer [20] to optimize the network parameters. For learning rate scheduler in subsections 4.1 to 4.4, we
+use available in Pytorch ReduceLROnPlateau with the patience of one-tenth of the training iterations and
+learning rate decay factor of 0.5. In subsection 4.5, we use the exponential decay learning rate strategy,
+that is, every 1000 epochs, the learning rate becomes 0.95 times the original, which is consistent with [45].
+For all PDEs, the training points randomly selected follow uniform distribution within their corresponding
+domains. Our computational resources are powered by an NVIDIA GeForce RTX 3090 GPU.
+To ensure the robustness of our method and reduce the impact of random variation, we perform nu-
+merical experiments without loss of generality by repeating them 10 times with different random seeds for
+selecting training points and initializing the neural network parameters. During each training run, the model
+corresponding to the iteration step with the minimum loss value is selected as the final output model of
+the training process, which will be utilized for the computation of relative error. In subsections 4.1 to 4.3,
+when calculating the relative error, we discretize the solution domain into a uniform grid and then compute
+the relative error at the grid nodes. Here, dividing a two-dimensional region into an m × n uniform grid
+entails uniform division along the first dimension using m nodes and the second dimension using n nodes.
+Consequently, there will be a total of m × n grid nodes, rather than m × n units. This extends similarly
+to three-dimensional uniform grids. In this section, we use the format “average ± standard deviation” to
+represent the average and standard deviation of the relative errors from 10 runs for each experiment. In each
+experiment, the images of the predicted solutions presented are obtained from the model with the minimum
+relative error, which is selected from the 10 runs with different seeds, providing a representative illustration
+of the model’s performance.
+4.1
+One-dimensional Burgers equation
+In this section, we consider the one-dimensional Burgers equation, which is expressed as
+∂u
+∂t + u∂u
+∂x −
+0.01
+π
+ ∂2u
+∂x2 = 0, x ∈(−1, 1), t ∈(0, 1],
+u(x, 0) = −sin(πx), x ∈[−1, 1],
+u(−1, t) = u(1, t) = 0, t ∈(0, 1],
+where u represents the displacement.
+We conduct a comparative analysis between two neural network architectures: “5*256” and “256-16”
+corresponding to PINNs and BsPINNs respectively.
+Within the neural network architecture, the tanh
+activation function is utilized in all hidden layers, except for the final layer, where a linear activation function
+is employed. For training points corresponding to the governing equation, we sample 30, 000 training points
+using latin hypercube design over the domain (−1, 1) × (0, 1]. The adoption of the latin hypercube design
+sampling method here follows the same approach as in [26]. For training points corresponding to the initial
+condition, we randomly sample 200 points across [−1, 1] × {0}. For training points corresponding to the
+boundary condition, we randomly sample 100 points at each of the two boundaries, x = −1 and x = 1.
+Following the notations introduced in Section 2, we set λI = λB = 1 in the loss function, which remains
+consistent with the configuration in [26]. We fix the number of iterations to 10, 000 and set an initial learning
+rate of 0.005.
+Depicted in Fig. 4.7 is the dynamic change of the loss values with respect to the training steps. After
+around 3, 000 epochs, the median loss-value curve of the PINNs exhibits a conspicuous plateau, stabilizing
+at approximately 0.1. Consequently, achieving substantial decreases in the loss values becomes challenging.
+In contrast, the median loss values of the BsPINNs briefly stall around 0.1 in the early stages of training
+before rapidly decreasing thereafter. This significant difference shown in Fig. 4.7 reflects the considerable
+advantage of BsPINNs in convergence speed compared to PINNs.
+During the error assessment, the spatio-temporal domain [−1, 1]×[0, 1] is partitioned into a uniform grid
+of 256 × 100, which divides the spatial domain [−1, 1] into a uniform grid using 256 nodes and the temporal
+domain [0, 1] into a uniform grid using 100 nodes. By extracting the grid nodes from this 256 × 100 grid,
+9
+
+=== PAGE 10 ===
+Figure 4.7: The dynamic change curves of the training loss for the PINNs and BsPINNs when solving the
+one-dimensional Burgers equation. The shaded regions here represent the segment between the maximum
+and minimum values of the loss at specific iteration steps from 10 runs with different seeds, while the circular
+nodes represent the median values.
+we obtain 25,600 points, denoted as (xi, ti)(i = 1, 2, . . . , N) where N = 25, 600. Subsequently, the relative
+error is calculated as
+error =
+qPN
+i=1 (uθ (xi, ti) −u∗(xi, ti))2
+qPN
+i=1 (u∗(xi, ti))2
+,
+where uθ represents the predicted solution computed by neural network parameterized by θ, and u∗denotes
+the reference solution. The relative error of the PINNs is 2.686×10−1 ±6.285×10−2, whereas the BsPINNs
+exhibit a relative error of 1.252 × 10−2 ± 2.926 × 10−3. This indicates that the average relative error of
+the BsPINNs is less than one-tenth of that of the PINNs, and the standard deviation of the relative errors
+for the BsPINNs is also less than one-tenth of that for the PINNs. These results demonstrate the higher
+precision and more stable performance of BsPINNs in solving the one-dimensional Burgers equation.
+Figure 4.8: The reference solution (left) and the predicted solutions of the PINN (middle) and the BsPINN
+(right) for the one-dimensional Burgers equation.
+The contrast between PINNs and BsPINNs is highlighted in Fig. 4.8, where we present the reference
+solution alongside the predicted solutions obtained from the PINN and BsPINN, each derived from the
+respective run with the minimum relative error out of 10. The PINN fails to capture the rapid changes in
+values near x = 0, opting for a smoother fit instead of accurately modeling the sharp variations. Additionally,
+the absolute values of the maximum and minimum values in the predicted solution of the PINN are much
+smaller than those in the reference solution, reflecting the characteristic that the PINN’s predicted solution
+tends to be smooth. In contrast, the BsPINN effectively captures the rapid changes in values near x = 0,
+and the absolute values of the maximum and minimum predicted values are very close to the reference
+solution, achieving a higher level of accuracy.
+10
+
+=== PAGE 11 ===
+Through the experiment solving the one-dimensional Burgers equation, it is evident that BsPINNs hold
+a significant advantage over PINNs in terms of convergence speed and solution accuracy.
+4.2
+Two-dimensional Euler equation
+In this subsection, we delve into the Euler equation governing two-dimensional compressible flow, which
+can be expressed as
+∂ρ
+∂t + ∂(ρu)
+∂x
++ ∂(ρv)
+∂y
+= 0,
+∂(ρu)
+∂t
++ ∂
+ ρu2 + p
+
+∂x
++ ∂(ρuv)
+∂y
+= 0,
+∂(ρv)
+∂t
++ ∂(ρuv)
+∂x
++ ∂
+ ρv2 + p
+
+∂y
+= 0,
+∂(ρE)
+∂t
++ ∂(u (ρE + p))
+∂x
++ ∂(v (ρE + p))
+∂y
+= 0,
+p = (γ −1)
+
+ρE −1
+2ρ
+ u2 + v2
+,
+where (x, y) ∈(0, 1)2 represents the spatial variable, t ∈(0, 2] represents the temporal variable, ρ represents
+the fluid density, u represents the fluid velocity in x-direction, v represents the fluid velocity in y-direction,
+and p represents the pressure.
+An initial shock is given at x = 0.5, 0 ≤y ≤1, and the initial conditions would be
+ρ(x, y, 0) =
+(
+1.4,
+0 ≤x ≤0.5, 0 ≤y ≤1,
+1.0,
+0.5 < x ≤1, 0 ≤y ≤1,
+u(x, y, 0) = 0.1, v(x, y, 0) = 0, p(x, y, 0) = 1, (x, y) ∈[0, 1]2.
+Moreover, we apply the following Dirichlet boundary conditions
+ρ(0, y, t) = 1.4, u(0, y, t) = 0.1, v(0, y, t) = 0, p(0, y, t) = 1, y ∈[0, 1], t ∈(0, 2],
+ρ(1, y, t) = 1.0, u(1, y, t) = 0.1, v(1, y, t) = 0, p(1, y, t) = 1, y ∈[0, 1], t ∈(0, 2],
+ρ(x, 0, t) =
+(
+1.4,
+0 ≤x ≤0.5 + 0.1t,
+1.0,
+0.5 + 0.1t < x ≤1, x ∈[0, 1], t ∈(0, 2],
+u(x, 0, t) = 0.1, v(x, 0, t) = 0, p(x, 0, t) = 1, x ∈[0, 1], t ∈(0, 2],
+ρ(x, 1, t) =
+(
+1.4,
+0 ≤x ≤0.5 + 0.1t,
+1.0,
+0.5 + 0.1t < x ≤1, x ∈[0, 1], t ∈(0, 2],
+u(x, 1, t) = 0.1, v(x, 1, t) = 0, p(x, 1, t) = 1, x ∈[0, 1], t ∈(0, 2].
+The solution for this problem is given by
+ρ(x, y, t) =
+(
+1.4,
+0 ≤x ≤0.5 + 0.1t, 0 ≤y ≤1, t ∈[0, 2]
+1.0,
+0.5 + 0.1t < x ≤1, 0 ≤y ≤1, , t ∈[0, 2]
+u(x, y, t) = 0.1, v(x, y, t) = 0, p(x, y, t) = 1, (x, y) ∈[0, 1]2, t ∈[0, 2].
+In fact, we employ the exact solution values of variables ρ, u, v, and p at the initial time as the initial values
+for the system, and the exact solution values of these variables at the geometric boundaries serve as the
+Dirichlet boundary values.
+We conduct a comparative analysis between two neural network architectures: “5*256” and “256-16”
+corresponding to PINNs and BsPINNs, respectively.
+Within the neural network architecture, the tanh
+11
+
+=== PAGE 12 ===
+(a)
+(b)
+(c)
+(d)
+Figure 4.9: Distributions of 10,000 (a) and 30,000 (b) training points corresponding to the governing equa-
+tions and training points corresponding to the initial conditions (c) and boundary conditions (d) for solving
+the two-dimensional Euler equation.
+activation function is utilized in all hidden layers, except for the final layer, where a linear activation
+function is employed. For training points corresponding to the governing equations, we randomly sample
+10, 000 and 30, 000 training points over the domain (0, 1)2 × (0, 2], respectively. In the subsequent text,
+we shall refer to these two cases as employing 10, 000 and 30, 000 internal training points, respectively.
+For training points corresponding to the initial conditions, we randomly sample 400 points in [0, 1]2 × {0}.
+Regarding training points for the boundary conditions, we randomly sample 100 points for each edge of the
+xy-plane, totaling of 400 training points for the boundary conditions. The visual representation of these
+training points is illustrated in Fig. 4.9, with blue, red, and green points corresponding to the governing
+equations, initial conditions, and boundary conditions respectively. Following the notations introduced in
+Section 2, we set λI = λB = 1 in the loss function, which remains consistent with the configuration in [25].
+We fix the number of iterations to 5, 000 and set an initial learning rate of 0.001.
+PINN
+BsPINN
+Figure 4.10: The dynamic change curves of the training loss for the PINNs and BsPINNs when solving
+the two-dimensional Euler equation with 10, 000 (left) and 30, 000 (right) interior training points.
+The
+shaded region here represents the segment between the maximum and minimum values of the loss at specific
+iteration steps from 10 runs with different seeds, while the circular nodes represent the median values.
+Fig. 4.10 depicts the dynamic change in the loss values concerning the training steps. For both scenarios
+involving 10, 000 and 30, 000 interior training points, the median loss-value curves of the PINNs shows a
+noticeable plateau around the value of approximately 0.02 in the early stages of training. Around 1, 500
+epochs, the median loss-value curves of the PINNs exhibit a gradual decrease, although they consistently
+remain significantly higher than those of BsPINNs at specific iterations. In stark contrast, for both scenarios
+of 10, 000 and 30, 000 interior training points, the median loss-value curves of the BsPINNs steadily and
+12
+
+=== PAGE 13 ===
+consistently decrease without reaching a plateau at any epoch. This demonstrates a remarkable advantage
+of BsPINNs over PINNs in terms of convergence speed.
+During the error assessment, the spatio-temporal domain [0, 1]2 × [0, 2] is divided into a uniform grid
+of 100 × 100 × 100, involving subdividing the xy-plane into a uniform grid of 100 × 100 and dividing the
+temporal domain [0, 2] into a uniform grid using 100 nodes. From this 100 × 100 × 100 grid, we extract
+106 grid nodes denoted as (xi, yi, ti), where i = 1, 2, ..., N and N = 106. Subsequently, the relative error is
+calculated as
+error =
+qPN
+i=1 (uθ (xi, yi, ti) −u∗(xi, yi, ti))2
+qPN
+i=1 (u∗(xi, yi, ti))2
+,
+where uθ represents the predicted solution computed by neural network parameterized by θ, and u∗denotes
+the reference solution. For the scenario involving 10, 000 interior training points, the calculated relative error
+for the BsPINNs is 1.668×10−2±3.678×10−3, while for the PINNs, it measures 4.751×10−2±1.923×10−2. In
+the case involving 30, 000 interior training points, the BsPINNs maintain their excellence with a relative error
+of 1.443×10−2 ±3.084×10−3. In contrast, the PINNs exhibit a relative error of 5.044×10−2 ±2.092×10−2.
+Also, the standard deviation of the relative errors for the BsPINNs is approximately an order of magnitude
+smaller than that of the PINNs, demonstrating the stability of BsPINNs’ performance.
+Figure 4.11: Top: Exact solution(left) and predicted solutions of PINN(middle) and BsPINN(right) in terms
+of the density ρ for the two-dimensional Euler equation with 10, 000 interior training points. Bottom: The
+predicted solutions of PINN(left) and BsPINN(right) in terms of the density ρ for the two-dimensional Euler
+equation with 30, 000 interior training points.
+In Fig. 4.11, we display predicted solutions for the PINNs with 10, 000 and 30, 000 interior training points,
+along with corresponding solutions for the BsPINNs at the same training point counts. Each prediction
+comes from the run with the minimum relative error out of 10. From Fig. 4.11, it is evident that for both cases
+with 10, 000 and 30, 000 interior training points, the outputs of the BsPINNs more accurately approximates
+the regions of numerical discontinuity, whereas the outputs of the PINNs only captures a vague semblance
+of these regions. In other words, BsPINNs demonstrate better capabilities in approximating solutions with
+discontinuous regions compared to PINNs.
+Furthermore, as depicted in Fig. 4.11, the PINN exhibits a larger relative error when utilizing 30, 000
+interior training points as opposed to 10, 000. To elucidate this difference, we analyze the phenomenon
+through the lens of transition points [34] and the concept of a long-tailed distribution [31].
+Transition points, as described in [34], are those that link smooth regions and discontinuities, significantly
+impacting the solution accuracy near these discontinuities. Guided by this concept, we refer to the training
+13
+
+=== PAGE 14 ===
+points near the discontinuities during the neural network training process as “transition points”, emphasizing
+their pivotal role in capturing the discontinuity. The method for selecting transition points in this experiment
+involves conceptualizing the spatio-temporal solution domain as a three-dimensional spatio space, dividing it
+into a uniform hexahedral element grid. For a set of n training points, we establish m = ⌊3√n⌋, partitioning
+the spatio-temporal solution domain into a uniform grid of m × m × m.
+In Fig. 4.12, the transition points are displayed in the case of 10, 000 and 30, 000 interior training points,
+containing 609 and 1205 points respectively. Here, the transition points represent 6.09% and 4.02% of the
+interior training points, showcasing that transition points constitute only a small fraction of the interior
+training points.
+Considering the perspective of the long-tailed distribution [31], transition points can be labeled as “tail
+category” points, while other points could be referred to as “head category” points. In the study [35], it
+is noted that as the proportion of head category points in a long-tailed distribution increases, reducing the
+loss for tail category points becomes more challenging. This challenge highlights the difficulty in achieving
+high accuracy with PINNs. The relatively lower proportion of transition points in the scenario using 30, 000
+internal training points might contribute to the lower accuracy observed in PINNs.
+Figure 4.12: Schematic of the transition points in the case of 10, 000 (left) and 30, 000 (right) interior points,
+containing 311 and 603 points respectively. The proportions of training points to the total interior training
+points in these two cases are 6.09% and 4.02%, respectively. Due to the scarcity of points here, individual
+point sizes have been increased compared to Fig. 4.9
+In contrast, the accuracy of the BsPINN when trained with 30, 000 interior points surpasses that of
+training with 10, 000 interior training points. This indicates that BsPINNs utilize multi-channel structure
+of BsNNs, allowing each channel to focus on features within a specific “local region”, within which the
+proportion of transition points acting as tail category training points does not decrease, despite the reduced
+overall proportion of transition points across the entire solution domain. Consequently, within these local
+regions, the proportion of the tail category training points does not decrease and the total number of
+interior training points increases. This allows BsPINNs to achieve higher accuracy in the scenario with
+30, 000 interior training points compared to the situation with 10, 000 interior training points.
+By drawing these comparisons, the results from both experiments further underscore the efficacy of
+BsPINNs in accurately addressing PDEs with discontinuous solutions.
+4.3
+Two-dimensional Helmholtz equation
+Within this subsection, the Helmholtz equation, as outlined in [12], within a two-dimensional square
+domain [0, 1]2, is considered. The expression of the two-dimensional Helmholtz equation is
+−∆u −κ2u = f in Ω,
+u = 0 on ∂Ω,
+where Ω= (0, 1)2, κ represents the wavenumber, which is set to be 8π in this experiment, u represents the
+displacement, and f represents the external force, which is set to be f(x, y) = κ2 sin(κx) sin(κy) in this case.
+14
+
+=== PAGE 15 ===
+The equation admits the exact solution
+u∗(x, y) = sin(κx) sin(κy).
+We compare the performance of two distinct neural network architectures: “5*256” for PINNs and “256-
+16” for BsPINNs. Within these architectures, the sine activation function is deployed across all hidden layers,
+while the final layer employs a linear activation function. For training points aligned with the governing
+equation, we randomly select 6561 points within Ω. Additionally, for training points related to the boundary
+condition, we uniformly sample 80 points from each edge of Ω, totaling 320 training points for the boundary
+condition. Rereferring to the symbols introduced in section 2, we set λB = 100 in the loss function. Our
+training process spans a total of 80, 000 epochs, with an initial learning rate of 0.001.
+Figure 4.13: The dynamic change curves of the training loss for the PINNs and BsPINNs when solving the
+two-dimensional Helmholtz equation. The shaded regions here represent the segment between the maximum
+and minimum values of the loss at specific iteration steps from 10 runs with different seeds, while the circular
+nodes represent the median values.
+Fig. 4.13 illustrates the changes in the loss values of the PINNs and BsPINNs. A noticeable distinction
+between the loss values of the PINNs and BsPINNs emerges during the early stage of training. Specifically,
+the loss values of the PINNs hover around 105, with a significant decrease observed only after approximately
+15, 000 epochs. In contrast, BsPINNs do not encounter this issue, as their loss values rapidly decrease to
+below 100, indicating a significant advantage in convergence speed over PINNs. The average and standard
+deviation of the minimum training loss values for the PINNs from 10 runs are 7.359×10−1 and 5.550×10−1,
+respectively. In contrast, for BsPINNs, the corresponding values are 1.489 × 10−1 and 5.108 × 10−2. This
+illustrates the advantage of BsPINNs in terms of both convergence and stability.
+In the process of error estimation, we partition the solution domain [0, 1]2 into a uniform grid of dimen-
+sions 500×500 and extract the grid nodes denoted as (xi, yi)(i = 1, 2, . . . , N) where N = 2.5 × 105. The
+relative error is calculated by
+error =
+qPN
+i=1 (uθ (xi, yi) −u (xi, yi))2
+qPN
+i=1 (u (xi, yi))2
+,
+where uθ represents the predicted solution computed by neural network parameterized by θ, and u∗denotes
+the reference solution. The relative error of the PINNs is 1.396 × 10−1 ± 2.940 × 10−2, whereas for the
+BsPINNs, it impressively decreases to 3.278 × 10−2 ± 1.900 × 10−2. In Fig. 4.14, the reference solution is
+presented alongside the predicted solutions obtained from the PINN and BsPINN, each derived from the
+respective run with the minimum relative error out of 10. Evidently, the predicted solution of the PINN
+exhibits noticeable errors in specific regions; for example, some valleys are not clearly separated. In contrast,
+the predicted solution of the BsPINN demonstrates a significantly closer alignment with the exact solution.
+This outcome unequivocally indicates that BsPINNs achieve notably higher accuracy compared to PINNs.
+15
+
+=== PAGE 16 ===
+Figure 4.14: Top: Exact solution (left) and the predicted solution of the PINN (right) in terms of the
+displacement value u for the two-dimensional Helmholtz equation. Bottom: The predicted solution of the
+BsPINN in terms of the displacement value u for the two-dimensional Helmholtz equation.
+To delve further into the reasons behind BsPINNs’ performance, we examine the output of each channel
+in the BsPINN with the minimum relative error in 10 runs. This assessment aims to determine whether
+BsPINNs comprehends “local features”, as stated in subsection 3.1. We consider the output of each neuron
+block within the last hidden layer as the output of an individual channel in the BsPINN. Fig. 4.15 visualizes
+the outputs of each channel in the BsPINN. Channels with outputs close to zero are indicative of their
+ineffectiveness or insignificance. Conversely, certain channels capture specific features of the exact solution
+projected onto a lower-dimensional space.
+We refer to these characteristics as the local features of the
+exact solution. Essentially, due to the intricate nature of the exact solution, the BsPINN de-constructs it
+into a combination of multiple simpler functions, approximating each of these simpler functions through an
+individual channel. Consequently, the summation of the outputs from all channels yields a result that closely
+mirrors the exact solution. This ability of BsPINNs to decompose complex solutions into simpler components
+and represent them through distinct channels contributes to its remarkable accuracy in approximating the
+solution to the Helmholtz equation.
+We further extract the output of every adjacent 16 neurons in the last hidden layer of the PINN with
+the minimum relative error, considering it as the output of a channel. As shown in Fig. 4.16, each channel
+in the PINN also exhibits a similar trend of learning local features as seen in the BsPINN (shown in Fig.
+4.15), but it’s not as pronounced. In the PINN, which utilizes an FNN structure, each channel in the final
+hidden layer is connected to all neurons in the preceding layer. Consequently, when there is a change in
+the output of a particular channel, this alteration immediately affects the outputs of all channels through
+the neurons in the penultimate hidden layer, acting as intermediaries. In the BsPINN, because the last
+few hidden layers are not fully connected, a change in the output of a specific channel doesn’t easily affect
+the outputs of all other channels through an intermediate neuron. The independence of each channel in
+the BsPINN allows them to specialize in learning different local features, thereby enabling the BsPINN to
+outperform the PINN.
+4.4
+Three-dimensional Helmholtz equation in a 3D M¨obius knot
+In this subsection, we address the three-dimensional Helmholtz equation within a 3D M¨obius knot,
+denoting the interior of the model as Ωand the boundary of the model as ∂Ω. The mathematical expression
+16
+
+=== PAGE 17 ===
+Figure 4.15: The images of predicted values for 16 channels in the BsPINN used to solve the two-dimensional
+Helmholtz equation.
+for the three-dimensional Helmholtz equation is presented as follows
+−∆u −κ2u = f in Ω,
+u = u∗on ∂Ω,
+where κ represents the wavenumber, and f represents the external force, which is set to be
+f(x, y, z) = 2κ2 sin(κx) sin(κy) sin(κz),
+and u∗is exact solution which is given by
+u∗(x, y, z) = sin(κx) sin(κy) sin(κz).
+In this scenario, we examine the case where κ = 8π
+150. We choose this relatively small value of kappa due to
+the extensive scale of the model.
+We compare the performance of the “5*512” and “512-32” architectures corresponding to PINNs and
+BsPINNs, respectively. Throughout the neural network architecture, the sine activation function is utilized
+in all hidden layers, except for the last layer which utilizes a linear activation function. We randomly sample
+Nf points in Ωas training points for the governing equation, and Nb points on ∂Ωas training points for
+the boundary condition. Here, we consider three distinct scenarios: (a) Nf = 20, 000, Nb = 3, 000, (b)
+Nf = 40, 000, Nb = 4, 000, and (c) Nf = 60, 000, Nb = 5, 000. Following the conventions established in
+17
+
+=== PAGE 18 ===
+Figure 4.16: The images of predicted values for 16 channels in the PINN used to solve the two-dimensional
+Helmholtz equation.
+PINN
+BsPINN
+(a) Nf = 20, 000, Nb = 3, 000
+(b) Nf = 40, 000, Nb = 4, 000
+(c) Nf = 60, 000, Nb = 5, 000
+Figure 4.17: The dynamic change curves of the training loss for the PINNs and BsPINNs when solving the
+three-dimensional Helmholtz equation in a 3D M¨obius knot. We randomly sample Nf points in Ωas training
+points for the governing equation, and Nb points on ∂Ωas training points for the boundary condition. The
+shaded regions here represent the segment between the maximum and minimum values of the loss at specific
+iteration steps from 10 runs with different seeds, while the circular nodes represent the median values.
+18
+
+=== PAGE 19 ===
+section 2, we set λB = 100 in the loss function. Our training protocol involves a total of 5, 000 iterations,
+commencing with an initial learning rate of 0.001.
+The dynamic change curves of loss values shown in Fig. 4.17 illustrate that, in all three scenarios,
+the BsPINNs experience a swift decline during the early phases of training, converging to a value under
+0.001. In contrast, the loss values of the PINNs reach a plateau around 0.1, remaining largely unchanged
+throughout approximately 4, 000 epochs.
+This discrepancy suggests that the BsPINNs, despite sharing
+identical parameters with the PINNs except for their network structures, exhibit the capability of rapid
+convergence where the PINNs find it challenging to converge.
+When assessing the error, we randomly select 10, 000 points from the interior of the 3D M¨obius knot
+model and another 10,000 points on the boundary of the 3D M¨obius knot model. These selected 20, 000
+points are denoted as (xi, yi, zi)(i = 1, 2, . . . , N) where N = 2 × 104. We calculate the relative error using
+the formula
+error =
+qPN
+i=1 (uθ (xi, yi, zi) −u∗(xi, yi, zi))2
+qPN
+i=1 (u∗(xi, yi, zi))2
+,
+where uθ represents the predicted solution computed by neural network parameterized by θ, and u∗denotes
+the reference solution. The computed relative errors of the PINNs and BsPINNs are shown in Table 1. We
+observe that in all three scenarios, the relative errors of the BsPINNs are significantly lower than those of the
+PINNs, and the standard deviations of the BsPINNs’ errors are smaller, indicating greater computational
+stability. With the increase in the number of training points, the BsPINNs exhibit a slight reduction in
+relative errors, while the PINNs display fluctuations in their relative errors. Moreover, considering the model
+complexities, the PINN architecture entails 1, 053, 185 parameters, while the BsPINN structure involves
+496, 129 parameters which is approximately 47.1% of the PINN’s parameter count. Overall, the BsPINNs
+attain enhanced solution accuracy with a smaller number of parameters compared to the PINNs.
+Table 1: The relative errors of the PINNs and BsPINNs when solving the three-dimensional Helmhotz
+equation in a 3D M¨obius knot model using different training points. The results represent mean ± standard
+deviation from 10 runs with different random seeds for selecting training points and initializing the neural
+network parameters.
+Number of training points
+PINNs
+BsPINNs
+Nf = 20, 000, Nb = 3, 000
+9.554 × 10−1 ± 4.271 × 10−2
+4.427 × 10−1 ± 2.811 × 10−2
+Nf = 40, 000, Nb = 4, 000
+9.447 × 10−1 ± 5.534 × 10−2
+4.350 × 10−1 ± 4.428 × 10−2
+Nf = 60, 000, Nb = 5, 000
+9.671 × 10−1 ± 4.820 × 10−2
+4.120 × 10−1 ± 3.616 × 10−2
+From Fig. 4.18 where we present the images of exact and predicted solutions on ∂Ω, we can observe that
+the BsPINN’s predicted solution aligns more closely with the exact solution, while the PINN fails to capture
+the intricate details of oscillations. For instance, in Fig. 4.18(b), some peaks and valleys are not separated
+but instead connected together. These results conclusively underscore the advantage of BsPINNs in solving
+PDEs characterized by oscillations.
+For further comparison, we employed the existing commercial software, NVIDIS Modulus [27], to solve
+this equation. We use Nf = 40, 000 and Nb = 4, 000 for the training points, as this configuration minimizes
+the average relative error of PINNs. As Modulus solely supports exponential decay of learning rate, we
+implemente an exponential decay of 0.9 every 1, 000 epochs during training. All other hyper-parameters of
+Modulus remain consistent with the PINNs used in this experiment. As shown in Fig. 4.18(c), the solution
+obtained by Modulus exhibits substantial errors, failing to accurately fit the peaks and valleys.
+4.5
+High-dimensional oscillatory Poisson equation
+High-dimensional PDEs, including those with four or more dimensions, present significant challenges for
+conventional numerical methods such as FEM, primarily because of the need to partition intricate high-
+dimensional grids. In this context, we employ the residual neural network, as introduced in [45], to address
+the resolution of the high-dimensional Poisson equation.
+19
+
+=== PAGE 20 ===
+(a) u(truth)
+(b) u(PINN)
+(c) u(Modulus)
+(d) u(BsPINN)
+Figure 4.18: Exact solution (a) and the predicted solutions of the PINN (b), Modulus (c) and the BsPINN
+(d) in terms of the displacement value u for the three-dimensional Helmholtz equation in a 3D M¨obius knot
+model.
+Consider the high-dimensional Poisson equation
+−∆u = f in Ω,
+u = g on ∂Ω,
+where Ω= (−1, 1)d,
+f(x) = d · c2 · sin
+ 
+c
+d
+X
+i=1
+xi
+!
+−2
+d,
+g(x) =
+ 
+1
+d
+d
+X
+i=1
+xi
+!2
++ sin
+ 
+c
+d
+X
+i=1
+xi
+!
+.
+The exact solution is given by
+u∗(x) =
+ 
+1
+d
+d
+X
+i=1
+xi
+!2
++ sin
+ 
+c
+d
+X
+i=1
+xi
+!
+.
+Here, we set d = 10 and c = 0.6π.
+We compare the performance of the following three sets of residual block structures: (a) “4*256” ver-
+sus “256-32”, (b) “5*256” versus “256-16”, (c) “6*256” versus “256-8”, corresponding to the PINNs and
+BsPINNs respectively, with a total of 2 residual blocks in the residual neural network. Within each residual
+block, we utilize the sine activation function in all hidden layers. For the training points corresponding to
+the governing equation, we randomly sample 4, 000 points in Ω. For the training points corresponding to the
+boundary condition, we sample 200 points randomly from each edge of Ω. Here, an edge of Ωsignifies that
+the element in a specific dimension reach either 1 or −1. This results in a total of 4, 000 training points for
+20
+
+=== PAGE 21 ===
+the boundary conditions. Following the notation outlined in section 2, we set λB = 1 in the loss function.
+For the training process, we fix the total number of iterations to 10, 000 and initialize the learning rate to
+0.001.
+PINN
+BsPINN
+(a) “4*256” versus “256-32”
+(b) “5*256” versus “256-16”
+(c) “6*256” versus “256-8”
+Figure 4.19: Variations in the loss values for the PINNs and BsPINNs during the training process for solving
+the high-dimensional oscillatory Poisson equation. The shaded regions here represent the segment between
+the maximum and minimum values of the loss at specific iteration steps from 10 runs with different seeds,
+while the circular nodes represent the median values.
+0
+2500
+5000
+7500
+10000
+Epoch
+10−3
+100
+103
+106
+109
+Loss
+(a)
+0
+2500
+5000
+7500
+10000
+Epoch
+10−3
+100
+103
+106
+109
+Loss
+(b)
+Figure 4.20: Two distinct dynamic trends in the loss values during the training of the PINNs with structure
+“5*256”. That is, (a) the loss value consistently does not increase to a substantial level, and (b) the loss
+value abruptly increases to a substantial level and does not decrease back to the same order of magnitude
+as before the increase.
+Depicted in Fig. 4.19 are the dynamic changes of the loss value with respect to the training steps. In
+this experiment, we observe that during the training process, the PINNs’ loss values exhibit two distinct
+trends: (a) the loss value consistently does not increase to a substantial level, and (b) the loss value abruptly
+increases to a substantial level and does not decrease back to the same order of magnitude as before the
+increase, which are illustrated in Fig. 4.20(a) and (b) respectively. We also observe in this experiment that
+the loss values of the PINNs exhibit a sudden increase in 7 out of 10 runs when there are five hidden layers,
+and 8 out of 10 runs when there are six hidden layers. From Fig. 4.19, we can see that, when the neural
+network has a large number of hidden layers, the PINNs’ loss values tend to exhibit a sudden and substantial
+increase, and the greater the number of hidden layers, the higher the values reach after the abrupt increase.
+After the sudden increase in the loss value, the loss values of the PINNs stagnate at around 105 in the case
+of (b) and 1013 in the case of (c), and do not decrease back to the same order of magnitude as before the
+increase, which implies that the training of the PINNs after the sharp increase in loss values is ineffective.
+Fortunately, we do not observe this phenomenon when tracing the BsPINNs.
+And from Table 2, it is
+evident that in all three scenarios, both the minimum training loss values and the standard deviations for
+the BsPINNs are lower than those of the PINNs, demonstrating the convergence and stability of BsPINNs.
+21
+
+=== PAGE 22 ===
+This phenomenon bears a striking resemblance to the over-smoothing observed in graph neural networks
+(GNNs) [28], which describes a significant performance degrade when stacking more layers. To address
+the over-smoothing in GNNs, researchers proposed the DropEdge algorithm [33], which randomly removes a
+certain number of edges from the input graph at each training epoch. Interestingly, in BsPINNs, by reducing
+certain connections between neurons before training the neural network, the issue of “over-smoothing”
+encountered with an increase in the number of hidden layers in PINNs is effectively mitigated, achieving a
+result similar to the DropEdge method.
+Table 2: The minmum training loss values of the PINNs and BsPINNs when solving the high-dimensional
+Poisson equation using different network structures.
+The results represent mean ± standard deviation
+from 10 runs with different random seeds for selecting training points and initializing the neural network
+parameters.
+Network structures
+PINNs
+BsPINNs
+“4*256” versus “256-32”
+8.831 × 10−3 ± 4.968 × 10−3
+3.206 × 10−3 ± 2.276 × 10−3
+“5*256” versus “256-16”
+2.376 × 10−2 ± 1.653 × 10−2
+3.221 × 10−3 ± 1.086 × 10−3
+“6*256” versus “256-8”
+2.979 × 10−2 ± 2.333 × 10−2
+3.320 × 10−3 ± 1.257 × 10−3
+Table 3: The relative errors of the PINNs and BsPINNs when solving the high-dimensional Poisson equation
+using different network structures. The results represent mean ± standard deviation from 10 runs with
+different random seeds for selecting training points and initializing the neural network parameters.
+Network structures
+PINNs
+BsPINNs
+“4*256” versus “256-32”
+3.130 × 10−4 ± 2.706 × 10−4
+1.112 × 10−4 ± 2.372 × 10−5
+“5*256” versus “256-16”
+3.941 × 10−4 ± 1.486 × 10−4
+1.866 × 10−4 ± 9.842 × 10−5
+“6*256” versus “256-8”
+6.630 × 10−4 ± 4.282 × 10−4
+3.367 × 10−4 ± 1.329 × 10−4
+For evaluating the error, the formulation for calculating relative error is
+error =
+R
+Ω|uθ −u∗|2
+R
+Ω|u∗|2
+,
+where uθ represents the predicted solution computed by neural network parameterized by θ, and u∗denotes
+the reference solution. To compute the integral in ten-dimensional space, we extended the one-dimensional
+four-point Gaussian quadrature formula [5] to ten dimensions. This means that there are a total of 410 ten-
+dimensional integration points, and the weight for each integration point is the product of one-dimensional
+weights corresponding to elements in each dimension. As illustrated in Table 3, the computed relative errors
+for both the PINNs and BsPINNs are O(10−4), with the BsPINNs exhibiting lower relative errors compared
+to the PINNs. Simultaneously, in all three scenarios, the standard deviations of the relative errors for the
+BsPINNs are significantly lower than those of the PINNs, demonstrating the stability of the BsPINNs’
+performance.
+5
+Conclusion
+This paper introduces Binary Physics-Informed Neural Networks (BsPINNs), a novel class of PINNs
+based on BsNNs. By solving various PDEs characterized by rapidly-changing solutions, it is demonstrated
+that BsPINNs surpasse the performance of PINNs in terms of convergence speed, especially at early train-
+ing, as well as the solution accuracy. Moreover, to eliminate randomness, we compare the performance of
+BsPINNs and PINNs under different network architectures and varying numbers of training points, confirm-
+ing the stability of BsPINNs’ performance. Upon further analysis of the experimental results, we find that
+BsPINNs can capture the local features of rapidly changing solutions and address the “over-smoothing”
+issue encountered by PINNs, as well as the problem arising from the reduced proportion of training points
+for the “tail category”. Our proposed method offers a promising and straightforward approach to enhance
+22
+
+=== PAGE 23 ===
+the efficiency, robustness, and accuracy of neural network-based approximations for nonlinear functions, as
+well as for solving partial differential equations.
+However, there remain several aspects of this neural network architecture that require further inves-
+tigation. For instance, despite the potential training speed advantage indicated by the parameter count
+discrepancy between PINN and BsPINN, this advantage might not be fully realized. It appears that ex-
+isting neural network function libraries might not effectively leverage BsPINN’s advantages stemming from
+its reduced parameter count. Also, there is a need to establish mathematical proofs demonstrating how
+this type of neural networks effectively enhances PINNs’ performance in tackling PDEs with highly rapidly-
+changing solutions. Additionally, the suitability of the commonly used optimizer, Adam, which is prevalent
+in image classification problems, for training BsPINNs could be explored. Identifying optimizers better
+tailored to this problem might be a promising avenue for future research.
+Funding This work is partially supported by the National Key R&D Program of China (2022ZD0117805), the Key-
+Area Research and Development Program of Guangdong Province (No.2021B 0101190003), and the Natural Science
+Foundation of Guangdong Province, China (No.2022A1515010831).
+Data Availability The datasets generated during the current study are available from the corresponding author
+upon reasonable request.
+Declarations
+Competing Interests The authors declare that they have no conflict of interest.
+References
+[1] O. A. Arqub. Numerical solutions for the robin time-fractional partial differential equations of heat
+and fluid flows based on the reproducing kernel algorithm. Int. J. Numer. Meth. Heat Fluid Flow.,
+28(4):828–856, 2018.
+[2] G. Avalos and R. Triggiani. Rational decay rates for a pde heat-structure interaction: A frequency
+domain approach. Evol. Equ. Control Theor., 2(2):233–253, 2013.
+[3] N. Baker, F. Alexander, T. Bremer, A. Hagberg, Y. Kevrekidis, H. Najm, M. Parashar, A. Patra,
+J. Sethian, S. Wild, K. Willcox, and S. Lee. Workshop report on basic research needs for scientific
+machine learning: Core technologies for artificial intelligence.
+Technical report, USDOE Office of
+Science (SC), 2019.
+[4] A. G. Baydin, B. A. Pearlmutter, A. A. Radul, and J. M. Siskind. Automatic differentiation in machine
+learning: a survey. J. Mach. Learn. Res., 18(1):1–43, 2018.
+[5] R. L. Burden and J. D. Faires. Numerical analysis. Cengage learning, Boston, ninth edition, 2015.
+[6] S. C. Chapra and R. P. Canale. Numerical methods for engineers. Mcgraw-hill, sixth edition, 2010.
+[7] E. J. R. Coutinho, M. Dall’Aqua, L. McClenny, M. Zhong, U. Braga-Neto, and E. Gildin. Physics-
+informed neural networks with adaptive localized artificial viscosity. J. Comput. Phys., 489:112265,
+2023.
+[8] J. Darbon and S. Osher. Algorithms for overcoming the curse of dimensionality for certain hamil-
+ton–jacobi equations arising in control theory and elsewhere. Res. Math. Sci., 3:19–44, 2016.
+[9] I. Daubechies. Ten lectures on wavelets. SIAM, Philadelphia, second edition, 1992.
+[10] M. Dissanayake and N. Phan-Thien. Neural-network-based approximations for solving partial differen-
+tial equations. Commun. Numer. Meth. Eng., 10:195–201, 1994.
+[11] A. Ern and J.-L. Guermond. Theory and practice of finite elements. Springer, New York, first edition,
+2004.
+23
+
+=== PAGE 24 ===
+[12] P. Escapil-Inchausp´e and G. A. Ruz. Hyper-parameter tuning of physics-informed neural networks:
+Application to helmholtz problems. Neurocomputing., page 126826, 2023.
+[13] R. Eymard, T. Gallou¨et, and R. Herbin. Finite volume methods. Elsevier, Amsterdam, second edition,
+2000.
+[14] D. Gottlieb and C.-W. Shu. On the Gibbs phenomenon and its resolution. SIAM Rev., 39(4):644–668,
+1997.
+[15] W.-F. Hu, T.-S. Lin, and M.-C. Lai. A discontinuity capturing shallow neural network for elliptic
+interface problems. J. Comput. Phys., 469:111576, 2022.
+[16] R. A. Jacobs, M. I. Jordan, S. J. Nowlan, and G. E. Hinton. Adaptive mixtures of local experts. Neural
+Comput., 3:79–87, 1991.
+[17] A. D. Jagtap, K. Kawaguchi, and G. E. Karniadakis. Adaptive activation functions accelerate conver-
+gence in deep and physics-informed neural networks. Journal of Computational Physics, 404:109136,
+2020.
+[18] A. D. Jagtap, E. Kharazmi, and G. E. Karniadakis. Conservative physics-informed neural networks
+on discrete domains for conservation laws: Applications to forward and inverse problems. Comput.
+Methods Appl. Mech. Eng., 365:113028, 2020.
+[19] X. Jin, S. Cai, H. Li, and G. E. Karniadaki. NSFnets (Navier-Stokes flow nets): Physics-informed
+neural networks for the incompressible Navier-Stokes equations. J. Comput. Phys., 426:109951, 2021.
+[20] D. P. Kingma and J. L. Ba. Adam: A method for stochastic optimization. In International Conference
+on Learning Representations, 2015.
+[21] M. K¨oppen. The curse of dimensionality. In 5th online world conference on soft computing in industrial
+applications (WSC5), volume 1, pages 4–8, 2000.
+[22] J. Ling, A. Kurzawski, and J. Templeton. Reynolds averaged turbulence modelling using deep neural
+networks with embedded invariance. J. Fluid Mech., 807:155–166, 2016.
+[23] L. Lu, X. Meng, Z. Mao, and G. E. Karniadakis. Deepxde: A deep learning library for solving differential
+equations. SIAM Rev., 63(1):208–228, 2021.
+[24] S. Mallat. A theory for multiresolution signal decomposition: the wavelet representation. IEEE Trans.
+Pattern Anal. Mach. Intell., 11(7):674–693, 1989.
+[25] Z. Mao, A. D. Jagtap, and G. E. Karniadakis. Physics-informed neural networks for high-speed flows.
+Comput. Methods Appl. Mech. Eng., 360:112789, 2020.
+[26] L. McClenny and U. Braga-Neto. Self-adaptive physics-informed neural networks using a soft attention
+mechanism. In Proceedings of the AAAI-MLPS, 2021.
+[27] NVIDIA Corporation.
+NVIDIA Modulus.
+https://docs.nvidia.com/deeplearning/modulus/
+modulus-v2209. Last updated on Apr 26, 2023.
+[28] K. Oono and T. Suzuki. Graph neural networks exponentially lose expressive power for node classifi-
+cation. In International Conference on Learning Representations, 2020.
+[29] E. J. Parish and K. Duraisamy. A paradigm for data-driven predictive modeling using field inversion
+and machine learning. J. Comput. Phys., 305:758–774, 2016.
+[30] M. Raissi, P. Perdikaris, and G. E. Karniadakis. Physics-informed neural networks: A deep learn-
+ingframework for solving forward and inverse problems involvingnonlinear partial differential equations.
+J. Comput. Phys., 378:686–707, 2019.
+[31] S. I. Resnick. Heavy-tail phenomena: probabilistic and statistical modeling. Springer, New York, 2007.
+24
+
+=== PAGE 25 ===
+[32] R. Rico-Martinez, J. S. Anderson, and I. G. Kevrekidis. Continuous-time nonlinear signal processing:
+a neural network based approach for gray box identification. In Proceedings of IEEE Workshop on
+Neural Networks for Signal Processing, pages 596–605, 1994.
+[33] Y. Rong, W. Huang, T. Xu, and J. Huang. Dropedge: Towards deep graph convolutional networks on
+node classification. In International Conference on Learning Representations, 2020.
+[34] Y. Shen and G. Zha. Improvement of weighted essentially non-oscillatory schemes near discontinuities.
+Computers & Fluids, 96:1–9, 2014.
+[35] J. Tan, C. Wang, B. Li, Q. Li, W. Ouyang, C. Yin, and J. Yan. Equalization loss for long-tailed object
+recognition. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition,
+pages 11662–11671, 2020.
+[36] D. R. Tim and M. Siddhartha. Error analysis for physics-informed neural networks (PINNs) approxi-
+mating Kolmogorov PDEs. Adv. Comput. Math., 48(79):1–40, 2022.
+[37] L. N. Trefethen. Spectral methods in MATLAB. SIAM, Philadelphia, first edition, 2000.
+[38] R. M. Trigub and E. S. Belinsky. Fourier analysis and approximation of functions. Springer, New York,
+first edition, 2004.
+[39] P. R. Vlachas, W. Byeon, Z. Y. Wan, T. P. Sapsis, and P. Koumoutsakos. Data-driven forecasting of
+high-dimensional chaotic systems with long short-term memory networks. Proc. R. Soc. A., 474(2213),
+2018.
+[40] N. Wandel, M. Weinmann, M. Neidlin, and R. Klein. Spline-pinn: Approaching PDEs without data
+using fast, physics-informed Hermite-spline CNNs. In Proceedings of the AAAI Conference on Artificial
+Intelligence, pages 8529–8538, 2022.
+[41] S. Wang, Y. Teng, and P. Perdikaris. Understanding and mitigating gradient pathologies in physics-
+informed neural networks. SIAM J. Sci. Comput., 43:A3055–A3081, 2021.
+[42] S. Wang, X. Yu, and P. Perdikaris.
+When and why pinns fail to train: A neural tangent kernel
+perspective. J. Comput. Phys., 449:110768, 2022.
+[43] W. M. Washington, L. Buja, and A. Craig. The computational future for climate and earth system
+models: on the path to petaflop and beyond. Philos. Trans. R. Soc. A., 367(1890):833–846, 2009.
+[44] C. L. Wight and J. Zhao. Solving Allen-Cahn and Cahn-Hilliard equations using the adaptive physics
+informed neural networks. Commun. Comput. Phys., 29(3):930–954, 2020.
+[45] S. Zeng, Z. Zhang, and Q. Zou. Adaptive deep neural networks methods for high-dimensional partial
+differential equations. J. Comput. Phys., 463:111232, 2022.
+[46] S. Zhang, W. Gu, X. Zhang, H. Lu, R. Yu, H. Qiu, and S. Lu. Dynamic modeling and simulation of
+integrated electricity and gas systems. IEEE Trans. Smart Grid., 14(2):1011–1026, 2022.
+25

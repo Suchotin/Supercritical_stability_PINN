@@ -1,0 +1,61 @@
+page 5/35 size=612x792 rotation=0
+IMAGE bbox=(119,72,493,170) 5254x1379px
+DRAWING cluster=(142,171,470,265)
+DRAWING cluster=(95,323,517,421)
+TEXT (405,36,540,46) A PREPRINT - MARCH 16, 2022
+TEXT (170,247,245,263) −1 0 1 x
+TEXT (154,239,168,251) −1.0
+TEXT (154,212,168,224) −0.5
+TEXT (160,185,168,192) 0.0
+TEXT (145,203,153,224) u(t, x)
+TEXT (200,173,218,182) t = 0
+TEXT (280,247,355,263) −1 0 1 x
+TEXT (264,239,278,252) −1.0
+TEXT (264,213,278,226) −0.5
+TEXT (270,187,278,195) 0.0
+TEXT (255,203,263,224) u(t, x)
+TEXT (307,173,331,182) t = 0.5
+TEXT (390,247,466,263) −1 0 1 x
+TEXT (380,239,388,251) −1
+TEXT (385,210,388,218) 0
+TEXT (385,182,388,189) 1
+TEXT (370,203,378,224) u(t, x)
+TEXT (417,173,441,182) t = 1.0
+TEXT (72,272,542,304) Figure 1: Allen-Cahn equation: Top: Reference solution versus the prediction of a trained conventional physics
+TEXT (118,406,218,423) 0.0 0.5 1.0 1.5 2.0 Iteration ×105
+TEXT (104,381,115,388) 10−4
+TEXT (104,356,115,363) 10−2
+TEXT (108,331,115,337) 100
+TEXT (97,362,104,373) Loss
+TEXT (206,336,213,354) Lic Lr
+TEXT (241,406,343,419) 0.00 0.25 0.50 0.75 1.00 t
+TEXT (232,399,239,405) 0.0
+TEXT (232,378,239,384) 0.5
+TEXT (232,358,239,364) 1.0
+TEXT (232,337,239,343) 1.5
+TEXT (224,359,236,376) L(t, θ)
+TEXT (241,324,256,335) ×10−1
+TEXT (365,406,467,419) 0.00 0.25 0.50 0.75 1.00 t
+TEXT (361,385,363,391) 2
+TEXT (361,361,363,367) 3
+TEXT (361,337,363,343) 4
+TEXT (353,362,360,373) C(t)
+TEXT (365,324,377,335) ×103
+TEXT (484,356,513,365) Iter = 1 × 103
+TEXT (484,363,513,372) Iter = 1 × 104
+TEXT (484,370,513,379) Iter = 1 × 105
+TEXT (72,428,540,460) Figure 2: Allen-Cahn equation: Left: Loss convergence of training a conventional physics-informed neural netwo
+TEXT (72,489,541,521) As demonstrated by Wang et. al. [13], the eigenvalues of Kθ(t) determine the convergence rate of each Lr(t, θ)
+TEXT (72,530,477,547) Deﬁnition 2.1. For any given t ∈[0, T], the temporal convergence rate C(t) of Lr(t, θ) is deﬁned by
+TEXT (227,564,256,574) C(t) =
+TEXT (260,549,280,586) PNt
+TEXT (271,557,309,570) k=1 λk(t)
+TEXT (279,571,290,581) Nt
+TEXT (313,557,382,574) = Trace(Kθ(t))
+TEXT (348,571,359,581) Nt
+TEXT (383,564,540,574) , (2.19)
+TEXT (72,594,140,613) where {λk(t)}Nt
+TEXT (130,596,266,609) k=1 are the eigenvalues of Kθ(t).
+TEXT (72,620,540,695) Equipped with deﬁnition 2.19, we visualize C(t) at different iterations during the training of our PINNs model
+TEXT (72,702,540,722) In the next section we put forth a remarkably simple and effective strategy for explicitly respecting physical
+TEXT (304,742,308,752) 5

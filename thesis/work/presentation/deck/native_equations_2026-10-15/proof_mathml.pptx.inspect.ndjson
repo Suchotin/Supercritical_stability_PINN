@@ -1,0 +1,8 @@
+{"kind":"deck","id":"pr/k4f87n","name":"Deck"}
+{"kind":"layout","layoutId":"bd8dba61-5343-4545-a4f4-3a2f98962ed7","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"85311cce-e3fe-49f7-87b5-ed31b14dfe7e","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/2sybrn","slide":1,"title":"G_(j − 1⁄2) = G_(j − 1) , h_(j − 1⁄2) = h_(j − 1) , G_(j + 1⁄2) = G_(j) , h_(...","textShapes":3}
+{"kind":"textbox","id":"sh/ytsv6lwz","slide":1,"name":"native-math-0","text":"G_(j − 1⁄2) = G_(j − 1) , h_(j − 1⁄2) = h_(j − 1) , G_(j + 1⁄2) = G_(j) , h_(j + 1⁄2) = h_(j)","textPreview":"G_(j − 1⁄2) = G_(j − 1) , h_(j − 1⁄2) = h_(j − 1) , G_(j + 1⁄2) = G_(j) , h_(j + 1⁄2) = h_(j)","textChars":93,"textLines":1,"bbox":[60,50,1160,160]}
+{"kind":"textbox","id":"sh/lw3uh0vq","slide":1,"name":"native-math-1","text":"AΔz(d(ρ_(j)h_(j)))⁄(𝑑𝑡) + G_(j + 1⁄2)h_(j + 1⁄2) − G_(j − 1⁄2)h_(j − 1⁄2) = qᵥAΔz","textPreview":"AΔz(d(ρ_(j)h_(j)))⁄(𝑑𝑡) + G_(j + 1⁄2)h_(j + 1⁄2) − G_(j − 1⁄2)h_(j − 1⁄2) = qᵥAΔz","textChars":83,"textLines":1,"bbox":[60,230,1160,160]}
+{"kind":"textbox","id":"sh/kvud8ve5","slide":1,"name":"native-math-2","text":"𝐔 = (h₁; h_(N); I) , ∑_(j = 1)^(N)ρ_(j) = ∫₀^(L)ρ(z)𝑑𝑧","textPreview":"𝐔 = (h₁; h_(N); I) , ∑_(j = 1)^(N)ρ_(j) = ∫₀^(L)ρ(z)𝑑𝑧","textChars":57,"textLines":1,"bbox":[60,410,1160,160]}
+{"kind":"notes","id":"nt/2sybrn","slide":1,"text":""}

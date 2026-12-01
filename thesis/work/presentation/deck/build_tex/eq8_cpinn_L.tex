@@ -1,0 +1,14 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \mathcal L(\Theta_p)=W_u\,\mathrm{MSE}_{u_p}+W_{\mathcal F}\,\mathrm{MSE}_{\mathcal F_p}
+        +W_I\bigl(\mathrm{MSE}_{\mathrm{flux}}+\mathrm{MSE}_{u_{\mathrm{avg}}}\bigr)$
+\end{document}

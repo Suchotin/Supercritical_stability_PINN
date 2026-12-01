@@ -1,0 +1,113 @@
+{
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K02_N1p5",
+  "source_signature": {
+    "case_config.json": "e6f2ffa9fa1254fb344a197d60b32dc03b5c9e1c9b85f74d948e3263d820cbd5",
+    "read_strict_xlsx.py": "d6813eafd6d185bd0a5ad84364919cb4459f8adddf8a6e713d4ddf2a2eec050a",
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "1fd0c7eee3a3e6518f2d2284be4a719238e5ecacb2b70cc2338ddb69510202bb",
+    "full_momentum.py": "89977635c700acbc7c61bd193da785005ca4d06feaf7d5d2e35ba89784363808",
+    "run_cold.py": "973777944ec1474178f047e3fe69293ff24a1a1529e25439b64bd05af52bd257",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout02-Nspc1.5-Transient-Water-Vertical.xlsx": "e9193cdb136c90ed6f4e000e822b96fc018dceaf4716bcdc032a1096942f535b"
+  },
+  "scenario": "cold_ramp",
+  "momentum_flux_coefficient": 1.0,
+  "target": 1e-06,
+  "duration": 3588.000084,
+  "case": "K02_N1p5",
+  "pressure_drop_Pa": 87000.0,
+  "nspc_nominal": 1.5,
+  "nspc_effective": 1.4997372883167053,
+  "inlet_enthalpy_J_kg": 1260397.241,
+  "device": "cuda",
+  "active_friction_model": "blasius",
+  "pressure_boundary": "large_plena",
+  "reversible_coefficients": [
+    1.0,
+    -1.0
+  ],
+  "eos_model": "IAPWS-95",
+  "viscosity_model": "IAPWS R12-08",
+  "eos_table_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "eos_metadata": {
+    "format_version": 1,
+    "physics_id": "water25_iapws95_r1208_20260928_v1",
+    "pressure_MPa": 25.0,
+    "h_pc": 2152539.0,
+    "rho_pc": 317.0348,
+    "Cp_pc": 76444.66,
+    "beta_pc": 0.1285075,
+    "h_lo": -3.5292416188378857,
+    "h_hi": 3.621184256492754,
+    "temperature_K": [
+      280.0,
+      1173.0
+    ],
+    "enthalpy_J_kg": [
+      53115.42075433908,
+      4306656.069314565
+    ],
+    "density": "IAPWS-95 R6-95(2018)",
+    "viscosity": "IAPWS R12-08, industrial option without critical enhancement",
+    "interpolation": "C2 cubic rho(h*), analytic chi from same cubic; C2 cubic log(mu)",
+    "accepted_domain": "Only h_lo <= h* <= h_hi; guards outside are not physical EOS",
+    "parameter_box": {
+      "N_SPC": [
+        0.5,
+        2.5
+      ],
+      "K_out": [
+        2.0,
+        20.0
+      ],
+      "Q10_W": [
+        21336.0,
+        106680.0
+      ]
+    },
+    "parameter_note": "Bounds are unchanged; EOS is a 25 MPa isobar. All cold inlets covered. A future trajectory must still pass the enthalpy-domain audit.",
+    "sources": [
+      "https://iapws.org/technical-guidance/release/IAPWS-95",
+      "https://iapws.org/technical-guidance/release/viscosity"
+    ],
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "python": "3.14.4"
+    }
+  },
+  "kin": 20.0,
+  "kout": 2.0,
+  "eos_hstar_bounds": [
+    -3.5292416188378857,
+    3.621184256492754
+  ],
+  "time_origin": "tau=0 is Churkin t=2 s",
+  "power": "Excel ramp; final power held beyond the table",
+  "initial_window": 0.25,
+  "max_window": 8.0,
+  "min_window": 0.0078125,
+  "lbfgs": 1800,
+  "rounds": 4,
+  "lm_evals": 240,
+  "pid": 827001,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 1e-06,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 3,
+    "total_residual_failures": 104,
+    "promotions": 3,
+    "window_t0": 876.1521606445261,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "08c9760bb54f3ef03b9c4a478fce2fba75967e5a3f597672fec09e4d779a0d3a"
+  },
+  "acceptance_target": 1e-06
+}

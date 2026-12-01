@@ -1,0 +1,14 @@
+{
+  "status": "optimizing",
+  "pid": 1091692,
+  "updated_unix": 1791042440.2179682,
+  "accepted_tau_s": 1197.370722721198,
+  "accepted_churkin_s": 1199.370722721198,
+  "target_tau_s": 1217.100051,
+  "windows": 620,
+  "new_windows": 5,
+  "acceptance_target": 5e-05,
+  "physical_failure": null,
+  "window_s": 0.01483154296875,
+  "attempt": 1
+}

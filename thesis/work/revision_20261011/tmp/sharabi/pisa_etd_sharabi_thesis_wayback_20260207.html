@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <title>Tesi etd-02192008-184536</title>
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" type="text/css" href='/local1.css'>
+    <link rel="stylesheet" type="text/css" href="/etd1.css" media="only screen">
+    <link rel="stylesheet" type="text/css" href='/htmx.css'>
+    <link rel="stylesheet" type="text/css" href="/permalink.css" media="only screen">
+    <link rel="stylesheet" type="text/css" href="/etd_smartphone_portrait.css" media="only screen and (max-width:320px)">
+    <link rel="stylesheet" type="text/css" href="/etd_smartphone_landscape.css" media="only screen and (min-width:321px) and (max-width:480px)">
+    <link rel="stylesheet" type="text/css" href="/etd_tablet_portrait.css" media="only screen and (min-width:481px) and (max-width:768px)">
+    <link rel="stylesheet" type="text/css" href="/etd_tablet_landscape.css" media="only screen and (min-width:769px) and (max-width:1024px)">
+
+    <link rel="stylesheet" href="/jquery-ui/jquery-ui.css">
+    <script src="/js/jquery.min.js"></script>
+    <script src="/jquery-ui/jquery-ui.js"></script>
+    <script src="/jquery.cookiebar.it.js"></script>
+    <script src="/jquery.readall.min.js"></script>
+    
+    <script src="/js/htmx.min.js"></script>
+    <script src="/js/hyperscript.min.js"></script>
+    
+    <link rel="stylesheet" href="/js/trumbowyg/dist/ui/trumbowyg.min.css">
+    <script src="/js/trumbowyg/dist/trumbowyg.min.js"></script>
+    <link rel="stylesheet" href="/jquery.readall.min.css">
+    <style>
+      .ui-autocomplete-loading {
+        background: white url("/images/ui-anim_basic_16x16.gif") right center no-repeat;
+      }
+    </style>
+    <script src="/advisor_autocomplete.js"></script>
+    <script src="/etd_scripts.js"></script>
+
+    
+    <meta name="dc.date" content="2008-02-20">
+<meta name="dc.subject" content="CFD , Fuel Bundles, heat transfer, Heated Channels, Mixed Convection, SCWRs, Stability, Supercrtical Pressure Fluids, Turbulent Models, Tesi di dottorato di ricerca, ING-IND/19">
+<meta name="dc.title" content="CFD Analyses of Heat Transfer and and Flow Instability Phenomena Relevant to Fuel Bundles in Supercritical Water Reactors">
+<meta name="dc.description" content="Supercritical water reactors are considered in the Generation IV as one of the promising nuclear reactor concepts to be commercialized in the next decades. Studies are ongoing worldwide in order to establish the most important design choices of a proposed plant whose main purpose is to achieve a high efficiency in power conversion. In fact, the use of water at supercritical pressures will benefit from experience of the well established PWRs as well as fossil-fired supercritical steam generator technologies.  Nevertheless, the presence of large variations in fluid properties in the vicinity of the pseudocritical temperature poses new problems to be tackled by detailed analyses. Thermal phenomena like heat transfer enhancement and deterioration observed at sufficiently low and high heat flux to mass velocity ratios, respectively, challenge the capabilities of both engineering correlations and CFD models. In addition, the change in the fluid density through the reactor core is large enough to raise problems related to dynamic instabilities similar to those in boiling channels. The aim of this study is to address the problems of prediction of the unusual heat transfer characteristics under supercritical conditions and the instability phenomena using CFD models. An in-house CFD code has been developed as a research tool to study the problem of heat transfer in simple two and three-dimensional geometries using different turbulence models. Different experimental data have been addressed for this purpose. In addition, the Fluent CFD code has been employed to simulate flows in complex geometries like non-circular channels and fuel bundles.  The capabilities of different turbulence closure laws in reproducing the experimental data for different channel geometries and at different heat transfer conditions are evaluated. It is found that the turbulent models and approaches adopted in this study are able to predict the heat transfer enhancement phenomenon fairly well, especially at low heat flux to mass velocity ratios. On the other hand, only the low-Reynolds number k-e models are found able to respond to the effect of buoyancy and to show the heat transfer deterioration observed in experimental data. Sensitivity analysis on the effect of the turbulent Prandtl number on the prediction of experimental data is made using different models which estimate the turbulent Prandtl number for fluids with the molecular Prandtl number far from one. Based on the evaluations of different turbulence models for different geometries for which experimental data are available, heat transfer in subchannels of rod bundle are studied. Low-Reynolds number turbulence models are used to study subchannels with both triangular and square pitch assemblies showing interesting three-dimensional phenomena. The onset of heat transfer deterioration is also estimated based on the computational findings. Further calculations are made for 1/8 slice of a rod bundle in comparison with data available from subchannel codes. It is shown that CFD calculations offer a much greater detail than subchannel codes in the analysis of local temperature distributions on the cladding surface. The predictions by the standard k-e turbulence model and the Reynolds stress model, both based on the wall functions approach, are also compared, providing information on their capabilities in predicting secondary flows and mixing among subchannels. Dimensionless parameters for studying the instability phenomena in heated channels at supercritical pressures have been proposed as an extension to those adopted for boiling channels (Ambrosini and Sharabi, 2006). CFD showed the occurrence of density wave oscillations at relatively large power-to-flow ratio in heated channels with supercritical fluids. Prediction of the onset of unstable behaviour is in close agreement with one-dimensional linearised codes and the transient non-linear RELAP5/MOD3.3 code for the both circular tube and three-dimensional subchannels geometries. This suggests that the density wave mechanism is depicted in a similar way by both one-dimensional models and the CFD models, and to some extent is independent of the geometry details. On the other hand, the heat transfer behaviour observed after the occurrence of instabilities, as predicted by the low-Reynolds number Yang and Shih (1993) turbulence model for the circular tube case, has produced interesting additional information, showing the possibility of obtaining cycles of deterioration and restoration of heat transfer effectiveness, in close similarity with the phenomenon of cyclical boiling transition and quenching expected in boiling channels at some unstable operating conditions. Moreover, the heat transfer deterioration is predicted to occur before the onset of unstable behaviour which may result in different oscillation characteristics to those obtained by the standard k-e turbulence model with the wall functions treatment. ">
+<meta name="dc.creator" content="MEDHAT BESHIR SHARABI">
+
+    <script>
+      function setLanguage(lang) {
+        document.cookie = "language=" + lang + "; path=/";
+        window.location.reload();
+      }
+
+      $( function() {
+        $( "#main-menu" ).menu();
+      });
+      $(document).ready(function(){
+        $.cookieBar();
+        
+        $(document).ready(function () {
+            $('.readall').readall({
+                // Default values
+                showheight: 96,                         // height to show
+                showrows: null,                         // rows to show (overrides showheight)
+                animationspeed: 200,                    // speed of transition
+                btnTextShowmore: 'Leggi ancora',           // text shown on button to show more
+                btnTextShowless: 'Comprimi',           // text shown on button to show less
+                btnClassShowmore: 'readall-button',     // class(es) on button to show more
+                btnClassShowless: 'readall-button'      // class(es) on button to show less
+            });
+        });
+      }); 
+
+      if(jQuery.cookieBar('cookies')){
+        <!-- Matomo -->
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+          var u="https://poli-stats.unipi.it/";
+          _paq.push(['setTrackerUrl', u+'matomo.php']);
+          _paq.push(['setSiteId', '15']);
+          var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+          g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+        <!-- End Matomo Code -->
+
+        
+      }
+
+      function copyPermalink() {
+        var popup = document.getElementById("copiedPopup");
+        navigator.clipboard.writeText("https://etd.adm.unipi.it/t/etd-02192008-184536");
+        popup.classList.toggle("show");
+      }
+
+      function troggleMenu() {
+        var x = document.getElementById("mobile_menu");
+        if (x.style.display === "block") {
+          x.style.display = "none";
+        } else {
+          x.style.display = "block";
+        }
+      }
+    </script>
+  </head>
+
+  <body   >
+    <div id="unipiheader">
+      <div id="branding">
+		<a id='logo-sba' href='http://www.sba.unipi.it'>
+		  <img src='/images/logo_sba.png' alt='logo SBA'>
+		</a>
+            <div id='site-name'>
+      
+      
+      <h1><a href='/'>ETD</a></h1>
+      <h2 id='site-slogan'>Archivio digitale delle tesi discusse presso l’Università di Pisa</h2>
+    </div>
+    <div id="logo">
+      <a href="http://www.unipi.it" target="_blank">
+        <img typeof="foaf:Image" src="/images/logo.png" alt="Università di Pisa" class="site-logo image-style-none">
+      </a>
+    </div>
+
+      </div>
+    </div>
+    <div id="smallbar"></div>
+    <div id="page_container">
+      <div id="page">
+      <div id='menu-bar'>
+  <ul>
+    <li><a href='/' >Home</a></li>
+    
+    <li><a href='/theses/browse/by_type' >Sfoglia archivio</a></li>
+    <li><a href='/ETD-db/ETD-search/search' >Cerca</a></li>
+    <li><a href='/ETD-db/ETD-browse/send_staff_email' >Contatti</a></li>
+    <li><a href='/ETD-db/ETD-submit/login_idem' title='Accesso per il caricamento di una nuova tesi in ETD'>Accesso</a></li>
+    <li><a href='/help.htm' title='Istruzioni per il caricamento della tesi' >Istruzioni</a></li>
+    <li><a href='http://www.sba.unipi.it/aiuto/faq/faq-etd' title='Consulta le domande ricorrenti'>Faq</a></li>
+  </ul>
+</div>
+<div id='menu-bar-mobile'>
+  <div>
+    <a href="javascript:void(0);" class="menu_icon" onclick="troggleMenu()">&#9776;</a>
+  </div>
+  <div id='mobile_menu'>
+    <ul>
+      <li><a href='/' >Home</a></li>
+      <li><a href='/theses/browse/by_type' >Sfoglia</a></li>
+      <li><a href='/ETD-db/ETD-search/search' >Cerca</a></li>
+      <li><a href='/ETD-db/ETD-browse/send_staff_email' >Contatti</a></li>
+      <li><a href='/ETD-db/ETD-submit/login_idem' title='Accesso per il caricamento di una nuova tesi in ETD'>Accesso</a></li>
+      <li><a href='/help.htm' title='Istruzioni per il caricamento della tesi' >Istruzioni</a></li>
+      <li><a href='http://www.sba.unipi.it/aiuto/faq/faq-etd' title='Consulta le domande ricorrenti'>Faq</a></li>
+    </ul>
+  </div>
+</div>
+
+      
+      <div id="content">
+        <table style="width: 100%"><tr><td><h1 id='page_title'>Tesi etd-02192008-184536</h1></td><td></td></tr></table>
+        <hr>
+
+  <div class="popup" onclick="copyPermalink()"><button>Permalink</button>
+    <span class="popuptext" id="copiedPopup">Link copiato negli appunti</span>
+  </div>
+
+<div class="record">
+  <div class="field-title">
+    Tipo di tesi
+  </div>
+  <div class="field-record">
+    Tesi di dottorato di ricerca
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Autore
+  </div>
+  <div class="field-record">
+    SHARABI, MEDHAT BESHIR  
+  </div>
+
+
+
+</div><div class="record">
+  <div class="field-title">
+    URN
+  </div>
+  <div class="field-record">
+    etd-02192008-184536
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Titolo
+  </div>
+  <div class="field-record">
+    CFD Analyses of Heat Transfer and and Flow Instability Phenomena Relevant to Fuel Bundles in Supercritical Water Reactors
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Settore scientifico disciplinare
+  </div>
+  <div class="field-record">
+    ING-IND/19
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Corso di studi
+  </div>
+  <div class="field-record">
+    SICUREZZA NUCLEARE E INDUSTRIALE
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Relatori
+  </div>
+  <div class="field-record">
+    <b>Relatore</b> Prof. Ambrosini, Walter<br><b>Relatore</b> Dott. Forgione, Nicola<br><b>Relatore</b> Dott. He, Shuisheng<br>
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Parole chiave
+  </div>
+  <div class="field-record readall">
+    <ul><li>CFD 
+<li>Fuel Bundles
+<li>heat transfer
+<li>Heated Channels
+<li>Mixed Convection
+<li>SCWRs
+<li>Stability
+<li>Supercrtical Pressure Fluids
+<li>Turbulent Models
+</ul>
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Data inizio appello
+  </div>
+  <div class="field-record">
+    02/04/2008
+  </div>
+</div><div class="record">
+  <div class="field-title">
+    Consultabilità
+  </div>
+  <div class="field-record">
+    Non consultabile
+  </div>
+
+
+</div><div class="record">
+  <div class="field-title">
+    Data di rilascio
+  </div>
+  <div class="field-record">
+    02/04/2048
+  </div>
+
+
+</div><div class="record">
+  <div class="field-title" style="width: 10em">
+    Riassunto
+  </div>
+  <div class="field-record readall">Supercritical water reactors are considered in the Generation IV as one of the promising nuclear reactor concepts to be commercialized in the next decades. Studies are ongoing worldwide in order to establish the most important design choices of a proposed plant whose main purpose is to achieve a high efficiency in power conversion. In fact, the use of water at supercritical pressures will benefit from experience of the well established PWRs as well as fossil-fired supercritical steam generator technologies. <br>Nevertheless, the presence of large variations in fluid properties in the vicinity of the pseudocritical temperature poses new problems to be tackled by detailed analyses. Thermal phenomena like heat transfer enhancement and deterioration observed at sufficiently low and high heat flux to mass velocity ratios, respectively, challenge the capabilities of both engineering correlations and CFD models. In addition, the change in the fluid density through the reactor core is large enough to raise problems related to dynamic instabilities similar to those in boiling channels.<br>The aim of this study is to address the problems of prediction of the unusual heat transfer characteristics under supercritical conditions and the instability phenomena using CFD models. An in-house CFD code has been developed as a research tool to study the problem of heat transfer in simple two and three-dimensional geometries using different turbulence models. Different experimental data have been addressed for this purpose. In addition, the Fluent CFD code has been employed to simulate flows in complex geometries like non-circular channels and fuel bundles. <br>The capabilities of different turbulence closure laws in reproducing the experimental data for different channel geometries and at different heat transfer conditions are evaluated. It is found that the turbulent models and approaches adopted in this study are able to predict the heat transfer enhancement phenomenon fairly well, especially at low heat flux to mass velocity ratios. On the other hand, only the low-Reynolds number k-e models are found able to respond to the effect of buoyancy and to show the heat transfer deterioration observed in experimental data. Sensitivity analysis on the effect of the turbulent Prandtl number on the prediction of experimental data is made using different models which estimate the turbulent Prandtl number for fluids with the molecular Prandtl number far from one.<br>Based on the evaluations of different turbulence models for different geometries for which experimental data are available, heat transfer in subchannels of rod bundle are studied. Low-Reynolds number turbulence models are used to study subchannels with both triangular and square pitch assemblies showing interesting three-dimensional phenomena. The onset of heat transfer deterioration is also estimated based on the computational findings. Further calculations are made for 1/8 slice of a rod bundle in comparison with data available from subchannel codes. It is shown that CFD calculations offer a much greater detail than subchannel codes in the analysis of local temperature distributions on the cladding surface. The predictions by the standard k-e turbulence model and the Reynolds stress model, both based on the wall functions approach, are also compared, providing information on their capabilities in predicting secondary flows and mixing among subchannels.<br>Dimensionless parameters for studying the instability phenomena in heated channels at supercritical pressures have been proposed as an extension to those adopted for boiling channels (Ambrosini and Sharabi, 2006). CFD showed the occurrence of density wave oscillations at relatively large power-to-flow ratio in heated channels with supercritical fluids. Prediction of the onset of unstable behaviour is in close agreement with one-dimensional linearised codes and the transient non-linear RELAP5/MOD3.3 code for the both circular tube and three-dimensional subchannels geometries. This suggests that the density wave mechanism is depicted in a similar way by both one-dimensional models and the CFD models, and to some extent is independent of the geometry details.<br>On the other hand, the heat transfer behaviour observed after the occurrence of instabilities, as predicted by the low-Reynolds number Yang and Shih (1993) turbulence model for the circular tube case, has produced interesting additional information, showing the possibility of obtaining cycles of deterioration and restoration of heat transfer effectiveness, in close similarity with the phenomenon of cyclical boiling transition and quenching expected in boiling channels at some unstable operating conditions. Moreover, the heat transfer deterioration is predicted to occur before the onset of unstable behaviour which may result in different oscillation characteristics to those obtained by the standard k-e turbulence model with the wall functions treatment.<br></div>
+
+
+
+</div><div class="record">
+  <div class="field-title">
+    File
+  </div>
+  <div class="field-record" style="min-width: auto">
+     <table class="metadata-table file-table" style="border: 2px solid black">
+     <tr>
+     <th>Nome file</th>
+     <th>Dimensione</th>
+     </tr>
+     <tr>
+<td colspan=2>
+<blockquote>
+La tesi non è consultabile.<br>
+<a href='/ETD-db/ETD-browse/send_author_email?URN=etd-02192008-184536'>Contatta l’autore</a>
+</blockquote>
+</td>
+</tr>
+
+     </table>
+     <div> </div>
+  </div>
+</div>
+</div> <!-- content -->
+</div></div> <!-- page, page_container -->
+<div id='unipifooter'>
+  <footer id="footer">
+    <div id="contact-info">
+      
+A cura del <a href='http://www.sba.unipi.it' target='_blank'>Sistema Bibliotecario di Ateneo</a><br>
+<a href="/ETD-db/ETD-browse/send_staff_email?URN=etd-02192008-184536">Contatta lo Staff ETD</a>
+
+          
+    </div>
+      
+  </footer>
+</div>
+<div id="end-div">&nbsp;</div>
+</body>
+</html>

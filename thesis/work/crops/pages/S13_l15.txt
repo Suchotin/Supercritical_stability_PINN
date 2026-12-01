@@ -1,0 +1,128 @@
+page 15/33 size=612x792 rotation=0
+IMAGE bbox=(71,84,162,152) 385x286px
+IMAGE bbox=(197,84,288,152) 385x286px
+IMAGE bbox=(71,179,162,247) 385x286px
+IMAGE bbox=(197,179,288,247) 385x286px
+IMAGE bbox=(169,84,173,152) 15x286px
+IMAGE bbox=(296,84,299,152) 15x286px
+IMAGE bbox=(169,179,173,247) 15x286px
+IMAGE bbox=(296,179,299,247) 15x286px
+DRAWING cluster=(58,67,536,274)
+TEXT (241,47,356,56) Challenges in Training PINNs
+TEXT (68,154,165,164) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (66,150,68,155) 0
+TEXT (66,139,68,144) 1
+TEXT (66,128,68,133) 2
+TEXT (66,117,68,122) 3
+TEXT (66,107,68,111) 4
+TEXT (66,96,68,100) 5
+TEXT (66,85,68,90) 6
+TEXT (60,117,65,119) x
+TEXT (99,78,133,83) Exact solution
+TEXT (194,154,291,164) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (192,150,195,155) 0
+TEXT (192,139,195,144) 1
+TEXT (192,128,195,133) 2
+TEXT (192,117,195,122) 3
+TEXT (192,107,195,111) 4
+TEXT (192,96,195,100) 5
+TEXT (192,85,195,90) 6
+TEXT (187,117,191,119) x
+TEXT (226,78,260,83) PINN solution
+TEXT (334,154,416,164) 0 2 4 6 x
+TEXT (319,147,329,155) −1.0
+TEXT (319,131,329,139) −0.5
+TEXT (323,116,329,121) 0.0
+TEXT (323,101,329,105) 0.5
+TEXT (323,85,329,90) 1.0
+TEXT (313,111,318,124) u(x, 0)
+TEXT (358,78,396,83) Initial condition
+TEXT (444,154,533,164) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (431,147,440,155) −1.0
+TEXT (431,131,440,139) −0.5
+TEXT (434,116,440,121) 0.0
+TEXT (434,101,440,105) 0.5
+TEXT (434,85,440,90) 1.0
+TEXT (425,101,429,135) u(0, t) or u(2π, t)
+TEXT (465,78,511,83) Boundary condition
+TEXT (68,249,165,259) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (66,245,68,250) 0
+TEXT (66,234,68,239) 1
+TEXT (66,223,68,228) 2
+TEXT (66,213,68,217) 3
+TEXT (66,202,68,206) 4
+TEXT (66,191,68,196) 5
+TEXT (66,180,68,185) 6
+TEXT (60,212,65,214) x
+TEXT (99,173,133,178) Exact solution
+TEXT (194,249,291,259) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (192,245,195,250) 0
+TEXT (192,234,195,239) 1
+TEXT (192,223,195,228) 2
+TEXT (192,213,195,217) 3
+TEXT (192,202,195,206) 4
+TEXT (192,191,195,196) 5
+TEXT (192,180,195,185) 6
+TEXT (187,212,191,214) x
+TEXT (226,173,260,178) PINN solution
+TEXT (334,249,416,259) 0 2 4 6 x
+TEXT (323,242,329,246) 0.0
+TEXT (323,229,329,234) 0.2
+TEXT (323,217,329,222) 0.4
+TEXT (323,205,329,209) 0.6
+TEXT (323,192,329,197) 0.8
+TEXT (323,180,329,185) 1.0
+TEXT (317,206,322,219) u(x, 0)
+TEXT (358,173,396,178) Initial condition
+TEXT (444,249,533,259) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (432,238,440,243) 0.00
+TEXT (432,226,440,231) 0.01
+TEXT (432,214,440,218) 0.02
+TEXT (432,202,440,206) 0.03
+TEXT (432,189,440,194) 0.04
+TEXT (426,196,431,230) u(0, t) or u(2π, t)
+TEXT (465,173,511,178) Boundary condition
+TEXT (175,150,185,158) −1.0
+TEXT (175,133,185,141) −0.5
+TEXT (175,116,181,121) 0.0
+TEXT (175,99,181,104) 0.5
+TEXT (175,82,181,87) 1.0
+TEXT (302,150,311,158) −1.0
+TEXT (302,133,311,141) −0.5
+TEXT (302,116,307,121) 0.0
+TEXT (302,99,307,104) 0.5
+TEXT (302,82,307,87) 1.0
+TEXT (175,244,181,249) 0.0
+TEXT (175,231,181,235) 0.2
+TEXT (175,217,181,222) 0.4
+TEXT (175,204,181,208) 0.6
+TEXT (175,190,181,195) 0.8
+TEXT (175,177,181,182) 1.0
+TEXT (302,244,307,249) 0.0
+TEXT (302,231,307,235) 0.2
+TEXT (302,217,307,222) 0.4
+TEXT (302,204,307,208) 0.6
+TEXT (302,190,307,195) 0.8
+TEXT (302,177,307,182) 1.0
+TEXT (274,69,320,75) Convection, β = 40
+TEXT (279,164,316,170) Reaction, ρ = 5
+TEXT (313,265,532,270) Exact solution PINN solution PINN solution at x = 0 PINN solution at x = 2π
+TEXT (55,288,543,330) Figure 6. The first two columns from the left display the exact solutions and PINN solutions. The PINN fails t
+TEXT (55,355,543,425) To show that the PINN is indeed learning a trivial solution, we visualize two solutions with small residual lo
+TEXT (55,442,435,454) C. Computing the Spectral Density of the L-BFGS-preconditioned Hessian
+TEXT (55,463,194,473) C.1. How L-BFGS Preconditions
+TEXT (55,482,222,492) To minimize (2), L-BFGS uses the update
+TEXT (241,507,542,525) wk+1 = wk −ηHk∇L(wk), (3)
+TEXT (55,532,541,555) where Hk is a matrix approximating the inverse Hessian. We now show how (3) is equivalent to preconditioning t
+TEXT (293,542,454,563) k z. By the chain rule, ∇L(z) = H1/2
+TEXT (55,545,541,570) k ∇L(w) and HL(z) = H1/2
+TEXT (64,557,128,572) k HL(w)H1/2
+TEXT (115,560,233,572) k . Thus, (3) is equivalent to
+TEXT (251,585,542,604) zk+1 = zk −η∇L(zk), (4)
+TEXT (251,600,307,614) wk+1 = H1/2
+TEXT (295,603,330,615) k zk+1.
+TEXT (55,634,541,659) Equation (4) reveals how L-BFGS preconditions (2). L-BFGS first takes a step in the preconditioned z-space, wh
+TEXT (427,645,479,660) L (w), H1/2
+TEXT (467,645,530,660) k HL(w)H1/2
+TEXT (55,648,543,717) k ≈ Ip, so the condition number of HL(z) is much smaller than that of HL(w). Consequently, L-BFGS can take a s
+TEXT (293,732,303,742) 15

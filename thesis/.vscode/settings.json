@@ -1,0 +1,28 @@
+{
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoBuild.onSave.files.ignore": [],
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.latex.recipes": [
+    { "name": "ВКР: XeLaTeX + Biber (latexmk)", "tools": ["thesis-latexmk"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "thesis-latexmk",
+      "command": "/Library/TeX/texbin/latexmk",
+      "args": ["-cd", "-xelatex", "-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-halt-on-error", "%DOC%"]
+    }
+  ],
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.tab.editorGroup": "right",
+  "latex-workshop.view.autoFocus.enabled": false,
+  "latex-workshop.view.pdf.zoom": "page-width",
+  "latex-workshop.synctex.afterBuild.enabled": true,
+  "latex-workshop.latex.autoClean.run": "never",
+  "workbench.editorAssociations": {
+    "*.pdf": "latex-workshop-pdf-hook"
+  },
+  "editor.wordWrap": "on",
+  "files.encoding": "utf8",
+  "files.autoSave": "off"
+}

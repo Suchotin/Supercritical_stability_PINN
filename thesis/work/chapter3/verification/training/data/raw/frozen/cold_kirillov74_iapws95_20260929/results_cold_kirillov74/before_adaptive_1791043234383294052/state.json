@@ -1,0 +1,30 @@
+{
+  "status": "optimizing",
+  "pid": 743542,
+  "updated_unix": 1791041316.481971,
+  "accepted_tau_s": 1550.7983436584236,
+  "accepted_churkin_s": 1552.7983436584236,
+  "windows": 1530,
+  "target_tau_s": 1848.0,
+  "physics_id": "v13_plena_iapws95_kirillov74_blasius_db_20260929_v1",
+  "candidate_tau_end": 1550.8100624084236,
+  "window_s": 0.01171875,
+  "nt": 32,
+  "attempt": 0,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 2e-07,
+    "current_target": 0.0005,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 139,
+    "promotions": 10,
+    "window_t0": 1550.7866249084236,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "50aeb8eab67d1b348ddff2ba393799be4adb3a55feb0b8f2bcbb479c467b0869"
+  },
+  "acceptance_target": 0.0005
+}

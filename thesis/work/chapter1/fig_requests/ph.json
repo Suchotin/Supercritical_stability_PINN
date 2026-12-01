@@ -1,0 +1,30 @@
+[
+  {
+    "id": "s08_map",
+    "file": "S08_Ambrosini_2011_Flow_Stability.pdf",
+    "page": 6,
+    "bbox": [138, 66, 449, 438],
+    "what": "Fig. 2 (с. 620): опорная карта устойчивости вертикального канала, K_in = K_out = 20 (Λ = 7, Fr = 0,03, C_max = 0,9, 48 узлов); обе панели: (a) изолинии z_R с границей z_R = 0, области Ledinegg Instability и Density wave oscillations, полоса экстраполированных свойств; (b) изолинии T_trans/T. Используется в 1.1.3 как fig:ch1-ph-map, файл figures/chapter1/src_s08_map.png"
+  },
+  {
+    "id": "s08_relap_trends",
+    "file": "S08_Ambrosini_2011_Flow_Stability.pdf",
+    "page": 8,
+    "bbox": [130, 65, 455, 260],
+    "what": "Fig. 6 (с. 622): RELAP5/MOD3.3, временной ход N_TPC при медленном росте мощности, вертикальный канал, K_in = K_out = 20, N_SPC = 0,5…3,0; подписаны пороги 2,94; 2,71; 2,89; 3,27; 3,76; 3,01. Используется в 1.2.2 как fig:ch1-ph-trends, файл figures/chapter1/src_s08_relap_trends.png"
+  },
+  {
+    "id": "s08_relap_vs_linear",
+    "file": "S08_Ambrosini_2011_Flow_Stability.pdf",
+    "page": 8,
+    "bbox": [133, 294, 452, 463],
+    "what": "Fig. 7 (с. 622): пороги RELAP5/MOD3.3 (маркеры) и границы устойчивости линейной модели для K_out = 20, 10, 5, 2 (сплошные — 48 узлов, штриховые — 96 узлов), метка Difficult to define, полоса экстраполированных свойств. Используется в 1.2.2 как fig:ch1-ph-relap-linear (ссылки также из 1.1.3), файл figures/chapter1/src_s08_relap_vs_linear.png"
+  },
+  {
+    "id": "s08_nodes",
+    "file": "S08_Ambrosini_2011_Flow_Stability.pdf",
+    "page": 10,
+    "bbox": [138, 494.5, 449, 667],
+    "what": "Fig. 11 (с. 624): влияние числа осевых узлов (24, 48, 96) на границу устойчивости, вертикальный канал с водой, K_in = 20, K_out = 2 (Λ = 7, Fr = 0,03, C_max = 0,9); маркеры RELAP5 на тех же сетках, фон — изолинии z_R. Используется в 1.2.2 как fig:ch1-ph-nodes, файл figures/chapter1/src_s08_nodes.png"
+  }
+]

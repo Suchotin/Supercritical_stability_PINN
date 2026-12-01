@@ -1,0 +1,14 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle r_i=\frac{du_{\theta,i}}{dt}+\frac{1}{|V_i|}\sum_{f\in\partial V_i}F_f\,n_f\,S_f-q_i,\qquad
+        \mathcal L_{\mathrm{phys}}(\theta)=\frac{1}{N_r}\sum_{i=1}^{N_r}r_i^2$
+\end{document}

@@ -1,0 +1,51 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria.ttc}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,FontIndex=1]
+\usepackage[main=russian,english]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{262626}
+\definecolor{blue}{HTML}{0055BB}
+\definecolor{cyan}{HTML}{00BBEE}
+\definecolor{orange}{HTML}{FF5000}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ every node/.style={inner sep=0pt,font=\fontsize{12}{14}\selectfont},line width=.7pt,color=ink]
+\path[use as bounding box] (-.5,-1.3) rectangle (17.1,3.7);
+% Constant-area channel, partitioned into fixed control volumes.
+\fill[blue!3] (1.2,1) rectangle (3.0,2.3);
+\fill[blue!4] (5.2,1) rectangle (7.2,2.3);
+\fill[blue!15] (7.2,1) rectangle (9.2,2.3);
+\fill[cyan!7] (9.2,1) rectangle (11.2,2.3);
+\fill[blue!3] (13.4,1) rectangle (15.2,2.3);
+\foreach \l/\r in {1.2/3.0,5.2/7.2,7.2/9.2,9.2/11.2,13.4/15.2}
+ {\draw[black!45] (\l,1) rectangle (\r,2.3);}
+\draw[blue,line width=1.2pt] (7.2,1)--(7.2,2.3);
+\draw[blue,line width=1.2pt] (9.2,1)--(9.2,2.3);
+\filldraw[fill=blue!4,draw=blue,line width=.85pt] (-.4,.7) rectangle (1.2,2.6);
+\filldraw[fill=blue!4,draw=blue,line width=.85pt] (15.2,.7) rectangle (16.8,2.6);
+\node[align=center,text=blue,font=\fontsize{10}{12}\selectfont] at (.4,1.65) {Входная\\камера};
+\node[align=center,text=blue,font=\fontsize{10}{12}\selectfont] at (16.0,1.65) {Выходная\\камера};
+\foreach \x/\lab in {2.1/1,6.2/{j-1},8.2/j,10.2/{j+1},14.3/N}
+ {\fill[blue] (\x,1.61) circle (2.3pt);\node at (\x,1.23) {$\lab$};}
+\node[text=blue] at (8.2,2.02) {$h_j,\;G_j$};
+\node at (4.1,1.65) {$\cdots$};\node at (12.3,1.65) {$\cdots$};
+% Signed-positive axial fluxes; their face locations are explicit.
+\foreach \x/\lab in {1.2/{G_{\rm in}},7.2/{G_{j-1/2}},9.2/{G_{j+1/2}},15.2/{G_{\rm out}}}
+ {\draw[->,blue,line width=1pt] ({\x-.43},2.68)--({\x+.43},2.68);
+ \node[text=blue] at (\x,3.13) {$\lab$};}
+\node[text=blue,font=\fontsize{11}{13}\selectfont] at (.4,.34) {$h_{\rm in}$};
+\node[text=blue,font=\fontsize{11}{13}\selectfont] at (16.0,.34) {$h_{\rm out}$};
+\node at (6.86,.64) {$j-\tfrac12$};
+\node at (9.56,.64) {$j+\tfrac12$};
+\draw[->,orange,line width=1pt] (7.85,.02)--(7.85,.92);
+\draw[->,orange,line width=1pt] (8.55,.02)--(8.55,.92);
+\node[text=orange] at (8.2,-.22) {$q_v$};
+\draw[<->,black!65] (13.4,.45)--(15.2,.45);
+\node at (14.3,.16) {$\Delta z$};
+\draw[->,black!65,line width=.7pt] (1.25,-.82)--(15.4,-.82);
+\node at (15.64,-.82) {$z$};
+\end{tikzpicture}
+\end{document}

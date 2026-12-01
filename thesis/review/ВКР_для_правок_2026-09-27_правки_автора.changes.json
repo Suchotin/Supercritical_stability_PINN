@@ -1,0 +1,4067 @@
+{
+ "docx": "/Users/suchotin/pinn/thesis/review/received/ВКР_для_правок_2026-09-27_правки_автора.docx",
+ "map": "/Users/suchotin/pinn/thesis/review/ВКР_для_правок_2026-09-27.map.json",
+ "map_created": "2026-09-27T21:23:46",
+ "generated": "2026-09-28T00:07:43",
+ "summary": {
+  "comment": 49,
+  "insertion": 0,
+  "deletion": 0,
+  "edit": 111,
+  "paragraph_added": 0,
+  "paragraph_removed": 0
+ },
+ "format_changes": 0,
+ "warnings": [],
+ "items": [
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:43:00Z",
+   "text": "Это первое упоминание и оно без объяснения, можно было бы раскрыть как в диссертации Баисова, что это за точка и чем характерна. В целом этот абзац очень поверхностный, не отражено, почему задача является важной для реакторов 4 поколения, как эти свойства связаны с безопасностью работы ядерного реактора и зачем этим заниматься, не отражен акцент на колебания волн плотности как на самый опасный для безопасности сверхкритических реакторов режим. Это все содержится в книжке у Деева я тебе ее скину (ранее не было в контексте)",
+   "anchor": "псевдокритическую температуру",
+   "comment_id": "0",
+   "docx_paragraph": 6,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    75,
+    75
+   ],
+   "location": "parts/chapter1.tex:75",
+   "paragraph_lines": [
+    66,
+    78
+   ],
+   "map_paragraph": 6,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1",
+   "section_title": "1.1. Неустойчивость течения в нагреваемых каналах при сверхкритическом давлении",
+   "n": 1
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:36:00Z",
+   "text": "В НИР и у Деева это статический уход = неустойчивость Лединегга, полагаю важным использовать устоявшийся термин",
+   "anchor": "апериодический",
+   "comment_id": "1",
+   "docx_paragraph": 6,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    78,
+    78
+   ],
+   "location": "parts/chapter1.tex:78",
+   "paragraph_lines": [
+    66,
+    78
+   ],
+   "map_paragraph": 6,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1",
+   "section_title": "1.1. Неустойчивость течения в нагреваемых каналах при сверхкритическом давлении",
+   "n": 2
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:37:00Z",
+   "text": "Первое упоминание, не раскрыто что такое IAPWS, откуда она взялась вообще",
+   "anchor": "IAPWS",
+   "comment_id": "2",
+   "docx_paragraph": 8,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    116,
+    116
+   ],
+   "location": "parts/chapter1.tex:116",
+   "paragraph_lines": [
+    116,
+    127
+   ],
+   "map_paragraph": 8,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 3
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "cp=∂h∂Tp,  β=",
+   "after": "1ρ∂ρ∂Tp,  (1.1)",
+   "docx_paragraph": 10,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    131,
+    135
+   ],
+   "location": "parts/chapter1.tex:131–135",
+   "paragraph_lines": [
+    131,
+    135
+   ],
+   "map_paragraph": 10,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 4
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:38:00Z",
+   "text": "Пояснение совсем казуальных переменных можно как в диссертации Баисова вынести в Список сокращений, чтобы не забивать целые страницы самыми простыми переменными.\nЭто касается всех простейших переменных как в теплофизике, так и в машинном обучении в этой работе.",
+   "anchor": "где\tcp — удельная изобарная теплоёмкость, Дж/(кг·К); … ρ — плотность, кг/м3.",
+   "comment_id": "3",
+   "docx_paragraph": 11,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    137,
+    137
+   ],
+   "location": "parts/chapter1.tex:137",
+   "paragraph_lines": [
+    137,
+    137
+   ],
+   "map_paragraph": 11,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 5
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂ρ∂hp=(∂ρ/∂T)p(∂h/∂T)p=",
+   "after": "ρβcp.  (1.2)",
+   "docx_paragraph": 18,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    146,
+    151
+   ],
+   "location": "parts/chapter1.tex:146–151",
+   "paragraph_lines": [
+    146,
+    151
+   ],
+   "map_paragraph": 18,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 6
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:41:00Z",
+   "text": "Оценочные суждения портят научный характер работы\nЛибо точно пиши либо сокращай весь этот абзац общими словами",
+   "anchor": "почти в семь раз",
+   "comment_id": "4",
+   "docx_paragraph": 20,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    160,
+    160
+   ],
+   "location": "parts/chapter1.tex:160",
+   "paragraph_lines": [
+    156,
+    169
+   ],
+   "map_paragraph": 20,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 7
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…аксимумы 71,1 кДж/(кг·К) и 0,119 К−1. Производная ",
+   "after": "(∂ρ/∂h)p (рисунок 1.1, г) меняется гораздо плавнее…",
+   "docx_paragraph": 20,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    164,
+    164
+   ],
+   "location": "parts/chapter1.tex:164",
+   "paragraph_lines": [
+    156,
+    169
+   ],
+   "map_paragraph": 20,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 8
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:49:00Z",
+   "text": "Косноязычно и не понятно что это",
+   "anchor": "по промышленной формуляции IAPWS-IF97",
+   "comment_id": "5",
+   "docx_paragraph": 23,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    181,
+    182
+   ],
+   "location": "parts/chapter1.tex:181–182",
+   "paragraph_lines": [
+    181,
+    191
+   ],
+   "map_paragraph": 23,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 9
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:50:00Z",
+   "text": "Я не уверен насколько для этой работы нужно вообще так детально описывать как под капотом работает библиотека расчета свойств воды и пара, кажется что это лишняя инфа",
+   "anchor": "Для области 1 базовое уравнение имеет вид [2, с. 6] … Изобара 25 МПа проходит последовательно области 1 (до 350 °C), 3 и 2; граница между двумя последними задаётся уравнением B23 [2, с. 5–6] и лежит при 403,7 °C. Псевдокритическая точка находится в области 3, для которой обратные уравнения T(p,h) не предусмотрены [2, с. 5], и свойства по давлению и энтальпии находят итерациями. Неопределённость cp вблизи критической точки возрастает до ±3 % и более [2, с. 46–47], и базы свойств расходятся в пике теплоёмкости: по данным NIST [1, с. 618] при 25 МПа cp,pc=76,4 кДж/(кг·К) и βpc=0,129 К−1 против 71,1 кДж/(кг·К) и 0,119 К−1 по IF97, хотя отношение βpc/cp,pc, входящее в безразмерные числа п. 1.1.3, различается менее чем на 1 %.",
+   "comment_id": "6",
+   "docx_paragraph": 23,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    190,
+    191
+   ],
+   "location": "parts/chapter1.tex:190–191",
+   "paragraph_lines": [
+    181,
+    191
+   ],
+   "map_paragraph": 23,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 10
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "g(p,T)RT=γ(π,τ)=i=134ni (7,1",
+   "after": "π)Ii (τ−1,222)Ji,  (1.3)",
+   "docx_paragraph": 24,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    192,
+    196
+   ],
+   "location": "parts/chapter1.tex:192–196",
+   "paragraph_lines": [
+    192,
+    196
+   ],
+   "map_paragraph": 24,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 11
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "g(p,T)RT=γ(π,τ)=i=134ni (7,1−π)Ii (τ",
+   "after": "1,222)Ji,  (1.3)",
+   "docx_paragraph": 24,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    192,
+    196
+   ],
+   "location": "parts/chapter1.tex:192–196",
+   "paragraph_lines": [
+    192,
+    196
+   ],
+   "map_paragraph": 24,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 12
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "p vRT=πγπ,  hRT=τγτ,  cpR=",
+   "after": "τ2γττ,  (1.4)",
+   "docx_paragraph": 31,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    210,
+    215
+   ],
+   "location": "parts/chapter1.tex:210–215",
+   "paragraph_lines": [
+    210,
+    215
+   ],
+   "map_paragraph": 31,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 13
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "cpR=",
+   "after": "τ2ϕττ+(δϕδ−δτϕδτ)22δϕδ+δ2ϕδδ,  (1.6)",
+   "docx_paragraph": 41,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    240,
+    245
+   ],
+   "location": "parts/chapter1.tex:240–245",
+   "paragraph_lines": [
+    240,
+    245
+   ],
+   "map_paragraph": 41,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 14
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "cpR=−τ2ϕττ+(δϕδ",
+   "after": "δτϕδτ)22δϕδ+δ2ϕδδ,  (1.6)",
+   "docx_paragraph": 41,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    240,
+    245
+   ],
+   "location": "parts/chapter1.tex:240–245",
+   "paragraph_lines": [
+    240,
+    245
+   ],
+   "map_paragraph": 41,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.1",
+   "section_title": "1.1.1. Теплофизические свойства в окрестности псевдокритического состояния",
+   "n": 15
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:51:00Z",
+   "text": "Мне не очень такое нравится, это точно разрешено ГОСТом? Казалось что надо авторов указывать",
+   "anchor": "работе",
+   "comment_id": "7",
+   "docx_paragraph": 47,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    315,
+    315
+   ],
+   "location": "parts/chapter1.tex:315",
+   "paragraph_lines": [
+    315,
+    326
+   ],
+   "map_paragraph": 47,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 16
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Δp=pin",
+   "after": "pout&=0L∂G∂t dz+G2ρ0L+0LξDh G22ρ dz& +g0Lρ dz+KinG…",
+   "docx_paragraph": 51,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    340,
+    351
+   ],
+   "location": "parts/chapter1.tex:340–351",
+   "paragraph_lines": [
+    340,
+    351
+   ],
+   "map_paragraph": 51,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 17
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:53:00Z",
+   "text": "Снова казуальные переменные, это в сокращения",
+   "anchor": "где\tΔp — перепад давления между камерами, Па; … индексы in и out относятся к входному и выходному сечениям.",
+   "comment_id": "8",
+   "docx_paragraph": 52,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    353,
+    353
+   ],
+   "location": "parts/chapter1.tex:353",
+   "paragraph_lines": [
+    353,
+    353
+   ],
+   "map_paragraph": 52,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 18
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:53:00Z",
+   "text": "Сомнительный термин, он принят в книжках и статьях на русском языке?",
+   "anchor": "инерцию столба жидкости",
+   "comment_id": "9",
+   "docx_paragraph": 63,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    366,
+    366
+   ],
+   "location": "parts/chapter1.tex:366",
+   "paragraph_lines": [
+    366,
+    368
+   ],
+   "map_paragraph": 63,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 19
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:54:00Z",
+   "text": "Не понял что значит разгоняет поток обратно, о чем идет речь и кто куда разгоняет, это надо перепроверять так как это самый важный абзац в этой части",
+   "anchor": "разгоняет поток обратно",
+   "comment_id": "10",
+   "docx_paragraph": 64,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    374,
+    374
+   ],
+   "location": "parts/chapter1.tex:374",
+   "paragraph_lines": [
+    370,
+    384
+   ],
+   "map_paragraph": 64,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 20
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:55:00Z",
+   "text": "Проверить все термины в русскоязычной литературе",
+   "anchor": "поэтому трение, ускорительная составляющая, вес столба и потери на выходном сопротивлении изменяются с запаздыванием порядка времени пролёта",
+   "comment_id": "11",
+   "docx_paragraph": 64,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    376,
+    378
+   ],
+   "location": "parts/chapter1.tex:376–378",
+   "paragraph_lines": [
+    370,
+    384
+   ],
+   "map_paragraph": 64,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 21
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:56:00Z",
+   "text": "Здесь совсем непонятно о чем идет речь мы еще не обсуждали никакие колебания, это выглядит очень вырванным из контекста. Работа должна строиться так, что более поздние главы основаны на ранних, а в тексте перекрестные отсылки и работа не выглядит последовательной",
+   "anchor": "апериодическую неустойчивость и почти не смещает порог колебаний",
+   "comment_id": "12",
+   "docx_paragraph": 65,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    392,
+    393
+   ],
+   "location": "parts/chapter1.tex:392–393",
+   "paragraph_lines": [
+    386,
+    393
+   ],
+   "map_paragraph": 65,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.2",
+   "section_title": "1.1.2. Механизм плотностно-волновой обратной связи",
+   "n": 22
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T22:59:00Z",
+   "text": "Возможно плотностно-волновая было бы лучше чем колебательная, это странновато звучит",
+   "anchor": "Статическая и колебательная неустойчивость",
+   "comment_id": "13",
+   "docx_paragraph": 67,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    404,
+    404
+   ],
+   "location": "parts/chapter1.tex:404",
+   "paragraph_lines": [
+    404,
+    404
+   ],
+   "map_paragraph": 67,
+   "paragraph_kind": "heading",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 23
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:00:00Z",
+   "text": "Во первых кавычки лишние\nВо вторых в научной работе не должно быть никаких слов в кавычках, мы тут не шутки шутим",
+   "anchor": "«обратной»",
+   "comment_id": "14",
+   "docx_paragraph": 68,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    437,
+    437
+   ],
+   "location": "parts/chapter1.tex:437",
+   "paragraph_lines": [
+    436,
+    443
+   ],
+   "map_paragraph": 68,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 24
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:01:00Z",
+   "text": "Проверить термин, я такой не видел ни разу в русскоязычной литературе",
+   "anchor": "апериодической экскурсии расхода",
+   "comment_id": "15",
+   "docx_paragraph": 68,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    438,
+    439
+   ],
+   "location": "parts/chapter1.tex:438–439",
+   "paragraph_lines": [
+    436,
+    443
+   ],
+   "map_paragraph": 68,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 25
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:02:00Z",
+   "text": "Тоже проверить это возможно Амброзини ввел",
+   "anchor": "стационарной внутренней характеристики канала",
+   "comment_id": "16",
+   "docx_paragraph": 68,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    441,
+    441
+   ],
+   "location": "parts/chapter1.tex:441",
+   "paragraph_lines": [
+    436,
+    443
+   ],
+   "map_paragraph": 68,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 26
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:03:00Z",
+   "text": "Не понял о чем идет речь и очень косноязычно, это же функция, мы не на график тут смотрим, почему она горизонтальна",
+   "anchor": "внешняя характеристика горизонтальна",
+   "comment_id": "17",
+   "docx_paragraph": 73,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    454,
+    454
+   ],
+   "location": "parts/chapter1.tex:454",
+   "paragraph_lines": [
+    454,
+    458
+   ],
+   "map_paragraph": 73,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 27
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:03:00Z",
+   "text": "Не понял что значит требуемый",
+   "anchor": "требуемый",
+   "comment_id": "18",
+   "docx_paragraph": 73,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    455,
+    455
+   ],
+   "location": "parts/chapter1.tex:455",
+   "paragraph_lines": [
+    454,
+    458
+   ],
+   "map_paragraph": 73,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 28
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:04:00Z",
+   "text": "Косноязычно, это очень плохое описание физического процесса. Лучше глянь оригинал в источнике Амброзини или Деева",
+   "anchor": "поток тормозится ещё сильнее,",
+   "comment_id": "19",
+   "docx_paragraph": 73,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    456,
+    456
+   ],
+   "location": "parts/chapter1.tex:456",
+   "paragraph_lines": [
+    454,
+    458
+   ],
+   "map_paragraph": 73,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 29
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "NSPC=βpccp,pc (hpc",
+   "after": "hin),  NTPC=Qm βpccp,pc,  (1.9)",
+   "docx_paragraph": 75,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    462,
+    466
+   ],
+   "location": "parts/chapter1.tex:462–466",
+   "paragraph_lines": [
+    462,
+    466
+   ],
+   "map_paragraph": 75,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 30
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:05:00Z",
+   "text": "Как будто в список сокращений",
+   "anchor": "где\tNSPC — число псевдокритического недогрева (sub-pseudo-critical number); … m — массовый расход, кг/с.",
+   "comment_id": "20",
+   "docx_paragraph": 76,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    468,
+    469
+   ],
+   "location": "parts/chapter1.tex:468–469",
+   "paragraph_lines": [
+    468,
+    469
+   ],
+   "map_paragraph": 76,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 31
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…едённой энтальпии в псевдокритической точке: β/cp=",
+   "after": "(1/ρ)(∂ρ/∂h)p. Для воды при 25 МПа βpc/cp,pc=1,69⋅…",
+   "docx_paragraph": 80,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    481,
+    481
+   ],
+   "location": "parts/chapter1.tex:481",
+   "paragraph_lines": [
+    476,
+    487
+   ],
+   "map_paragraph": 80,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 32
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…/ρ)(∂ρ/∂h)p. Для воды при 25 МПа βpc/cp,pc=1,69⋅10",
+   "after": "6 кг/Дж [1, с. 618], и единица каждого числа соотв…",
+   "docx_paragraph": 80,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    482,
+    482
+   ],
+   "location": "parts/chapter1.tex:482",
+   "paragraph_lines": [
+    476,
+    487
+   ],
+   "map_paragraph": 80,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 33
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:06:00Z",
+   "text": "Опять оценочное суждение",
+   "anchor": "около 593 кДж/кг",
+   "comment_id": "21",
+   "docx_paragraph": 80,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    483,
+    483
+   ],
+   "location": "parts/chapter1.tex:483",
+   "paragraph_lines": [
+    476,
+    487
+   ],
+   "map_paragraph": 80,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 34
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:07:00Z",
+   "text": "В целом норм но я бы еще у Деева посмотрел в новой книжке да и оценок тут многовато чересчур",
+   "anchor": "Граница устойчивости изображается картой в плоскости NTPC–NSPC (рисунок 1.3). Устойчивая область лежит слева, при малых NTPC; жирная линия zR=0 отделяет её от неустойчивой, где zR — безразмерный показатель роста возмущений, найденный линейным анализом. Наименьший порог NTPC≈2,6 достигается при NSPC≈1, а при меньшем и большем недогреве порог растёт. Ниже NSPC≈2,5 за границей лежит область плотностно-волновых колебаний, выше — область неустойчивости Лединегга; при NSPC>3,65 свойства экстраполированы. Изолинии Ttrans/P (на рисунке 1.3, b — Ttrans/T) убывают до нуля у области Лединегга, и автор делает отсюда вывод о непрерывности двух механизмов, отмеченной ранее и для кипящих каналов [1, с. 625]. При уменьшении Kout с 20 до 2 наименьший порог возрастает примерно с 2,6 до 4,3 (рисунок 1.5 в п. 1.2.2).",
+   "comment_id": "22",
+   "docx_paragraph": 81,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    489,
+    502
+   ],
+   "location": "parts/chapter1.tex:489–502",
+   "paragraph_lines": [
+    489,
+    502
+   ],
+   "map_paragraph": 81,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 35
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:06:00Z",
+   "text": "Убирай оценки",
+   "anchor": "примерно с 2,6 до 4,3",
+   "comment_id": "23",
+   "docx_paragraph": 81,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    501,
+    502
+   ],
+   "location": "parts/chapter1.tex:501–502",
+   "paragraph_lines": [
+    489,
+    502
+   ],
+   "map_paragraph": 81,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 36
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:08:00Z",
+   "text": "Тоже оценки? Лучше тогда по смыслу объяснить что ли",
+   "anchor": "При NTPC=4 с ростом NSPC от 2,0 до 2,6 доминирующая пара приближается к вещественной оси, а при NSPC=2,7–2,8",
+   "comment_id": "24",
+   "docx_paragraph": 91,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    538,
+    540
+   ],
+   "location": "parts/chapter1.tex:538–540",
+   "paragraph_lines": [
+    533,
+    544
+   ],
+   "map_paragraph": 91,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 37
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:08:00Z",
+   "text": "Что такое экскурсия? Просто брошено посреди текста без пояснений",
+   "anchor": "экскурсию",
+   "comment_id": "25",
+   "docx_paragraph": 91,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    542,
+    542
+   ],
+   "location": "parts/chapter1.tex:542",
+   "paragraph_lines": [
+    533,
+    544
+   ],
+   "map_paragraph": 91,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.1.3",
+   "section_title": "1.1.3. Статическая и колебательная неустойчивость: различия и наблюдаемые признаки",
+   "n": 38
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:09:00Z",
+   "text": "А вот тут сильно не хватает обзора что такое осреденение, откуда оно взялось а на самом деле это RANS и вроде как важно и консервативный метод тоже рассказать что существует и не с потолка взят/привести источник или типа того",
+   "anchor": "уравнения модели получают осреднением локальных мгновенных балансов массы, импульса и энергии",
+   "comment_id": "26",
+   "docx_paragraph": 96,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    613,
+    615
+   ],
+   "location": "parts/chapter1.tex:613–615",
+   "paragraph_lines": [
+    612,
+    616
+   ],
+   "map_paragraph": 96,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 39
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=",
+   "after": "ρg−ξDh+Kin δd(z)+Kout δd(z−L)ρw22,  (1.12)",
+   "docx_paragraph": 98,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    621,
+    627
+   ],
+   "location": "parts/chapter1.tex:621–627",
+   "paragraph_lines": [
+    621,
+    627
+   ],
+   "map_paragraph": 98,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 40
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=−ρg",
+   "after": "ξDh+Kin δd(z)+Kout δd(z−L)ρw22,  (1.12)",
+   "docx_paragraph": 98,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    621,
+    627
+   ],
+   "location": "parts/chapter1.tex:621–627",
+   "paragraph_lines": [
+    621,
+    627
+   ],
+   "map_paragraph": 98,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 41
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "∂(ρw)∂t+∂(ρw2)∂z+∂p∂z=−ρg−ξDh+Kin δd(z)+Kout δd(z",
+   "after": "L)ρw22,  (1.12)",
+   "docx_paragraph": 98,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    621,
+    627
+   ],
+   "location": "parts/chapter1.tex:621–627",
+   "paragraph_lines": [
+    621,
+    627
+   ],
+   "map_paragraph": 98,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 42
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:11:00Z",
+   "text": "Список сокращений",
+   "anchor": "где\tδd — дельта-функция Дирака, м−1, сосредоточивающая местные сопротивления на входе (z=0) и выходе (z=L); … fq(z) — нормированное распределение теплового потока по длине (при равномерном обогреве fq≡1).",
+   "comment_id": "27",
+   "docx_paragraph": 100,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    634,
+    635
+   ],
+   "location": "parts/chapter1.tex:634–635",
+   "paragraph_lines": [
+    634,
+    635
+   ],
+   "map_paragraph": 100,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 43
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ρ*=ρρpc, h*=βpccp,pc (h",
+   "after": "hpc), w*=ww0, t*=t w0L,z*=zL, p*=pρpcw02, G*=ρ*w*,…",
+   "docx_paragraph": 107,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    655,
+    668
+   ],
+   "location": "parts/chapter1.tex:655–668",
+   "paragraph_lines": [
+    655,
+    668
+   ],
+   "map_paragraph": 107,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 44
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:11:00Z",
+   "text": "Казуально, в список сокращений",
+   "anchor": "где\tρpc — плотность в псевдокритической точке, кг/м3; … Λ — безразмерный параметр трения.",
+   "comment_id": "28",
+   "docx_paragraph": 108,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    670,
+    670
+   ],
+   "location": "parts/chapter1.tex:670",
+   "paragraph_lines": [
+    670,
+    670
+   ],
+   "map_paragraph": 108,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 45
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "∂(ρ*h*)∂t*+∂(ρ*w*h*)∂z*=NTPC",
+   "after": " fq*(z*),  NTPC′=q0″ ΠhLρpcw0A βpccp,pc=ρin*NTPC, …",
+   "docx_paragraph": 113,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    677,
+    683
+   ],
+   "location": "parts/chapter1.tex:677–683",
+   "paragraph_lines": [
+    677,
+    683
+   ],
+   "map_paragraph": 113,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 46
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "∂(ρ*h*)∂t*+∂(ρ*w*h*)∂z*=NTPC′ fq*(z*),  NTPC",
+   "after": "=q0″ ΠhLρpcw0A βpccp,pc=ρin*NTPC,  (1.15)",
+   "docx_paragraph": 113,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    677,
+    683
+   ],
+   "location": "parts/chapter1.tex:677–683",
+   "paragraph_lines": [
+    677,
+    683
+   ],
+   "map_paragraph": 113,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 47
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "′",
+   "inserted": "'",
+   "before": "NTPC",
+   "after": " — «кажущееся» число псевдокритического перехода, …",
+   "docx_paragraph": 115,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    686,
+    686
+   ],
+   "location": "parts/chapter1.tex:686",
+   "paragraph_lines": [
+    686,
+    687
+   ],
+   "map_paragraph": 115,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 48
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:12:00Z",
+   "text": "Нужно пояснение что это",
+   "anchor": "«кажущееся» число псевдокритического перехода",
+   "comment_id": "29",
+   "docx_paragraph": 115,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    686,
+    686
+   ],
+   "location": "parts/chapter1.tex:686",
+   "paragraph_lines": [
+    686,
+    687
+   ],
+   "map_paragraph": 115,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 49
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:10:00Z",
+   "text": "Лично для меня странно что ты не привел безразмерную систему в полном виде а размерную привел\n\nПри этом безразмерная важнее, напиши обе блин",
+   "anchor": "В безразмерном уравнении импульса сила тяжести входит слагаемым -ρ*/Fr, а трение и местные потери — множителем Λ+12Kinδ*(z*)+12Koutδ*(z*-1) при G*2/ρ*, где δ* — безразмерная дельта-функция; граничные условия имеют вид hin*=-NSPC, Gin*=ρin* [1, с. 618]. Из (1.2) и (1.14) следует, что в псевдокритической точке dρ*/dh*=-1 при любом давлении и для любой жидкости; с этим связано сходство зависимостей ρ*(h*) для разных давлений и жидкостей [1, с. 617], позволяющее использовать в линейной программе единую аппроксимацию ρ*(h*) [1, с. 619]. Для карт устойчивости приняты Λ=7 и Fr=0,03 (скорость на входе около 1,12 м/с); постоянство Λ — приближение, оправданное тем, что при больших числах Рейнольдса коэффициент ξ определяется в основном шероховатостью [1, с. 619].",
+   "comment_id": "30",
+   "docx_paragraph": 117,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    690,
+    704
+   ],
+   "location": "parts/chapter1.tex:690–704",
+   "paragraph_lines": [
+    690,
+    704
+   ],
+   "map_paragraph": 117,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 50
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… уравнении импульса сила тяжести входит слагаемым ",
+   "after": "ρ*/Fr, а трение и местные потери — множителем Λ+12…",
+   "docx_paragraph": 117,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    691,
+    691
+   ],
+   "location": "parts/chapter1.tex:691",
+   "paragraph_lines": [
+    690,
+    704
+   ],
+   "map_paragraph": 117,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 51
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…тные потери — множителем Λ+12Kinδ*(z*)+12Koutδ*(z*",
+   "after": "1) при G*2/ρ*, где δ* — безразмерная дельта-функци…",
+   "docx_paragraph": 117,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    692,
+    692
+   ],
+   "location": "parts/chapter1.tex:692",
+   "paragraph_lines": [
+    690,
+    704
+   ],
+   "map_paragraph": 117,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 52
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… дельта-функция; граничные условия имеют вид hin*=",
+   "after": "NSPC, Gin*=ρin* [1, с. 618]. Из (1.2) и (1.14) сле…",
+   "docx_paragraph": 117,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    694,
+    694
+   ],
+   "location": "parts/chapter1.tex:694",
+   "paragraph_lines": [
+    690,
+    704
+   ],
+   "map_paragraph": 117,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 53
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…4) следует, что в псевдокритической точке dρ*/dh*=",
+   "after": "1 при любом давлении и для любой жидкости; с этим …",
+   "docx_paragraph": 117,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    697,
+    697
+   ],
+   "location": "parts/chapter1.tex:697",
+   "paragraph_lines": [
+    690,
+    704
+   ],
+   "map_paragraph": 117,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.1",
+   "section_title": "1.2.1. Возможности и ограничения одномерного описания",
+   "n": 54
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "G*=ρin*,  h*(z*)=",
+   "after": "NSPC+NTPC z*,  zpc*=NSPCNTPC,  (1.16)",
+   "docx_paragraph": 121,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    757,
+    762
+   ],
+   "location": "parts/chapter1.tex:757–762",
+   "paragraph_lines": [
+    757,
+    762
+   ],
+   "map_paragraph": 121,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 55
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "где\tx=x",
+   "after": "x0 — вектор малых отклонений узловых неизвестных;",
+   "docx_paragraph": 126,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    783,
+    783
+   ],
+   "location": "parts/chapter1.tex:783",
+   "paragraph_lines": [
+    783,
+    783
+   ],
+   "map_paragraph": 126,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 56
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:13:00Z",
+   "text": "Я не понял оценка ли это или что но звучит не научно",
+   "anchor": "лежат около единицы",
+   "comment_id": "31",
+   "docx_paragraph": 130,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    797,
+    798
+   ],
+   "location": "parts/chapter1.tex:797–798",
+   "paragraph_lines": [
+    789,
+    801
+   ],
+   "map_paragraph": 130,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 57
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:14:00Z",
+   "text": "Это лишнее, наверное не по наблюдению автора а все таки из экспериментов, если же экспериментов не было, то зачем это здесь приводится?",
+   "anchor": "по наблюдению автора,",
+   "comment_id": "32",
+   "docx_paragraph": 130,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    800,
+    800
+   ],
+   "location": "parts/chapter1.tex:800",
+   "paragraph_lines": [
+    789,
+    801
+   ],
+   "map_paragraph": 130,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 58
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:15:00Z",
+   "text": "Правда ли что определены автором а не тобой?",
+   "anchor": "NSPC=0,5–2,5",
+   "comment_id": "33",
+   "docx_paragraph": 131,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    813,
+    813
+   ],
+   "location": "parts/chapter1.tex:813",
+   "paragraph_lines": [
+    803,
+    815
+   ],
+   "map_paragraph": 131,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 59
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:15:00Z",
+   "text": "Снова этот термин непонятный",
+   "anchor": "экспоненциальная экскурсия",
+   "comment_id": "34",
+   "docx_paragraph": 131,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    814,
+    814
+   ],
+   "location": "parts/chapter1.tex:814",
+   "paragraph_lines": [
+    803,
+    815
+   ],
+   "map_paragraph": 131,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 60
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:16:00Z",
+   "text": "Это метод авторов работы?",
+   "anchor": "находили подсчётом колебаний на графике",
+   "comment_id": "35",
+   "docx_paragraph": 134,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    834,
+    835
+   ],
+   "location": "parts/chapter1.tex:834–835",
+   "paragraph_lines": [
+    827,
+    835
+   ],
+   "map_paragraph": 134,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 61
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:22:00Z",
+   "text": "Кажется по смыслу не оч правильный термин",
+   "anchor": "осевых узлов",
+   "comment_id": "36",
+   "docx_paragraph": 146,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    884,
+    884
+   ],
+   "location": "parts/chapter1.tex:884",
+   "paragraph_lines": [
+    884,
+    888
+   ],
+   "map_paragraph": 146,
+   "paragraph_kind": "figure-caption",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.2",
+   "section_title": "1.2.2. Стационарные решения, линейный анализ и прямое моделирование динамики",
+   "n": 62
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Δ=unat",
+   "after": "uΔz,Δt,I,C=E1+E2+E3+E4,  (1.19)",
+   "docx_paragraph": 167,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    992,
+    995
+   ],
+   "location": "parts/chapter1.tex:992–995",
+   "paragraph_lines": [
+    992,
+    995
+   ],
+   "map_paragraph": 167,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 63
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "E1=unat",
+   "after": "uexp, E2=uexp−uexact, E3=uexact−uΔz,Δt→0, E4=uΔz,Δ…",
+   "docx_paragraph": 168,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    996,
+    1002
+   ],
+   "location": "parts/chapter1.tex:996–1002",
+   "paragraph_lines": [
+    996,
+    1002
+   ],
+   "map_paragraph": 168,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 64
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "E1=unat−uexp, E2=uexp",
+   "after": "uexact, E3=uexact−uΔz,Δt→0, E4=uΔz,Δt→0−uΔz,Δt,I,C…",
+   "docx_paragraph": 168,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    996,
+    1002
+   ],
+   "location": "parts/chapter1.tex:996–1002",
+   "paragraph_lines": [
+    996,
+    1002
+   ],
+   "map_paragraph": 168,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 65
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "E1=unat−uexp, E2=uexp−uexact, E3=uexact",
+   "after": "uΔz,Δt→0, E4=uΔz,Δt→0−uΔz,Δt,I,C,  (1.20)",
+   "docx_paragraph": 168,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    996,
+    1002
+   ],
+   "location": "parts/chapter1.tex:996–1002",
+   "paragraph_lines": [
+    996,
+    1002
+   ],
+   "map_paragraph": 168,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 66
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…p, E2=uexp−uexact, E3=uexact−uΔz,Δt→0, E4=uΔz,Δt→0",
+   "after": "uΔz,Δt,I,C,  (1.20)",
+   "docx_paragraph": 168,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    996,
+    1002
+   ],
+   "location": "parts/chapter1.tex:996–1002",
+   "paragraph_lines": [
+    996,
+    1002
+   ],
+   "map_paragraph": 168,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 67
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "uexact",
+   "after": "uθ=uexact−uΔz+uΔz−uθ,  (1.21)",
+   "docx_paragraph": 179,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1033,
+    1037
+   ],
+   "location": "parts/chapter1.tex:1033–1037",
+   "paragraph_lines": [
+    1033,
+    1037
+   ],
+   "map_paragraph": 179,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 68
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "uexact−uθ=uexact",
+   "after": "uΔz+uΔz−uθ,  (1.21)",
+   "docx_paragraph": 179,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1033,
+    1037
+   ],
+   "location": "parts/chapter1.tex:1033–1037",
+   "paragraph_lines": [
+    1033,
+    1037
+   ],
+   "map_paragraph": 179,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 69
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "uexact−uθ=uexact−uΔz+uΔz",
+   "after": "uθ,  (1.21)",
+   "docx_paragraph": 179,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1033,
+    1037
+   ],
+   "location": "parts/chapter1.tex:1033–1037",
+   "paragraph_lines": [
+    1033,
+    1037
+   ],
+   "map_paragraph": 179,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 70
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "3",
+   "inserted": "3",
+   "before": "p=ln​uΔz",
+   "after": "−uΔz2uΔz2−uΔz1/lnr,  r=Δz3Δz2=Δz2Δz1,  (1.23)",
+   "docx_paragraph": 188,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1065,
+    1069
+   ],
+   "location": "parts/chapter1.tex:1065–1069",
+   "paragraph_lines": [
+    1065,
+    1069
+   ],
+   "map_paragraph": 188,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 71
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "2",
+   "inserted": "2",
+   "before": "p=ln​uΔz3−uΔz2uΔz",
+   "after": "−uΔz1/lnr,  r=Δz3Δz2=Δz2Δz1,  (1.23)",
+   "docx_paragraph": 188,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1065,
+    1069
+   ],
+   "location": "parts/chapter1.tex:1065–1069",
+   "paragraph_lines": [
+    1065,
+    1069
+   ],
+   "map_paragraph": 188,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 72
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:34:00Z",
+   "text": "Кажется что определение этого термина дано заметно позже чем оно впервые появилось опять нарушена последовательность",
+   "anchor": "инкремент",
+   "comment_id": "37",
+   "docx_paragraph": 191,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1079,
+    1079
+   ],
+   "location": "parts/chapter1.tex:1079",
+   "paragraph_lines": [
+    1074,
+    1085
+   ],
+   "map_paragraph": 191,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 73
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…и. Совпадение с ним характеризует составляющую uΔz",
+   "after": "uθ в (1.21), т. е. верифицирует нейросетевое решен…",
+   "docx_paragraph": 192,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1094,
+    1094
+   ],
+   "location": "parts/chapter1.tex:1094",
+   "paragraph_lines": [
+    1087,
+    1101
+   ],
+   "map_paragraph": 192,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.2.3",
+   "section_title": "1.2.3. Опорные расчёты и условия корректного сопоставления",
+   "n": 74
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:36:00Z",
+   "text": "Что еще за выразительность сети вообще не понятно о чем речь и не научно",
+   "anchor": "не только от выразительности сети",
+   "comment_id": "38",
+   "docx_paragraph": 195,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1130,
+    1131
+   ],
+   "location": "parts/chapter1.tex:1130–1131",
+   "paragraph_lines": [
+    1125,
+    1132
+   ],
+   "map_paragraph": 195,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3",
+   "section_title": "1.3. Физически-информированные нейронные сети и трудности моделирования нестационарных процессов",
+   "n": 75
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:36:00Z",
+   "text": "Точно ли устоявшийся термин особенно на русском?",
+   "anchor": "сетью прямого распространения",
+   "comment_id": "39",
+   "docx_paragraph": 197,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1168,
+    1168
+   ],
+   "location": "parts/chapter1.tex:1168",
+   "paragraph_lines": [
+    1167,
+    1170
+   ],
+   "map_paragraph": 197,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 76
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "y(l)=σW(l)y(l",
+   "after": "1)+b(l), l=1,…,L−1,  uθ(x)=W(L)y(L−1)+b(L),  (1.24…",
+   "docx_paragraph": 198,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1171,
+    1177
+   ],
+   "location": "parts/chapter1.tex:1171–1177",
+   "paragraph_lines": [
+    1171,
+    1177
+   ],
+   "map_paragraph": 198,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 77
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "y(l)=σW(l)y(l−1)+b(l), l=1,…,L",
+   "after": "1,  uθ(x)=W(L)y(L−1)+b(L),  (1.24)",
+   "docx_paragraph": 198,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1171,
+    1177
+   ],
+   "location": "parts/chapter1.tex:1171–1177",
+   "paragraph_lines": [
+    1171,
+    1177
+   ],
+   "map_paragraph": 198,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 78
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "y(l)=σW(l)y(l−1)+b(l), l=1,…,L−1,  uθ(x)=W(L)y(L",
+   "after": "1)+b(L),  (1.24)",
+   "docx_paragraph": 198,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1171,
+    1177
+   ],
+   "location": "parts/chapter1.tex:1171–1177",
+   "paragraph_lines": [
+    1171,
+    1177
+   ],
+   "map_paragraph": 198,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 79
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "MSE=MSEu+MSEf,MSEu=1Nui=1Nu|u(tui,xui)",
+   "after": "ui|2,  MSEf=1Nfi=1Nf|f(tfi,xfi)|2,  (1.27)",
+   "docx_paragraph": 216,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1237,
+    1245
+   ],
+   "location": "parts/chapter1.tex:1237–1245",
+   "paragraph_lines": [
+    1237,
+    1245
+   ],
+   "map_paragraph": 216,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 80
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:38:00Z",
+   "text": "Звучит странно",
+   "anchor": "полнопакетным",
+   "comment_id": "40",
+   "docx_paragraph": 219,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1252,
+    1252
+   ],
+   "location": "parts/chapter1.tex:1252",
+   "paragraph_lines": [
+    1251,
+    1256
+   ],
+   "map_paragraph": 219,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 81
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:39:00Z",
+   "text": "Не дано понятие консерватичности поэтому не понятно о чем речь",
+   "anchor": "а точной консервативностью обладают метод конечных объёмов и разрывный метод Галёркина",
+   "comment_id": "41",
+   "docx_paragraph": 219,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1255,
+    1256
+   ],
+   "location": "parts/chapter1.tex:1255–1256",
+   "paragraph_lines": [
+    1251,
+    1256
+   ],
+   "map_paragraph": 219,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 82
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "un+ci=un",
+   "after": "Δtj=1qaij Nun+cj, i=1,…,q,  un+1=un−Δtj=1qbj Nun+c…",
+   "docx_paragraph": 221,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1260,
+    1266
+   ],
+   "location": "parts/chapter1.tex:1260–1266",
+   "paragraph_lines": [
+    1260,
+    1266
+   ],
+   "map_paragraph": 221,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 83
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "un+ci=un−Δtj=1qaij Nun+cj, i=1,…,q,  un+1=un",
+   "after": "Δtj=1qbj Nun+cj,  (1.28)",
+   "docx_paragraph": 221,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1260,
+    1266
+   ],
+   "location": "parts/chapter1.tex:1260–1266",
+   "paragraph_lines": [
+    1260,
+    1266
+   ],
+   "map_paragraph": 221,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.1",
+   "section_title": "1.3.1. Представление решения нейронной сетью и физические ограничения",
+   "n": 84
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=Lr(θ)+i=1MwiLi(θ),  θn+1=θn",
+   "after": "η∇θLr(θn)−ηi=1Mwi∇θLi(θn),  (1.29)",
+   "docx_paragraph": 231,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1355,
+    1361
+   ],
+   "location": "parts/chapter1.tex:1355–1361",
+   "paragraph_lines": [
+    1355,
+    1361
+   ],
+   "map_paragraph": 231,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 85
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=Lr(θ)+i=1MwiLi(θ),  θn+1=θn−η∇θLr(θn)",
+   "after": "ηi=1Mwi∇θLi(θn),  (1.29)",
+   "docx_paragraph": 231,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1355,
+    1361
+   ],
+   "location": "parts/chapter1.tex:1355–1361",
+   "paragraph_lines": [
+    1355,
+    1361
+   ],
+   "map_paragraph": 231,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 86
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ция, для которой выход сети равен u(x) ϵθ(x) и |ϵθ",
+   "after": "1|≤ϵ;",
+   "docx_paragraph": 242,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1391,
+    1391
+   ],
+   "location": "parts/chapter1.tex:1391",
+   "paragraph_lines": [
+    1390,
+    1391
+   ],
+   "map_paragraph": 242,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 87
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ный спуск, явная схема Эйлера для уравнения dθ/dt=",
+   "after": "∇θL, устойчив лишь при η<2/λmax, где λmax — наибол…",
+   "docx_paragraph": 247,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1413,
+    1413
+   ],
+   "location": "parts/chapter1.tex:1413",
+   "paragraph_lines": [
+    1412,
+    1418
+   ],
+   "map_paragraph": 247,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 88
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "wi=maxθ|∇θLr(θn)||∇θLi(θn)|,  wi←(1",
+   "after": "α) wi+α wi,  (1.31)",
+   "docx_paragraph": 248,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1419,
+    1425
+   ],
+   "location": "parts/chapter1.tex:1419–1425",
+   "paragraph_lines": [
+    1419,
+    1425
+   ],
+   "map_paragraph": 248,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 89
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "θk+1=θk",
+   "after": "ηDN(HL(θk)+γI)−1∇L(θk),  (1.32)",
+   "docx_paragraph": 254,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1454,
+    1458
+   ],
+   "location": "parts/chapter1.tex:1454–1458",
+   "paragraph_lines": [
+    1454,
+    1458
+   ],
+   "map_paragraph": 254,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 90
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "θk+1=θk−ηDN(HL(θk)+γI)",
+   "after": "1∇L(θk),  (1.32)",
+   "docx_paragraph": 254,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1454,
+    1458
+   ],
+   "location": "parts/chapter1.tex:1454–1458",
+   "paragraph_lines": [
+    1454,
+    1458
+   ],
+   "map_paragraph": 254,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.2",
+   "section_title": "1.3.2. Обусловленность обучения, масштабирование и баланс невязок",
+   "n": 91
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "L(θ)=1Nui=1Nu(u",
+   "after": "u0i)2+1Nfi=1Nfwi(∂u∂t+c ∂u∂x)2+1Nbi=1Nb(u(θ,0,t)−u…",
+   "docx_paragraph": 279,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1583,
+    1589
+   ],
+   "location": "parts/chapter1.tex:1583–1589",
+   "paragraph_lines": [
+    1583,
+    1589
+   ],
+   "map_paragraph": 279,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 92
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…u−u0i)2+1Nfi=1Nfwi(∂u∂t+c ∂u∂x)2+1Nbi=1Nb(u(θ,0,t)",
+   "after": "u(θ,2π,t))2,  (1.36)",
+   "docx_paragraph": 279,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1583,
+    1589
+   ],
+   "location": "parts/chapter1.tex:1583–1589",
+   "paragraph_lines": [
+    1583,
+    1589
+   ],
+   "map_paragraph": 279,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 93
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lr(θ)=1Nti=1NtLr(ti,θ),Lr(ti,θ)≈1Nxj=1Nx|uθ(ti,xj)",
+   "after": "uθ(ti−1,xj)Δt+N[uθ](ti,xj)|2,  (1.37)",
+   "docx_paragraph": 289,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1635,
+    1643
+   ],
+   "location": "parts/chapter1.tex:1635–1643",
+   "paragraph_lines": [
+    1635,
+    1643
+   ],
+   "map_paragraph": 289,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 94
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…1Nti=1NtLr(ti,θ),Lr(ti,θ)≈1Nxj=1Nx|uθ(ti,xj)−uθ(ti",
+   "after": "1,xj)Δt+N[uθ](ti,xj)|2,  (1.37)",
+   "docx_paragraph": 289,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1635,
+    1643
+   ],
+   "location": "parts/chapter1.tex:1635–1643",
+   "paragraph_lines": [
+    1635,
+    1643
+   ],
+   "map_paragraph": 289,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 95
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Δt — шаг между моментами ti",
+   "after": "1 и ti.",
+   "docx_paragraph": 293,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1648,
+    1648
+   ],
+   "location": "parts/chapter1.tex:1648",
+   "paragraph_lines": [
+    1648,
+    1648
+   ],
+   "map_paragraph": 293,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 96
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… осмысленна, только если верно решение в момент ti",
+   "after": "1, а функционал уменьшает все Lr(ti,θ) одновременн…",
+   "docx_paragraph": 294,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1651,
+    1651
+   ],
+   "location": "parts/chapter1.tex:1651",
+   "paragraph_lines": [
+    1650,
+    1655
+   ],
+   "map_paragraph": 294,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 97
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:41:00Z",
+   "text": "Приведены эти сети но про них ничего не известно",
+   "anchor": "MscaleDNN и ST-MFF-PINN",
+   "comment_id": "42",
+   "docx_paragraph": 295,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1661,
+    1662
+   ],
+   "location": "parts/chapter1.tex:1661–1662",
+   "paragraph_lines": [
+    1657,
+    1671
+   ],
+   "map_paragraph": 295,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 98
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:41:00Z",
+   "text": "А про фурье признаки уже разве что-то было?",
+   "anchor": "без фурье-признаков",
+   "comment_id": "43",
+   "docx_paragraph": 295,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1665,
+    1665
+   ],
+   "location": "parts/chapter1.tex:1665",
+   "paragraph_lines": [
+    1657,
+    1671
+   ],
+   "map_paragraph": 295,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.3.3",
+   "section_title": "1.3.3. Трудности воспроизведения колебаний и длительных переходных процессов",
+   "n": 99
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:42:00Z",
+   "text": "Вот здесь надо явно напомнить что такое консервативные тогда и связать с заголовком",
+   "anchor": "Трудности, описанные в п. 1.3.3, связаны с двумя особенностями обычной PINN: поточечными невязками и одновременным обучением всей пространственно-временной области. Соответственно, модификации образуют две группы. Первая записывает законы сохранения как балансы на контрольных объёмах или подобластях и согласует потоки через их общие границы (cPINN, LSMPS-PINN, LSFVP-PINN). Вторая меняет организацию обучения во времени: область разбивается на подобласти или отрезки, отрезки обучаются по очереди, а начальное условие отрезка передаётся штрафом или выполняется тождественно (XPINN, FT-PINN, причинное обучение). Для плотностно-волновых колебаний важны обе группы: от первой зависит сохранение массы и энергии, а с ним время пролёта возмущения энтальпии, от второй — фаза и амплитуда колебаний на многих периодах.",
+   "comment_id": "44",
+   "docx_paragraph": 307,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1725,
+    1736
+   ],
+   "location": "parts/chapter1.tex:1725–1736",
+   "paragraph_lines": [
+    1725,
+    1736
+   ],
+   "map_paragraph": 307,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4",
+   "section_title": "1.4. Консервативные формулировки и последовательное обучение во времени",
+   "n": 100
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…39) в одномерном случае по контрольному объёму [xj",
+   "after": "1/2,xj+1/2] даёт баланс",
+   "docx_paragraph": 314,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1784,
+    1784
+   ],
+   "location": "parts/chapter1.tex:1784",
+   "paragraph_lines": [
+    1783,
+    1784
+   ],
+   "map_paragraph": 314,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 101
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ddtxj",
+   "after": "1/2xj+1/2u dx+fj+1/2−fj−1/2=0,  (1.40)",
+   "docx_paragraph": 315,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1785,
+    1789
+   ],
+   "location": "parts/chapter1.tex:1785–1789",
+   "paragraph_lines": [
+    1785,
+    1789
+   ],
+   "map_paragraph": 315,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 102
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ddtxj−1/2xj+1/2u dx+fj+1/2",
+   "after": "fj−1/2=0,  (1.40)",
+   "docx_paragraph": 315,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1785,
+    1789
+   ],
+   "location": "parts/chapter1.tex:1785–1789",
+   "paragraph_lines": [
+    1785,
+    1789
+   ],
+   "map_paragraph": 315,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 103
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ddtxj−1/2xj+1/2u dx+fj+1/2−fj",
+   "after": "1/2=0,  (1.40)",
+   "docx_paragraph": 315,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1785,
+    1789
+   ],
+   "location": "parts/chapter1.tex:1785–1789",
+   "paragraph_lines": [
+    1785,
+    1789
+   ],
+   "map_paragraph": 315,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 104
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "2",
+   "inserted": "2",
+   "before": "ddtΩ​u dx=f1/",
+   "after": "−fN+1/2.  (1.41)",
+   "docx_paragraph": 318,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1796,
+    1800
+   ],
+   "location": "parts/chapter1.tex:1796–1800",
+   "paragraph_lines": [
+    1796,
+    1800
+   ],
+   "map_paragraph": 318,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 105
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "MSEflux=1NIpi=1NIp|fpu(xIpi)⋅n",
+   "after": "fp+u(xIpi)⋅n|2,MSEuavg=1NIpi=1NIp|up(xIpi)−{​{u(xI…",
+   "docx_paragraph": 322,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1827,
+    1836
+   ],
+   "location": "parts/chapter1.tex:1827–1836",
+   "paragraph_lines": [
+    1827,
+    1836
+   ],
+   "map_paragraph": 322,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 106
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…xIpi)⋅n−fp+u(xIpi)⋅n|2,MSEuavg=1NIpi=1NIp|up(xIpi)",
+   "after": "{​{u(xIpi)}​}|2,  (1.43)",
+   "docx_paragraph": 322,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1827,
+    1836
+   ],
+   "location": "parts/chapter1.tex:1827–1836",
+   "paragraph_lines": [
+    1827,
+    1836
+   ],
+   "map_paragraph": 322,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 107
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… с. 4]. Для вязкого уравнения Бюргерса область x∈[",
+   "after": "1,1] разделена интерфейсами x=−0,2; 0,1; 0,5 на че…",
+   "docx_paragraph": 332,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1873,
+    1873
+   ],
+   "location": "parts/chapter1.tex:1873",
+   "paragraph_lines": [
+    1864,
+    1879
+   ],
+   "map_paragraph": 332,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 108
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…юргерса область x∈[−1,1] разделена интерфейсами x=",
+   "after": "0,2; 0,1; 0,5 на четыре подобласти, и после 15 000…",
+   "docx_paragraph": 332,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1873,
+    1873
+   ],
+   "location": "parts/chapter1.tex:1873",
+   "paragraph_lines": [
+    1864,
+    1879
+   ],
+   "map_paragraph": 332,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 109
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:44:00Z",
+   "text": "Вообще не только тут а везде стоит подумать над глубиной описания экспериментов с примерами где речь не про уравнение теплопроводности потому что на самом деле у нас уже очень большая 1 глава вышла\n\nЭто относится именно к опорным статьям потому что ты старательно переносишь много результатов оттуда",
+   "anchor": "Для уравнения Кортевега–де Фриза обычная PINN с 18 000 точками невязки не воспроизвела дисперсионные волны даже при равном числе параметров (поточечная ошибка достигала примерно 0,8), а cPINN с двумя подобластями по 4000 и 14 000 точек воспроизвела их с ошибкой около 0,04; выигрыш авторы объясняют сведениями о потоках на интерфейсах и большей выразительностью набора локальных сетей [16, с. 11–12]. Слабым местом остаются сами интерфейсы: в двумерной задаче Бюргерса с 12 подобластями наибольшая ошибка 1,7·10−2 возникала у фронта и у интерфейсов, а у интерфейсов с малым числом точек ошибка росла [16, с. 11, 14]. Сохранение в cPINN обеспечивается на уровне подобластей и лишь в той мере, в какой уменьшено слагаемое MSEflux: непрерывность потока входит в функционал штрафом, а внутри подобласти невязка остаётся поточечной и вычисляется автоматическим дифференцированием [16, с. 7].",
+   "comment_id": "45",
+   "docx_paragraph": 335,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1891,
+    1903
+   ],
+   "location": "parts/chapter1.tex:1891–1903",
+   "paragraph_lines": [
+    1891,
+    1903
+   ],
+   "map_paragraph": 335,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.1",
+   "section_title": "1.4.1. Законы сохранения и согласование потоков в нейросетевых методах",
+   "n": 110
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…ой функции f в частице xj из окрестности Si={j:∥xj",
+   "after": "xi∥<re} раскладывается в ряд Тейлора около xi [17,…",
+   "docx_paragraph": 338,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1952,
+    1952
+   ],
+   "location": "parts/chapter1.tex:1952",
+   "paragraph_lines": [
+    1944,
+    1953
+   ],
+   "map_paragraph": 338,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 111
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "f(xj)",
+   "after": "f(xi)=1≤|α|≤p​1α! (xj−xi)α ∂αf(xi)+Rijp+1,  (1.44)",
+   "docx_paragraph": 339,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1954,
+    1959
+   ],
+   "location": "parts/chapter1.tex:1954–1959",
+   "paragraph_lines": [
+    1954,
+    1959
+   ],
+   "map_paragraph": 339,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 112
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "j",
+   "inserted": "j",
+   "before": "f(xj)−f(xi)=1≤|α|≤p​1α! (x",
+   "after": "−xi)α ∂αf(xi)+Rijp+1,  (1.44)",
+   "docx_paragraph": 339,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1954,
+    1959
+   ],
+   "location": "parts/chapter1.tex:1954–1959",
+   "paragraph_lines": [
+    1954,
+    1959
+   ],
+   "map_paragraph": 339,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 113
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "dfh(xi)=HrsMi",
+   "after": "1j∈Si​ωij p(rji)f(xj)−f(xi),  Mi=j∈Si​ωij p(rji) p…",
+   "docx_paragraph": 344,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1968,
+    1976
+   ],
+   "location": "parts/chapter1.tex:1968–1976",
+   "paragraph_lines": [
+    1968,
+    1976
+   ],
+   "map_paragraph": 344,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 114
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": ")",
+   "inserted": ")",
+   "before": "dfh(xi)=HrsMi−1j∈Si​ωij p(rji)f(xj",
+   "after": "−f(xi),  Mi=j∈Si​ωij p(rji) pT(rji),  (1.45)",
+   "docx_paragraph": 344,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1968,
+    1976
+   ],
+   "location": "parts/chapter1.tex:1968–1976",
+   "paragraph_lines": [
+    1968,
+    1976
+   ],
+   "map_paragraph": 344,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 115
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Hrs=diagrs",
+   "after": "|α|α! — диагональная масштабирующая матрица;",
+   "docx_paragraph": 346,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1980,
+    1980
+   ],
+   "location": "parts/chapter1.tex:1980",
+   "paragraph_lines": [
+    1980,
+    1981
+   ],
+   "map_paragraph": 346,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 116
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… вес соседа j, задаваемый весовой функцией ω(r)=(1",
+   "after": "r/re)2 при r<re [17, с. 4];",
+   "docx_paragraph": 348,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1984,
+    1984
+   ],
+   "location": "parts/chapter1.tex:1984",
+   "paragraph_lines": [
+    1983,
+    1984
+   ],
+   "map_paragraph": 348,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 117
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "rji=(xj",
+   "after": "xi)/rs — относительная координата, масштабированна…",
+   "docx_paragraph": 350,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1986,
+    1986
+   ],
+   "location": "parts/chapter1.tex:1986",
+   "paragraph_lines": [
+    1986,
+    1988
+   ],
+   "map_paragraph": 350,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 118
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… производная — линейная комбинация разностей f(xj)",
+   "after": "f(xi) по соседям с коэффициентами, которые вычисля…",
+   "docx_paragraph": 351,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1991,
+    1991
+   ],
+   "location": "parts/chapter1.tex:1991",
+   "paragraph_lines": [
+    1990,
+    1996
+   ],
+   "map_paragraph": 351,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 119
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lphys(θ)=1Nri=1Nr∥(∂uθ∂t)i",
+   "after": "Lh[uθ]i∥2,  (1.46)",
+   "docx_paragraph": 352,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    1997,
+    2002
+   ],
+   "location": "parts/chapter1.tex:1997–2002",
+   "paragraph_lines": [
+    1997,
+    2002
+   ],
+   "map_paragraph": 352,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 120
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:46:00Z",
+   "text": "лучше без кавычек но объяснить термин",
+   "anchor": "«виртуальные»",
+   "comment_id": "46",
+   "docx_paragraph": 364,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2043,
+    2043
+   ],
+   "location": "parts/chapter1.tex:2043",
+   "paragraph_lines": [
+    2039,
+    2044
+   ],
+   "map_paragraph": 364,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 121
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "… одномерном канале контрольный объём — отрезок [zj",
+   "after": "1/2,zj+1/2], и сумма по граням в (1.47) сводится к…",
+   "docx_paragraph": 366,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2061,
+    2061
+   ],
+   "location": "parts/chapter1.tex:2061",
+   "paragraph_lines": [
+    2061,
+    2072
+   ],
+   "map_paragraph": 366,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 122
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…умма по граням в (1.47) сводится к разности Fj+1/2",
+   "after": "Fj−1/2, как в (1.40); при общем для соседних объём…",
+   "docx_paragraph": 366,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2063,
+    2063
+   ],
+   "location": "parts/chapter1.tex:2063",
+   "paragraph_lines": [
+    2061,
+    2072
+   ],
+   "map_paragraph": 366,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 123
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…а по граням в (1.47) сводится к разности Fj+1/2−Fj",
+   "after": "1/2, как в (1.40); при общем для соседних объёмов …",
+   "docx_paragraph": 366,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2063,
+    2063
+   ],
+   "location": "parts/chapter1.tex:2063",
+   "paragraph_lines": [
+    2061,
+    2072
+   ],
+   "map_paragraph": 366,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.2",
+   "section_title": "1.4.2. Пространственные операторы LSMPS-PINN и LSFVP-PINN",
+   "n": 124
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": ")",
+   "inserted": ")",
+   "before": "…WIqMSEuavg+WIFqMSER,MSER=∀q+​1NIqi=1NIq|FΘq(xIq(i)",
+   "after": "−FΘq+(xIq(i))|2,  (1.49)",
+   "docx_paragraph": 369,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2119,
+    2130
+   ],
+   "location": "parts/chapter1.tex:2119–2130",
+   "paragraph_lines": [
+    2119,
+    2130
+   ],
+   "map_paragraph": 369,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 125
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "τ=τ",
+   "after": "Γn−1ΔΓ∈[0,1],  ∂k∂τk=∂k∂τk ΔΓ−k,  (1.50)",
+   "docx_paragraph": 411,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2195,
+    2201
+   ],
+   "location": "parts/chapter1.tex:2195–2201",
+   "paragraph_lines": [
+    2195,
+    2201
+   ],
+   "map_paragraph": 411,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 126
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "τ=τ−Γn",
+   "after": "1ΔΓ∈[0,1],  ∂k∂τk=∂k∂τk ΔΓ−k,  (1.50)",
+   "docx_paragraph": 411,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2195,
+    2201
+   ],
+   "location": "parts/chapter1.tex:2195–2201",
+   "paragraph_lines": [
+    2195,
+    2201
+   ],
+   "map_paragraph": 411,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 127
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "τ=τ−Γn−1ΔΓ∈[0,1],  ∂k∂τk=∂k∂τk ΔΓ",
+   "after": "k,  (1.50)",
+   "docx_paragraph": 411,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2195,
+    2201
+   ],
+   "location": "parts/chapter1.tex:2195–2201",
+   "paragraph_lines": [
+    2195,
+    2201
+   ],
+   "map_paragraph": 411,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 128
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Γn",
+   "after": "1 — начало n-го отрезка;",
+   "docx_paragraph": 413,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2204,
+    2204
+   ],
+   "location": "parts/chapter1.tex:2204",
+   "paragraph_lines": [
+    2204,
+    2204
+   ],
+   "map_paragraph": 413,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 129
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…емени не усложняет задачу обучения, а множители ΔΓ",
+   "after": "k сохраняют исходное уравнение.",
+   "docx_paragraph": 415,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2208,
+    2208
+   ],
+   "location": "parts/chapter1.tex:2208",
+   "paragraph_lines": [
+    2207,
+    2209
+   ],
+   "map_paragraph": 415,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 130
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Li1=1Nil=1Ni[Wn(ξl,0)",
+   "after": "Wn−1(ξl,1)]2,Li2=1Nil=1Ni[∂Wn(ξl,0)∂τ−∂Wn−1(ξl,1)∂…",
+   "docx_paragraph": 417,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2213,
+    2222
+   ],
+   "location": "parts/chapter1.tex:2213–2222",
+   "paragraph_lines": [
+    2213,
+    2222
+   ],
+   "map_paragraph": 417,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 131
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Li1=1Nil=1Ni[Wn(ξl,0)−Wn",
+   "after": "1(ξl,1)]2,Li2=1Nil=1Ni[∂Wn(ξl,0)∂τ−∂Wn−1(ξl,1)∂τ]2…",
+   "docx_paragraph": 417,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2213,
+    2222
+   ],
+   "location": "parts/chapter1.tex:2213–2222",
+   "paragraph_lines": [
+    2213,
+    2222
+   ],
+   "map_paragraph": 417,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 132
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…1Ni[Wn(ξl,0)−Wn−1(ξl,1)]2,Li2=1Nil=1Ni[∂Wn(ξl,0)∂τ",
+   "after": "∂Wn−1(ξl,1)∂τ]2,  (1.51)",
+   "docx_paragraph": 417,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2213,
+    2222
+   ],
+   "location": "parts/chapter1.tex:2213–2222",
+   "paragraph_lines": [
+    2213,
+    2222
+   ],
+   "map_paragraph": 417,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 133
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…Wn(ξl,0)−Wn−1(ξl,1)]2,Li2=1Nil=1Ni[∂Wn(ξl,0)∂τ−∂Wn",
+   "after": "1(ξl,1)∂τ]2,  (1.51)",
+   "docx_paragraph": 417,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2213,
+    2222
+   ],
+   "location": "parts/chapter1.tex:2213–2222",
+   "paragraph_lines": [
+    2213,
+    2222
+   ],
+   "map_paragraph": 417,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.3",
+   "section_title": "1.4.3. Разбиение временной области и последовательное обучение",
+   "n": 134
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lr(θ)=1Nti=1Ntwi Lr(ti,θ),  wi=exp",
+   "after": "ϵk=1i−1Lr(tk,θ),  (1.54)",
+   "docx_paragraph": 434,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2345,
+    2351
+   ],
+   "location": "parts/chapter1.tex:2345–2351",
+   "paragraph_lines": [
+    2345,
+    2351
+   ],
+   "map_paragraph": 434,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 135
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lr(θ)=1Nti=1Ntwi Lr(ti,θ),  wi=exp−ϵk=1i",
+   "after": "1Lr(tk,θ),  (1.54)",
+   "docx_paragraph": 434,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2345,
+    2351
+   ],
+   "location": "parts/chapter1.tex:2345–2351",
+   "paragraph_lines": [
+    2345,
+    2351
+   ],
+   "map_paragraph": 434,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 136
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…онструкция записывается через локальное время s=(t",
+   "after": "tk)/Δt∈[0,1]:",
+   "docx_paragraph": 444,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2407,
+    2407
+   ],
+   "location": "parts/chapter1.tex:2407",
+   "paragraph_lines": [
+    2406,
+    2407
+   ],
+   "map_paragraph": 444,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 137
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…итель Δt компенсирует пересчёт производной ∂/∂t=Δt",
+   "after": "1∂/∂s, аналогичный (1.50), так что выход сети имее…",
+   "docx_paragraph": 448,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2426,
+    2426
+   ],
+   "location": "parts/chapter1.tex:2426",
+   "paragraph_lines": [
+    2418,
+    2428
+   ],
+   "map_paragraph": 448,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.4.4",
+   "section_title": "1.4.4. Причинность обучения и выполнение начальных условий",
+   "n": 138
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Jdata(Gθ)=Ea[∥u",
+   "after": "Gθ(a)∥U2]≈1Nj=1ND​|uj(x)−Gθ(aj)(x)|2 dx,  (1.58)",
+   "docx_paragraph": 466,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2552,
+    2558
+   ],
+   "location": "parts/chapter1.tex:2552–2558",
+   "paragraph_lines": [
+    2552,
+    2558
+   ],
+   "map_paragraph": 466,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.1",
+   "section_title": "1.5.1. Один расчётный случай, параметрическая сеть и нейронный оператор",
+   "n": 139
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": ")",
+   "inserted": ")",
+   "before": "Jdata(Gθ)=Ea[∥u−Gθ(a)∥U2]≈1Nj=1ND​|uj(x",
+   "after": "−Gθ(aj)(x)|2 dx,  (1.58)",
+   "docx_paragraph": 466,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2552,
+    2558
+   ],
+   "location": "parts/chapter1.tex:2552–2558",
+   "paragraph_lines": [
+    2552,
+    2558
+   ],
+   "map_paragraph": 466,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.1",
+   "section_title": "1.5.1. Один расчётный случай, параметрическая сеть и нейронный оператор",
+   "n": 140
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "(Kvl)(x)=F",
+   "after": "1R⋅(Fvl)(x),  (1.61)",
+   "docx_paragraph": 481,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2599,
+    2602
+   ],
+   "location": "parts/chapter1.tex:2599–2602",
+   "paragraph_lines": [
+    2599,
+    2602
+   ],
+   "map_paragraph": 481,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.1",
+   "section_title": "1.5.1. Один расчётный случай, параметрическая сеть и нейронный оператор",
+   "n": 141
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "F, F",
+   "after": "1 — прямое и обратное быстрое преобразование Фурье…",
+   "docx_paragraph": 483,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2605,
+    2605
+   ],
+   "location": "parts/chapter1.tex:2605",
+   "paragraph_lines": [
+    2605,
+    2606
+   ],
+   "map_paragraph": 483,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.1",
+   "section_title": "1.5.1. Один расчётный случай, параметрическая сеть и нейронный оператор",
+   "n": 142
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Lpde+α Lop,  Lop=∥Gθi(a)",
+   "after": "Gθ0(a)∥U2,  (1.62)",
+   "docx_paragraph": 489,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2636,
+    2641
+   ],
+   "location": "parts/chapter1.tex:2636–2641",
+   "paragraph_lines": [
+    2636,
+    2641
+   ],
+   "map_paragraph": 489,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.1",
+   "section_title": "1.5.1. Один расчётный случай, параметрическая сеть и нейронный оператор",
+   "n": 143
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:48:00Z",
+   "text": "ну вот мне не нравится когда ты пишешь просто слово колебания. Лучше использовать колебания волн плотности или тогда уже термин DWO",
+   "anchor": "Обучение по данным о колебаниях и гибридные архитектуры … Нейросетевую модель колебаний",
+   "comment_id": "47",
+   "docx_paragraph": 495,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2675,
+    2675
+   ],
+   "location": "parts/chapter1.tex:2675",
+   "paragraph_lines": [
+    2675,
+    2675
+   ],
+   "map_paragraph": 495,
+   "paragraph_kind": "heading",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 144
+  },
+  {
+   "type": "comment",
+   "tracked": false,
+   "author": "Oleg Sukhotin",
+   "date": "2026-09-27T23:49:00Z",
+   "text": "лучше уточнить что имеешь в виду так как у нас тоже выбрана полносвязаная сеть, может возникнуть недопонимание",
+   "anchor": "полносвязные сети, обученные на осреднённых данных, самих колебаний во времени не воспроизводят",
+   "comment_id": "48",
+   "docx_paragraph": 496,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2711,
+    2713
+   ],
+   "location": "parts/chapter1.tex:2711–2713",
+   "paragraph_lines": [
+    2707,
+    2715
+   ],
+   "map_paragraph": 496,
+   "paragraph_kind": "text",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 145
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ft=σWf⋅[yt",
+   "after": "1,xt]+bf,  it=σWi⋅[yt−1,xt]+bi,ot=σWo⋅[yt−1,xt]+bo…",
+   "docx_paragraph": 497,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2716,
+    2726
+   ],
+   "location": "parts/chapter1.tex:2716–2726",
+   "paragraph_lines": [
+    2716,
+    2726
+   ],
+   "map_paragraph": 497,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 146
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "ft=σWf⋅[yt−1,xt]+bf,  it=σWi⋅[yt",
+   "after": "1,xt]+bi,ot=σWo⋅[yt−1,xt]+bo,  Ct=tanhWC⋅[yt−1,xt]…",
+   "docx_paragraph": 497,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2716,
+    2726
+   ],
+   "location": "parts/chapter1.tex:2716–2726",
+   "paragraph_lines": [
+    2716,
+    2726
+   ],
+   "map_paragraph": 497,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 147
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…=σWf⋅[yt−1,xt]+bf,  it=σWi⋅[yt−1,xt]+bi,ot=σWo⋅[yt",
+   "after": "1,xt]+bo,  Ct=tanhWC⋅[yt−1,xt]+bC,Ct=ft*Ct−1+it*Ct…",
+   "docx_paragraph": 497,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2716,
+    2726
+   ],
+   "location": "parts/chapter1.tex:2716–2726",
+   "paragraph_lines": [
+    2716,
+    2726
+   ],
+   "map_paragraph": 497,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 148
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…i⋅[yt−1,xt]+bi,ot=σWo⋅[yt−1,xt]+bo,  Ct=tanhWC⋅[yt",
+   "after": "1,xt]+bC,Ct=ft*Ct−1+it*Ct,  yt=ot*tanh(Ct),  (1.63…",
+   "docx_paragraph": 497,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2716,
+    2726
+   ],
+   "location": "parts/chapter1.tex:2716–2726",
+   "paragraph_lines": [
+    2716,
+    2726
+   ],
+   "map_paragraph": 497,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 149
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…σWo⋅[yt−1,xt]+bo,  Ct=tanhWC⋅[yt−1,xt]+bC,Ct=ft*Ct",
+   "after": "1+it*Ct,  yt=ot*tanh(Ct),  (1.63)",
+   "docx_paragraph": 497,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2716,
+    2726
+   ],
+   "location": "parts/chapter1.tex:2716–2726",
+   "paragraph_lines": [
+    2716,
+    2726
+   ],
+   "map_paragraph": 497,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 150
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "yt",
+   "after": "1, yt — скрытое состояние (выход ячейки) на предыд…",
+   "docx_paragraph": 501,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2732,
+    2732
+   ],
+   "location": "parts/chapter1.tex:2732",
+   "paragraph_lines": [
+    2732,
+    2733
+   ],
+   "map_paragraph": 501,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 151
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "Ct",
+   "after": "1, Ct — состояние памяти;",
+   "docx_paragraph": 504,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2736,
+    2736
+   ],
+   "location": "parts/chapter1.tex:2736",
+   "paragraph_lines": [
+    2736,
+    2736
+   ],
+   "map_paragraph": 504,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 152
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi",
+   "after": "1,jwi−1,j xi−1,⌊j/2⌋+bi−1,j,  (1.64)",
+   "docx_paragraph": 512,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2785,
+    2788
+   ],
+   "location": "parts/chapter1.tex:2785–2788",
+   "paragraph_lines": [
+    2785,
+    2788
+   ],
+   "map_paragraph": 512,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 153
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi−1,jwi",
+   "after": "1,j xi−1,⌊j/2⌋+bi−1,j,  (1.64)",
+   "docx_paragraph": 512,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2785,
+    2788
+   ],
+   "location": "parts/chapter1.tex:2785–2788",
+   "paragraph_lines": [
+    2785,
+    2788
+   ],
+   "map_paragraph": 512,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 154
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi−1,jwi−1,j xi",
+   "after": "1,⌊j/2⌋+bi−1,j,  (1.64)",
+   "docx_paragraph": 512,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2785,
+    2788
+   ],
+   "location": "parts/chapter1.tex:2785–2788",
+   "paragraph_lines": [
+    2785,
+    2788
+   ],
+   "map_paragraph": 512,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 155
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "xi,j=σi−1,jwi−1,j xi−1,⌊j/2⌋+bi",
+   "after": "1,j,  (1.64)",
+   "docx_paragraph": 512,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2785,
+    2788
+   ],
+   "location": "parts/chapter1.tex:2785–2788",
+   "paragraph_lines": [
+    2785,
+    2788
+   ],
+   "map_paragraph": 512,
+   "paragraph_kind": "equation",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 156
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "…выход j-го блока i-го скрытого слоя (в i-м слое 2i",
+   "after": "1 блоков);",
+   "docx_paragraph": 513,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2791,
+    2791
+   ],
+   "location": "parts/chapter1.tex:2791",
+   "paragraph_lines": [
+    2790,
+    2791
+   ],
+   "map_paragraph": 513,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 157
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "σi",
+   "after": "1,j, wi−1,j, bi−1,j — функция активации, матрица в…",
+   "docx_paragraph": 514,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2792,
+    2792
+   ],
+   "location": "parts/chapter1.tex:2792",
+   "paragraph_lines": [
+    2792,
+    2793
+   ],
+   "map_paragraph": 514,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 158
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "σi−1,j, wi",
+   "after": "1,j, bi−1,j — функция активации, матрица весов и с…",
+   "docx_paragraph": 514,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2792,
+    2792
+   ],
+   "location": "parts/chapter1.tex:2792",
+   "paragraph_lines": [
+    2792,
+    2793
+   ],
+   "map_paragraph": 514,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 159
+  },
+  {
+   "type": "edit",
+   "tracked": false,
+   "deleted": "−",
+   "inserted": "-",
+   "before": "σi−1,j, wi−1,j, bi",
+   "after": "1,j — функция активации, матрица весов и смещение …",
+   "docx_paragraph": 514,
+   "file": "parts/chapter1.tex",
+   "lines": [
+    2792,
+    2792
+   ],
+   "location": "parts/chapter1.tex:2792",
+   "paragraph_lines": [
+    2792,
+    2793
+   ],
+   "map_paragraph": 514,
+   "paragraph_kind": "where",
+   "part": "Глава 1. Обзор методов исследования устойчивости течения и физически-информированного моделирования",
+   "section": "1.5.2",
+   "section_title": "1.5.2. Обучение по данным о колебаниях и гибридные архитектуры",
+   "n": 160
+  }
+ ]
+}

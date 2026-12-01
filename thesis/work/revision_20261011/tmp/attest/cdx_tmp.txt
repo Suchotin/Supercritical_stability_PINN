@@ -1,0 +1,15 @@
+20130914234232 http://www.secnrs.ru:80/expertise/examination-of-software-tools/ text/html 200 8121
+20131115092532 http://www.secnrs.ru:80/expertise/examination-of-software-tools/ text/html 200 8535
+20150527033437 http://www.secnrs.ru:80/expertise/examination-of-software-tools/ text/html 200 9529
+20240630150537 https://www.secnrs.ru/expertise/examination-of-software-tools/ text/html 404 17493
+20240630160319 https://www.secnrs.ru/expertise/examination-of-software-tools/ text/html 404 17498
+20251121115025 https://www.secnrs.ru/expertise/examination-of-software-tools/%D0%9F%D0%B5%D1%80%D0%B5%D1%87%D0%B5%D0%BD%D1%8C%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B8%D1%85%20%D0%B0%D1%82%D1%82%D0%B5%D1%81%D1%82%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BF%D0%B0%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2%20-%20%D0%BC%D0%B0%D1%80%D1%82%202015%20%D0%B3.pdf text/html 404 18256
+20160704081923 http://secnrs.ru/expertise/examination-of-software-tools/412.pdf text/html 404 8010
+20170710094405 http://www.secnrs.ru/expertise/examination-of-software-tools/412.pdf text/html 404 10173
+20160704091859 http://secnrs.ru/expertise/examination-of-software-tools/list.php text/html 404 8014
+20161202165542 http://www.secnrs.ru:80/expertise/examination-of-software-tools/list.php text/html 404 8797
+20170808112552 http://www.secnrs.ru:80/expertise/examination-of-software-tools/list.php text/html 404 9636
+20160704091915 http://secnrs.ru/expertise/examination-of-software-tools/p-26.pdf text/html 404 8009
+20170710095607 http://www.secnrs.ru/expertise/examination-of-software-tools/p-26.pdf text/html 404 10181
+20230403101107 https://www.secnrs.ru/expertise/examination-of-software-tools/p-26.pdf text/html 404 16358
+20160803045522 http://secnrs.ru/expertise/examination-of-software-tools/streng.png text/html 404 9214

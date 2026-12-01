@@ -1,0 +1,394 @@
+2026-10-03 18:26:55 MSK
+=== dirs
+ls: cannot access 'inlet_backflow_20261003': No such file or directory
+ls: cannot access 'active_causal_runs.json': No such file or directory
+drwxrwxr-x 4 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  4096 2026-10-03 17:35:39.479369512 +0300 causal_fast_20261003
+-rw-r--r-- 1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  8592 2026-10-03 17:25:18.759338973 +0300 causal_fast_20261003/adaptive_gate.py
+-rw-r--r-- 1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 13627 2026-10-03 17:25:18.591338964 +0300 causal_fast_20261003/c1_network.py
+-rw-r--r-- 1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 11552 2026-10-03 18:26:27.745519487 +0300 causal_fast_20261003/fast_core.py
+-rw-r--r-- 1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 10545 2026-10-03 18:26:28.354519517 +0300 causal_fast_20261003/manage.py
+drwxrwxr-x 4 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  4096 2026-10-03 17:26:21.867342077 +0300 causal_fast_20261003/probes
+drwxrwxr-x 2 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  4096 2026-10-03 17:36:18.591371436 +0300 causal_fast_20261003/__pycache__
+-rw-r--r-- 1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 13796 2026-10-03 18:26:28.044519502 +0300 causal_fast_20261003/run_fast.py
+-rw-r--r-- 1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  7014 2026-10-03 17:25:18.674338968 +0300 causal_fast_20261003/v13_nncg.py
+-rw-r--r-- 1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  2729 2026-10-03 18:26:28.574519528 +0300 causal_fast_20261003/verify_restart.py
+ls: cannot access 'causal_fast_20261003/runs': No such file or directory
+causal_fast_20261003/probes:
+total 16
+drwxrwxr-x 4 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 4096 2026-10-03 17:26:21.867342077 +0300 .
+drwxrwxr-x 4 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 4096 2026-10-03 17:35:39.479369512 +0300 ..
+drwxrwxr-x 2 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 4096 2026-10-03 17:37:01.341373540 +0300 K20_N1p5_kirillov
+drwxrwxr-x 2 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 4096 2026-10-03 17:37:35.167375204 +0300 K20_N2p0_blasius
+=== ps
+   2714    2711 3968824 S    /skynet/python/bin/python2.7 -sBtt /Berkanavt/supervisor/skycore/ns/skynet/procman/bin/start-procman.py /Berkanavt/supervisor PYRO:skynet.procman@./u:/Berkanavt/supervisor/var/procman/skynet.procman.sock
+  35751 1304981 3474562 Z    [python3] <defunct>
+  35805 1304981 3474562 Z    [python3] <defunct>
+  52237 1304981 3474535 Z    [python3] <defunct>
+  52679 1304981 3474535 Z    [python3] <defunct>
+  77326   74961    3265 Sl   /home/vscode/.vscode-server/extensions/ms-python.vscode-python-envs-1.20.1/python-env-tools/bin/pet server
+  78489   74961    3262 Sl   /home/teasgen/learning_llms/assignment2-systems/.venv/bin/python /home/vscode/.vscode-server/extensions/ms-python.python-2026.6.0/python_files/run-jedi-language-server.py
+  78530 1304981 3474487 Sl   /usr/local/lib/python3.12/dist-packages/ray/core/src/ray/gcs/gcs_server --log_dir=/tmp/ray/session_2026-08-24_10-18-48_510259_77302/logs --config_list=eyJvYmplY3Rfc3BpbGxpbmdfY29uZmlnIjogIntcInR5cGVcIjogXCJmaWxlc3lzdGVtXCIsIFwicGFy
+  78900 1304981 3474486 Sl   /usr/bin/python -u /usr/local/lib/python3.12/dist-packages/ray/autoscaler/_private/monitor.py --logs-dir=/tmp/ray/session_2026-08-24_10-18-48_510259_77302/logs --logging-rotate-bytes=536870912 --logging-rotate-backup-count=5 --gcs-
+  78901 1304981 3474486 Z    [python] <defunct>
+  78904 1304981 3474486 Sl   /usr/bin/python /usr/local/lib/python3.12/dist-packages/ray/dashboard/dashboard.py --host=127.0.0.1 --port=8265 --port-retries=0 --temp-dir=/tmp/ray --log-dir=/tmp/ray/session_2026-08-24_10-18-48_510259_77302/logs --session-dir=/tm
+  80359   78904 3474484 S    /usr/bin/python -c from multiprocessing.resource_tracker import main;main(25)
+  80360   78904 3474484 Sl   ray-dashboard-MetricsHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=28)" --multiprocessing-fork)
+  80361   78904 3474484 Sl   ray-dashboard-DataHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=31)" --multiprocessing-fork)
+  80362   78904 3474484 Sl   ray-dashboard-EventHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=34)" --multiprocessing-fork)
+  80363   78904 3474484 Sl   ray-dashboard-JobHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=37)" --multiprocessing-fork)
+  80364   78904 3474484 Sl   ray-dashboard-NodeHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=40)" --multiprocessing-fork)
+  80365   78904 3474484 Sl   ray-dashboard-ReportHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=43)" --multiprocessing-fork)
+  80366   78904 3474484 Sl   ray-dashboard-ServeHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=46)" --multiprocessing-fork)
+  80367   78904 3474484 Sl   ray-dashboard-StateHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=49)" --multiprocessing-fork)
+  80368   78904 3474484 Sl   ray-dashboard-TrainHead-0 (/usr/bin/python -c "from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=26, pipe_handle=52)" --multiprocessing-fork)
+  80739   78489    3261 S    /home/teasgen/learning_llms/assignment2-systems/.venv/bin/python /home/vscode/.vscode-server/extensions/ms-python.python-2026.6.0/python_files/lib/jedilsp/jedi/inference/compiled/subprocess/__main__.py /home/vscode/.vscode-server/e
+  82112 1304981 3474481 Sl   /usr/bin/python -u /usr/local/lib/python3.12/dist-packages/ray/_private/log_monitor.py --session-dir=/tmp/ray/session_2026-08-24_10-18-48_510259_77302 --logs-dir=/tmp/ray/session_2026-08-24_10-18-48_510259_77302/logs --gcs-address=
+  82113 1304981 3474481 Sl   /usr/local/lib/python3.12/dist-packages/ray/core/src/ray/raylet/raylet --raylet_socket_name=/tmp/ray/session_2026-08-24_10-18-48_510259_77302/sockets/raylet --store_socket_name=/tmp/ray/session_2026-08-24_10-18-48_510259_77302/sock
+  84274  785961  178914 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+  87692  785961  178907 Z    [python] <defunct>
+ 104427       1 1404363 Ssl  /home/neolenka/.venvs/stefania/bin/python -P -X stefania_runtime=5f87813a2ec919b4793d76e1 -m uvicorn --factory launcher.backend.app:create_app --host 127.0.0.1 --port 43141 --log-level warning
+ 129558  127293  881980 Ss   /bin/bash /home/vscode/.vscode-server/bin/a44adf7f53e00964ab890f9f8758a334f1fc15bc/bin/code-server --log debug --force-disable-user-env --server-data-dir /home/vscode/.vscode-server --telemetry-level error --accept-server-license-t
+ 129600  129558  881980 Sl   /vscode/vscode-server/bin/linux-x64/a44adf7f53e00964ab890f9f8758a334f1fc15bc/node /vscode/vscode-server/bin/linux-x64/a44adf7f53e00964ab890f9f8758a334f1fc15bc/out/server-main.js --log debug --force-disable-user-env --server-data-di
+ 221357 1304981 3474206 ZN   [python] <defunct>
+ 246783 2632030 3905748 Ss   /home/korchavy/.venvs/stefania/bin/python /home/korchavy/.stefania/flow/app/flow_daemon.py run --config /home/korchavy/.stefania/flow/flow.yaml
+ 611045  785961  756074 Z    [python] <defunct>
+ 691194  785961  177653 Z    [python] <defunct>
+ 723304  785961  755625 Z    [python] <defunct>
+ 743542       1   56362 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/cold_kirillov74_iapws95_20260929 --output /home/s
+ 743543       1   56362 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N2p5/kirillov --outpu
+ 827001       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K02_N1p5/blasius --output
+ 827002       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K02_N1p5/kirillov --outpu
+ 827004       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K05_N1p5/kirillov --outpu
+ 827005       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K10_N1p5/blasius --output
+ 827006       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K10_N1p5/kirillov --outpu
+ 827009       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N0p5/kirillov --outpu
+ 827010       1   56132 Ssl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p0/blasius --output
+ 827011       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p0/kirillov --outpu
+ 827013       1   56132 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p5/kirillov --outpu
+ 845194  785961  766292 Z    [python3] <defunct>
+ 845196  785961  766292 Z    [python3] <defunct>
+ 945868       1     508 Ss   /home/counselor/.venvs/stefania/bin/python /home/counselor/.agents/skills/stefania-memory/scripts/idle_flush.py 01a0febb-f041-70d0-883b-68bbffd84e54
+1060021 1060010      53 S    /skynet/python/bin/python -sBtt /skynet/startup/skyctl autoinit --start-services
+1061109       1      43 Ss   /home/anastakh/.venvs/stefania/bin/python -I -S /home/anastakh/.agents/skills/stefania-memory/scripts/flush.py /home/anastakh/.stefania/hooks/tmp/flush-context-01a1013d-824c-7062-b0ed-0eb5113b0930-stale-nx3xxxui.md 01a1013d-824c-70
+1066837 1912355       1 Ss   /tmp/vlm-rl-bot.release.scB6fn/venv/bin/python /tmp/vlm-rl-bot.release.v3.20261002-edu-influence/polling.py monitor-snapshot /var/tmp/training-monitor-snapshot-m9r6tmq6/request.json /var/tmp/training-monitor-snapshot-m9r6tmq6/resul
+1066838 1912355       1 Ss   /tmp/vlm-rl-bot.release.scB6fn/venv/bin/python /tmp/vlm-rl-bot.release.v3.20261002-edu-influence/polling.py monitor-snapshot /var/tmp/training-monitor-snapshot-3locg9bx/request.json /var/tmp/training-monitor-snapshot-3locg9bx/resul
+1090066  785961  258379 Z    [python] <defunct>
+1146596  785961  258228 Z    [python] <defunct>
+1195069 3552280  105244 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+1249722  785961  257958 Z    [python] <defunct>
+1260743  785961  257929 Z    [python] <defunct>
+1270218  785961  257903 Z    [python] <defunct>
+1284562  785961  257866 Z    [python] <defunct>
+1326999  785961  257761 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+1403375 1304981 3479437 S    python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403410 1304981 3479437 Z    [python3] <defunct>
+1403412 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403413 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403414 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403415 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403416 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403417 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403418 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403419 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403421 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403422 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403424 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403425 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403427 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403428 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403429 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403431 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403446 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403450 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403488 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403556 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403689 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403769 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403824 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403878 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403924 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403953 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1403993 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1404028 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1404295 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1404296 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1404297 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1404298 1403375 3479436 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+1415874       1 1713318 Ssl  /home/suchotin/pinn/.venv/bin/python -m jupyterlab --config=/home/suchotin/.cache/pinn-jupyter/jupyter_config.py
+1435287 1304981 3479387 Z    [python3] <defunct>
+1458916  785961  764950 Z    [python] <defunct>
+1462501 1304981 3479347 Z    [python] <defunct>
+1462502 1304981 3479347 Z    [python] <defunct>
+1462624 1304981 3479347 Z    [python] <defunct>
+1463887 1304981 3479344 Z    [python] <defunct>
+1465762 1304981 3479342 Z    [python] <defunct>
+1502183 1500218  676386 Ss   /bin/bash /home/vscode/.vscode-server/bin/7debcd0e2acdea1c52de81bf9ee1620444407dda/bin/code-server --log debug --force-disable-user-env --server-data-dir /home/vscode/.vscode-server --telemetry-level all --accept-server-license-ter
+1502233 1502183  676386 Sl   /vscode/vscode-server/bin/linux-x64/7debcd0e2acdea1c52de81bf9ee1620444407dda/node /vscode/vscode-server/bin/linux-x64/7debcd0e2acdea1c52de81bf9ee1620444407dda/out/server-main.js --log debug --force-disable-user-env --server-data-di
+1595270 1304981 3479117 ZN   [python] <defunct>
+1678502       1   53437 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/K20_N2p
+1678503       1   53437 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/K20_N2p
+1678505       1   53437 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/K20_N2p
+1710170  785961  449428 Z    [python] <defunct>
+1710757 1704713  843385 Ss   sh /home/vscode/.vscode-server/bin/bf9252a2fb45be6893dd8870c0bf37e2e1766d61/bin/code-server --log debug --force-disable-user-env --server-data-dir /home/vscode/.vscode-server --telemetry-level error --accept-server-license-terms --
+1710779 1710757  843385 Sl   /home/vscode/.vscode-server/bin/bf9252a2fb45be6893dd8870c0bf37e2e1766d61/node /home/vscode/.vscode-server/bin/bf9252a2fb45be6893dd8870c0bf37e2e1766d61/out/server-main.js --log debug --force-disable-user-env --server-data-dir /home/
+1762712 1760463 1048747 Ss   /bin/bash /home/vscode/.vscode-server/bin/7debcd0e2acdea1c52de81bf9ee1620444407dda/bin/code-server --log debug --force-disable-user-env --server-data-dir /home/vscode/.vscode-server --telemetry-level error --accept-server-license-t
+1762754 1762712 1048747 Sl   /vscode/vscode-server/bin/linux-x64/7debcd0e2acdea1c52de81bf9ee1620444407dda/node /vscode/vscode-server/bin/linux-x64/7debcd0e2acdea1c52de81bf9ee1620444407dda/out/server-main.js --log debug --force-disable-user-env --server-data-di
+1769615       1 1048736 Ss   /usr/bin/python3 -u -m http.server 8765 --bind 127.0.0.1 --directory /tmp/prm-token-flow-20260921-verify/public
+1816406  785961  764175 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+1818807  785961  449126 Z    [python] <defunct>
+1846443       1  196397 Ssl  /home/anastakh/.venvs/stefania/bin/python -P -X stefania_runtime=354fc8be2081ca7aab2a1a7e -m uvicorn --factory launcher.backend.app:create_app --host 127.0.0.1 --port 57511 --log-level warning
+1847263   76345  196395 Ssl  /home/anastakh/.venvs/stefania/bin/python /home/anastakh/.stefania/scripts/common/codex_router/daemon.py --config-dir /home/anastakh/.codex --stefania-home /home/anastakh/.stefania --shell-rc /home/anastakh/.bashrc --bin-dir /home/
+1861816  785961  449010 Z    [python] <defunct>
+1912355   76345   87895 Ssl  /tmp/vlm-rl-bot.release.scB6fn/venv/bin/python -u /tmp/vlm-rl-bot.release.v3.20261002-edu-influence/polling.py poll --influence-binary /tmp/vlm-rl-bot.release.v3.20261002-edu-influence/train_reward_influence --formula-root /home/an
+1912771 2974972  273675 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+1951367 1304981 3478513 Z    [python] <defunct>
+1951371 1304981 3478512 Z    [python] <defunct>
+1951374 1304981 3478512 Z    [python] <defunct>
+1952940 1304981 3478510 Z    [python] <defunct>
+1955004 1304981 3478508 Z    [python] <defunct>
+1976757       1 1031847 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.resource_tracker import main;main(11)
+1976758       1 1031847 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=16) --multiprocessing-fork
+1976761       1 1031847 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=18) --multiprocessing-fork
+1976762       1 1031847 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=20) --multiprocessing-fork
+1976763       1 1031847 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=22) --multiprocessing-fork
+2039526  785961  763683 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2079437 1304981 3478310 ZN   [python] <defunct>
+2081245  785961  763590 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2095057  785961  448414 Z    [python] <defunct>
+2116482  785961  448360 Z    [python] <defunct>
+2154706 2846932  358935 Ssl  /home/timshu/.venvs/stefania/bin/python /home/timshu/.stefania/scripts/common/codex_router/daemon.py --config-dir /home/timshu/.codex --stefania-home /home/timshu/.stefania --shell-rc /home/timshu/.bashrc --bin-dir /home/timshu/.lo
+2182184 2974972  273078 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+2196618       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.resource_tracker import main;main(11)
+2196619       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=16) --multiprocessing-fork
+2196622       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=18) --multiprocessing-fork
+2196626       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=20) --multiprocessing-fork
+2196627       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=22) --multiprocessing-fork
+2196628       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=24) --multiprocessing-fork
+2196629       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=26) --multiprocessing-fork
+2196630       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=28) --multiprocessing-fork
+2196631       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=30) --multiprocessing-fork
+2196632       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=32) --multiprocessing-fork
+2196633       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=34) --multiprocessing-fork
+2196634       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=36) --multiprocessing-fork
+2196637       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=38) --multiprocessing-fork
+2196646       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=40) --multiprocessing-fork
+2196655       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=42) --multiprocessing-fork
+2196656       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=44) --multiprocessing-fork
+2196657       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=46) --multiprocessing-fork
+2196658       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=48) --multiprocessing-fork
+2196659       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=50) --multiprocessing-fork
+2196660       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=52) --multiprocessing-fork
+2196661       1 1031371 S    /home/teasgen/miniconda3/bin/python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=12, pipe_handle=54) --multiprocessing-fork
+2209130 2135724  763305 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2230625 2768689  701657 Sl   /usr/local/lib/python3.12/dist-packages/ray/core/src/ray/gcs/gcs_server --log_dir=/tmp/ray/session_2026-09-25_12-32-38_208952_30912/logs --config_list=eyJhdXRvbWF0aWNfb2JqZWN0X3NwaWxsaW5nX2VuYWJsZWQiOiB0cnVlLCAib2JqZWN0X3NwaWxsaW5n
+2231062 2768689  701656 Sl   /usr/bin/python -u /usr/local/lib/python3.12/dist-packages/ray/autoscaler/_private/monitor.py --logs-dir=/tmp/ray/session_2026-09-25_12-32-38_208952_30912/logs --logging-rotate-bytes=536870912 --logging-rotate-backup-count=5 --gcs-
+2231063 2768689  701656 Sl   /usr/bin/python -m ray.util.client.server --address=192.168.1.2:6479 --host=192.168.1.2 --port=10001 --mode=proxy --runtime-env-agent-address=http://192.168.1.2:0 --node-id=6a531f8379f9b0d204af5a4b1a5cf26ea0e7d2dc591c4b1c03b4a612
+2231090 2768689  701656 Sl   /usr/bin/python /usr/local/lib/python3.12/dist-packages/ray/dashboard/dashboard.py --host=127.0.0.1 --port=52001 --port-retries=0 --temp-dir=/tmp/ray --log-dir=/tmp/ray/session_2026-09-25_12-32-38_208952_30912/logs --session-dir=/t
+2232237 2231090  701654 S    /usr/bin/python -c from multiprocessing.resource_tracker import main;main(25)
+2234150 2768689  701651 Sl   /usr/bin/python -u /usr/local/lib/python3.12/dist-packages/ray/_private/log_monitor.py --session-dir=/tmp/ray/session_2026-09-25_12-32-38_208952_30912 --logs-dir=/tmp/ray/session_2026-09-25_12-32-38_208952_30912/logs --gcs-address=
+2234151 2768689  701651 Sl   /usr/local/lib/python3.12/dist-packages/ray/core/src/ray/raylet/raylet --raylet_socket_name=/tmp/ray/session_2026-09-25_12-32-38_208952_30912/sockets/raylet --store_socket_name=/tmp/ray/session_2026-09-25_12-32-38_208952_30912/sock
+2252159 2135724  763208 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2297489 2135724  763105 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2339509 2135724  763011 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2357722       1  585677 Sl   python3 repro_single.py uvloop 40 waitfor
+2361034       1  585651 Sl   python3 repro_single.py uvloop 40 waitfor
+2361366       1  585648 Sl   python3 repro_single.py uvloop 40 timeout
+2363663       1  585628 Sl   python3 repro_single.py uvloop 40 timeout
+2365776       1  585611 Sl   /usr/bin/python3 repro_single.py uvloop 60 timeout
+2382677 2135724  762916 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2424992       1  585142 Sl   python3 repro_single.py uvloop 60 timeout
+2426349       1  585132 Sl   python3 repro_single.py uvloop 60 timeout
+2427423 2135724  762819 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2427867       1  585118 Sl   python3 repro_single.py uvloop 60 timeout
+2427905       1  585118 Sl   python3 repro_single.py uvloop 60 timeout
+2441915 3552280 1020014 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+2468270 3552280 1019924 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+2470353 2135724  762723 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2511244 2135724  762630 S    /opt/ydt/bin/python /tmp/ydt_muon_dev_tools/bin/dmypy run
+2633432       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633433       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633434       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633435       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633436       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633437       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633438       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633439       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633440       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633441       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633442       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633443       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633444       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633445       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633447       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633468       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633470       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633471       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633472       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633473       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633474       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633475       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633476       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633477       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633478       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633479       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633480       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633481       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633482       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633483       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633544       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2633633       1 3889941 Sl   python3 envs/retool/sandbox.py --workers 32 --port 4998
+2709046  785961  263847 Z    [python] <defunct>
+2783506  785961  253481 Z    [python] <defunct>
+2791436 3552280   93777 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+2830352       1 1830871 Ssl  /home/kir-nastya/.venvs/stefania/bin/python -P -X stefania_runtime=6eb88bf88690c567e5b47a4f -m uvicorn --factory launcher.backend.app:create_app --host 127.0.0.1 --port 39515 --log-level warning
+2835526 3088052 1830848 Ss   /home/kir-nastya/.venvs/stefania/bin/python /home/kir-nastya/.stefania/flow/app/flow_daemon.py run --config /home/kir-nastya/.stefania/flow/flow.yaml
+2838947  785961  253330 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+2977001  785961  252931 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+3049818  698242 1988213 Sl   docker exec -i -u vscode -e SHELL=/bin/bash -w /home/vscode/.vscode-server/bin/bf9252a2fb45be6893dd8870c0bf37e2e1766d61 ccf2e4fdb65ed978cff9f148bbeb26dce3f396e00344fefb76257818d1d503d6 /home/vscode/.vscode-server/bin/bf9252a2fb45be
+3049897 3034326 1988213 Ss   /bin/bash /home/vscode/.vscode-server/bin/bf9252a2fb45be6893dd8870c0bf37e2e1766d61/bin/code-server --log debug --force-disable-user-env --server-data-dir /home/vscode/.vscode-server --telemetry-level error --accept-server-license-t
+3050067 3049897 1988213 Sl   /vscode/vscode-server/bin/linux-x64/bf9252a2fb45be6893dd8870c0bf37e2e1766d61/node /vscode/vscode-server/bin/linux-x64/bf9252a2fb45be6893dd8870c0bf37e2e1766d61/out/server-main.js --log debug --force-disable-user-env --server-data-di
+3118811 3821297 2263107 S    /home/terilat/.venvs/stefania/bin/python /home/terilat/.stefania/scripts/setup/install_obsidian_headless.py install --vault /home/terilat/ObsidianVault/stefania
+3201852  785961  262931 Z    [python] <defunct>
+3209762  785961  262917 Z    [python] <defunct>
+3220560       1  356384 Ssl  /home/timshu/.venvs/stefania/bin/python -P -X stefania_runtime=011dcb1ee2e262b961068d82 -m uvicorn --factory launcher.backend.app:create_app --host 127.0.0.1 --port 52115 --log-level warning
+3292209       1 3210738 S    /bin/bash -c source /home/korchavy/.claude/shell-snapshots/snapshot-bash-1787828098310-zm5fx9.sh 2>/dev/null || true && # >>> stefania-env-preamble v3; managed block; no secret values >>> case "$-" in   *x*) __stef_xtrace=1; set +x
+3294775 1415874 1544308 Ssl  /home/suchotin/pinn/.venv/bin/python -m ipykernel_launcher -f /home/suchotin/.local/share/jupyter/runtime/kernel-748c6b2c-2899-484e-93e3-8af1afccfdcd.json
+3295347 1415874 1544307 Ssl  /home/suchotin/pinn/.venv/bin/python -m ipykernel_launcher -f /home/suchotin/.local/share/jupyter/runtime/kernel-ff6eabf3-a14c-462a-9494-4936d2b4ea82.json
+3307502  785961  262733 Z    [python] <defunct>
+3323380  785961  262703 Z    [python] <defunct>
+3339066  785961  262677 Z    [python] <defunct>
+3437682       1 1123393 S    /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.resource_tracker import main;main(9)
+3437683       1 1123393 Sl   /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=10, pipe_handle=14) --multiprocessing-fork
+3473272  785961  251495 Z    [python] <defunct>
+3479754       1 1122964 S    /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.resource_tracker import main;main(9)
+3479755       1 1122964 Sl   /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=10, pipe_handle=14) --multiprocessing-fork
+3547512  785961  251278 Z    [python] <defunct>
+3561547  785961  251244 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+3589946  785961  262178 Z    [python] <defunct>
+3600370  785961  251145 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+3600830 3552280 1036735 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+3660546       1 1121159 S    /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.resource_tracker import main;main(9)
+3660547       1 1121159 Sl   /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=10, pipe_handle=14) --multiprocessing-fork
+3662194       1 1121143 S    /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.resource_tracker import main;main(9)
+3662195       1 1121143 Sl   /home/teasgen/learning_llms/assignment1-basics/.venv/bin/python3.13 -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=10, pipe_handle=14) --multiprocessing-fork
+3692667 3692492 1969900 Ssl  python3 -u -c import sys,tarfile,pathlib,runpy,faulthandler,signal;faulthandler.dump_traceback_later(40,repeat=True);signal.alarm(180);root=pathlib.Path("/workspace/rlvr");root.mkdir(parents=True);tarfile.open(fileobj=sys.stdin.buf
+3707911  785961  250833 Z    [python] <defunct>
+3708598  785961  261913 Z    [python] <defunct>
+3721771  785961  261889 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+3743825       1 3907118 Ssl  /home/korchavy/.venvs/stefania/bin/python -P -X stefania_runtime=13c5ad96a279613dc1c4315e -m uvicorn --factory launcher.backend.app:create_app --host 127.0.0.1 --port 54251 --log-level warning
+3811216       1  144008 Ssl  /home/suchotin/pinn/.venv/bin/python -u run_cold_retry.py --output /home/suchotin/pinn/Supercritical_stability_PINN/churkin_eos95_runs_20260928/Kout02_Nspc1p5/results --duration 3588.000084 --target 1e-07 --resume --device cuda --i
+3821297       1 3906917 Ssl  /home/terilat/.venvs/stefania/bin/python -P -X stefania_runtime=0281a293a53cec3f70858c90 -m uvicorn --factory launcher.backend.app:create_app --host 127.0.0.1 --port 50841 --log-level warning
+3824376       1  143956 Rsl  /home/suchotin/pinn/.venv/bin/python -u run_cold_retry.py --output /home/suchotin/pinn/Supercritical_stability_PINN/churkin_eos95_runs_20260928/Kout20_Nspc0p5/results --duration 2549.100022 --target 1e-07 --resume --device cuda --i
+3862891 3552280  170871 S    /opt/ydt/bin/python3 /opt/ydt/bin/dmypy run
+3921609 1415874 1696632 Ssl  /home/suchotin/pinn/.venv/bin/python -m ipykernel_launcher -f /home/suchotin/.local/share/jupyter/runtime/kernel-19dac370-9c9e-4fa0-9385-b94aa8523462.json
+3928257  785961  261429 Z    [python] <defunct>
+3939241 3884582 2144010 Sl   docker exec -i -u vscode -e SHELL=/bin/bash -w /home/vscode/.vscode-server/bin/88e44fa0e00b08f7758b4f6d05632e4fd5e4df6f 6442e51781c2498de3af60b1ab72f61eed8685cfd2c42620c6d0c90fb44eb4f1 /home/vscode/.vscode-server/bin/88e44fa0e00b08
+3939283 3936778 2144010 Ss   /bin/bash /home/vscode/.vscode-server/bin/88e44fa0e00b08f7758b4f6d05632e4fd5e4df6f/bin/code-server --log debug --force-disable-user-env --server-data-dir /home/vscode/.vscode-server --telemetry-level error --accept-server-license-t
+3939309 3939283 2144010 Sl   /vscode/vscode-server/bin/linux-x64/88e44fa0e00b08f7758b4f6d05632e4fd5e4df6f/node /vscode/vscode-server/bin/linux-x64/88e44fa0e00b08f7758b4f6d05632e4fd5e4df6f/out/server-main.js --log debug --force-disable-user-env --server-data-di
+3954455       1   14299 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p5/blasius --output
+3954456       1   14299 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N0p5/blasius --output
+3954457       1   14299 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K05_N1p5/blasius --output
+3954458       1   14299 Rsl  /home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/grid61_cold_20261003/K20_N2p
+3974315  785961  261336 S    /opt/ydt/bin/python /tmp/codex_ydt_ti_tools/bin/dmypy run
+4025052 3552200 1043514 Ss   /bin/bash /home/vscode/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/bin/code-server --log debug --force-disable-user-env --server-data-dir /home/vscode/.vscode-server --telemetry-level error --accept-server-license-t
+4025110 4025052 1043514 Sl   /home/vscode/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/node /home/vscode/.vscode-server/bin/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c/out/server-main.js --log debug --force-disable-user-env --server-data-dir /home/
+4067376 1415874 1521213 Ssl  /home/suchotin/pinn/.venv/bin/python -m ipykernel_launcher -f /home/suchotin/.local/share/jupyter/runtime/kernel-439ed461-af55-4e4b-a6c1-79c838184a55.json
+4090440  785961  261077 Z    [python] <defunct>
+=== sha runners
+37f06d23feb9559f1c087029c532bcbfc02ffdd6abe34621a8e0ae416914039d  friction_nncg_20261002/run_nncg.py
+ad019e9f7ae6b1a6b782587029adece85a70f4e76149ddf52095770f44bad073  friction_nncg_20261002/nncg_polish.py
+ff927a3f28bf52ad6e49518fb924d1da2b23417b84a80220c974e9be07135bc8  friction_nncg_20261002/v13_nncg.py
+de106013b76683f465562ed53d6eb8516983f7f731c3134e8e57d7c8f6c653f6  adaptive_acceptance_20260930/run_adaptive.py
+fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2  adaptive_acceptance_20260930/adaptive_gate.py
+05c66791267d64e62190f7102f1d77e2dfea733a25f0567a72b87c4449cc86eb  training_resume_20260929/resume_policy.py
+df1ed924d38f8f303ae6b1b459ab84d5b4d4a1ae6366bd295de21fa2df277baf  training_resume_20260929/continue_run.py
+387e9c8c21773adefb121700645cb7534a27f1460521e93ca42e825447c7a9b9  cold_plenum_iapws95_20260929/run_cold.py
+6f7705cfdb62f21d8166d64133cda1dba002da3ac37da33396b4108d665a2805  cold_plenum_iapws95_20260929/full_momentum.py
+5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991  cold_plenum_iapws95_20260929/physical_eos.py
+c6671d3bb01d6ad5642dcfecfb0344f29e732179c301630f09d137e6b678101e  cold_plenum_iapws95_20260929/pinn_v13_cold_iapws95.ipynb
+cae0b2fe28b40933c9b5feb046d42d9a2256b685fecf4fa4f7e2a0418ee08216  churkin_matrix_20260929/K20_N0p5/blasius/run_cold.py
+a99c3edf8d72fb808cb5515b252acd0a22655e6722e8a357e1f084b6aa8bbeba  churkin_matrix_20260929/K20_N1p0/blasius/run_cold.py
+4966da83a3316b453de5e22e0cbaf2f0fd419d26b2014d8d7f2644d5e8a8e5df  churkin_matrix_20260929/K20_N1p5/blasius/run_cold.py
+9dd979e73281444ee7f12dd28c8ff2ca55139209ef68ea345f2d7cc656294465  churkin_matrix_20260929/K20_N2p5/blasius/run_cold.py
+023ab1509690b6683af64daf8c006f1d566c6785e4c98e88a4fcac81c277cb0d  churkin_matrix_20260929/K20_N0p5/blasius/full_momentum.py
+aa31dca757c6a96ff47db2d4f69de5aff81cce0e27fc52c24e654e34f6eb624d  churkin_matrix_20260929/K20_N1p0/blasius/full_momentum.py
+c11dc9a688605391781f54aa254ffc8cb6e52a357bc571c0a3878661168e85b0  churkin_matrix_20260929/K20_N1p5/blasius/full_momentum.py
+7cf75e655698088162736420cb3c4f95e61439be5b6bcf2d3b657628862b030c  churkin_matrix_20260929/K20_N2p5/blasius/full_momentum.py
+ded401a42bbeefee006218a639c26adad383e7565c115480aea42c0257f90086  churkin_matrix_20260929/K20_N0p5/blasius/pinn_v13_cold_iapws95.ipynb
+aee9d386f48f87cbdc3c75d240abdcac082af71f858c24e5fbfac5083f988ff7  churkin_matrix_20260929/K20_N1p0/blasius/pinn_v13_cold_iapws95.ipynb
+4451d645ef28bc411da3ad78320c62a037f2740953ccfc39397878af880e68e8  churkin_matrix_20260929/K20_N1p5/blasius/pinn_v13_cold_iapws95.ipynb
+17ea577c1490aa5223822ab25e6e18d248a1de0a7aed5d4a7b97cad49e9a56c8  churkin_matrix_20260929/K20_N2p5/blasius/pinn_v13_cold_iapws95.ipynb
+bb102840586246de4957b3864e64f318bfb03146ca2fd766792ede8d45d25ffb  churkin_matrix_20260929/K20_N0p5/blasius/case_config.json
+36efd3524b6062df62866568dc15080fdd3a3577b657f06541c4a4f86037d1dd  churkin_matrix_20260929/K20_N1p0/blasius/case_config.json
+ac661035a641cbcde284051834ed4fe2136c88926e584e1efe3e779fd1ddd948  churkin_matrix_20260929/K20_N1p5/blasius/case_config.json
+79bdbb4f58bed36eeb93a5e2506f63a2b4bc735ab84094a00b3e41761f4f2287  churkin_matrix_20260929/K20_N2p5/blasius/case_config.json
+=== mtimes
+sion_neural_dep23567_dep58147  8592 2026-09-30 02:43:53.264297700 +0300 adaptive_acceptance_20260930/adaptive_gate.py
+sion_neural_dep23567_dep58147  5663 2026-09-30 02:46:41.780690063 +0300 adaptive_acceptance_20260930/deploy_existing.py
+sion_neural_dep23567_dep58147  1429 2026-09-30 02:45:20.641483500 +0300 adaptive_acceptance_20260930/jobs_inventory.py
+sion_neural_dep23567_dep58147  3402 2026-09-30 02:37:35.283057200 +0300 adaptive_acceptance_20260930/run_adaptive.py
+sion_neural_dep23567_dep58147  2976 2026-09-30 12:34:06.679457700 +0300 adaptive_acceptance_20260930/status.py
+sion_neural_dep23567_dep58147  4466 2026-09-30 02:39:20.488202800 +0300 adaptive_acceptance_20260930/test_adaptive_gate.py
+sion_neural_dep23567_dep58147  1887 2026-09-30 02:47:53.681691156 +0300 adaptive_acceptance_20260930/verify_prefixes.py
+sion_neural_dep23567_dep58147  2728 2026-09-29 12:58:35.517406700 +0300 churkin_matrix_20260929/K20_N0p5/blasius/full_momentum.py
+sion_neural_dep23567_dep58147  4814 2026-09-28 17:41:57.000657800 +0300 churkin_matrix_20260929/K20_N0p5/blasius/physical_eos.py
+sion_neural_dep23567_dep58147 96106 2026-09-29 12:58:35.517329000 +0300 churkin_matrix_20260929/K20_N0p5/blasius/pinn_v13_cold_iapws95.ipynb
+sion_neural_dep23567_dep58147  1917 2026-08-17 06:46:07.000000000 +0300 churkin_matrix_20260929/K20_N0p5/blasius/read_strict_xlsx.py
+sion_neural_dep23567_dep58147 15374 2026-09-29 12:58:35.517501000 +0300 churkin_matrix_20260929/K20_N0p5/blasius/run_cold.py
+sion_neural_dep23567_dep58147  2168 2026-09-13 19:19:06.591860000 +0300 churkin_matrix_20260929/K20_N0p5/blasius/v13_exact_profile_cache.py
+sion_neural_dep23567_dep58147  2728 2026-09-29 12:58:35.695227900 +0300 churkin_matrix_20260929/K20_N1p0/blasius/full_momentum.py
+sion_neural_dep23567_dep58147  4814 2026-09-28 17:41:57.000657800 +0300 churkin_matrix_20260929/K20_N1p0/blasius/physical_eos.py
+sion_neural_dep23567_dep58147 96106 2026-09-29 12:58:35.695127500 +0300 churkin_matrix_20260929/K20_N1p0/blasius/pinn_v13_cold_iapws95.ipynb
+sion_neural_dep23567_dep58147  1917 2026-08-17 06:46:07.000000000 +0300 churkin_matrix_20260929/K20_N1p0/blasius/read_strict_xlsx.py
+sion_neural_dep23567_dep58147 15374 2026-09-29 12:58:35.695345400 +0300 churkin_matrix_20260929/K20_N1p0/blasius/run_cold.py
+sion_neural_dep23567_dep58147  2168 2026-09-13 19:19:06.591860000 +0300 churkin_matrix_20260929/K20_N1p0/blasius/v13_exact_profile_cache.py
+sion_neural_dep23567_dep58147  2728 2026-09-29 12:58:35.824813800 +0300 churkin_matrix_20260929/K20_N1p5/blasius/full_momentum.py
+sion_neural_dep23567_dep58147  4814 2026-09-28 17:41:57.000657800 +0300 churkin_matrix_20260929/K20_N1p5/blasius/physical_eos.py
+sion_neural_dep23567_dep58147 96106 2026-09-29 12:58:35.824720100 +0300 churkin_matrix_20260929/K20_N1p5/blasius/pinn_v13_cold_iapws95.ipynb
+sion_neural_dep23567_dep58147  1917 2026-08-17 06:46:07.000000000 +0300 churkin_matrix_20260929/K20_N1p5/blasius/read_strict_xlsx.py
+sion_neural_dep23567_dep58147 15374 2026-09-29 12:58:35.824907800 +0300 churkin_matrix_20260929/K20_N1p5/blasius/run_cold.py
+sion_neural_dep23567_dep58147  2168 2026-09-13 19:19:06.591860000 +0300 churkin_matrix_20260929/K20_N1p5/blasius/v13_exact_profile_cache.py
+sion_neural_dep23567_dep58147  2728 2026-09-29 12:58:35.963408200 +0300 churkin_matrix_20260929/K20_N2p5/blasius/full_momentum.py
+sion_neural_dep23567_dep58147  4814 2026-09-28 17:41:57.000657800 +0300 churkin_matrix_20260929/K20_N2p5/blasius/physical_eos.py
+sion_neural_dep23567_dep58147 96105 2026-09-29 12:58:35.963313000 +0300 churkin_matrix_20260929/K20_N2p5/blasius/pinn_v13_cold_iapws95.ipynb
+sion_neural_dep23567_dep58147  1917 2026-08-17 06:46:07.000000000 +0300 churkin_matrix_20260929/K20_N2p5/blasius/read_strict_xlsx.py
+sion_neural_dep23567_dep58147 15373 2026-09-29 12:58:35.963522200 +0300 churkin_matrix_20260929/K20_N2p5/blasius/run_cold.py
+sion_neural_dep23567_dep58147  2168 2026-09-13 19:19:06.591860000 +0300 churkin_matrix_20260929/K20_N2p5/blasius/v13_exact_profile_cache.py
+sion_neural_dep23567_dep58147  2719 2026-09-29 00:45:43.529918000 +0300 cold_plenum_iapws95_20260929/full_momentum.py
+sion_neural_dep23567_dep58147  4814 2026-09-28 17:41:57.000657800 +0300 cold_plenum_iapws95_20260929/physical_eos.py
+sion_neural_dep23567_dep58147 96434 2026-09-28 17:46:01.080186400 +0300 cold_plenum_iapws95_20260929/pinn_v13_cold_iapws95.ipynb
+sion_neural_dep23567_dep58147 15250 2026-09-29 00:45:43.547846800 +0300 cold_plenum_iapws95_20260929/run_cold.py
+sion_neural_dep23567_dep58147 10845 2026-09-29 00:46:16.922238600 +0300 cold_plenum_iapws95_20260929/test_full_momentum.py
+sion_neural_dep23567_dep58147  2168 2026-09-13 19:19:06.591860000 +0300 cold_plenum_iapws95_20260929/v13_exact_profile_cache.py
+sion_neural_dep23567_dep58147  2724 2026-09-29 12:58:34.556348000 +0300 training_resume_20260929/check_case.py
+sion_neural_dep23567_dep58147  1721 2026-09-29 17:51:36.209098600 +0300 training_resume_20260929/check_target_margin.py
+sion_neural_dep23567_dep58147  1821 2026-09-29 12:54:32.165737600 +0300 training_resume_20260929/continue_run.py
+sion_neural_dep23567_dep58147   430 2026-09-29 17:51:36.190236300 +0300 training_resume_20260929/continue_target_1e7.py
+sion_neural_dep23567_dep58147  1871 2026-09-29 12:55:57.431797500 +0300 training_resume_20260929/launch_existing.py
+sion_neural_dep23567_dep58147  2455 2026-09-29 13:00:54.311240400 +0300 training_resume_20260929/launch_matrix.py
+sion_neural_dep23567_dep58147  3813 2026-09-29 17:52:45.743861000 +0300 training_resume_20260929/restart_target_1e7.py
+sion_neural_dep23567_dep58147  4738 2026-09-29 12:54:32.149501600 +0300 training_resume_20260929/resume_policy.py
+sion_neural_dep23567_dep58147  1173 2026-09-29 13:00:54.331306500 +0300 training_resume_20260929/status_all.py
+
+
+
+vision_neural_dep23567_dep58147  4096 2026-10-02 03:03:13.319543193 +0300 .
+vision_neural_dep23567_dep58147 36864 2026-10-03 17:25:13.382338708 +0300 ..
+vision_neural_dep23567_dep58147  2188 2026-10-02 02:49:50.051503672 +0300 check_nncg.py
+vision_neural_dep23567_dep58147 88943 2026-10-02 02:53:41.036515037 +0300 deployment.json
+vision_neural_dep23567_dep58147  6802 2026-10-02 02:52:48.435512449 +0300 deploy.py
+vision_neural_dep23567_dep58147  6437 2026-10-02 02:49:50.834503711 +0300 nncg_polish.py
+vision_neural_dep23567_dep58147  4096 2026-10-02 02:51:17.640507982 +0300 __pycache__
+vision_neural_dep23567_dep58147  5129 2026-10-02 02:57:15.111525569 +0300 README.md
+vision_neural_dep23567_dep58147   737 2026-10-02 02:49:50.916503715 +0300 run_nncg.py
+vision_neural_dep23567_dep58147 15541 2026-10-02 03:03:13.319543193 +0300 status_latest.json
+vision_neural_dep23567_dep58147  7014 2026-10-02 02:49:50.131503676 +0300 v13_nncg.py
+vision_neural_dep23567_dep58147  5173 2026-10-02 02:49:51.006503719 +0300 validate_window.py
+vision_neural_dep23567_dep58147  4096 2026-10-02 02:51:17.652507982 +0300 validation_blasius_installer
+vision_neural_dep23567_dep58147  2722 2026-10-02 02:51:17.653507982 +0300 validation_blasius.json
+vision_neural_dep23567_dep58147  4680 2026-10-02 02:51:17.653507982 +0300 validation_blasius.log
+vision_neural_dep23567_dep58147  4096 2026-10-02 02:51:31.680508673 +0300 validation_kirillov_installer
+vision_neural_dep23567_dep58147  3269 2026-10-02 02:51:31.681508673 +0300 validation_kirillov.json
+vision_neural_dep23567_dep58147  5119 2026-10-02 02:51:31.681508673 +0300 validation_kirillov.log
+vision_neural_dep23567_dep58147 58146 2026-10-02 02:56:21.275522921 +0300 verification.json
+vision_neural_dep23567_dep58147  3760 2026-10-02 02:54:07.548516341 +0300 verify.py

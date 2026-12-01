@@ -1,0 +1,152 @@
+[
+  {
+    "slide_number": 2,
+    "slide_part": "ppt/slides/slide2.xml",
+    "picture_id": "6",
+    "picture_name": "map_vver_skd",
+    "media_path": "ppt/media/image10.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/map_vver_skd.png"
+    ]
+  },
+  {
+    "slide_number": 4,
+    "slide_part": "ppt/slides/slide4.xml",
+    "picture_id": "3",
+    "picture_name": "fig_channel",
+    "media_path": "ppt/media/image11.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/fig_channel.png"
+    ]
+  },
+  {
+    "slide_number": 4,
+    "slide_part": "ppt/slides/slide4.xml",
+    "picture_id": "8",
+    "picture_name": "significance_figure",
+    "media_path": "ppt/media/image12.png",
+    "matching_images": []
+  },
+  {
+    "slide_number": 6,
+    "slide_part": "ppt/slides/slide6.xml",
+    "picture_id": "10",
+    "picture_name": "src_raissi_burgers",
+    "media_path": "ppt/media/image19.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/src_raissi_burgers.png"
+    ]
+  },
+  {
+    "slide_number": 6,
+    "slide_part": "ppt/slides/slide6.xml",
+    "picture_id": "3",
+    "picture_name": "Picture 2",
+    "media_path": "ppt/media/image20.png",
+    "matching_images": []
+  },
+  {
+    "slide_number": 7,
+    "slide_part": "ppt/slides/slide7.xml",
+    "picture_id": "3",
+    "picture_name": "src_krishnapriyan_convection",
+    "media_path": "ppt/media/image21.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/src_krishnapriyan_convection.png"
+    ]
+  },
+  {
+    "slide_number": 7,
+    "slide_part": "ppt/slides/slide7.xml",
+    "picture_id": "6",
+    "picture_name": "fig_windows",
+    "media_path": "ppt/media/image22.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/fig_windows.png"
+    ]
+  },
+  {
+    "slide_number": 7,
+    "slide_part": "ppt/slides/slide7.xml",
+    "picture_id": "8",
+    "picture_name": "src_chen_collapse",
+    "media_path": "ppt/media/image23.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/src_chen_collapse.png"
+    ]
+  },
+  {
+    "slide_number": 8,
+    "slide_part": "ppt/slides/slide8.xml",
+    "picture_id": "1029",
+    "picture_name": "Picture 1028",
+    "media_path": "ppt/media/image28.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/pinn_flow_structure_2026-10-14/assets/diagram_shared.png",
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/narrative_copy_2026-10-14/assets/diagram_shared.png",
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/two_slide_revision_2026-10-14/assets/diagram_shared.png"
+    ]
+  },
+  {
+    "slide_number": 9,
+    "slide_part": "ppt/slides/slide9.xml",
+    "picture_id": "1018",
+    "picture_name": "Picture 1017",
+    "media_path": "ppt/media/image30.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/pinn_flow_structure_2026-10-14/assets/plot_reconstruction.png",
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/narrative_copy_2026-10-14/assets/plot_reconstruction.png"
+    ]
+  },
+  {
+    "slide_number": 10,
+    "slide_part": "ppt/slides/slide10.xml",
+    "picture_id": "3",
+    "picture_name": "fig_grid_fvm",
+    "media_path": "ppt/media/image35.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/fig_grid_fvm.png",
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/narrative_copy_2026-10-14/assets/fig_grid_fvm.png"
+    ]
+  },
+  {
+    "slide_number": 11,
+    "slide_part": "ppt/slides/slide11.xml",
+    "picture_id": "3",
+    "picture_name": "fig_network",
+    "media_path": "ppt/media/image40.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/fig_network.png"
+    ]
+  },
+  {
+    "slide_number": 12,
+    "slide_part": "ppt/slides/slide12.xml",
+    "picture_id": "3",
+    "picture_name": "res_tempa",
+    "media_path": "ppt/media/image44.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/res_tempa.png"
+    ]
+  },
+  {
+    "slide_number": 13,
+    "slide_part": "ppt/slides/slide13.xml",
+    "picture_id": "3",
+    "picture_name": "res_fixed",
+    "media_path": "ppt/media/image45.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/res_fixed.png"
+    ]
+  },
+  {
+    "slide_number": 14,
+    "slide_part": "ppt/slides/slide14.xml",
+    "picture_id": "3",
+    "picture_name": "res_ramp",
+    "media_path": "ppt/media/image47.png",
+    "matching_images": [
+      "/Users/suchotin/pinn/thesis/work/presentation/deck/assets/res_ramp.png"
+    ]
+  }
+]

@@ -1,0 +1,182 @@
+{
+  "index_convention": "0-based XML body child indices; ranges [start,end) end exclusive, before any edits",
+  "base_document": "/Users/suchotin/Downloads/ВКР_доработанная_Word.docx",
+  "base_sha256": "7b4391da95dc737696185eea1627ba9b956606d7717b6a92cd8de43084e491e5",
+  "base_pages": 115,
+  "original_ranges": {
+    "chapter1": [
+      27,
+      264
+    ],
+    "chapter2": [
+      264,
+      392
+    ],
+    "chapter3": [
+      392,
+      520
+    ],
+    "conclusion": [
+      520,
+      521
+    ],
+    "bibliography": [
+      521,
+      555
+    ],
+    "appendixA": [
+      555,
+      560
+    ],
+    "appendixB": [
+      560,
+      861
+    ],
+    "appendixV": [
+      861,
+      891
+    ],
+    "appendixG": [
+      891,
+      896
+    ],
+    "appendixD": [
+      896,
+      898
+    ]
+  },
+  "revised_ranges": {
+    "abstracts": [
+      0,
+      8
+    ],
+    "terminology": [
+      8,
+      11
+    ],
+    "introduction": [
+      11,
+      33
+    ],
+    "chapter1": [
+      33,
+      256
+    ],
+    "chapter2": [
+      256,
+      435
+    ],
+    "methods2_4": [
+      395,
+      430
+    ],
+    "chapter3": [
+      435,
+      576
+    ],
+    "conclusion": [
+      576,
+      587
+    ],
+    "bibliography": [
+      587,
+      621
+    ],
+    "appendixA": [
+      621,
+      626
+    ],
+    "appendixB": [
+      626,
+      699
+    ],
+    "appendixV": [
+      699,
+      710
+    ],
+    "appendixG": [
+      710,
+      715
+    ],
+    "appendixD": [
+      715,
+      724
+    ],
+    "sectPr": [
+      724,
+      725
+    ]
+  },
+  "revised_appendix_subranges": {
+    "B1_linear_general": [
+      628,
+      649
+    ],
+    "B2_tempa": [
+      649,
+      663
+    ],
+    "B3_extra": [
+      663,
+      665
+    ],
+    "B3_1_moved_note": [
+      665,
+      668
+    ],
+    "B3_2_eigen_DAE": [
+      668,
+      682
+    ],
+    "B3_3_moved_note": [
+      682,
+      684
+    ],
+    "B3_4_onset": [
+      684,
+      693
+    ],
+    "B4_EOS_extension": [
+      693,
+      699
+    ],
+    "V1_verification": [
+      701,
+      710
+    ]
+  },
+  "preserve_from_revised": [
+    "Added abstracts and conclusion as editable envelopes: keep structure and rewrite conclusions to match new evidence.",
+    "Chapter1 tightened 1.7 and removed unsupported architecture hypotheses: preserve.",
+    "Chapter2 now explicitly writes discrete residuals, DAE and reduced ODE and stationary equations in place; preserve validated equations and update crossreferences only.",
+    "Added 2.4 moves Richardson, MMS and pulse/mode definitions into main flow: improve and extend rather than restore old appendix-heavy structure.",
+    "Explicit source-informed window schedule qualification (body390) and same settings/separate training eachcase (body391): preserve.",
+    "Numerical model vs TEMPA distinction (body466) and no experimental validation caveat: preserve.",
+    "Figure selection improves legibility; replace results plots with new complete eightcase panels, avoiding old AppendixD dependency."
+  ],
+  "figure_counts": {
+    "original_media_parts": 33,
+    "revised_media_parts": 46
+  },
+  "important_style_fixes": [
+    {
+      "i": 395,
+      "text": "2.4. Методика проверки точности",
+      "from": "Heading3",
+      "to": "Heading2"
+    },
+    {
+      "i": 536,
+      "text": "3.5. Почему малая невязка не гарантирует правильную устойчивость",
+      "from": "Heading3",
+      "to": "Heading2"
+    }
+  ],
+  "cross_reference_file": "all_cross_references.json",
+  "appendix_reference_file": "revised_appendix_references.txt",
+  "notes": [
+    "Many references are static text, not field links. Replacing chapter3 requires explicit regeneration of references/captions.",
+    "Preserve bib entries and source materials, do not change source attribution.",
+    "Original and Downloads input files must remain unchanged."
+  ]
+}

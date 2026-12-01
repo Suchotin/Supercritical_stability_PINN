@@ -1,0 +1,1080 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/75f6rh",
+    "id": "75f6rh",
+    "slide": 2,
+    "layoutId": "2ffa1beb-dc81-41ed-b6dd-f61b83e7025f",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "4ca4caf5-dfb4-47c4-9ff2-0cc5ff683951",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Montserrat"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "2ffa1beb-dc81-41ed-b6dd-f61b83e7025f",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "4ca4caf5-dfb4-47c4-9ff2-0cc5ff683951",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "4ca4caf5-dfb4-47c4-9ff2-0cc5ff683951",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/4fa50vu5",
+      "id": "1",
+      "name": "reconstruction-title",
+      "bbox": [
+        68,
+        129,
+        565,
+        28
+      ],
+      "geometry": "rect",
+      "text": "МНК-реконструкция расхода",
+      "textPreview": "МНК-реконструкция расхода",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "МНК-реконструкция расхода"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "МНК-реконструкция расхода",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "МНК-реконструкция расхода",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/qpwj2xkn",
+      "id": "2",
+      "bbox": [
+        68,
+        164,
+        565,
+        354
+      ],
+      "alt": "При фиксированном времени значения расхода из PINN в соседних узлах аппроксимируются квадратичным полиномом. Его значение на общей грани определяет направление донорного выбора. Внизу показаны два смежных виртуальных контрольных объёма. Иллюстративный профиль, не результаты расчёта.",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "eec30377-74cf-434e-a698-4dabf5d8ea53",
+        "contentType": "image/png",
+        "byteLength": 87024
+      }
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/idsnylcz",
+      "id": "3",
+      "name": "reconstruction-caption",
+      "bbox": [
+        68,
+        522,
+        565,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Рисунок 11 — Оценка расхода на грани по значениям сети",
+      "textPreview": "Рисунок 11 — Оценка расхода на грани по значениям сети",
+      "resolvedFontSize": 13.73,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 13.73,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "center",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Рисунок 11 — Оценка расхода на грани по значениям сети"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Рисунок 11 — Оценка расхода на грани по значениям сети",
+          "resolvedTextStyle": {
+            "fontSize": 13.73,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Рисунок 11 — Оценка расхода на грани по значениям сети",
+              "fontSize": 13.73,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/0vyl8r2p",
+      "id": "4",
+      "bbox": [
+        76,
+        562,
+        347.83,
+        46.73
+      ],
+      "alt": "Формула: poly_local. Исходник eq_poly_local.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "0c1e52b5-f695-45b9-b264-da2fb8380edc",
+        "contentType": "image/png",
+        "byteLength": 15098
+      }
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/sjap4fu1",
+      "id": "5",
+      "name": "poly-defs",
+      "bbox": [
+        68,
+        611,
+        565,
+        60
+      ],
+      "geometry": "rect",
+      "text": "zₖ — координата узла; zf — координата грани;\nrₑ — радиус окрестности; rₛ — масштаб координаты;\na₀, a₁, a₂ — коэффициенты полинома.",
+      "textPreview": "zₖ — координата узла; zf — координата грани; | rₑ — радиус окрестности; rₛ — масштаб координаты; | a₀, a₁, a₂ — коэффициенты полинома.",
+      "resolvedFontSize": 15.07,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.07,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "zₖ — координата узла; zf — координата грани;"
+          },
+          {
+            "index": 2,
+            "text": "rₑ — радиус окрестности; rₛ — масштаб координаты;"
+          },
+          {
+            "index": 3,
+            "text": "a₀, a₁, a₂ — коэффициенты полинома."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "zₖ — координата узла; zf — координата грани;",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "zₖ — координата узла; zf — координата грани;",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "rₑ — радиус окрестности; rₛ — масштаб координаты;",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "rₑ — радиус окрестности; rₛ — масштаб координаты;",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "a₀, a₁, a₂ — коэффициенты полинома.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "a₀, a₁, a₂ — коэффициенты полинома.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ri1obadg",
+      "id": "6",
+      "name": "lsmps-source",
+      "bbox": [
+        68,
+        673,
+        565,
+        27
+      ],
+      "geometry": "rect",
+      "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+      "textPreview": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+      "resolvedFontSize": 14,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 14,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "МНК Type-B LSMPS: Zhang и др., 2026, разд. 2.3.",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hs725cv",
+      "id": "7",
+      "name": "step-one",
+      "bbox": [
+        680,
+        129,
+        550,
+        28
+      ],
+      "geometry": "rect",
+      "text": "1. Значения в узлах",
+      "textPreview": "1. Значения в узлах",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1. Значения в узлах"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1. Значения в узлах",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "1. Значения в узлах",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9oz61gvi",
+      "id": "8",
+      "name": "network-values",
+      "bbox": [
+        680,
+        166,
+        550,
+        49
+      ],
+      "geometry": "rect",
+      "text": "В момент t сеть выдаёт расходы Gₖ(t) и энтальпии hₖ(t). Из соседних узлов выбирается окрестность грани.",
+      "textPreview": "В момент t сеть выдаёт расходы Gₖ(t) и энтальпии hₖ(t). Из соседних узлов выбирается окрестность грани.",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "В момент t сеть выдаёт расходы Gₖ(t) и энтальпии hₖ(t). Из соседних"
+          },
+          {
+            "index": 2,
+            "text": "узлов выбирается окрестность грани."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "В момент t сеть выдаёт расходы Gₖ(t) и энтальпии hₖ(t). Из соседних узлов выбирается окрестность грани.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "В момент t сеть выдаёт расходы Gₖ(t) и энтальпии hₖ(t). Из соседних узлов выбирается окрестность грани.",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8nq5sbux",
+      "id": "9",
+      "name": "step-two",
+      "bbox": [
+        680,
+        237,
+        550,
+        28
+      ],
+      "geometry": "rect",
+      "text": "2. Аппроксимация и оценка на грани",
+      "textPreview": "2. Аппроксимация и оценка на грани",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "2. Аппроксимация и оценка на грани"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "2. Аппроксимация и оценка на грани",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "2. Аппроксимация и оценка на грани",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/9g3y9wjy",
+      "id": "10",
+      "bbox": [
+        688,
+        276,
+        290.53,
+        51.4
+      ],
+      "alt": "Формула: lsq_short. Исходник eq_lsq_short.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "9ea5e4c1-8ff1-45fb-b14d-6cad3504d739",
+        "contentType": "image/png",
+        "byteLength": 21907
+      }
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rm5wny1g",
+      "id": "11",
+      "name": "fit-explanation",
+      "bbox": [
+        680,
+        338,
+        550,
+        46
+      ],
+      "geometry": "rect",
+      "text": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ωₖ.",
+      "textPreview": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ωₖ.",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Подбираются коэффициенты полинома. Ближние узлы имеют больший"
+          },
+          {
+            "index": 2,
+            "text": "вес ωₖ."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ωₖ.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Подбираются коэффициенты полинома. Ближние узлы имеют больший вес ωₖ.",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/nelg7618",
+      "id": "12",
+      "bbox": [
+        688,
+        393,
+        162.38,
+        31.98
+      ],
+      "alt": "Формула: face_estimate. Исходник eq_face_estimate.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "60f5db59-383d-4ff4-8908-3cf89ec02b7e",
+        "contentType": "image/png",
+        "byteLength": 9608
+      }
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/to7ep8j6",
+      "id": "13",
+      "name": "step-three",
+      "bbox": [
+        680,
+        452,
+        550,
+        28
+      ],
+      "geometry": "rect",
+      "text": "3. Потоки через внутреннюю грань",
+      "textPreview": "3. Потоки через внутреннюю грань",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "3. Потоки через внутреннюю грань"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "3. Потоки через внутреннюю грань",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "3. Потоки через внутреннюю грань",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/xknydgja",
+      "id": "14",
+      "bbox": [
+        688,
+        493,
+        463.12,
+        66.08
+      ],
+      "alt": "Формула: donor. Исходник eq_donor.tex",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "cb3e3914-f833-40b1-998a-3eb57e7482e1",
+        "contentType": "image/png",
+        "byteLength": 35706
+      }
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/fqpwry1c",
+      "id": "15",
+      "name": "donor-explanation",
+      "bbox": [
+        680,
+        566,
+        550,
+        71
+      ],
+      "geometry": "rect",
+      "text": "Знак G̃f выбирает наветренный объём.\nИз него берутся расход Gf и поток энтальпии Φf.\nЭти потоки подставляются в невязки балансов.",
+      "textPreview": "Знак G̃f выбирает наветренный объём. | Из него берутся расход Gf и поток энтальпии Φf. | Эти потоки подставляются в невязки балансов.",
+      "resolvedFontSize": 15.6,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.6,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Знак G̃f выбирает наветренный объём."
+          },
+          {
+            "index": 2,
+            "text": "Из него берутся расход Gf и поток энтальпии Φf."
+          },
+          {
+            "index": 3,
+            "text": "Эти потоки подставляются в невязки балансов."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Знак G̃f выбирает наветренный объём.",
+          "resolvedTextStyle": {
+            "fontSize": 15.6,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Знак G̃f выбирает наветренный объём.",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Из него берутся расход Gf и поток энтальпии Φf.",
+          "resolvedTextStyle": {
+            "fontSize": 15.6,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Из него берутся расход Gf и поток энтальпии Φf.",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "Эти потоки подставляются в невязки балансов.",
+          "resolvedTextStyle": {
+            "fontSize": 15.6,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Эти потоки подставляются в невязки балансов.",
+              "fontSize": 15.6,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gryd03ix",
+      "id": "16",
+      "name": "fixed-weights",
+      "bbox": [
+        680,
+        651,
+        550,
+        49
+      ],
+      "geometry": "rect",
+      "text": "При фиксированных узлах матрица МНК постоянна.\nОбучение изменяет значения Gₖ и hₖ.",
+      "textPreview": "При фиксированных узлах матрица МНК постоянна. | Обучение изменяет значения Gₖ и hₖ.",
+      "resolvedFontSize": 15.07,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.07,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "При фиксированных узлах матрица МНК постоянна."
+          },
+          {
+            "index": 2,
+            "text": "Обучение изменяет значения Gₖ и hₖ."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "При фиксированных узлах матрица МНК постоянна.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "При фиксированных узлах матрица МНК постоянна.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Обучение изменяет значения Gₖ и hₖ.",
+          "resolvedTextStyle": {
+            "fontSize": 15.07,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Обучение изменяет значения Gₖ и hₖ.",
+              "fontSize": 15.07,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

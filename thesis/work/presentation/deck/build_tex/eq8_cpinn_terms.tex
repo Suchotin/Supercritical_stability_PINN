@@ -1,0 +1,21 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{aligned}
+        \mathrm{MSE}_{\mathcal F_p}&=\frac{1}{N_{\mathcal F_p}}\sum_{i=1}^{N_{\mathcal F_p}}
+            \bigl|\mathcal F_p(z^i,t^i)\bigr|^2,\qquad
+            \mathcal F_p=\frac{\partial u_p}{\partial t}+\frac{\partial f(u_p)}{\partial z}-q,\\
+        \mathrm{MSE}_{\mathrm{flux}}&=\frac{1}{N_{I_p}}\sum_{i=1}^{N_{I_p}}
+            \bigl|f(u_p)\,n-f(u_{p^+})\,n\bigr|^2_{(z_I,\,t^i)},\\
+        \mathrm{MSE}_{u_{\mathrm{avg}}}&=\frac{1}{N_{I_p}}\sum_{i=1}^{N_{I_p}}
+            \bigl|u_p-\{\!\{u\}\!\}\bigr|^2_{(z_I,\,t^i)},\qquad\{\!\{u\}\!\}=\frac{u_p+u_{p^+}}{2}
+        \end{aligned}$
+\end{document}

@@ -1,0 +1,79 @@
+{"kind":"deck","id":"pr/emx0mh","name":"Deck"}
+{"kind":"layout","layoutId":"5d204281-db57-453b-99b0-26802e166165","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"246401e7-f368-4624-a1f1-435943d3fe39","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/nyu1o1","slide":1,"title":"Поточечная невязка (PINN) в точке zᵢ","textShapes":26}
+{"kind":"textbox","id":"sh/z69wje1s","slide":1,"name":"point-heading","text":"Поточечная невязка (PINN) в точке zᵢ","textPreview":"Поточечная невязка (PINN) в точке zᵢ","textChars":36,"textLines":1,"bbox":[68,129,618,30]}
+{"kind":"textbox","id":"sh/l8beloji","slide":1,"name":"point-explanation","text":"Малость невязки в точках коллокации не гарантирует выполнения баланса между ними.","textPreview":"Малость невязки в точках коллокации не гарантирует выполнения баланса между ними.","textChars":81,"textLines":1,"bbox":[68,232,620,49]}
+{"kind":"textbox","id":"sh/q10v69kv","slide":1,"name":"fv-heading","text":"Конечно-объёмная невязка для объёма j","textPreview":"Конечно-объёмная невязка для объёма j","textChars":37,"textLines":1,"bbox":[68,292,618,30]}
+{"kind":"textbox","id":"sh/d4reh4jm","slide":1,"name":"shared-flux-explanation","text":"Общий поток входит в невязки соседних объёмов с противоположными знаками.","textPreview":"Общий поток входит в невязки соседних объёмов с противоположными знаками.","textChars":73,"textLines":1,"bbox":[68,433,615,52]}
+{"kind":"textbox","id":"sh/vytwry10","slide":1,"name":"global-defect","text":"Дефект общего баланса энергии равен сумме локальных невязок. Для массы справедливо аналогичное равенство.","textPreview":"Дефект общего баланса энергии равен сумме локальных невязок. Для массы справедливо аналогичное равенство.","textChars":105,"textLines":1,"bbox":[68,570,620,76]}
+{"kind":"textbox","id":"sh/rux03y5s","slide":1,"name":"a-heading","text":"а) Конечные объёмы","textPreview":"а) Конечные объёмы","textChars":18,"textLines":1,"bbox":[720,132,216,28]}
+{"kind":"shape","id":"sh/69ojuto7","slide":1,"name":"cell-i-fill","bbox":[784,225,64,64]}
+{"kind":"shape","id":"sh/twzi58ny","slide":1,"name":"cell-j-fill","bbox":[848,225,64,64]}
+{"kind":"shape","id":"sh/sv61w36d","slide":1,"name":"grid-v-0","bbox":[720,161,0,192]}
+{"kind":"shape","id":"sh/fyh07i54","slide":1,"name":"grid-h-0","bbox":[720,161,192,0]}
+{"kind":"shape","id":"sh/ex8jydoj","slide":1,"name":"grid-v-1","bbox":[784,161,0,192]}
+{"kind":"shape","id":"sh/10zi9sna","slide":1,"name":"grid-h-1","bbox":[720,225,192,0]}
+{"kind":"shape","id":"sh/gzq10n6p","slide":1,"name":"grid-v-2","bbox":[848,161,0,192]}
+{"kind":"shape","id":"sh/32h0bi50","slide":1,"name":"grid-h-2","bbox":[720,289,192,0]}
+{"kind":"shape","id":"sh/218j2dof","slide":1,"name":"grid-v-3","bbox":[912,161,0,192]}
+{"kind":"shape","id":"sh/yxc3uh8n","slide":1,"name":"grid-h-3","bbox":[720,353,192,0]}
+{"kind":"shape","id":"sh/zyl43mp8","slide":1,"name":"shared-face-f","bbox":[848,225,0,64]}
+{"kind":"shape","id":"sh/kzulwrqt","slide":1,"name":"common-flux-shaft","bbox":[826,243,46,0]}
+{"kind":"shape","id":"sh/lk3m5w7e","slide":1,"name":"common-flux-head","bbox":[866,240,6,6]}
+{"kind":"textbox","id":"sh/ats3qh8r","slide":1,"name":"common-flux-label","text":"Φf","textPreview":"Φf","textChars":2,"textLines":1,"bbox":[870,221,44,24]}
+{"kind":"textbox","id":"sh/bu14zmpc","slide":1,"name":"face-f-label","text":"f","textPreview":"f","textChars":1,"textLines":1,"bbox":[837,293,28,24]}
+{"kind":"shape","id":"sh/cvulsrqx","slide":1,"name":"volume-i","bbox":[813,254,6,6]}
+{"kind":"shape","id":"sh/xw3m1c7i","slide":1,"name":"volume-j","bbox":[877,254,6,6]}
+{"kind":"textbox","id":"sh/upw3218v","slide":1,"name":"Vi","text":"Vᵢ","textPreview":"Vᵢ","textChars":2,"textLines":1,"bbox":[799,264,36,25]}
+{"kind":"textbox","id":"sh/vq54b6pg","slide":1,"name":"Vj","text":"Vⱼ","textPreview":"Vⱼ","textChars":2,"textLines":1,"bbox":[863,264,36,25]}
+{"kind":"textbox","id":"sh/5k7610ri","slide":1,"name":"flux-contributions","text":"в Rᵢ: +Φf     в Rⱼ: −Φf","textPreview":"в Rᵢ: +Φf     в Rⱼ: −Φf","textChars":23,"textLines":1,"bbox":[719,363,221,30]}
+{"kind":"textbox","id":"sh/4jypsvad","slide":1,"name":"energy-flux-definition","text":"Φf = Gf hf — поток энергии","textPreview":"Φf = Gf hf — поток энергии","textChars":26,"textLines":1,"bbox":[710,386,242,21]}
+{"kind":"textbox","id":"sh/jipoza9s","slide":1,"name":"b-heading","text":"б) Виртуальные объёмы","textPreview":"б) Виртуальные объёмы","textChars":21,"textLines":1,"bbox":[982,132,252,28]}
+{"kind":"shape","id":"sh/ihg7q5s7","slide":1,"name":"particle-0","bbox":[991.7,177.7,4.6,4.6]}
+{"kind":"shape","id":"sh/hg76x0rm","slide":1,"name":"particle-1","bbox":[1038.7,165.7,4.6,4.6]}
+{"kind":"shape","id":"sh/wfy5ova1","slide":1,"name":"particle-2","bbox":[1087.7,180.7,4.6,4.6]}
+{"kind":"shape","id":"sh/ve5ovq9g","slide":1,"name":"particle-3","bbox":[1140.7,168.7,4.6,4.6]}
+{"kind":"shape","id":"sh/utwnmlsv","slide":1,"name":"particle-4","bbox":[1205.7,181.7,4.6,4.6]}
+{"kind":"shape","id":"sh/1cr69krq","slide":1,"name":"particle-5","bbox":[984.7,228.7,4.6,4.6]}
+{"kind":"shape","id":"sh/gbip0zq5","slide":1,"name":"particle-6","bbox":[1002.7,319.7,4.6,4.6]}
+{"kind":"shape","id":"sh/8v6x0za1","slide":1,"name":"particle-7","bbox":[1051.7,333.7,4.6,4.6]}
+{"kind":"shape","id":"sh/9wfetkrm","slide":1,"name":"particle-8","bbox":[1107.7,322.7,4.6,4.6]}
+{"kind":"shape","id":"sh/mtofypsv","slide":1,"name":"particle-9","bbox":[1161.7,330.7,4.6,4.6]}
+{"kind":"shape","id":"sh/nuxwru9g","slide":1,"name":"particle-10","bbox":[1220.7,311.7,4.6,4.6]}
+{"kind":"shape","id":"sh/wjqx4zax","slide":1,"name":"particle-11","bbox":[1227.7,245.7,4.6,4.6]}
+{"kind":"shape","id":"sh/xkzyx4ri","slide":1,"name":"virtual-volume-i","bbox":[1008,214,64,64]}
+{"kind":"shape","id":"sh/ahof2ps7","slide":1,"name":"virtual-volume-j","bbox":[1137,223,64,64]}
+{"kind":"shape","id":"sh/vihwvu9s","slide":1,"name":"particle-i","bbox":[1037,243,6,6]}
+{"kind":"shape","id":"sh/knqx8jq9","slide":1,"name":"particle-j","bbox":[1166,252,6,6]}
+{"kind":"textbox","id":"sh/5ozy14ru","slide":1,"name":"virtual-Vi","text":"Vᵢ","textPreview":"Vᵢ","textChars":2,"textLines":1,"bbox":[1023,252,34,25]}
+{"kind":"textbox","id":"sh/fil07itw","slide":1,"name":"virtual-Vj","text":"Vⱼ","textPreview":"Vⱼ","textChars":2,"textLines":1,"bbox":[1152,261,34,25]}
+{"kind":"shape","id":"sh/uhczydcb","slide":1,"name":"face-center-0","bbox":[1037,211,6,6]}
+{"kind":"shape","id":"sh/hk3i98b2","slide":1,"name":"face-center-1","bbox":[1037,275,6,6]}
+{"kind":"shape","id":"sh/gjuh03ah","slide":1,"name":"face-center-2","bbox":[1005,243,6,6]}
+{"kind":"shape","id":"sh/7e103yt0","slide":1,"name":"face-center-3","bbox":[1069,243,6,6]}
+{"kind":"shape","id":"sh/6dszutcf","slide":1,"name":"face-center-4","bbox":[1166,220,6,6]}
+{"kind":"shape","id":"sh/tgji58bq","slide":1,"name":"face-center-5","bbox":[1166,284,6,6]}
+{"kind":"shape","id":"sh/sfahw3u5","slide":1,"name":"face-center-6","bbox":[1134,252,6,6]}
+{"kind":"shape","id":"sh/ba50f2t4","slide":1,"name":"face-center-7","bbox":[1198,252,6,6]}
+{"kind":"shape","id":"sh/q9wj6xsj","slide":1,"name":"outward-normal-i-shaft","bbox":[1076,246,25,0]}
+{"kind":"shape","id":"sh/m5g3y1cr","slide":1,"name":"outward-normal-i-head","bbox":[1095,243,6,6]}
+{"kind":"shape","id":"sh/n6pk76dc","slide":1,"name":"outward-normal-j-shaft","bbox":[1108,255,25,0]}
+{"kind":"shape","id":"sh/87yl0rux","slide":1,"name":"outward-normal-j-head","bbox":[1108,252,6,6]}
+{"kind":"textbox","id":"sh/98r29wvi","slide":1,"name":"face-i-label","text":"fᵢ","textPreview":"fᵢ","textChars":2,"textLines":1,"bbox":[1062,196,30,24]}
+{"kind":"textbox","id":"sh/a90321cn","slide":1,"name":"face-j-label","text":"fⱼ","textPreview":"fⱼ","textChars":2,"textLines":1,"bbox":[1127,204,30,24]}
+{"kind":"textbox","id":"sh/va9kb6d8","slide":1,"name":"normal-i-label","text":"nᵢ","textPreview":"nᵢ","textChars":2,"textLines":1,"bbox":[1077,220,39,24]}
+{"kind":"textbox","id":"sh/wbil4but","slide":1,"name":"normal-j-label","text":"nⱼ","textPreview":"nⱼ","textChars":2,"textLines":1,"bbox":[1103,263,39,24]}
+{"kind":"textbox","id":"sh/xcrmdgve","slide":1,"name":"normals-caption","text":"nᵢ, nⱼ — внешние нормали","textPreview":"nᵢ, nⱼ — внешние нормали","textChars":24,"textLines":1,"bbox":[990,352,242,23]}
+{"kind":"textbox","id":"sh/qdw3qhwj","slide":1,"name":"diagram-legend","text":"● частицы   ○ центры граней","textPreview":"● частицы   ○ центры граней","textChars":27,"textLines":1,"bbox":[978,378,264,22]}
+{"kind":"textbox","id":"sh/be5kzmd4","slide":1,"name":"diagram-caption","text":"Рисунок 9 — а: общая грань f; б: разные грани fᵢ и fⱼ\n(схема по описанию Zhang и др., 2026)","textPreview":"Рисунок 9 — а: общая грань f; б: разные грани fᵢ и fⱼ | (схема по описанию Zhang и др., 2026)","textChars":91,"textLines":2,"bbox":[713,406,526,47]}
+{"kind":"textbox","id":"sh/t4fel4jy","slide":1,"name":"lsfvp-heading","text":"LSFVP-PINN: баланс вокруг частицы","textPreview":"LSFVP-PINN: баланс вокруг частицы","textChars":33,"textLines":1,"bbox":[711,462,532,26]}
+{"kind":"textbox","id":"sh/s3mxszid","slide":1,"name":"source-free-note","text":"Для закона сохранения без источника:","textPreview":"Для закона сохранения без источника:","textChars":36,"textLines":1,"bbox":[711,493,532,23]}
+{"kind":"textbox","id":"sh/6h4fq907","slide":1,"name":"lsfvp-flux-explanation","text":"Потоки восстанавливаются в центрах граней методом наименьших квадратов. Их попарное сокращение не гарантировано.","textPreview":"Потоки восстанавливаются в центрах граней методом наименьших квадратов. Их попарное сокращение не гарантировано.","textChars":112,"textLines":1,"bbox":[711,594,528,60]}
+{"kind":"textbox","id":"sh/18fepoju","slide":1,"name":"this-work","text":"В работе: общие потоки через грани, как в методе конечных объёмов.","textPreview":"В работе: общие потоки через грани, как в методе конечных объёмов.","textChars":66,"textLines":1,"bbox":[711,654,528,41]}
+{"kind":"image","id":"im/l8ri18fe","slide":1,"name":"","alt":"eq_res_point","bbox":[89,166,377.78,59.36]}
+{"kind":"image","id":"im/a1gzmtwr","slide":1,"name":"","alt":"eq_res_fv","bbox":[89,333,500.87,47.07]}
+{"kind":"image","id":"im/x47yxofi","slide":1,"name":"","alt":"eq_source","bbox":[89,386,348.53,37.39]}
+{"kind":"image","id":"im/vyt07ixg","slide":1,"name":"","alt":"eq_res_sum","bbox":[89,487,453.03,68.6]}
+{"kind":"image","id":"im/0j65k7yh","slide":1,"name":"","alt":"eq_res_lsfvp","bbox":[787.18,518,381.64,66.48]}
+{"kind":"notes","id":"nt/nyu1o1","slide":1,"text":"Источник сравнения: Z. Zhang, X. Liu, S. Chen. LSMPS-PINN and LSFVP-PINN: Complementary meshless operator learning strategies for solving partial differential equations. Engineering Analysis with Boundary Elements 187 (2026), 106747. https://doi.org/10.1016/j.enganabound.2026.106747. Раздел 2.2: восстановление потоков в центрах граней и отсутствие строго обеспеченного попарного сокращения из-за бессеточной топологии. Рисунок является собственной схемой по описанию метода. Для левой части использованы балансы принятой одномерной модели канала при постоянном термодинамическом давлении. В невязках энергии знаки +Φf и −Φf соответствуют одному потоку через общую грань. Стрелки nᵢ и nⱼ справа обозначают внешние нормали к разным граням. Поточечная невязка имеет размерность Вт/м³, конечно-объёмная — Вт; сравнивать их численные значения без нормировки нельзя. Точное сокращение внутренних потоков не означает нулевую сумму обучаемых невязок."}

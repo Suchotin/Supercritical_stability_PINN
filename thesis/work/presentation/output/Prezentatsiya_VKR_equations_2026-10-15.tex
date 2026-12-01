@@ -1,0 +1,156 @@
+% Слайд 5 — eq_ambrosini
+\[
+\begin{gathered}
+        \frac{\partial\rho}{\partial t}+\frac{\partial(\rho w)}{\partial z}=0,\\[2pt]
+        \frac{\partial(\rho w)}{\partial t}+\frac{\partial(\rho w^2)}{\partial z}+\frac{\partial p}{\partial z}
+        =-\rho g-\Bigl[\frac{\xi}{D_{\mathrm h}}+K_{\mathrm{in}}\,\delta_{\mathrm d}(z)
+        +K_{\mathrm{out}}\,\delta_{\mathrm d}(z-L)\Bigr]\frac{\rho w^2}{2},\\[2pt]
+        \frac{\partial(\rho h)}{\partial t}+\frac{\partial(\rho hw)}{\partial z}=q''\,\frac{\Pi_{\mathrm h}}{A}
+        \end{gathered}
+\]
+
+% Слайд 5 — eq_bc
+\[
+p(0,t)-p(L,t)=\Delta p=\mathrm{const},\qquad h(0,t)=h_{\mathrm{in}},\qquad
+        \rho=\rho(h)\Big|_{p\,=\,25\ \text{МПа}}
+\]
+
+% Слайд 5 — eq_numbers
+\[
+N_{\mathrm{SPC}}=\frac{\beta_{\mathrm{pc}}}{c_{p,\mathrm{pc}}}\,
+        (h_{\mathrm{pc}}-h_{\mathrm{in}}),\qquad
+        N_{\mathrm{TPC}}=\frac{\beta_{\mathrm{pc}}}{c_{p,\mathrm{pc}}}\,\frac{\dot Q}{G}
+\]
+
+% Слайд 5 — eq_power
+\[
+\dot Q(t)=\begin{cases}\dot Q_1\,\dfrac{t-t_0}{t_1-t_0}, & t_0<t\le t_1,\\[6pt]
+        \dot Q_1+v_Q\,(t-t_1), & t>t_1,\end{cases}\qquad v_Q=21{,}3\ \text{Вт/с}
+\]
+
+% Слайд 6 — eq_burgers_res
+\[
+f_\theta(t,x)=\frac{\partial u_\theta}{\partial t}
+        +u_\theta\,\frac{\partial u_\theta}{\partial x}-\frac{0{,}01}{\pi}\,\frac{\partial^2u_\theta}{\partial x^2}
+\]
+
+% Слайд 6 — eq_pinn_loss
+\[
+\mathcal L(\theta)=
+        \underbrace{\frac{1}{N_u}\sum_{i=1}^{N_u}\bigl|u_\theta(t_u^i,x_u^i)-u^i\bigr|^2}_{\text{начальное и граничные
+        условия}}
+        +\underbrace{\frac{1}{N_f}\sum_{i=1}^{N_f}\bigl|f_\theta(t_f^i,x_f^i)\bigr|^2}_{\text{уравнение в точках
+        коллокации}}\ \to\ \min_\theta
+\]
+
+% Слайд 7 — eq_window_simple
+\[
+u(z,t)=u_{k-1}(z)+(t-t_k)\,N_{\theta_k}(z,t),\qquad t\in[t_k,\,t_{k+1}]
+\]
+
+% Слайд 8 — Picture 1019
+\[
+r_E(z_i,t)=\left[\frac{\partial(\rho h)}{\partial t}+\frac{1}{A}\frac{\partial(Gh)}{\partial z}-q_v\right]_{z=z_i}
+\]
+
+% Слайд 8 — Picture 1023
+\[
+R_j=A\Delta z\,\frac{d(\rho_jh_j)}{dt}+\Phi_{j+1/2}-\Phi_{j-1/2}-q_vA\Delta z
+\]
+
+% Слайд 8 — Picture 1025
+\[
+\Phi_f=G_fh_f,\qquad q_v=\frac{\dot Q(t)}{AL},\qquad\Delta z=\frac{L}{N}
+\]
+
+% Слайд 8 — Picture 1034
+\[
+\sum_{j=1}^{N}R_j=\frac{d}{dt}\left(\sum_{j=1}^{N}\rho_jh_jA\Delta z\right)+\Phi_{\mathrm{out}}-\Phi_{\mathrm{in}}-\dot Q(t)
+\]
+
+% Слайд 9 — Picture 1019
+\[
+p_f(z)=a_0+a_1\eta+a_2\eta^2,\qquad \eta=\frac{z-z_f}{r_s}
+\]
+
+% Слайд 9 — Picture 1025
+\[
+\mathbf a_f=\arg\min_{\mathbf a}\sum_k\omega_k\big[p_f(z_k)-G_k\big]^2
+\]
+
+% Слайд 9 — Picture 1027
+\[
+\widetilde G_f=p_f(z_f)=a_0
+\]
+
+% Слайд 9 — Picture 1029
+\[
+(G_f,\Phi_f)=\begin{cases}(G_j,\,G_jh_j),&\widetilde G_f\ge0,\\[2pt](G_{j+1},\,G_{j+1}h_{j+1}),&\widetilde G_f<0,\end{cases}\quad f=j+\tfrac12
+\]
+
+% Слайд 10 — eq_fv
+\[
+\begin{aligned}
+        &A\Delta z\,\frac{d\rho_j}{dt}+G_{j+1/2}-G_{j-1/2}=0,\\
+        &A\Delta z\,\frac{d(\rho_jh_j)}{dt}+G_{j+1/2}h_{j+1/2}-G_{j-1/2}h_{j-1/2}=q_vA\Delta z
+        \end{aligned}
+\]
+
+% Слайд 10 — eq_momentum
+\[
+\frac{1}{A}\,\frac{dI}{dt}=\Delta p-\bigl(\Delta p_{\text{нив}}+\Delta p_{\text{тр}}
+        +\Delta p_{\text{м}}+\Delta p_{\text{уск}}\bigr),\qquad I=\int_0^L G\,dz
+\]
+
+% Слайд 10 — eq_friction
+\[
+\xi=\frac{1}{\bigl(1{,}82\lg\mathrm{Re}-1{,}64\bigr)^2}
+        \Bigl(\frac{\bar\rho}{\rho}\Bigr)^{0{,}74}
+\]
+
+% Слайд 10 — eq_ode
+\[
+\begin{gathered}
+        \frac{d\mathbf U}{dt}=\mathbf F(\mathbf U,t),\qquad\mathbf U=\bigl(h_1,\dots,h_N,\ I\bigr)^{\mathsf T},\\[2pt]
+        \frac{dh_j}{dt}=\frac{1}{\rho_j}\Bigl[q_v-\frac{G_{j-1}}{A}\,\frac{h_j-h_{j-1}}{\Delta z}\Bigr],\qquad
+        \frac{dI}{dt}=A\bigl(\Delta p-\Delta p_{\mathrm{ch}}\bigr)
+        \end{gathered}
+\]
+
+% Слайд 11 — eq_win
+\[
+\mathbf u(z^*,t^*)=\mathbf u_{k-1}(z^*)+\Delta t^*_k\,s\,\kappa_k\,
+        \mathbf c_{\theta_k}(z^*,s),\qquad s=\frac{t^*-t^*_k}{\Delta t^*_k}\in[0,1]
+\]
+
+% Слайд 11 — eq_sep
+\[
+c_{\theta,f}(z^*,s)=\frac{1}{\sqrt r}\sum_{m=1}^{r}a_{f,m}(\boldsymbol\xi)\,b_m(2s-1),
+        \qquad f\in\{G,h\},\quad r=8
+\]
+
+% Слайд 11 — eq_loss
+\[
+\mathcal L(\theta)=\frac{\mathcal L_r(\theta)}{\mathcal L_{r,\mathrm{acc}}}
+        +\Bigl(\frac{e_h}{10^{-3}\,\Delta\hat h_k}\Bigr)^2
+        +\Bigl(\frac{e_I}{10^{-3}\,\Delta\hat I_k}\Bigr)^2
+        +\Bigl(\frac{e_G}{\varepsilon_G}\Bigr)^2
+\]
+
+% Слайд 13 — eq_dr
+\[
+\mathrm{DR}=\frac{A_{n+1}}{A_n}=e^{\sigma P}
+\]
+
+% Слайд 14 — eq_shift
+\[
+\int_{t_{\mathrm{on}}-\Delta t}^{t_{\mathrm{on}}}\sigma(t)\,dt=\ln K_A
+\]
+
+% Слайд 10 — eq_faces_new
+\[
+\begin{gathered}
+G_{j-1/2}=G_{j-1},\quad h_{j-1/2}=h_{j-1},\qquad G_{j+1/2}=G_j,\quad h_{j+1/2}=h_j,\\[4pt]
+G_0=G_{\mathrm{in}},\quad h_0=h_{\mathrm{in}},\qquad G_N=G_{\mathrm{out}},\quad h_N=h_{\mathrm{out}}.
+\end{gathered}
+\]

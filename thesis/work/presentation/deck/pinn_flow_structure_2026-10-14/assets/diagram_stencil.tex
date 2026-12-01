@@ -1,0 +1,43 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria.ttc}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,FontIndex=1]
+\usepackage[main=russian,english]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{262626}
+\definecolor{accent}{HTML}{0055BB}
+\definecolor{muted}{HTML}{999999}
+\begin{document}
+\fontsize{14}{17}\selectfont
+\begin{tikzpicture}[x=1cm,y=1cm,color=ink,>=Stealth,
+  every node/.style={inner sep=0pt,font=\fontsize{14}{17}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (14.4,3.95);
+% Смежные виртуальные объёмы нашей реализации: центры на равномерных узлах.
+\fill[black!7] (5.4,1.35) rectangle (7.2,2.65);
+\fill[accent!6] (7.2,1.35) rectangle (9.0,2.65);
+\draw[ink,dashed,line width=.65pt] (5.4,1.35) rectangle (7.2,2.65);
+\draw[ink,dashed,line width=.65pt] (7.2,1.35) rectangle (9.0,2.65);
+\draw[accent,line width=1.3pt] (7.2,1.35)--(7.2,2.65);
+\node at (6.3,2.23) {$V_j$};
+\node at (8.1,2.23) {$V_{j+1}$};
+% Окрестность МНК центрирована на общей грани, а не на узле.
+\draw[accent,densely dashed,line width=.8pt] (3.0,1.12)--(3.0,3.65)--(11.4,3.65)--(11.4,1.12);
+\draw[accent,densely dashed,line width=.7pt] (7.2,2.65)--(7.2,3.65);
+\draw[<->,accent,line width=.7pt] (7.2,3.17)--(11.4,3.17);
+\node[text=accent,fill=white,inner sep=2pt] at (9.3,3.17) {$r_e$};
+\draw[->,ink,line width=.65pt] (.4,1.7)--(13.75,1.7);
+\node at (14.05,1.7) {$z$};
+\foreach \x in {.9,2.7,11.7}
+  {\fill[muted] (\x,1.7) circle (2.8pt);}
+\foreach \x in {4.5,6.3,8.1,9.9}
+  {\fill[accent] (\x,1.7) circle (2.8pt);}
+\draw[accent,fill=white,line width=1pt] (7.2,1.7) circle (3.2pt);
+\node at (3.0,.47) {$z_f-r_e$};
+\node at (6.3,.99) {$z_j$};
+\node at (8.1,.99) {$z_{j+1}$};
+\node[text=accent] at (7.2,.36) {$z_f=z_{j+1/2}$};
+\node at (11.4,.47) {$z_f+r_e$};
+\end{tikzpicture}
+\end{document}

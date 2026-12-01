@@ -1,0 +1,19 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        \frac{\partial\rho}{\partial t}+\frac{\partial(\rho w)}{\partial z}=0,\\[2pt]
+        \frac{\partial(\rho w)}{\partial t}+\frac{\partial(\rho w^2)}{\partial z}+\frac{\partial p}{\partial z}
+        =-\rho g-\Bigl[\frac{\xi}{D_{\mathrm h}}+K_{\mathrm{in}}\,\delta_{\mathrm d}(z)
+        +K_{\mathrm{out}}\,\delta_{\mathrm d}(z-L)\Bigr]\frac{\rho w^2}{2},\\[2pt]
+        \frac{\partial(\rho h)}{\partial t}+\frac{\partial(\rho hw)}{\partial z}=q''\,\frac{\Pi_{\mathrm h}}{A}
+        \end{gathered}$
+\end{document}

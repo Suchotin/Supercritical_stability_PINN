@@ -1,0 +1,55 @@
+{
+  "source": "/Users/suchotin/pinn/Supercritical_stability_PINN/nonmodal_precision_20261005/enriched_restart_20261008/v5_guard_verified_accelerated_20261009_retry/outputs/K20_N1p5/state_trace.npz",
+  "source_sha256": "9ef9cda5c39c4b6c4c1e967987fd6f80130c314532774969ba8944bf3f307cbd",
+  "case": "K20_N1p5",
+  "n": 128,
+  "row": 68156,
+  "tau_s": 1154.00770004625,
+  "t_presentation_s": 1156.00770004625,
+  "time_origin": "tau=0 is Churkin t=2 s; manifest.json",
+  "flow_scale_kg_s": 0.03773770952612329,
+  "face_index": 50,
+  "face_z_m": 1.6679687499999998,
+  "node_indices_zero_based": [
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+  ],
+  "node_z_m": [
+    1.5845703125,
+    1.6179296874999998,
+    1.6512890624999998,
+    1.6846484375,
+    1.7180078124999998,
+    1.7513671874999999
+  ],
+  "G_kg_s": [
+    0.05196581798678276,
+    0.05196801568730547,
+    0.0519683685442971,
+    0.051966851941876634,
+    0.05196350219477671,
+    0.051958342297976225
+  ],
+  "re_star": 0.02421875,
+  "rs_star": 0.0015625,
+  "weights": [
+    0.037460978147762766,
+    0.26638917793964617,
+    0.7034339229968783,
+    0.7034339229968783,
+    0.26638917793964617,
+    0.037460978147762766
+  ],
+  "coefficients_kg_s": [
+    0.051967839998528595,
+    -3.0088708677830544e-07,
+    -3.6924546052066886e-08
+  ],
+  "Gtilde_kg_s": 0.051967839998528595,
+  "reconstruction": "Type-B regularized weighted least squares, epsilon=1e-12",
+  "visual": "Enlarged local segment; numeric G axis; all displayed control volumes shown."
+}

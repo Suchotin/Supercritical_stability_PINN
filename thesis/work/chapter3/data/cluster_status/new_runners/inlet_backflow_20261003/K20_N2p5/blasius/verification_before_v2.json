@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N2p5_inlet_backflow_v1",
+  "source_signature": {
+    "case_config.json": "79bdbb4f58bed36eeb93a5e2506f63a2b4bc735ab84094a00b3e41761f4f2287",
+    "read_strict_xlsx.py": "d6813eafd6d185bd0a5ad84364919cb4459f8adddf8a6e713d4ddf2a2eec050a",
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "526cf5a812a4102873c2cc1cbca21bf36f7e9a42a83625004b86326b12ec139a",
+    "full_momentum.py": "55223e8b24576db692a120f53c25dc462b225bc923445357fba56afafee4053d",
+    "run_cold.py": "b0b27038a375fbdfe588345a8d1d0c2da00cf2ab59b2554c4aa8bb1359c03308",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc2.5-Transient-Water-Vertical.xlsx": "01ae72369d637468035bfa09bec0e8225d21b528df7ef0f5484ded1bce8aef2f",
+    "boundary_config.json": "c0162623071c1ba79e0c2a9b063d860b12d4f2ecf2772a649f1fd6ca0c44cfa8"
+  },
+  "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "seconds": 11.973336935043335,
+  "checks": {
+    "forward_pressure_max_difference": 3.552713678800501e-15,
+    "reverse_pressure_balance": true,
+    "zero_crossing_derivatives_finite": true,
+    "donor_fluxes_conservation_and_scope_guards": true,
+    "reverse_neural_residual_difference": 4.440892098500626e-16,
+    "reverse_neural_gradient_difference": 8.326672684688674e-17,
+    "nncg_hvp_finite": true,
+    "inherited_windows": 224,
+    "inherited_history_forward": true,
+    "last_inherited_window_residual_difference": 0.0,
+    "causal_continuity_max": 8.288508768217184e-14,
+    "parent_failed_candidate_audit_under_new_model": {
+      "finite": true,
+      "loss": 0.0001537738110868331,
+      "parts": [
+        6.627520296742502e-05,
+        3.910436834382423e-05,
+        8.356104900354689e-08
+      ],
+      "maximum": [
+        0.10421212462310632,
+        0.05894286226748812,
+        0.0005554808986244689
+      ],
+      "hstar_min": -2.321045707834073,
+      "hstar_max": 1.9465962653895876,
+      "inside_tabulated_EOS": true,
+      "forward_flow": false,
+      "min_flow_kg_s": -0.00021153806630960274,
+      "convective_dp_Pa": [
+        9201.881958506629,
+        9203.050384628554,
+        9203.906639785226
+      ],
+      "times": 99,
+      "boundary_flow_supported": false,
+      "boundary_rejection_reasons": [
+        "internal_upwind_sign_inconsistent"
+      ],
+      "inlet_backflow": true,
+      "min_inlet_flow_kg_s": -0.00021153806630960274,
+      "min_outlet_flow_kg_s": 0.047152353137057706,
+      "min_cell_flow_kg_s": -7.480283430572742e-05,
+      "internal_donor_inconsistencies": 12,
+      "boundary_model": "inlet_backflow_donor_density_v1"
+    }
+  }
+}

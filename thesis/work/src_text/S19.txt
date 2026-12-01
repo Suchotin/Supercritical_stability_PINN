@@ -1,0 +1,1360 @@
+
+=== PAGE 1 ===
+Journal of Computational Physics 501 (2024) 112781
+Available online 19 January 2024
+0021-9991/©
+2024
+The
+Author(s).
+Published
+by
+Elsevier
+Inc.
+This
+is
+an
+open
+access
+article
+under
+the
+CC
+BY
+license
+(http://creativecommons.org/licenses/by/4.0/).
+Contents lists available at ScienceDirect
+Journal of Computational Physics
+journal homepage: www.elsevier.com/locate/jcp
+Loss-attentional physics-informed neural networks
+Yanjie Song a, He Wang b, He Yang a, Maria Luisa Taccari a, Xiaohui Chen a,∗
+a Geomodelling and AI Centre, School of Civil Engineering, University of Leeds, Leeds, LS2 9JT, United Kingdom
+b Department of Computer Science, University College London, Gower Street, London, WC1E 6BT, United Kingdom
+A R T I C L E 
+I N F O
+A B S T R A C T
+Keywords:
+Physics-informed neural network
+Point error-based weighting method
+Loss attention
+Novel architecture
+Neural network
+Physics-informed neural networks (PINNs) have emerged as a signiﬁcant endeavour in recent 
+years to utilize artiﬁcial intelligence technology for solving various partial diﬀerential equations 
+(PDEs). Nevertheless, the vanilla PINN model structure encounters challenges in accurately 
+approximating solutions at hard-to-ﬁt regions with, for instance, “stiﬀness” points characterized 
+by fast-paced alterations in timescale. To this end, we introduce a novel model architecture 
+based on PINN, named loss-attentional physics-informed neural networks (LA-PINN), which 
+equips each loss component with an independent loss-attentional network (LAN). Feeding the 
+squared errors (𝑆𝐸) on every training point into LAN as the input, the attentional function is 
+then built by each LAN and provides diﬀerent weights to diverse point 𝑆𝐸s. A point error-
+based weighting approach that utilizes the adversarial training between multiple networks in 
+the LA-PINN model is proposed to dynamically update weights of 𝑆𝐸during every training 
+epoch. Additionally, the weighting mechanism of LA-PINN is analysed and also be validated by 
+performing several numerical experiments. The experimental results indicate that the proposed 
+method displays superior predictive performance compared to the vanilla PINN and holds a swift 
+convergence characteristic. Moreover, it can advance the convergence of those hard-to-ﬁt points 
+by progressively increasing the growth rates of both the weight and the update gradient for point 
+error.
+1. Introduction
+Recent robust advancements in computational capabilities [1] have enabled physics-informed neural networks (PINNs) to emerge 
+as a promising alternative for solving partial diﬀerential equations (PDEs) [2–4]. This development represents an important inte-
+gration of artiﬁcial intelligence technology with scientiﬁc computation. Classic data-driven deep learning approaches often fail to 
+achieve ideal predictive accuracy when faced with insuﬃcient training data, and they encounter signiﬁcant challenges in handling 
+incomplete equation information while solving PDEs [5]. Leveraging the progress in automatic diﬀerentiation technology [6], PINN 
+can incorporate physical understanding into model training by embedding the equation information into loss functions [7,8]. Based 
+on this, PINN is well-equipped to eﬀectively solve the PDE problems with the help of a limited amount of experimental data, par-
+ticularly in scenarios where comprehensive condition information is lacking or when dealing with uncertain forms of the PDEs 
+themselves [9–11]. This, in a way, alleviates the limitations of purely data-driven approaches.
+* Corresponding author.
+E-mail address: x.chen@leeds.ac.uk (X. Chen).
+https://doi.org/10.1016/j.jcp.2024.112781
+Received 4 August 2023; Received in revised form 14 January 2024; Accepted 14 January 2024
+
+=== PAGE 2 ===
+Journal of Computational Physics 501 (2024) 112781
+2
+Y. Song, H. Wang, H. Yang et al.
+The operation of PINN can be characterized as initially “scattering” points (referred to as estimation points) within the solution 
+space, then computing the loss error concerning these points. As the point errors progressively approach zero, the network parameters 
+suitable for this approaching process are identiﬁed, continuously updating the network that acts as a solution approximator [12]. The 
+entire solution space is ultimately estimated using those estimation points, reﬂecting the integrality and continuity of the solution 
+derived via PINN [13,14]. However, in light of the principle of this operation, it is apparent that the level of loss error minimization 
+at each estimation point directly impacts the predictive accuracy of PINN [15]. Consequently, if some points that are hard to ﬁt, 
+such as stiﬀness points with fast-paced spatiotemporal transitions [16], appear in the loss component of initial conditions, boundary 
+conditions, or governing equation residuals [17], it becomes diﬃcult for this loss component to approach zero through training [18]. 
+Also, the predicted solution of PINN cannot reach high accuracy.
+Numerous studies take steps to minimize loss error by directly applying weights to each component of the loss function [19,20]. 
+For example, Wang et al. [21] utilized the ratio of gradients for diﬀerent loss components to update the weight, which is multiplied 
+before the independent loss component. Xiang et al. [22] presented an adaptive method to update the weight before multiple 
+loss terms grounded in the Gaussian likelihood estimation. Wang et al. [23] employed Neural Tangent Kernel (NTK) to interpret 
+the evolution of gradients throughout the training of PINN and applied the knowledge from NTK to strategically adjust weights 
+associated with each loss component.
+However, the weights required to eﬀectively ﬁt diverse points within a loss component are diﬀerent. Excessively small or large 
+weights may result in slow convergence or even failure to converge at certain points. Based on this, the point-weighting method 
+becomes the focus in many investigations. Self-adaptive PINN (SA-PINN) [24] is one of the typical models among them. It used a mask 
+function to weight every training point selected from the initial and boundary conditions as well as the residuals, with experimental 
+results indicating that SA-PINN can assign higher weights to “stiﬀness” regions during training. Li et al. [25] implemented a two-stage 
+weighting process: the weights of points with small errors are ﬁrst increased to enhance model stability, and those with big errors are 
+then increased to improve the predictive performance. Zhang et al. [26] employed a sub-network that inputs and outputs the weights 
+themselves, to ﬁnd appropriate weight values for each point error within the residual component. Similar to [26], Anagnostopoulos 
+et al. [27] also concentrated on the weighting of residual points and introduced a residual-based attention strategy to update point 
+weights during training.
+Inspired by these point-weighting methods, we also recognize the importance of minimizing point errors for the predictive results 
+of PINN, which is informative for dynamically weighting corresponding point squared error (𝑆𝐸) in the loss function. However, 
+deviating from existing works, we have two observations that have led us to more ﬁne-grained modelling of the mapping from the 
+point errors to the weighted loss terms. First, while learnable weighting has been used in all point-weighting methods, we ﬁnd that 
+it is intrinsically harder to minimize the errors for some points than others, e.g. those in stiﬀness regions. That is to say there might 
+be a natural bias in the error at these points which should be taken into consideration during learning. This motivates us to propose 
+a new model that not only learns the weight to scale point error as in previous works [24–27], but also incorporates the learnable 
+bias for each point to account for the general “hardness” of minimizing the error. Considering both the scalar and bias makes our 
+model a generalization of existing point-weighting methods. Second, we observe that the gradient information in backpropagation 
+across the three loss terms (i.e., the residual, initial and boundary conditions) interferes with each other [21,28,29]. Additionally, the 
+hard-to-ﬁt points might appear in all three loss terms not just the residual. Thus, we further apply separate linear networks to learn 
+the weight mapping for alleviating the interference between diﬀerent terms, as opposed to using one network to learn point weights 
+across all loss terms or only in residual term as the work [26]. Theoretically, we analyse the weighting mechanism of our model 
+and show it has an enhancing eﬀect on the gradient update of “stiﬀness” points during learning. Empirically, we select the SA-PINN, 
+which is a typical point-weighting method and also focuses on the weighting behaviour of hard-to-ﬁt points, as a key comparative 
+reference to demonstrate the good predictive performance of our model.
+The rest of this paper is organized as follows: Section 2 presents an overview of vanilla PINN at ﬁrst, focusing on the main net that 
+serves as the solution approximator. This main net is also a vital part of the proposed framework. The concept of the Loss-Attentional 
+PINN (LA-PINN) is then introduced, followed by a point error-based weighting method of the framework. Section 3 shows some 
+numerical experiments results to demonstrate the predictive eﬃcacy and discusses the weighting distribution pattern using LA-PINN. 
+In section 4, we conclude this work and illustrate the prospective direction for extending proposed model in the future.
+2. Methods
+2.1. Physics-informed neural networks
+Take into account time-dependent and nonlinear PDEs, which have the form
+𝒙,𝑡[𝑢] = 𝑓(𝒙,𝑡),
+𝒙∈Ω, 𝑡∈[0,𝑇],
+𝑢(𝒙,0) = ℎ(𝒙,0),
+𝒙∈Ω,
+(1)
+𝒙,𝑡[𝑢] = 𝑔(𝒙,𝑡),
+𝒙∈𝜕Ω, 𝑡∈[0,𝑇].
+The ﬁrst equation is recognized as the governing equation for this initial-boundary value problem. The second and third equations 
+are designated as the initial and boundary conditions, respectively. Here, 𝑓, ℎ, and 𝑔sequentially correspond to the functions of 
+governing equation, initial and boundary conditions.
+
+=== PAGE 3 ===
+Journal of Computational Physics 501 (2024) 112781
+3
+Y. Song, H. Wang, H. Yang et al.
+We name the fully connected neural network in vanilla PINN as “main net”. It is this main net that is responsible for providing 
+the predicted outcome (̂𝑢) of PINN model. In order to allow ̂𝑢gradually approximate the actual solution, the PINN model employs 
+a strategy of embedding three equations from Eq. (1) into loss functions during training [2]. Namely, the loss function of PINN 
+comprises three components:
+𝑟(𝜽) = 1
+𝑁𝑟
+𝑁𝑟
+∑
+𝑖=1
+||𝒙,𝑡[̂𝑢(𝒙𝑖
+𝑟,𝑡𝑖
+𝑟,𝜽)] −𝑓(𝒙𝑖
+𝑟,𝑡𝑖
+𝑟)||
+2
+0(𝜽) = 1
+𝑁0
+𝑁0
+∑
+𝑖=1
+|||̂𝑢(𝒙𝑖
+0,0,𝜽) −ℎ(𝒙𝑖
+0,0)|||
+2
+(2)
+𝑏(𝜽) = 1
+𝑁𝑏
+𝑁𝑏
+∑
+𝑖=1
+|||𝒙,𝑡[̂𝑢(𝒙𝑖
+𝑏,𝑡𝑖
+𝑏,𝜽)] −𝑔(𝒙𝑖
+𝑏,𝑡𝑖
+𝑏)|||
+2
+Where 𝜽is the parameters of main net including weights (𝑾) and biases (𝒃). 0(𝜽) and 𝑏(𝜽) respectively denote the loss components 
+for initial and boundary conditions. 𝑟(𝜽) represents the residual loss component associated with governing equation. By leveraging 
+the automatic diﬀerential tool of deep learning frameworks (such as TensorFlow and PyTorch), the diﬀerential form for ̂𝑢(i.e., 𝒙,𝑡
+and 𝒙,𝑡) can be executed to facilitate the integration of Eq. (1) into the diverse components of loss function. {𝒙𝑖
+𝑟, 𝑡𝑖
+𝑟, 𝑓𝑖}𝑁𝑟
+𝑖=1 signiﬁes 
+𝑁𝑟collocation points randomly chosen from 𝒙and 𝑡domains. The superscript 𝑖denotes the 𝑖-th point. {𝒙𝑖
+0, 0, ℎ𝑖}𝑁0
+𝑖=1 and {𝒙𝑖
+𝑏, 𝑡𝑖
+𝑏, 𝑔𝑖}𝑁𝑏
+𝑖=1
+represent 𝑁0 and 𝑁𝑏points selected from initial and boundary conditions, respectively.
+It is precisely Eq. (2) that PINN model employs to compute the squared error (𝑆𝐸) of each training point, thereby calculating 
+the mean of 𝑆𝐸and deriving the total loss function. The total loss is subsequently utilized in a gradient descent approach [30] to 
+identify the parameters of main net that yields the minimum loss, and this set of parameters is then applied to update the main net. 
+The aforementioned encapsulates the procedure for minimizing the loss value in PINN model. Evidently, ﬁnding the minimal loss 
+value mirrors the process of ̂𝑢approximating the actual 𝑢.
+2.2. Loss-attentional physics-informed neural network (LA-PINN)
+For the sake of simpliﬁcation, we write out the 𝑆𝐸of each point in the following manner:
+𝑆𝐸𝑟(𝜽) = ||𝒙,𝑡[̂𝑢(𝒙𝑖
+𝑟,𝑡𝑖
+𝑟,𝜽)] −𝑓(𝒙𝑖
+𝑟,𝑡𝑖
+𝑟)||
+2
+(3)
+𝑆𝐸0(𝜽) = |||̂𝑢(𝒙𝑖
+0,0,𝜽) −ℎ(𝒙𝑖
+0,0)|||
+2
+(4)
+𝑆𝐸𝑏(𝜽) = |||𝒙,𝑡[̂𝑢(𝒙𝑖
+𝑏,𝑡𝑖
+𝑏,𝜽)] −𝑔(𝒙𝑖
+𝑏,𝑡𝑖
+𝑏)|||
+2
+(5)
+The individual loss components could be written as
+𝑗(𝜽) = 1
+𝑁𝑗
+𝑁𝑗
+∑
+𝑖=1
+𝑆𝐸𝑖
+𝑗(𝜽),
+𝑗= 𝑟,0,𝑏
+(6)
+From the discussion in the previous section, it can be deduced that reducing the total loss function to nearly zero during the PINN 
+training is indicative of a good predictive performance (i.e., ̂𝑢closely approximates the actual 𝑢). Additionally, the process of loss 
+function approaching zero can be equivalently viewed as 𝑆𝐸converging to zero at each training point, which is expressed as:
+(𝜽) →0 ⟺
+⎧
+⎪
+⎨
+⎪⎩
+𝑟(𝜽) →0
+0(𝜽) →0
+𝑏(𝜽) →0
+⟺
+1
+𝑁𝑗
+𝑁𝑗
+∑
+𝑖=1
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+𝑆𝐸1
+𝑗(𝜽) →0,
+⋯,
+𝑆𝐸𝑖
+𝑗(𝜽) →0,
+⋯,
+𝑆𝐸
+𝑁𝑗
+𝑗
+(𝜽) →0
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+,
+𝑗= 𝑟,0,𝑏
+(7)
+Namely, without considering model overﬁtting, minimizing the 𝑆𝐸towards zero at each training point ensures good predictive 
+results for PINN.
+A prevalent method for driving the loss function towards zero in many studies [31–33,21] is to iteratively assign individual 
+weights to diﬀerent loss components throughout every training epoch, as follows
+(𝜽) =
+∑
+𝑗=𝑟,0,𝑏
+𝜆𝑗𝑗(𝜽) =
+∑
+𝑗=𝑟,0,𝑏
+𝜆𝑗
+𝑁𝑗
+𝑁𝑗
+∑
+𝑖=1
+𝑆𝐸𝑖
+𝑗(𝜽)
+(8)
+The essence of this method lies in the updating process of network parameters using gradient descent, and it could be illustrated 
+as
+𝜽𝑘+1 = 𝜽𝑘−𝜂⋅∇𝜽(𝜽)
+
+=== PAGE 4 ===
+Journal of Computational Physics 501 (2024) 112781
+4
+Y. Song, H. Wang, H. Yang et al.
+= 𝜽𝑘−
+∑
+𝑗=𝑟,0,𝑏
+𝜂𝜆𝑗⋅∇𝜽𝑗(𝜽)
+= 𝜽𝑘−
+∑
+𝑗=𝑟,0,𝑏
+𝜂𝜆𝑗⋅1
+𝑁𝑗
+𝑁𝑗
+∑
+𝑖=1
+∇𝜽𝑆𝐸𝑖
+𝑗(𝜽)
+(9)
+This implies that an identical weight is assigned to the gradient of 𝑆𝐸at each point in an independent loss component. As the 
+parameter updating step-length is determined by the gradient when the learning rate (𝜂) remains constant, this method is primarily 
+to assign the same weights to the parameter updating step-length at diﬀerent points. However, signiﬁcant diﬀerences exist between 
+the gradient or value of point 𝑆𝐸in the stiﬀness region and the non-stiﬀness area during the ﬁtting process. The required weighting 
+values for the updating step-length that can aid convergence are diﬀerent. Therefore, the assignment of the same weights might not 
+signiﬁcantly mitigate the challenge involved in minimizing point 𝑆𝐸s in hard-to-ﬁt regions. From this observation, the notion of 
+providing diverse weights for each point 𝑆𝐸spontaneously arises, that is
+𝑗(𝜽) = 1
+𝑁𝑗
+𝑁𝑗
+∑
+𝑖=1
+𝜆𝑖
+𝑗𝑆𝐸𝑖
+𝑗(𝜽) = MEAN(
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+𝜆1
+𝑗𝑆𝐸1
+𝑗(𝜽),
+⋯,
+𝜆𝑖
+𝑗𝑆𝐸𝑖
+𝑗(𝜽),
+⋯,
+𝜆
+𝑁𝑗
+𝑗𝑆𝐸
+𝑁𝑗
+𝑗
+(𝜽)
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+),
+𝑗= 𝑟,0,𝑏
+(10)
+MEAN(.) here refers to calculating the average of errors for 𝑁𝑗points within the error vector.
+To this end, we present a novel PINN model architecture that pays attention to the 𝑆𝐸𝑖
+𝑗(𝜽) of every training point named loss-
+attentional physics-informed neural network (LA-PINN). With the complexity of assigning diverse weights to each point 𝑆𝐸in mind, 
+we identify this as the process of ﬁnding the “attentional function” of loss error and deﬁne a loss function where the attentional 
+function has already been established as ⋆. The proposed LA-PINN uses the following loss function:
+⋆(𝜽,𝝃𝑗) = ⋆
+𝑟(𝜽,𝝃𝑟) + ⋆
+0 (𝜽,𝝃0) + ⋆
+𝑏(𝜽,𝝃𝑏)
+(11)
+= LANr
+(𝑆𝐸𝑖
+𝑟(𝜽),𝝃𝑟
+) + LAN0
+(𝑆𝐸𝑖
+0(𝜽),𝝃0
+) + LANb
+(𝑆𝐸𝑖
+𝑏(𝜽),𝝃𝑏
+)
+(12)
+Three neural networks known collectively as loss-attentional nets (LANs) with the respective parameters (𝝃𝑟, 𝝃0, and 𝝃𝑏) are employed 
+for the construction of attentional functions at diﬀerent loss components, denoted as LANr, LAN0, and LANb, respectively. Notice 
+that aiming to optimize the proﬁciency of LANs in “learning” the weight distribution for various point errors, we strategically utilize 
+three LANs. Every LAN is paired with a speciﬁc loss component to mitigate complications for appropriate weights assignment arising 
+from overlapping training points (certain initial-boundary condition points might concurrently appear in diﬀerent loss components for 
+calculating errors [2]) or pronounced deviations in error variation patterns between diﬀerent components. In practice, we observed 
+that this one-to-one pairing, or even splitting loss components to pair with more LANs, indeed outperforms merging components to 
+align with fewer LANs.
+𝑆𝐸𝑖
+𝑗(𝜽) is input into three LANs as illustrated in Eq. (12), and its speciﬁc form is:
+⋆
+𝑟(𝜽,𝝃𝑟) = MEAN
+(
+𝑾⋆(𝑙+1)
+𝑟
+((𝑾⋆(1)
+𝑟
+[⋯,𝑆𝐸𝑖
+𝑟(𝜽),⋯]𝑇+ 𝒃⋆(1)
+𝑟
+)⋯
+)
++ 𝒃⋆(𝑙+1)
+𝑟
+)
+(13)
+⋆
+0 (𝜽,𝝃0) = MEAN
+(
+𝑾⋆(𝑙+1)
+0
+((𝑾⋆(1)
+0
+[⋯,𝑆𝐸𝑖
+0(𝜽),⋯]𝑇+ 𝒃⋆(1)
+0
+)⋯
+)
++ 𝒃⋆(𝑙+1)
+0
+)
+(14)
+⋆
+𝑏(𝜽,𝝃𝑏) = MEAN
+(
+𝑾⋆(𝑙+1)
+𝑏
+((𝑾⋆(1)
+𝑏
+[⋯,𝑆𝐸𝑖
+𝑏(𝜽),⋯]𝑇+ 𝒃⋆(1)
+𝑏
+)⋯
+)
++ 𝒃⋆(𝑙+1)
+𝑏
+)
+(15)
+where (𝑾⋆
+𝑗, 𝒃⋆
+𝑗) ⊆𝝃𝑗; 𝑗= 𝑟, 0, 𝑏are the parameters of LAN, and (𝑾⋆(𝑙+1)
+𝑗
+, 𝒃⋆(𝑙+1)
+𝑗
+) correspond to the parameters at output layer. It 
+can be observed that the learnable bias 𝒃⋆
+𝑗is considered during the weighting process. A column vector, constituted by each point 
+𝑆𝐸, serves as the input for the LAN. The feature dimension number of this input vector is one, while its length reﬂects the quantity of 
+training points. Rather than implementing an activation function for nonlinear transformations, LANs only use parameters 𝝃to ﬁnd 
+an appropriate direction in high-dimensional space and follow this direction to weight the 𝑆𝐸with attention. Under the inﬂuence 
+of this “attentional function”, each 𝑆𝐸undergoes a purely linear transformation. Hence, deﬁning the squared error that has passed 
+through the LAN as 𝑆𝐸⋆, there exists the weight 𝜆(𝝃) that satisﬁes the following equation in a linear pattern.
+𝑆𝐸⋆𝑖
+𝑗(𝜽,𝝃𝑗) = 𝑾⋆(𝑙+1)
+𝑗
+((𝑾⋆(1)
+𝑗
+𝑆𝐸𝑖
+𝑗(𝜽) + 𝑏⋆(1)
+𝑗
+)⋯
+)
++ 𝑏⋆(𝑙+1)
+𝑗
+(16)
+= 𝜆𝑖
+𝑗(𝝃𝑗)𝑆𝐸𝑖
+𝑗(𝜽)
+(17)
+We refer to 𝜆𝑖
+𝑗(𝝃𝑗) as the point error-based weight (including the scale and bias) in LA-PINN model and use it to represent the purely 
+linear relationship composed of parameters 𝑾⋆and 𝒃⋆in LANs without applying activation functions.
+Then, the parameters updating gradient of LANj about the corresponding loss component is
+∇𝝃𝑗⋆
+𝑗(𝜽,𝝃𝑗) = 1
+2
+𝑁𝑗
+∑
+𝑖=1
+∇𝝃𝑗𝑆𝐸⋆𝑖
+𝑗(𝜽,𝝃𝑗) = 1
+2
+𝑁𝑗
+∑
+𝑖=1
+∇𝝃𝑗𝜆𝑖
+𝑗(𝝃𝑗)𝑆𝐸𝑖
+𝑗(𝜽)
+(18)
+
+=== PAGE 5 ===
+Journal of Computational Physics 501 (2024) 112781
+5
+Y. Song, H. Wang, H. Yang et al.
+Fig. 1. The architecture schematic of LA-PINN model.
+= 1
+2
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+∇𝝃𝑗𝜆1
+𝑗(𝝃𝑗),
+⋯,
+∇𝝃𝑗𝜆𝑖
+𝑗(𝝃𝑗),
+⋯,
+∇𝝃𝑗𝜆
+𝑁𝑗
+𝑗(𝝃𝑗)
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+𝑇
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+𝑆𝐸1
+𝑗(𝜽),
+⋯,
+𝑆𝐸𝑖
+𝑗(𝜽),
+⋯,
+𝑆𝐸
+𝑁𝑗
+𝑗
+(𝜽)
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+= 1
+2∇𝝃𝑗𝝀𝑇
+𝑗(𝝃𝑗)𝑺𝑬𝑗(𝜽)
+(19)
+Here, since the mean coeﬃcient 1∕𝑁𝑗does not impact the optimization process, it is simpliﬁed to 1∕2 for ease of representation. 
+The vectorized expressions of the 𝑆𝐸and its associated weights are presented at the end of the formula above. It can be stated that 
+the LANs impose the attentional function on the 𝑺𝑬𝑗(𝜽) by manipulating the distribution of the weight vector 𝝀𝑇
+𝑗(𝝃𝑗).
+Note that the LANs are parameterized by 𝝃, whereas the parameter of main net is 𝜽. Therefore, there is a distinct form of the 
+gradient for main net with respect to the loss function
+∇𝜽⋆(𝜽,𝝃) =
+∑
+𝑗=𝑟,0,𝑏
+1
+2
+𝑁𝑗
+∑
+𝑖=1
+𝜆𝑖
+𝑗(𝝃)∇𝜽𝑆𝐸𝑖
+𝑗(𝜽)
+(20)
+= 1
+2
+⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+⋯,
+𝜆𝑁𝑟
+𝑟(𝝃),
+⋯,
+𝜆𝑁0
+0 (𝝃),
+⋯,
+𝜆𝑁𝑏
+𝑏(𝝃),
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+𝑇⎡
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢⎣
+⋯,
+∇𝜽𝑆𝐸𝑁𝑟
+𝑟(𝜽),
+⋯,
+∇𝜽𝑆𝐸𝑁0
+0 (𝜽),
+⋯,
+∇𝜽𝑆𝐸𝑁𝑏
+𝑏(𝜽),
+⎤
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥⎦
+= 1
+2∇𝜽𝝀𝑇(𝝃)𝑺𝑬(𝜽)
+(21)
+where 𝑺𝑬(𝜽) denotes the point error vector composed of 𝑆𝐸𝑠from all training points. 𝝀𝑇(𝝃) could be known as a point error-based 
+weight vector; it conveys the weighted values of the updating step-length for each point 𝑆𝐸. The vector length, similar to 𝑺𝑬(𝜽), is 
+equal to 𝑁𝑟+ 𝑁0 + 𝑁𝑏.
+2.3. The point error-based dynamic weighting method in LA-PINN
+The architecture schematic of LA-PINN can be found in Fig. 1; notice that the main net is simpliﬁed in the depiction and still 
+undertakes the role of providing predictive result ̂𝑢. Contrary to vanilla PINN, the LA-PINN pays more attention to the evolution of 
+loss error. It allocates a LAN to each loss component to facilitate the minimization of 𝑆𝐸at every training point.
+The speciﬁc workﬂow of LA-PINN is as follows. We initiate a new architecture segment after acquiring 𝑆𝐸from main net. This 
+segment, which is diﬀerent from vanilla PINN, feeds point errors 𝑆𝐸𝑟, 𝑆𝐸0, and 𝑆𝐸𝑏as inputs into their respective LAN, and then 
+the attentional function of 𝑆𝐸is generated. The overall attentional loss value ⋆is obtained through the calculations of Formulas 
+(11)-(15).
+During the training phase, the LANs and main net simultaneously undertake adversarial training pertaining to ⋆below
+⋆(𝜽,𝝃) =
+∑
+𝑗=𝑟,0,𝑏
+⋆
+𝑗(𝜽,𝝃𝑗)
+(22)
+
+=== PAGE 6 ===
+Journal of Computational Physics 501 (2024) 112781
+6
+Y. Song, H. Wang, H. Yang et al.
+=
+∑
+𝑗=𝑟,0,𝑏
+1
+2
+𝑁𝑗
+∑
+𝑖=1
+𝜆𝑖
+𝑗(𝝃𝑗)𝑆𝐸𝑖
+𝑗(𝜽)
+(23)
+= 1
+2𝝀𝑇(𝝃)𝑺𝑬(𝜽)
+(24)
+Their adversarial operation is reﬂected in that the main net employing gradient descent method about ⋆to update its parameters 𝜽
+as an approximator of 𝑢, while the LANs update its parameters 𝝃as a point error-based weight distributor via gradient ascent about 
+⋆. The operation has the following speciﬁc expression
+Main Net:
+𝜽𝑘+1 = 𝜽𝑘−𝜂∇𝜽⋆= 𝜽𝑘−1
+2𝜂⋅∇𝜽𝝀𝑇(𝝃𝑘)𝑺𝑬(𝜽𝑘)
+(25)
+LANr:
+𝝃𝑘+1
+𝑟
+= 𝝃𝑘
+𝑟+ 𝜌𝑟∇𝝃𝑟⋆
+𝑟= 𝝃𝑘
+𝑟+ 1
+2𝜌𝑟⋅∇𝝃𝑟𝝀𝑇
+𝑟(𝝃𝑘
+𝑟)𝑺𝑬𝑟(𝜽𝑘)
+(26)
+LAN0:
+𝝃𝑘+1
+0
+= 𝝃𝑘
+0 + 𝜌0∇𝝃0 ⋆
+0 = 𝝃𝑘
+0 + 1
+2𝜌0 ⋅∇𝝃0𝝀𝑇
+0 (𝝃𝑘
+0)𝑺𝑬0(𝜽𝑘)
+(27)
+LANb:
+𝝃𝑘+1
+𝑏
+= 𝝃𝑘
+𝑏+ 𝜌𝑏∇𝝃𝑏⋆
+𝑏= 𝝃𝑘
+𝑏+ 1
+2𝜌𝑏⋅∇𝝃𝑏𝝀𝑇
+𝑏(𝝃𝑘
+𝑏)𝑺𝑬𝑏(𝜽𝑘)
+(28)
+where 𝜌𝑗, 𝑗= 𝑟, 0, 𝑏is the learning rate of LAN. Despite LANj relies on ⋆for gradient computation, it fundamentally updates 
+parameters 𝝃𝑗, 𝑗= 𝑟, 0, 𝑏based on the 𝑆𝐸𝑗inherent to the corresponding loss component ⋆
+𝑗within ⋆; the point errors from other 
+components remain unrelated and do not contribute to its gradient computations or parameters update process. This accounts for 
+the arrows pointing from right to left depicted in the right segment of Fig. 1 and the reason for using the gradient form in Formulas 
+(26)-(28).
+From the perspective of Formula (24), that is, ⋆= 1
+2𝝀𝑇(𝝃)𝑺𝑬(𝜽), the point error-based weights distributor LAN adjusts the 
+distribution of the vector 𝝀𝑇(𝝃) in search of a direction that maximizes ⋆. Conversely, the main net, serving as the 𝑢approximator, 
+modiﬁes 𝜽so that the vector 𝑺𝑬(𝜽) continuously moves towards minimizing ⋆. Given this scenario, LANs should employ a similar 
+network size in complexity (the conﬁguration of the hidden layers should remain consistent while the input and output layers may 
+not be identical) to eﬀectively compete in this “tug-of-war” with main net and to handle the complex process of identifying optimal 
+weighting directions. Our extensive trial-and-error experimentations in practice also demonstrate that the size of LANs should closely 
+resemble that of main net for the best performance of LA-PINN.
+Moving forward, we further explore the behaviour of weights and errors at speciﬁc stiﬀness points in the vector 𝝀𝑇(𝝃) and 𝑺𝑬(𝜽)
+to investigate the weighting mechanism of LA-PINN. Accordingly, the focus here is on point-based weights or errors, instead of on 
+the entire vector. Assume that the model training has not yet reached convergence, and there exists a stiﬀness point 𝑝with point 
+error 𝑆𝐸𝑝(𝜽)𝑛at the 𝑛th epoch and a non-stiﬀness point 𝑝 + 1 with point error 𝑆𝐸𝑝+1(𝜽)𝑛. We discuss the alterations occurring at 
+these two points over 𝑚iterations, i.e., from the 𝑛th to the (𝑛 + 𝑚)th epoch.
+The hard-to-ﬁt characteristics of stiﬀness points indicate that they tend to present signiﬁcant point errors and comparably smaller 
+update gradients of parameters forcing toward a zero error:
+𝑆𝐸𝑝(𝜽)𝑛≫𝑆𝐸𝑝+1(𝜽)𝑛
+(29)
+‖∇𝜽𝑆𝐸𝑝(𝜽)𝑛‖ ≪‖∇𝜽𝑆𝐸𝑝+1(𝜽)𝑛‖
+(30)
+Here, we employ Euclidean norm ‖.‖ to describe the magnitude of parameter update gradient. Given the relatively small update 
+gradients, the value of 𝑆𝐸𝑝(𝜽)𝑛would struggle to show notable reduction even after 𝑚epochs of literation. This is represented as:
+𝑆𝐸𝑝(𝜽)𝑛+1 ≫𝑆𝐸𝑝+1(𝜽)𝑛+1
+(31)
+⋮
+𝑆𝐸𝑝(𝜽)𝑛+𝑚≫𝑆𝐸𝑝+1(𝜽)𝑛+𝑚
+(32)
+It is clear that 𝑆𝐸𝑝(𝜽) consistently surpasses 𝑆𝐸𝑝+1(𝜽) throughout the continuous 𝑚epochs. Shifting our focus on the weight update 
+step-length ‖‖‖
+1
+2∇𝝃𝜆𝑖(𝝃)𝑆𝐸𝑖(𝜽)‖‖‖ as indicated by Formula (26) without considering the learning rate 𝜌, 𝑆𝐸𝑖(𝜽) here can be regarded as 
+a term using for weighting the update gradient ∇𝝃𝜆𝑖(𝝃), namely, weighting the growth rate of 𝜆𝑖(𝝃) in the direction of the maximum 
+⋆. As a result of the signiﬁcant numerical diﬀerence between 𝑆𝐸𝑝(𝜽) and 𝑆𝐸𝑝+1(𝜽), when they weight the growth rate of 𝜆across 
+𝑚epochs, we have
+𝜆𝑝(𝝃)𝑛+𝑚−𝜆𝑝(𝝃)𝑛
+𝜆𝑝(𝝃)𝑛
+> 𝜆𝑝+1(𝝃)𝑛+𝑚−𝜆𝑝+1(𝝃)𝑛
+𝜆𝑝+1(𝝃)𝑛
+(33)
+⟹𝜆𝑝(𝝃)𝑛+𝑚
+𝜆𝑝(𝝃)𝑛
+> 𝜆𝑝+1(𝝃)𝑛+𝑚
+𝜆𝑝+1(𝝃)𝑛
+(34)
+It can be stated that when dealing with stiﬀness points, the LA-PINN accordingly enhances the growth rate of the weight imposed 
+on such points. In this context, it is naturally considered whether LA-PINN also has an enhancing impact on the growth rate of the 
+
+=== PAGE 7 ===
+Journal of Computational Physics 501 (2024) 112781
+7
+Y. Song, H. Wang, H. Yang et al.
+update gradients for 𝑆𝐸at stiﬀness points. Considering the parameter update step-length about 𝑆𝐸, i.e., ‖‖‖
+1
+2𝜆𝑖(𝝃)∇𝜽𝑆𝐸𝑖(𝜽)‖‖‖ without 
+regarding the learning rate 𝜂, the growth rate of update step-length about 𝑆𝐸𝑖(𝜽) at stiﬀness point is
+‖‖‖
+1
+2𝜆𝑝(𝝃)𝑛+𝑚∇𝜽𝑆𝐸𝑝(𝜽)𝑛+𝑚‖‖‖
+‖‖‖
+1
+2𝜆𝑝(𝝃)𝑛∇𝜽𝑆𝐸𝑝(𝜽)𝑛‖‖‖
+=
+‖‖∇𝜽𝑆𝐸𝑝(𝜽)𝑛+𝑚‖‖
+‖‖∇𝜽𝑆𝐸𝑝(𝜽)𝑛‖‖
+⋅𝜆𝑝(𝝃)𝑛+𝑚
+𝜆𝑝(𝝃)𝑛
+(35)
+The growth rate of update step-length about 𝑆𝐸𝑖(𝜽) at non-stiﬀness point is
+‖‖‖
+1
+2𝜆𝑝+1(𝝃)𝑛+𝑚∇𝜽𝑆𝐸𝑝+1(𝜽)𝑛+𝑚‖‖‖
+‖‖‖
+1
+2𝜆𝑝+1(𝝃)𝑛∇𝜽𝑆𝐸𝑝+1(𝜽)𝑛‖‖‖
+=
+‖‖‖∇𝜽𝑆𝐸𝑝+1(𝜽)𝑛+𝑚‖‖‖
+‖‖∇𝜽𝑆𝐸𝑝+1(𝜽)𝑛‖‖
+⋅𝜆𝑝+1(𝝃)𝑛+𝑚
+𝜆𝑝+1(𝝃)𝑛
+(36)
+If we view 𝜆𝑖(𝝃)𝑛+𝑚
+𝜆𝑖(𝝃)𝑛
+as a weighting term, in the light of Formulas (34)-(36), it can be derived that LA-PINN applies a greater weighting 
+to the growth rate of the gradient about 𝑆𝐸for stiﬀness points during 𝑚training epochs.
+Based on the mentioned above, when encountering stiﬀness points, the LA-PINN leverages the point error-based weights distrib-
+utor LANs to increase the growth rate of weight 𝜆𝑖, and by using the 𝜆𝑖growth rate as a scale, the growth rate of the update gradient 
+about point error is weighted. This is the weighting mechanism of LA-PINN, progressively assigning increasing weights on stiﬀness 
+points and gradually enhancing the update gradient (i.e., step-length) for 𝑆𝐸to facilitate the error reduction towards zero.
+3. Numerical examples
+In this section, we apply various PDE examples to demonstrate the performance of LA-PINN in predicting solutions with the hard-
+to-ﬁt regions, which is typically marked by rapidly changing in spatial scale (i.e., sharp size) or fast-paced alteration in temporal 
+scale (i.e., stiﬀness area) [34]. Accordingly, the Navier-Stokes equation, 2-D Poisson equation, and Helmholtz equation are utilized 
+to test the convergence performance of LA-PINN at regions with sharp size, while the 1-D Burger equation, 2-D Burger equation, 
+Allen-Cahn equation, and Diﬀusion-reaction equation are employed to examine the ﬁtting performance at areas with stiﬀness points.
+All codes of LA-PINN model for solving these PDEs are programmed under TensorFlow 2.0 framework and are operated in a 
+laptop that conﬁgures NVIDIA RTX 3070 Ti for GPU and has i7-12700H for CPU. We set initial parameters of main net through 
+Xavier initialization method [35] and take the hyperbolic tangent (tanh) [36] as activation function. All training processes utilize 
+the Adam algorithm [37] for global optimization, followed by the L-BFGS algorithm [38] for ﬁne-tuning (except for Navier-Stokes 
+equation that only uses Adam algorithm), and the LANs update weights only in Adam optimizing procedure. Both optimization 
+algorithms optimize concerning the total loss function (⋆) that has already established the attentional function for each point 𝑆𝐸.
+In order to discuss the predictive performance of LA-PINN, we introduce the concept of 𝐿2 error:
+𝐿2 error =
+√∑𝑁
+𝑖=1 |̂𝑢(𝑥𝑖,𝑡𝑖) −𝑢(𝑥𝑖,𝑡𝑖)|2
+√∑𝑁
+𝑖=1 |𝑢(𝑥𝑖,𝑡𝑖)|2
+(37)
+where 𝑁denotes the number of high-ﬁdelity data points selected in the solution domain of the PDE example. The assessment of the 
+LA-PINN performance is implemented by calculating the Euclidean distance (namely, 𝐿2 error) at these points between the predicted 
+and exact solution. It should be pointed out that all 𝐿2 errors shown in examples are obtained by restarting and running the code 10 
+times, then calculating the mean of these outcomes.
+In practice, it is found that there is a signiﬁcant disparity in the weight values of each training point. For a more intuitive display 
+of the distribution pattern, the weight values in the following experimental examples are visualized as a logarithmic form:
+𝝀𝑇(𝝃)𝑙𝑜𝑔= ln(𝝀𝑇(𝝃) −min(𝝀𝑇(𝝃)) + 1)
+(38)
+Here, we add one to each weight to prevent them from becoming zero after taking the logarithm.
+3.1. Navier-Stokes equation
+In the ﬁrst example of numerical experiments, we evaluate the performance of our proposed approach by solving the lid-driven 
+cavity ﬂow problem governed by the Navier-Stokes (NS) equations, a classic benchmark in the ﬁeld of computational ﬂuid dynamics. 
+We initially present the results for the NS equation. Subsequently, we use the NS equation as a case study to explore the impact of 
+various parameter initialization methods for LANs on the computational results.
+3.1.1. The experimental results for Navier-Stokes equation
+The NS equation manifests itself in the subsequent format:
+𝑢𝑥+ 𝑣𝑦= 0,
+(39)
+𝑢𝑢𝑥+ 𝑣𝑢𝑦+ 1
+𝜌⋅𝑝𝑥−𝜈(𝑢𝑥𝑥+ 𝑢𝑦𝑦) = 0,
+(40)
+
+=== PAGE 8 ===
+Journal of Computational Physics 501 (2024) 112781
+8
+Y. Song, H. Wang, H. Yang et al.
+Fig. 2. Comparison of 𝐿2 errors across diﬀerent models at 100k training epochs.
+𝑢𝑣𝑥+ 𝑣𝑣𝑦+ 1
+𝜌⋅𝑝𝑦−𝜈(𝑣𝑥𝑥+ 𝑣𝑦𝑦) = 0.
+(41)
+Here, 𝜌 = 1 represents the density, and 𝜈= 0.01 denotes the viscosity, with 𝑥, 𝑦ranging within [0, 1]. Regarding the boundary 
+conditions, we set 𝑢 = 1, 𝑣 = 0 at the top boundary, and 𝑢 = 0, 𝑣 = 0 on all other boundaries. The LA-PINN model comprises a fully 
+connected architecture, including an input layer with two neurons (to input 𝑥, 𝑦), four hidden layers each containing 110 neurons, 
+and an output layer with three neurons, corresponding to the outputs ̂𝑢, ̂𝑣, ̂𝑝. The layer structure of the LANs is similar to the main 
+net, with variations only in the input and output layers as previously described. Four LANs are conﬁgured in total. Speciﬁcally, 
+two of these LANs are dedicated to the loss component of boundary conditions, each corresponding to 𝑢and 𝑣(i.e., LANbu and 
+LANbv). For the residuals of governing equations, LANrc is designated to control the point 𝑆𝐸arising from the continuity equation 
+(Eq. (39)), while LANrm is assigned to weight the residuals in the two momentum equations (Eq. (40) and (41)). The loss function 
+for NS equation can be expressed as:
+⋆= ⋆
+𝑏𝑢+ ⋆
+𝑏𝑣+ ⋆
+𝑟𝑐+ ⋆
+𝑟𝑚
+(42)
+where four loss components are obtained by allowing point errors to pass through the four aforementioned LANs. In this NS equation 
+case, we select 100 training points individually from each of four boundaries and choose 10000 training points from the residuals 
+of governing equations. The initial learning rate of Adam optimizer is set to 1e-4 for main net and 2e-4 for LANs. We exclusively 
+adopt the Adam optimizer to optimize the LA-PINN model [32], as the combined “Adam + L-BFGS” strategy has not shown superior 
+performance in practice. It should be noted that using only the Adam optimizer may lead to ﬂuctuating predictions in solving this NS 
+problem [39]. The adaptive learning rate mechanism of Adam algorithm might struggle to rapidly adapt to the complex loss surface 
+associated with NS equation during training. It typically requires several epochs to adequately adjust and ﬁnd the local minimum 
+loss. To address this, we monitor three predictive 𝐿2 errors for 𝑢, 𝑣, and 𝑝at every 10-epochs interval. The model parameters 
+corresponding to the minimum sum of these three 𝐿2 errors are then saved as the best model to eﬀectively mitigate the issue of 
+ﬂuctuating predictions.
+After running the code 10 times to calculate the average, the results at 100k training epochs, as shown in Fig. 2, demonstrate that 
+LA-PINN signiﬁcantly outperforms PINN and SA-PINN in terms of the predictive 𝐿2 error for 𝑢, 𝑣, 𝑝. Vanilla PINN fails to accurately 
+predict NS equation even after 100k epochs. Fig. 3 shows a good predicted result of LA-PINN in solving NS equations compared 
+with the exact solutions. In addition, the 𝐿2 errors of LA-PINN here are smaller than those reported in the investigation by Wang 
+et al. [21].
+We focus on the solution of LA-PINN in velocity ﬁeld. Predictions for 𝑣largely agree with the exact solution at 𝑦 = 0.25 and 
+𝑦 = 0.75, whereas a comparatively notable discrepancy for 𝑢is observed within the 𝑥range of [0.2, 0.8], as evidenced in Fig. 4a and 
+4b. Accordingly, LA-PINN “intelligently” identiﬁes this situation and progressively increases weight values during training process to 
+facilitate convergence of training points in this area, as clearly visualized in Fig. 5. The gradually brightening colours of the points 
+within [0.2, 0.8] from Fig. 5a to 5d indicate the emphasis LANs place on weighting this area. This demonstrates the focus of LA-PINN 
+on ﬁtting hard-to-ﬁt regions with sharp variations.
+3.1.2. The impact of diﬀerent parameter initialization methods for LANs
+In this subsection, we assess the impact of various LANs’ parameter initialization methods on the training outcomes. For the 
+comparative analysis, we employ six methods that are feasible for linear networks. These methods, which include Gaussian, LeCun 
+Normal, He Normal, Small Random Numbers (SRN), Xavier, and Constant Initialization, are each applied across 10 runs of the 
+code to generate average predictions. Considering the ﬂuctuating predictions over training epochs when solving the NS equations, 
+we select two speciﬁc epochs for observation: an early, non-converged stage at 20k epochs, and a later stage where training has 
+reached convergence at 100k epochs. As observed in Fig. 6, the LA-PINN models initialized using Gaussian and LeCun methods 
+
+=== PAGE 9 ===
+Journal of Computational Physics 501 (2024) 112781
+9
+Y. Song, H. Wang, H. Yang et al.
+Fig. 3. The comparison between the predicted and exact solution of Navier-Stokes equation. Speciﬁcally, 𝐿2 error for 𝑢is 3.84e-02, for 𝑣is 4.92e-02, and for 𝑝is 
+2.04e-01.
+have comparatively better predictive performance at 20k epochs. However, at 100k epochs, they exhibit a slight reduction in 𝐿2
+errors, indicating challenges in achieving model convergence with these two initialization approaches. In contrast, the Constant 
+method (where the constant is set to 1), while not the best performer at 20k epochs, shows a signiﬁcant error decrease at 100k 
+epochs, eventually becoming the most eﬀective among the six methods. This error reduction between 20k and 100k epochs under 
+the Constant method highlights its positive impact on model convergence.
+The Gauss and LeCun initialization methods introduce greater randomness into the initial weight distribution, which may help LA-
+PINN model rapidly reduce errors during the early training stage. However, this initial randomness might lead to issues like gradient 
+vanishing or exploding in the later stages, resulting in the instability of model performance and diﬃculty of model convergence. 
+Conversely, the Constant initialization approach assigns the same weight to each point error in LA-PINN at the beginning and 
+honours the original error distribution to ensure the stability of initial training. It then modiﬁes the weight distribution via changing 
+LAN parameters throughout the later training process, thereby aiding the error minimization and steadily guiding the model towards 
+convergence.
+We also experimented with diﬀerent initial constants for diﬀerent LANs. For example, since the boundary condition loss of NS 
+equation is larger than the residual during training, we set the initial parameters of LANb to 2 and LANr to 1. However, the 
+prediction results were much worse compared to the case where both were initialized at 1, owing to such initial bias can easily 
+induce instability of the model training.
+In subsequent experiments of other PDEs, we found that the constant 1 initialization for all LANs consistently outperformed other 
+initialization methods. Therefore, the results presented in the following experiments all employ this initialization strategy.
+3.2. 2-D Poisson equation
+We consider a 2-D Poisson equation that is widely applied in the electromagnetism ﬁeld.
+−Δ𝑢(𝑥,𝑦) = 2𝜋2 sin(𝜋𝑥)sin(𝜋𝑦),
+𝑥,𝑦∈Ω
+(43)
+𝑢(𝑥,𝑦) = sin(𝜋𝑥)sin(𝜋𝑦),
+𝑥,𝑦∈𝜕Ω
+(44)
+The analytical solution of this equation is:
+𝑢(𝑥,𝑦) = sin(𝜋𝑥)sin(𝜋𝑦)
+(45)
+The experimental results for the 2-D Poisson equation are all generated by a main net with [2, 50, 50, 50, 50, 1] fully-connected 
+structure. The main net has 2 input neurons corresponding to 𝑥and 𝑦, 4 hidden layers of 50 neurons each, and an output layer with 
+
+=== PAGE 10 ===
+Journal of Computational Physics 501 (2024) 112781
+10
+Y. Song, H. Wang, H. Yang et al.
+Fig. 4. The solution of LA-PINN for NS equation when 𝑦= 0.25𝑚and 𝑦= 0.75𝑚.
+one outcome corresponding to the predicted solution ̂𝑢(𝑥, 𝑦). As for the conﬁguration of LANs, two LANs are respectively used to 
+control 𝑟and 𝑏in this no initial condition problem. We set the layer sizes of LANs to [1, 50, 50, 50, 50, 1], closely matching the 
+main net. 10k iterations of Adam are done for global optimization, followed by 10k L-BFGS operated for ﬁne-tuning. Additionally, 
+the number of points chosen from the boundary condition and governing equation residual is set to 𝑁𝑏= 200 and 𝑁𝑟= 8000, 
+respectively. On account of there being four boundaries in the 𝑥-𝑦domain, only 50 points are allocated to each boundary. The Adam 
+optimizer for main net and LANs has the same initial learning rate of 1e-3.
+As shown in Fig. 7, the LA-PINN model has good accuracy in solving Poisson equation. We achieve 5.83e-5 for 𝐿2 error, an order 
+of magnitude smaller than 2.21e-4 of SA-PINN proposed in [24]. Remarkably, for the sake of comparing the performance of LA-PINN 
+with other models, all settings are conﬁgured to be the same.
+The A-10k and L-10k in Fig. 8 denote using Adam and L-BFGS optimizers to individually run 10k iterations. It could be observed 
+that the LA-PINN model can reach an evidently higher accuracy than PINN and SA-PINN that have trained 10k epochs, even only 
+training 1k iterations of Adam and L-BFGS. The shaded area around the curve in Fig. 8 represents the variation of standard deviation 
+over training epochs, which calculated after running the code ten times. LA-PINN has relatively small standard deviations at various 
+epochs, indicating its stable characteristics during training.
+From Figs. 9 and 10, the point colour on boundaries is all bright while the point colour in the inner area has a partly blue colour; 
+it can be described that points are assigned higher weight values at the boundary than points at residual when boundary points have 
+lower mean loss gradients. Observing from Fig. 10a to Fig. 10c, the area of blue points gradually diminishes across 85 epochs. This 
+shows that as the mean gradient diﬀerence between the boundary and residual lessens, the discrepancy in weight distributions also 
+correspondingly decreases. Notice that the LA-PINN likewise allocates high weights on the regions where 𝑢values change rapidly 
+in spatial scale, as depicted in Figs. 7 and 10a. This implies that the LA-PINN can give the spatially fast-alteration region relatively 
+higher weights to promote its convergence when this region has low update gradients at the initial stage of training.
+3.3. Burger equation
+We discuss the burger equation in this part, a benchmark ﬂuid mechanics equation. It has the form as follows:
+𝑢𝑡+ 𝑢𝑢𝑥−(0.01∕𝜋)𝑢𝑥𝑥= 0,
+𝑥∈[−1,1],𝑡∈[0,1],
+(46)
+𝑢(0,𝑥) = −sin(𝜋𝑥),
+(47)
+
+=== PAGE 11 ===
+Journal of Computational Physics 501 (2024) 112781
+11
+Y. Song, H. Wang, H. Yang et al.
+Fig. 5. The evolution of weights distribution for NS equation. (For interpretation of the colours in the ﬁgure(s), the reader is referred to the web version of this 
+article.)
+Fig. 6. Comparisons of 𝐿2 errors across diﬀerent initialization methods at 20k and 100k training epochs. Here, “Average 20k” and “Average 100k” respectively 
+represent the average 𝐿2 error of 𝑢, 𝑣, and 𝑝at 20k and 100k epochs, serving as a comprehensive evaluation for the prediction results.
+
+=== PAGE 12 ===
+Journal of Computational Physics 501 (2024) 112781
+12
+Y. Song, H. Wang, H. Yang et al.
+Fig. 7. The comparison between the predicted and exact solution of Poisson equation.
+Fig. 8. The 𝐿2 error of Poisson equation at diﬀerent training epochs.
+Fig. 9. The mean gradient of individual loss components throughout 200 epochs.
+𝑢(𝑡,−1) = 𝑢(𝑡,1) = 0.
+(48)
+The main net of LA-PINN is fully connected with a layer structure including 1 input layer of two neurons, 8 hidden layers with 
+20 neurons each, and 1 output layer with one neuron. LANs have the same structure except for the input layer with only one neuron. 
+We select 100, 200, and 10000 points from the initial condition, boundary condition, and residual, respectively. All initial learning 
+rates for Adam optimizer in main net and LANs are set to 1e-3.
+
+=== PAGE 13 ===
+Journal of Computational Physics 501 (2024) 112781
+13
+Y. Song, H. Wang, H. Yang et al.
+Fig. 10. The evolution of weights distribution for Poisson equation at each training point. The points weight distributions represent the 10th, 50th, 85th, and 200th 
+epochs, respectively, as we navigate from left to right and from top to bottom.
+Fig. 11. The comparison between the predicted and exact solution of Burger equation.
+Fig. 11 shows a good result of LA-PINN, compared with the exact solution. It is capable of accurately solving this burger equation 
+under the observation of diﬀerent times, as demonstrated in Fig. 12.
+To compare the performance of LA-PINN, PINN, and SA-PINN, we allow all the settings, including net architecture, points number, 
+learning rate, and so forth, to keep consistent. It can be found in Fig. 13, a 2.83e-4 mean 𝐿2 error is obtained from LA-PINN after 
+10 runs, which is better than 4.80e-4 achieved by SA-PINN. More importantly, the LA-PINN model demonstrates considerable 
+
+=== PAGE 14 ===
+Journal of Computational Physics 501 (2024) 112781
+14
+Y. Song, H. Wang, H. Yang et al.
+Fig. 12. The solution of Burger equation at diﬀerent times using LA-PINN.
+Fig. 13. The 𝐿2 error of 1-D Burger equation at diﬀerent training epochs.
+Fig. 14. The mean gradient of individual loss components throughout 200 epochs.
+predictive capability with 5.62e-3 𝐿2 error after merely 1k training epochs, reﬂecting that the proposed novel architecture has a 
+rapid convergence attribute.
+The mean gradient of the residual is consistently lower than the boundary gradient, with the diﬀerence between them gradually 
+widening in Fig. 14. This means that the weights of the points in the residual should progressively increase to assist points with 
+smaller gradients in accelerating the procedure of minimizing point 𝑆𝐸. Fig. 15 illustrates this phenomenon: as the number of 
+epochs rises in Figures from 15a to 15d, the area of the red lines (representing larger values) within the 𝑥-𝑡domain regularly 
+expands. In addition, we would add that the points in the stiﬀness region with rapid changes in timescale, which are located at the 
+area with 𝑥 = 0, are assigned relatively higher weight values during training epochs, as depicted in Fig. 15a, 15c, and 15d; noticeable 
+red lines appear at the area with 𝑥 = 0.
+
+=== PAGE 15 ===
+Journal of Computational Physics 501 (2024) 112781
+15
+Y. Song, H. Wang, H. Yang et al.
+Fig. 15. The evolution of weights distribution for 1-D Burger equation.
+3.4. 2D Burger equation
+In this section, the solving results of a 2D burger equation are reported.
+𝑢𝑡+ 𝑢𝑢𝑥+ 𝑣𝑢𝑦= 𝑣(𝑢𝑥𝑥+ 𝑢𝑦𝑦),
+(49)
+𝑣𝑡+ 𝑢𝑣𝑥+ 𝑣𝑣𝑦= 𝑣(𝑣𝑥𝑥+ 𝑣𝑦𝑦).
+(50)
+The equation could be analytically solved as
+𝑢(𝑥,𝑦,𝑡) = 3
+4 −1
+4[1 + 𝑒𝑥𝑝(−4𝑥+ 4𝑦−𝑡
+32𝑣
+)]−1
+(51)
+𝑣(𝑥,𝑦,𝑡) = 3
+4 + 1
+4[1 + 𝑒𝑥𝑝(−4𝑥+ 4𝑦−𝑡
+32𝑣
+)]−1
+(52)
+Where 𝑥, 𝑦, and 𝑡all belong to the interval [0, 1]. According to the governing equations and analytical solution, the training points 
+are produced from initial and boundary conditions (with corresponding 𝑢, 𝑣values) along with the residual (without exact 𝑢, 𝑣
+values) by randomly selecting 𝑁0 = 100, 𝑁𝑏= 200, and 𝑁𝑟= 10000 points from respective datasets. For this two outputs problem, 
+two corresponding terms for 𝑢and 𝑣exist in each loss component, collectively constituting the total loss, namely
+⋆= ⋆
+0𝑢+ ⋆
+0𝑣+ ⋆
+𝑏𝑢+ ⋆
+𝑏𝑣+ ⋆
+𝑟𝑢+ ⋆
+𝑟𝑣
+(53)
+It should be pointed out that three LANs remain to be used to build attentional function, and the loss sub-components of 𝑢and 𝑣are 
+included in one LAN to be weighted.
+Three neurons input layer, 8 hidden layers of 20 neurons, and 2 neurons output layer are net conﬁgurations for this 2-D equation. 
+The initial learning rates set for all optimizers are 1e-3 in the main net and LANs.
+We adopt the same manner of ﬁgure showing as in paper [24] for comparison. The LA-PINN could achieve good accuracy in 
+predicting the solution 𝑢and 𝑣, regardless of observing at diﬀerent times or values of 𝑦, as shown in Fig. 16. Moreover, for the 
+
+=== PAGE 16 ===
+Journal of Computational Physics 501 (2024) 112781
+16
+Y. Song, H. Wang, H. Yang et al.
+Fig. 16. The comparison between the predicted and exact solution for the 2-D Burger equation. The solutions at 𝑡 = 0.2, 0.5, 1 are displayed within the same ﬁgure. 
+From top to bottom, the ﬁrst row presents the solution for 𝑢, while the second row shows the solution for 𝑣. From left to right, the ﬁrst column depicts the solution at 
+𝑦 = 1∕3, and the second column illustrates the solution at 𝑦 = 2∕3.
+Table 1
+𝐿2 error of 2-D Burger equation.
+𝐿2 error 
+at various epochs
+LA-PINN
+PINN
+SA-PINN
+A-1k; L-1k
+𝑢: 1.54e-4
+𝑣: 1.38e-4
+𝑢: 9.0e-4
+𝑣: 8.59e-4
+𝑢: 4.64e-4
+𝑣: 3.45e-4
+A-10k; L-10k
+𝑢: 1.15e-05
+𝑣: 9.32e-06
+𝑢: 6.82e-4
+𝑣: 6.24e-4
+𝑢: 3.64e-4
+𝑣: 2.91e-4
+hard-to-ﬁt area from about 𝑥 = 0.1 to 𝑥 = 0.7, the predictive eﬃcacy of LA-PINN is markedly more advanced than those reported in 
+[24].
+Table 1 illustrates that the LA-PINN has the best performance in solving the 2-D burger equation either at 1k iterations or at 10k 
+iterations using Adam and L-BFGS, compared with PINN and SA-PINN. With only 1k epochs, its predictive performance surpasses 
+that of other models at 10k epochs, and its 𝐿2 error still has a signiﬁcant reduction when the epoch reaches 10k. In contrast, this 
+reduction is not manifested apparently in PINN and SA-PINN, indicating that the proposed LA-PINN retains a notable capacity for 
+converging to the optimal solution when navigating the challenges of 2-D burger equation that is prone to local minimization [40].
+3.5. Helmholtz equation
+Here we illustrate the eﬃcacy of LA-PINN in solving the Helmholtz equation.
+𝑢𝑥𝑥+ 𝑢𝑦𝑦+ 𝑘2𝑢−𝑞(𝑥,𝑦) = 0,
+𝑥∈[−1,1],𝑦∈[−1,1]
+(54)
+
+=== PAGE 17 ===
+Journal of Computational Physics 501 (2024) 112781
+17
+Y. Song, H. Wang, H. Yang et al.
+Fig. 17. The comparison between the predicted and exact solution of Helmholtz equation.
+Fig. 18. The solution of LA-PINN for Helmholtz equation.
+𝑢(−1,𝑦) = 𝑢(1,𝑦) = 𝑢(𝑥,−1) = 𝑢(𝑥,1) = 0
+(55)
+The forcing term is
+𝑞(𝑥,𝑦) = −(𝜋)2 sin(𝜋𝑥)sin(4𝜋𝑦)
+(56)
+−(4𝜋)2 sin(𝜋𝑥)sin(4𝜋𝑦)
+(57)
++ 𝑘2 sin(𝜋𝑥)sin(4𝜋𝑦)𝑤
+(58)
+which leads to an analytical solution:
+𝑢(𝑥,𝑦) = sin(𝜋𝑥)sin(4𝜋𝑦)
+(59)
+In this problem, we use [2, 50, 50, 50, 50, 1] layer sizes to conﬁgure main net and LANs (except for the input layer). 𝑁𝑏= 400, 
+𝑁𝑟= 20000, and learning rate equals to 1e-3 are basic settings. The results can be observed from Figs. 17 and 18; LA-PINN realizes 
+an appreciable level of predictive accuracy when solving the Helmholtz equation.
+By observing the 𝐿2 errors of various models at diﬀerent epochs in Fig. 19, we can ﬁnd that LA-PINN showcases a signiﬁcantly 
+lower error compared to the other two models at only 2k training epochs. When the epoch count reaches 10k, the error contracts to 
+2.29e-4, considerably less than PINN, SA-PINN, and the error reported in [21].
+Figs. 20 and 21 demonstrate that at the initial stage of training epochs, a signiﬁcant gap exists between the mean gradients of 
+boundary condition and residuals—the gradient of boundary condition is extremely small, approximating zero, while that of the 
+residual is obviously larger. This gap inﬂuences the weights distribution, leading to a marked contrast between the boundary and 
+internal regions, as shown in Fig. 21a. The LA-PINN allocates relatively minor weights for residual points with a more substantial 
+gradient, lying many deep blue colour points within the internal space. Conversely, it assigns comparatively larger weights for points 
+with lesser gradients on the boundary condition, allocating nearly all bright colour points on the boundary. The gap in the gradients 
+begins to diminish after 100 epochs, along with changes happening in weights distribution, as portrayed in Figs. 21b, 21c, and 
+21d, there are gradually more high weight points (bright colour points) appearing at the inner region, and the diﬀerence in weight 
+distribution between boundary condition and residual becomes less noticeable. Furthermore, from Figs. 21a and 21b, we can see that 
+the high-weight points with bright colours are distributed in a grid pattern within the internal region. This means that the LA-PINN 
+
+=== PAGE 18 ===
+Journal of Computational Physics 501 (2024) 112781
+18
+Y. Song, H. Wang, H. Yang et al.
+Fig. 19. The 𝐿2 error of Helmholtz equation at diﬀerent training epochs.
+Fig. 20. The mean gradient of individual loss components throughout 300 epochs.
+also holds the capability to “identify” points undergoing rapid changes in the Helmholtz solution space and to accord them higher 
+weights.
+3.6. Allen-Cahn equation
+The Allen-Cahn (AC) equation, characterized by possessing stiﬀness region, has drawn broad interest in the investigations of 
+solving PDEs by PINN model [20,41,42]. In this context, we consider the subsequent AC equation form:
+𝑢𝑡−0.0001𝑢𝑥𝑥+ 5𝑢3 −5𝑢= 0,
+𝑥∈[−1,1], 𝑡∈[0,1],
+(60)
+𝑢(𝑥,0) = 𝑥2 cos(𝜋𝑥),
+(61)
+𝑢(𝑡,−1) = 𝑢(𝑡,1),
+(62)
+𝑢𝑥(𝑡,−1) = 𝑢𝑥(𝑡,1).
+(63)
+The main net of LA-PINN is trained using layer sizes with [2, 128, 128, 128, 128, 1], and we set 𝑁0 = 100, 𝑁𝑏= 100, and 𝑁𝑟= 20000
+as well as the learning rate of 1e-3 as basic conﬁgurations. Given that the boundary conditions of AC equation exhibit periodic 
+alteration, which signiﬁcantly hinders the model convergence, two LANs are deployed on the loss component of boundary conditions 
+corresponding to Equations (62) and (63), respectively. That is to say, we have four LANs, and they are subjected to simultaneous 
+training and parameter updating along with the main net.
+After training 100k iterations for Adam and 100k for L-BFGS, we obtain an 8.22e-3 𝐿2 error much better than both PINN and 
+SA-PINN models (Table 2).
+The results can be found in Fig. 22, revealing that LA-PINN performs well in addressing the AC problem. The stiﬀness region of 
+AC equation appears in the area with 𝑥 = 0, as shown in Fig. 23c and 23d. Accordingly, LA-PINN autonomously identiﬁes 𝑥 = 0 as a 
+“challenging” region through the distribution of weights within the space, a detail visible in Fig. 24. From the initiation of epochs, 
+the LANs promptly perceive this area and progressively increase the weights during the following training iterations, as demonstrated 
+
+=== PAGE 19 ===
+Journal of Computational Physics 501 (2024) 112781
+19
+Y. Song, H. Wang, H. Yang et al.
+Fig. 21. The evolution of weights distribution for Helmholtz equation.
+Table 2
+𝐿2 error of Allen-Cahn equation.
+𝐿2 error at 
+various epochs
+LA-PINN
+PINN
+SA-PINN
+A-100k; L-100k
+8.22e-3
+9.53e-1
+3.34e-2
+Fig. 22. The comparison between the predicted and exact solution of AC equation.
+
+=== PAGE 20 ===
+Journal of Computational Physics 501 (2024) 112781
+20
+Y. Song, H. Wang, H. Yang et al.
+Fig. 23. The solution of LA-PINN for AC equation at diﬀerent times.
+by the gradually deepening red colour of the line at 𝑥 = 0 in Fig. 24a-24d. It is found that LA-PINN can autonomously identify the 
+stiﬀness region and gradually increase weight values for the points in that region during training process. This validates what was 
+described in subsection 2.3.
+3.7. Diﬀusion-reaction equation
+We consider the diﬀusion-reaction equation in this section, which has extensive application scenarios in chemistry and biological 
+ﬁelds.
+The governing equation is:
+𝜕𝑢
+𝜕𝑡= 𝐷𝜕2𝑢
+𝜕𝑥2 + 𝑅(𝑥,𝑡),
+𝑥∈[−𝜋,𝜋], 𝑡∈[0,1],
+(64)
+here 𝐷= 1 denotes the diﬀusion coeﬃcient and 𝑢is deﬁned as the measure of solute concentration. 𝑅is the chemical reaction with 
+the expression:
+𝑅(𝑥,𝑡) = 𝑒−𝑡[3
+2 sin(2𝑥) + 8
+3 sin(3𝑥) + 15
+4 sin(4𝑥) + 63
+8 sin(8𝑥)
+]
+.
+(65)
+The initial and boundary conditions are as follows:
+𝑢(𝑥,0) =
+4
+∑
+𝑖=1
+sin(𝑖𝑥)
+𝑖
++ sin(8𝑥)
+8
+,
+(66)
+𝑢(−𝜋,𝑡) = 𝑢(𝜋,𝑡) = 0
+(67)
+
+=== PAGE 21 ===
+Journal of Computational Physics 501 (2024) 112781
+21
+Y. Song, H. Wang, H. Yang et al.
+Fig. 24. The evolution of weights distribution for AC equation.
+Fig. 25. The solution of LA-PINN for Diﬀusion-reaction equation at diﬀerent times.
+The analytical solution is described as:
+𝑢(𝑥,𝑡) = 𝑒−𝑡
+[ 4
+∑
+𝑖=1
+sin(𝑖𝑥)
+𝑖
++ sin(8𝑥)
+8
+]
+.
+(68)
+
+=== PAGE 22 ===
+Journal of Computational Physics 501 (2024) 112781
+22
+Y. Song, H. Wang, H. Yang et al.
+Fig. 26. The evolution of weights distribution for Diﬀusion-reaction equation.
+We utilize a layer structure of [2, 50, 50, 50, 50, 50, 1] as the main net for predicting ̂𝑢. Three loss components are associated with 
+three diﬀerent LANs, corresponding respectively to initial condition, boundary condition, and the residual of governing equations.
+Fig. 25 provides a visual comparison between the predicted and exact results at 𝑡 = 0.25 and 𝑡 = 0.75. It is particularly noteworthy 
+that the LA-PINN sustains a high level of predictive precision in regions of rapidly spatial change over time, exempliﬁed within the 
+[-1, 1] domain. To better ﬁt these challenging areas, LANs increase the weights assigned to them throughout training process. This 
+is evident in Fig. 26, where the colours in these diﬃcult regions become progressively brighter as the number of training epochs 
+increases.
+In a comparative analysis involving PINN and SA-PINN, Fig. 27 shows that LA-PINN consistently exhibits a lower 𝐿2 error across 
+various training epochs (with only 4.21e-05 error after 20k epochs). The more gradual slope of the error curve associated with 
+LA-PINN indicates an enhanced ability for quicker convergence compared to the other two models.
+4. Conclusion
+In this paper, to tackle the issue that the vanilla PINN model suﬀers from slow convergence speed and poor accuracy in approx-
+imating the solution at the hard-to-ﬁt region, we introduced a novel architecture named loss-attentional physics-informed neural 
+network (LA-PINN). This architecture pays attention to the control of loss error at each training point by allocating every indepen-
+dent loss component with a loss-attentional net (LAN). Proceeding by feeding point squared error (𝑆𝐸) into LAN, the “attentional 
+function” could be built to accomplish the task of distributing diﬀerent weights to diverse point errors. The point error-based dynamic 
+weighting approach employed in the LA-PINN architecture draws inspiration from the adversarial training process of the generator 
+and discriminator in the Generative Adversarial Networks (GAN), with one implementing gradient ascent and the other gradient 
+descent. In LA-PINN, the main net, which delivers the predictive solution, shoulders the responsibility of minimizing loss function 
+via gradient descent, while the LANs take on the role of assigning diﬀerent weights to each point 𝑆𝐸using gradient ascent. When 
+encountering stiﬀness points, LA-PINN model can increase the growth rate of weights at such points and use this growth rate as a 
+scale to multiply the growth rate of the update gradient for point 𝑆𝐸, thereby aiding the convergence by this weighting mechanism.
+
+=== PAGE 23 ===
+Journal of Computational Physics 501 (2024) 112781
+23
+Y. Song, H. Wang, H. Yang et al.
+Fig. 27. The 𝐿2 error of Diﬀusion-reaction equation at diﬀerent training epochs.
+Numerical experiments of several benchmark PDEs indicate that LA-PINN outperforms both PINN and SA-PINN in predictive 
+accuracy, given the same basic settings and number of training epochs. The predicted 𝐿2 error is lower by 1-2 orders of magnitude 
+than other methods. More importantly, it showcases an impressively fast convergence capability, with high accuracy at merely 1k 
+Adam and 1k L-BFGS epochs. Additionally, LA-PINN exhibits “intelligence” in its assignment of weights. Not only can LA-PINN 
+distributes higher weights to point errors with smaller update gradients and relatively lower weights to those with larger gradients, 
+but it can also identify points in regions with sharp size or stiﬀness feature, providing them with higher weights, which in turn 
+facilitates the minimization of their errors.
+Despite the LA-PINN architecture demonstrating remarkable performance in prediction accuracy and convergence speed, we only 
+analysed the weighting mechanism, lacking a deeper theoretical interpretation for this algorithm. Currently, NTK can yield an initial 
+theoretical analysis for PINN model, which is a part of our future endeavour concerning the LA-PINN. It is projected that the LA-PINN 
+framework holds immense potential, notably in tasks with multiple loss components. Collaborating multiple networks in LA-PINN 
+architecture may signiﬁcantly boost predictive performance when dealing with complex equation problems. In addition, investigating 
+the update algorithms for each LAN and exploring the alternatives for main net will also be essential research directions for us in the 
+future.
+CRediT authorship contribution statement
+Yanjie Song: Writing – original draft, Validation, Software, Methodology, Investigation, Formal analysis. He Wang: Writing – 
+review & editing, Supervision, Conceptualization. He Yang: Writing – review & editing. Maria Luisa Taccari: Writing – review & 
+editing, Conceptualization. Xiaohui Chen: Writing – review & editing, Supervision, Conceptualization.
+Declaration of competing interest
+The authors declare that they have no known competing ﬁnancial interests or personal relationships that could have appeared to 
+inﬂuence the work reported in this paper.
+Data availability
+Data will be made available on request.
+References
+[1] Y. LeCun, Y. Bengio, G. Hinton, Deep learning, Nature 521 (2015) 436–444.
+[2] M. Raissi, P. Perdikaris, G.E. Karniadakis, Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving 
+nonlinear partial diﬀerential equations, J. Comput. Phys. 378 (2019) 686–707.
+[3] M. Raissi, Forward-backward stochastic neural networks: deep learning of high-dimensional partial diﬀerential equations, arXiv preprint, arXiv :1804 .07010, 
+2018.
+[4] M. Dissanayake, N. Phan-Thien, Neural-network-based approximations for solving partial diﬀerential equations, Commun. Numer. Methods Eng. 10 (1994) 
+195–201.
+[5] D. Zhang, L. Lu, L. Guo, G.E. Karniadakis, Quantifying total uncertainty in physics-informed neural networks for solving forward and inverse stochastic problems, 
+J. Comput. Phys. 397 (2019) 108850.
+[6] A.G. Baydin, B.A. Pearlmutter, A.A. Radul, J.M. Siskind, Automatic diﬀerentiation in machine learning: a survey, J. Mach. Learn. Res. 18 (2018) 1–43.
+[7] S. Cai, Z. Mao, Z. Wang, M. Yin, G.E. Karniadakis, Physics-informed neural networks (PINNs) for ﬂuid mechanics: a review, Acta Mech. Sin. 37 (2021) 1727–1738.
+[8] J. Willard, X. Jia, S. Xu, M. Steinbach, V. Kumar, Integrating scientiﬁc knowledge with machine learning for engineering and environmental systems, ACM 
+Comput. Surv. 55 (2022) 1–37.
+
+=== PAGE 24 ===
+Journal of Computational Physics 501 (2024) 112781
+24
+Y. Song, H. Wang, H. Yang et al.
+[9] T. Praditia, Physics-informed neural networks for learning dynamic, distributed and uncertain systems, https://doi .org /10 .18419 /opus -13229, 2023.
+[10] X. Meng, Z. Li, D. Zhang, G.E. Karniadakis, PPINN: parareal physics-informed neural network for time-dependent PDEs, Comput. Methods Appl. Mech. Eng. 370 
+(2020) 113250.
+[11] L. Yang, X. Meng, G.E. Karniadakis, B-PINNs: Bayesian physics-informed neural networks for forward and inverse PDE problems with noisy data, J. Comput. 
+Phys. 425 (2021) 109913.
+[12] S. Cai, Z. Wang, S. Wang, P. Perdikaris, G.E. Karniadakis, Physics-informed neural networks for heat transfer problems, J. Heat Transf. 143 (2021) 060801.
+[13] G.E. Karniadakis, I.G. Kevrekidis, L. Lu, P. Perdikaris, S. Wang, L. Yang, Physics-informed machine learning, Nat. Rev. Phys. 3 (2021) 422–440.
+[14] L. Lu, X. Meng, Z. Mao, G.E. Karniadakis, DeepXDE: a deep learning library for solving diﬀerential equations, SIAM Rev. 63 (2021) 208–228.
+[15] A.F. Psaros, K. Kawaguchi, G.E. Karniadakis, Meta-learning PINN loss functions, J. Comput. Phys. 458 (2022) 111121.
+[16] R.L. Burden, J.D. Faires, A.M. Burden, Numerical Analysis, Cengage learning, 2015.
+[17] E. Kharazmi, Z. Zhang, G.E. Karniadakis, Variational physics-informed neural networks for solving partial diﬀerential equations, arXiv preprint, arXiv :1912 .
+00873, 2019.
+[18] J. Yu, L. Lu, X. Meng, G.E. Karniadakis, Gradient-enhanced physics-informed neural networks for forward and inverse PDE problems, Comput. Methods Appl. 
+Mech. Eng. 393 (2022) 114823.
+[19] D. Liu, Y. Wang, A dual-dimer method for training physics-constrained neural networks with minimax architecture, Neural Netw. 136 (2021) 112–125.
+[20] C.L. Wight, J. Zhao, Solving Allen-Cahn and Cahn-Hilliard equations using the adaptive physics informed neural networks, arXiv preprint, arXiv :2007 .04542, 
+2020.
+[21] S. Wang, Y. Teng, P. Perdikaris, Understanding and mitigating gradient ﬂow pathologies in physics-informed neural networks, SIAM J. Sci. Comput. 43 (2021) 
+A3055–A3081.
+[22] Z. Xiang, W. Peng, X. Liu, W. Yao, Self-adaptive loss balanced physics-informed neural networks, Neurocomputing 496 (2022) 11–34.
+[23] S. Wang, X. Yu, P. Perdikaris, When and why PINNs fail to train: a neural tangent kernel perspective, J. Comput. Phys. 449 (2022) 110768.
+[24] L.D. McClenny, U.M. Braga-Neto, Self-adaptive physics-informed neural networks, J. Comput. Phys. 474 (2023) 111722.
+[25] W. Li, C. Zhang, C. Wang, H. Guan, D. Tao, Revisiting PINNs: generative adversarial physics-informed neural networks and point-weighting method, arXiv 
+preprint, arXiv :2205 .08754, 2022.
+[26] G. Zhang, H. Yang, F. Zhu, Y. Chen, x. zheng, Dasa-Pinns: Diﬀerentiable Adversarial Self-Adaptive Pointwise Weighting Scheme for Physics-Informed Neural 
+Networks. Available at SSRN: https://ssrn .com /abstract =4376049, https://doi .org /10 .2139 /ssrn .4376049.
+[27] S.J. Anagnostopoulos, J.D. Toscano, N. Stergiopulos, G.E. Karniadakis, Residual-based attention and connection to information bottleneck theory in PINNs, arXiv 
+preprint, arXiv :2307 .00379, 2023.
+[28] P.-H. Chiu, J.C. Wong, C. Ooi, M.H. Dao, Y.-S. Ong Can-pinn, A fast physics-informed neural network based on coupled-automatic–numerical diﬀerentiation 
+method, Comput. Methods Appl. Mech. Eng. 395 (2022) 114909.
+[29] J. Li, J. Chen, B. Li, Gradient-optimized physics-informed neural networks (GOPINNS): a deep learning method for solving the complex modiﬁed KdV equation, 
+Nonlinear Dyn. 107 (2022) 781–792.
+[30] S. Ruder, An overview of gradient descent optimization algorithms, arXiv preprint, arXiv :1609 .04747, 2016.
+[31] R. Bischof, M. Kraus, Multi-objective loss balancing for physics-informed deep learning, arXiv preprint, arXiv :2110 .09813, 2021.
+[32] X. Jin, S. Cai, H. Li, G.E. Karniadakis, NSFnets (Navier-Stokes ﬂow nets): physics-informed neural networks for the incompressible Navier-Stokes equations, J. 
+Comput. Phys. 426 (2021) 109951.
+[33] Y. Liu, L. Cai, Y. Chen, B. Wang, Physics-informed neural networks based on adaptive weighted loss functions for Hamilton-Jacobi equations, Math. Biosci. Eng. 
+19 (2022) 12866–12896.
+[34] G.-M. Gie, Y. Hong, C.-Y. Jung, Semi-analytic PINN methods for singularly perturbed boundary value problems, arXiv preprint, arXiv :2208 .09145, 2022.
+[35] X. Glorot, Y. Bengio, Understanding the diﬃculty of training deep feedforward neural networks, in: Proceedings of the Thirteenth International Conference on 
+Artiﬁcial Intelligence and Statistics, JMLR Workshop and Conference Proceedings, 2010, pp. 249–256.
+[36] E. Fan, Extended tanh-function method and its applications to nonlinear equations, Phys. Lett. A 277 (2000) 212–218.
+[37] D.P. Kingma, J. Ba Adam, A method for stochastic optimization, arXiv preprint, arXiv :1412 .6980, 2014.
+[38] D.C. Liu, J. Nocedal, On the limited memory BFGS method for large scale optimization, Math. Program. 45 (1989) 503–528.
+[39] S. Hu, M. Liu, S. Zhang, S. Dong, R. Zheng, Physics-informed neural network combined with characteristic-based split for solving Navier–Stokes equations, Eng. 
+Appl. Artif. Intell. 128 (2024) 107453.
+[40] C. Bajaj, L. McLennan, T. Andeen, A. Roy, Recipes for when physics fails: recovering robust learning of physics informed neural networks, Mach. Learn.: Sci. 
+Technol. 4 (2023) 015013.
+[41] H. Xu, J. Chen, F. Ma, Adaptive deep learning approximation for Allen-Cahn equation, in: International Conference on Computational Science, Springer, 2022, 
+pp. 271–283.
+[42] R. Mattey, S. Ghosh, A novel sequential method to train physics informed neural networks for Allen Cahn and Cahn Hilliard equations, Comput. Methods Appl. 
+Mech. Eng. 390 (2022) 114474.

@@ -1,0 +1,23 @@
+{
+  "source": "/Users/suchotin/pinn/thesis/work/presentation/Prezentatsiya_VKR.pptx",
+  "source_sha256": "8162ce802c5aa9d1e5d14a02086de6a13fda0489ffde07e1c97f00512a5ff123",
+  "changed_original_parts": [
+    "[Content_Types].xml",
+    "ppt/slides/slide8.xml",
+    "ppt/slides/_rels/slide8.xml.rels"
+  ],
+  "all_other_original_parts_unchanged": true,
+  "added_parts": [
+    "ppt/media/rev8_image.png",
+    "ppt/media/rev8_image2.png",
+    "ppt/media/rev8_image3.png",
+    "ppt/media/rev8_image4.png",
+    "ppt/media/rev8_image5.png",
+    "ppt/notesSlides/rev8_notesSlide1.xml",
+    "ppt/notesMasters/rev8_notesMaster1.xml",
+    "ppt/notesMasters/theme/rev8_theme3.xml",
+    "ppt/notesMasters/_rels/rev8_notesMaster1.xml.rels",
+    "ppt/notesSlides/_rels/rev8_notesSlide1.xml.rels"
+  ],
+  "slide_count": 15
+}

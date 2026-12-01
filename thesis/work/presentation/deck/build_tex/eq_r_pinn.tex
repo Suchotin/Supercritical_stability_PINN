@@ -1,0 +1,16 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        R_i=\Bigl(\frac{\partial u_\theta}{\partial t}+\frac{\partial f(u_\theta)}{\partial z}\Bigr)_{(z_i,\,t_i)},\\[2pt]
+        \mathcal L_r=\frac{1}{N_r}\sum_{i=1}^{N_r}R_i^2
+        \end{gathered}$
+\end{document}

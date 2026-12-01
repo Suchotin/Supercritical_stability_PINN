@@ -1,0 +1,10 @@
+{
+  "slide_count": 16,
+  "replaced_slide": 10,
+  "existing_parts_changed": [
+    "[Content_Types].xml",
+    "ppt/slides/slide10.xml",
+    "ppt/slides/_rels/slide10.xml.rels"
+  ],
+  "source_sha256": "b29a105bcc0abaa16997d8afe3a985759f820e207bed9293b2fb5c7c93dfdc1b"
+}

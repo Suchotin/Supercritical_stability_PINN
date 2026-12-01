@@ -1,0 +1,1117 @@
+{
+ "cases": {
+  "K20_N0p5": {
+   "tempa": {
+    "onset": {
+     "t": 2499.70008,
+     "ntpc": 3.205625037571328
+    },
+    "t_end": 2551.100022,
+    "period": 1.633320666666653,
+    "alpha": 0.11059618848069089
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2489.65,
+     "t_pre": 2451.9,
+     "cold_pct": 0.617659167315332,
+     "flow_mean": -1.5994754213821574,
+     "flow_end": -1.1297389997047436,
+     "onset": {
+      "t": 2451.9,
+      "ntpc": 3.15723230870123
+     },
+     "onset_dt": -47.80007999999998,
+     "onset_dN_pct": -1.509619132085449,
+     "period_pct": 0.0007755162209743816,
+     "alpha_ratio": 1.7893865103800495
+    },
+    "blasius|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2508.23,
+     "t_pre": 2470.6,
+     "cold_pct": 0.617659167315332,
+     "flow_mean": 0.18637001271023787,
+     "flow_end": 0.7732707956459306,
+     "onset": {
+      "t": 2470.6,
+      "ntpc": 3.130088906445016
+     },
+     "onset_dt": -29.100080000000162,
+     "onset_dN_pct": -2.3563620274048125,
+     "period_pct": 0.0007755162209743816,
+     "alpha_ratio": 1.8000588415973398
+    },
+    "filonenko|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2480.1,
+     "t_pre": 2440.8,
+     "cold_pct": 0.257216250409642,
+     "flow_mean": -2.1464638041473503,
+     "flow_end": -1.6516649060925315,
+     "onset": {
+      "t": 2440.8,
+      "ntpc": 3.154310634325733
+     },
+     "onset_dt": -58.90007999999989,
+     "onset_dN_pct": -1.6007612445051445,
+     "period_pct": 0.0007755162116929171,
+     "alpha_ratio": 1.7885268820651106
+    },
+    "filonenko|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2498.1,
+     "t_pre": 2460.4,
+     "cold_pct": 0.257216250409642,
+     "flow_mean": -0.30470097229063386,
+     "flow_end": 0.29087786849801844,
+     "onset": {
+      "t": 2460.4,
+      "ntpc": 3.127343300164978
+     },
+     "onset_dt": -39.30007999999998,
+     "onset_dN_pct": -2.4420116666439173,
+     "period_pct": 0.0007755162209743816,
+     "alpha_ratio": 1.8023018137526428
+    },
+    "colebrook|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2350.64,
+     "t_pre": 2313.7,
+     "cold_pct": -5.307815038670571,
+     "flow_mean": -9.93204952902464,
+     "flow_end": -10.487193819820762,
+     "onset": {
+      "t": 2313.7,
+      "ntpc": 3.2216116237569494
+     },
+     "onset_dt": -186.00008000000025,
+     "onset_dN_pct": 0.49870418399693417,
+     "period_pct": 0.0007755162209743816,
+     "alpha_ratio": 1.8625522248390252
+    },
+    "colebrook|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2372.38,
+     "t_pre": 2335.4,
+     "cold_pct": -5.307815038670571,
+     "flow_mean": -7.293507595283621,
+     "flow_end": -7.845749568210325,
+     "onset": {
+      "t": 2335.4,
+      "ntpc": 3.1692364635094967
+     },
+     "onset_dt": -164.30007999999998,
+     "onset_dN_pct": -1.1351475495524732,
+     "period_pct": 2.041607669611345,
+     "alpha_ratio": 1.8156365475577845
+    },
+    "blasius|none|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2384.9700000000003,
+     "t_pre": 2346.4,
+     "cold_pct": 0.617659167315332,
+     "flow_mean": -3.3948634655907135,
+     "flow_end": -4.297358320657018,
+     "onset": {
+      "t": 2346.4,
+      "ntpc": 3.0713379486673857
+     },
+     "onset_dt": -153.30007999999998,
+     "onset_dN_pct": -4.189107812986204,
+     "period_pct": 2.041607669611345,
+     "alpha_ratio": 1.7889327880097707
+    },
+    "blasius|kirillov|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2407.23,
+     "t_pre": 2370.4,
+     "cold_pct": 0.617659167315332,
+     "flow_mean": -1.6789829503925036,
+     "flow_end": -2.4717014924657943,
+     "onset": {
+      "t": 2370.4,
+      "ntpc": 3.055975234134629
+     },
+     "onset_dt": -129.30007999999998,
+     "onset_dN_pct": -4.668350218217599,
+     "period_pct": 2.041607669611345,
+     "alpha_ratio": 1.8644262596378998
+    },
+    "filonenko|none|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2376.08,
+     "t_pre": 2337.5,
+     "cold_pct": 0.257216250409642,
+     "flow_mean": -3.914380521054335,
+     "flow_end": -4.790603824531692,
+     "onset": {
+      "t": 2337.5,
+      "ntpc": 3.0713035263990203
+     },
+     "onset_dt": -162.20008000000007,
+     "onset_dN_pct": -4.1901816213063325,
+     "period_pct": 2.041607669611345,
+     "alpha_ratio": 1.7982576540423896
+    }
+   }
+  },
+  "K20_N1p0": {
+   "tempa": {
+    "onset": {
+     "t": 1620.700097,
+     "ntpc": 2.798353316340507
+    },
+    "t_end": 1679.700112,
+    "period": 2.566670000000007,
+    "alpha": 0.10681027104543384
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1644.38,
+     "t_pre": 1608.9,
+     "cold_pct": 0.4648448154460416,
+     "flow_mean": -2.464196253452378,
+     "flow_end": -3.3788700677508388,
+     "onset": {
+      "t": 1608.9,
+      "ntpc": 2.873743096291683
+     },
+     "onset_dt": -11.800096999999823,
+     "onset_dN_pct": 2.6940765310423664,
+     "period_pct": 1.2985697421163511,
+     "alpha_ratio": 1.9305085956459853
+    },
+    "blasius|kirillov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1666.68,
+     "t_pre": 1620.700097,
+     "cold_pct": 0.4648448154460416,
+     "flow_mean": 0.008330242011327682,
+     "flow_end": -0.6883245107701996,
+     "onset": {
+      "t": 1629.5,
+      "ntpc": 2.8340260867601765
+     },
+     "onset_dt": 8.799903000000086,
+     "onset_dN_pct": 1.2747772131333157,
+     "period_pct": 1.2985697421163511,
+     "alpha_ratio": 1.8329887112576926
+    },
+    "filonenko|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1633.43,
+     "t_pre": 1596.4,
+     "cold_pct": 0.17389980858544263,
+     "flow_mean": -3.0401002359873797,
+     "flow_end": -4.010151026206166,
+     "onset": {
+      "t": 1596.4,
+      "ntpc": 2.8694568442851436
+     },
+     "onset_dt": -24.300096999999823,
+     "onset_dN_pct": 2.540906022461109,
+     "period_pct": -1.298829482041075,
+     "alpha_ratio": 1.9141832905713143
+    },
+    "filonenko|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1656.33,
+     "t_pre": 1618.3,
+     "cold_pct": 0.17389980858544263,
+     "flow_mean": -0.49350505539521206,
+     "flow_end": -1.2805879046458135,
+     "onset": {
+      "t": 1618.3,
+      "ntpc": 2.8297385787160665
+     },
+     "onset_dt": -2.4000969999999597,
+     "onset_dN_pct": 1.1215618196705357,
+     "period_pct": -1.2988294820381219,
+     "alpha_ratio": 1.8182209150049469
+    },
+    "filonenko|popov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1649.92,
+     "t_pre": 1611.9,
+     "cold_pct": 0.17389980858544263,
+     "flow_mean": -0.407231900902261,
+     "flow_end": -1.360419897847176,
+     "onset": {
+      "t": 1611.9,
+      "ntpc": 2.820598112049447
+     },
+     "onset_dt": -8.800096999999823,
+     "onset_dN_pct": 0.7949244857339943,
+     "period_pct": -1.298829482041075,
+     "alpha_ratio": 1.8296785258398975
+    },
+    "colebrook|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1494.44,
+     "t_pre": 1460.4,
+     "cold_pct": -5.153948090917126,
+     "flow_mean": -11.500382245557923,
+     "flow_end": -13.665296527887861,
+     "onset": {
+      "t": 1460.4,
+      "ntpc": 2.9216384451752955
+     },
+     "onset_dt": -160.30009699999982,
+     "onset_dN_pct": 4.405631273037813,
+     "period_pct": 3.8959689662737773,
+     "alpha_ratio": 1.9637903689340568
+    },
+    "colebrook|kirillov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1533.78,
+     "t_pre": 1495.6,
+     "cold_pct": -5.153948090917126,
+     "flow_mean": -7.831806205672172,
+     "flow_end": -9.92455472835002,
+     "onset": {
+      "t": 1495.6,
+      "ntpc": 2.8648492084900106
+     },
+     "onset_dt": -125.100097,
+     "onset_dN_pct": 2.376250767235577,
+     "period_pct": 1.2985697421193043,
+     "alpha_ratio": 1.8298395056735286
+    }
+   }
+  },
+  "K20_N1p5": {
+   "tempa": {
+    "onset": {
+     "t": 1107.600055,
+     "ntpc": 2.9338822863650664
+    },
+    "t_end": 1159.100051,
+    "period": 3.79998466666666,
+    "alpha": 0.11392449381521516
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1142.13,
+     "t_pre": 1106.1,
+     "cold_pct": 0.45594102365345,
+     "flow_mean": -3.1117064217979884,
+     "flow_end": -4.573855850924402,
+     "onset": {
+      "t": 1106.1,
+      "ntpc": 3.0698083497238824
+     },
+     "onset_dt": -1.5000550000002022,
+     "onset_dN_pct": 4.632976039649561,
+     "period_pct": -1.753989533641409,
+     "alpha_ratio": 1.710136458898776
+    },
+    "blasius|kirillov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1190.97,
+     "t_pre": 1107.600055,
+     "cold_pct": 0.45594102365345,
+     "flow_mean": 0.17795671761898685,
+     "flow_end": -0.8417392645755695,
+     "onset": {
+      "t": 1155.7,
+      "ntpc": 3.069923097672994
+     },
+     "onset_dt": 48.099944999999934,
+     "onset_dN_pct": 4.636887169610171,
+     "period_pct": 0.8776000324213662,
+     "alpha_ratio": 2.0288243425042345
+    },
+    "filonenko|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1130.75,
+     "t_pre": 1095.5,
+     "cold_pct": 0.2322269663283416,
+     "flow_mean": -3.7526369963486723,
+     "flow_end": -5.3056842765429995,
+     "onset": {
+      "t": 1095.5,
+      "ntpc": 3.070527334402226
+     },
+     "onset_dt": -12.100055000000111,
+     "onset_dN_pct": 4.65748229478069,
+     "period_pct": -0.8767930116211464,
+     "alpha_ratio": 1.7164313436014296
+    },
+    "filonenko|kirillov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1182.14,
+     "t_pre": 1107.600055,
+     "cold_pct": 0.2322269663283416,
+     "flow_mean": -0.3653393065465185,
+     "flow_end": -1.5325761171784524,
+     "onset": {
+      "t": 1146.8,
+      "ntpc": 3.0711794300515285
+     },
+     "onset_dt": 39.19994499999984,
+     "onset_dN_pct": 4.679708668767568,
+     "period_pct": 2.6319930764638677,
+     "alpha_ratio": 1.772553336122506
+    },
+    "filonenko|popov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1174.27,
+     "t_pre": 1107.600055,
+     "cold_pct": 0.2322269663283416,
+     "flow_mean": -0.2167551405093683,
+     "flow_end": -1.5598644986174248,
+     "onset": {
+      "t": 1138.8,
+      "ntpc": 3.0523408598168253
+     },
+     "onset_dt": 31.199944999999843,
+     "onset_dN_pct": 4.037604848779508,
+     "period_pct": 0.0004035104011146373,
+     "alpha_ratio": 1.7193593506245182
+    },
+    "colebrook|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 978.97,
+     "t_pre": 946.4,
+     "cold_pct": -4.865230653478825,
+     "flow_mean": -13.785321662280356,
+     "flow_end": -16.45584698284156,
+     "onset": {
+      "t": 946.4,
+      "ntpc": 3.1237680761490307
+     },
+     "onset_dt": -161.20005500000013,
+     "onset_dN_pct": 6.472167975737819,
+     "period_pct": 6.140779164547894,
+     "alpha_ratio": 1.7416215702521625
+    },
+    "colebrook|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1049.67,
+     "t_pre": 1016.0,
+     "cold_pct": -4.865230653478825,
+     "flow_mean": -8.99187159152969,
+     "flow_end": -11.558305044519512,
+     "onset": {
+      "t": 1016.0,
+      "ntpc": 3.1035745120217433
+     },
+     "onset_dt": -91.60005500000011,
+     "onset_dN_pct": 5.783879825216753,
+     "period_pct": 4.386386120506391,
+     "alpha_ratio": 1.7123760740686547
+    },
+    "blasius|none|off": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1053.85,
+     "t_pre": 1018.0,
+     "cold_pct": 0.45594102365345,
+     "flow_mean": -6.072821865038998,
+     "flow_end": -8.985641831213753,
+     "onset": {
+      "t": 1018.0,
+      "ntpc": 3.020207104820694
+     },
+     "onset_dt": -89.60005500000011,
+     "onset_dN_pct": 2.9423408995246314,
+     "period_pct": 2.6319930764638677,
+     "alpha_ratio": 1.7475903595916094
+    },
+    "blasius|kirillov|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1093.58,
+     "t_pre": 1060.1,
+     "cold_pct": 0.45594102365345,
+     "flow_mean": -2.9712951689111975,
+     "flow_end": -5.781678739782836,
+     "onset": {
+      "t": 1060.1,
+      "ntpc": 3.007704289457939
+     },
+     "onset_dt": -47.5000550000002,
+     "onset_dN_pct": 2.516188309120415,
+     "period_pct": 4.386386120506391,
+     "alpha_ratio": 1.7356983414937484
+    }
+   }
+  },
+  "K20_N2p0": {
+   "tempa": {
+    "onset": {
+     "t": 1764.400061,
+     "ntpc": 3.348552120795725
+    },
+    "t_end": 1799.800063,
+    "period": 5.5666680000000115,
+    "alpha": 0.15119831056116348
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1784.07,
+     "t_pre": 1756.3,
+     "cold_pct": 0.0013322202523591287,
+     "flow_mean": -2.4510954091129906,
+     "flow_end": -6.807386078372923,
+     "onset": {
+      "t": 1756.3,
+      "ntpc": 3.560273815497077
+     },
+     "onset_dt": -8.100061000000096,
+     "onset_dN_pct": 6.322783312419822,
+     "period_pct": -0.5988262038733594,
+     "alpha_ratio": 1.6470299952191048
+    },
+    "blasius|kirillov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1830.0,
+     "t_pre": 1764.400061,
+     "cold_pct": 0.0013322202523591287,
+     "flow_mean": 0.23038870110846052,
+     "flow_end": -1.060861844188521,
+     "onset": {
+      "t": 1800.0,
+      "ntpc": 3.5126124321899077
+     },
+     "onset_dt": 35.59993899999995,
+     "onset_dN_pct": 4.899440279734879,
+     "period_pct": 8.383207572883645,
+     "alpha_ratio": 1.4127523239615232
+    },
+    "filonenko|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1773.6000000000001,
+     "t_pre": 1745.7,
+     "cold_pct": -0.13793558129651107,
+     "flow_mean": -2.9731000016851663,
+     "flow_end": -7.749686880637718,
+     "onset": {
+      "t": 1745.7,
+      "ntpc": 3.5618605339400795
+     },
+     "onset_dt": -18.700061000000005,
+     "onset_dN_pct": 6.370168522079478,
+     "period_pct": 0.5987782996933255,
+     "alpha_ratio": 1.6547865780104727
+    },
+    "filonenko|kirillov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1829.42,
+     "t_pre": 1764.400061,
+     "cold_pct": -0.13793558129651107,
+     "flow_mean": -0.22135083982878992,
+     "flow_end": -2.009117724855003,
+     "onset": {
+      "t": 1799.9,
+      "ntpc": 3.5449457088388687
+     },
+     "onset_dt": 35.49993900000004,
+     "onset_dN_pct": 5.865030047567954,
+     "period_pct": 8.383207572883645,
+     "alpha_ratio": 1.514987841218322
+    },
+    "filonenko|popov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1811.28,
+     "t_pre": 1764.400061,
+     "cold_pct": -0.13793558129651107,
+     "flow_mean": 0.10295310328761163,
+     "flow_end": -2.0467257882261447,
+     "onset": {
+      "t": 1786.5,
+      "ntpc": 3.506178758224367
+     },
+     "onset_dt": 22.09993899999995,
+     "onset_dN_pct": 4.707307270199657,
+     "period_pct": 5.987998565748898,
+     "alpha_ratio": 1.5068399723081276
+    },
+    "colebrook|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1607.99,
+     "t_pre": 1584.6,
+     "cold_pct": -4.914718285185193,
+     "flow_mean": -12.224655881756664,
+     "flow_end": -23.00566022863776,
+     "onset": {
+      "t": 1584.6,
+      "ntpc": 3.637098254300348
+     },
+     "onset_dt": -179.80006100000014,
+     "onset_dN_pct": 8.617041727158625,
+     "period_pct": 6.5868008175336,
+     "alpha_ratio": 1.7100528133141402
+    },
+    "colebrook|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1694.73,
+     "t_pre": 1669.8,
+     "cold_pct": -4.914718285185193,
+     "flow_mean": -8.549672013627086,
+     "flow_end": -15.656232725667307,
+     "onset": {
+      "t": 1669.8,
+      "ntpc": 3.6209163394730317
+     },
+     "onset_dt": -94.6000610000001,
+     "onset_dN_pct": 8.133790631055904,
+     "period_pct": 2.9939873068294487,
+     "alpha_ratio": 1.6987521785778723
+    }
+   }
+  },
+  "K20_N2p5": {
+   "tempa": {
+    "onset": {
+     "t": 1431.800044,
+     "ntpc": 3.7344885038005238
+    },
+    "t_end": 1468.600075,
+    "period": 9.000011333333305,
+    "alpha": 0.16659043743398586
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1400.6100000000001,
+     "t_pre": 1379.8,
+     "cold_pct": -0.5029049556271148,
+     "flow_mean": -2.8222590858413157,
+     "flow_end": -15.778096046434676,
+     "onset": {
+      "t": 1379.8,
+      "ntpc": 3.944227104702174
+     },
+     "onset_dt": -52.000044000000116,
+     "onset_dN_pct": 5.616260451416655,
+     "period_pct": 13.333190617464542,
+     "alpha_ratio": null
+    },
+    "blasius|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1458.55,
+     "t_pre": 1431.800044,
+     "cold_pct": -0.5029049556271148,
+     "flow_mean": 0.19999270912583908,
+     "flow_end": -2.2181609233330235,
+     "onset": {
+      "t": 1436.8,
+      "ntpc": 3.890087022081384
+     },
+     "onset_dt": 4.999955999999884,
+     "onset_dN_pct": 4.166528244028878,
+     "period_pct": 19.444294033111586,
+     "alpha_ratio": null
+    },
+    "filonenko|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1389.5,
+     "t_pre": 1369.2,
+     "cold_pct": -0.519638874270556,
+     "flow_mean": -3.2747523056304337,
+     "flow_end": -19.536591996761178,
+     "onset": {
+      "t": 1369.2,
+      "ntpc": 3.952964902191394
+     },
+     "onset_dt": -62.600044000000025,
+     "onset_dN_pct": 5.850236201518122,
+     "period_pct": 11.110971193592189,
+     "alpha_ratio": null
+    },
+    "filonenko|kirillov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1449.8,
+     "t_pre": 1428.5,
+     "cold_pct": -0.519638874270556,
+     "flow_mean": -0.2695784968090134,
+     "flow_end": -4.741799082343167,
+     "onset": {
+      "t": 1428.5,
+      "ntpc": 3.9059270891809623
+     },
+     "onset_dt": -3.300044000000071,
+     "onset_dN_pct": 4.590684512911691,
+     "period_pct": 18.88873917714413,
+     "alpha_ratio": null
+    },
+    "filonenko|popov|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1450.43,
+     "t_pre": 1428.6,
+     "cold_pct": -0.519638874270556,
+     "flow_mean": 0.19481973340365027,
+     "flow_end": -5.929424492763092,
+     "onset": {
+      "t": 1428.6,
+      "ntpc": 3.956349348121865
+     },
+     "onset_dt": -3.2000440000001618,
+     "onset_dN_pct": 5.9408629614352115,
+     "period_pct": 24.444287736823746,
+     "alpha_ratio": 1.079349875069851
+    },
+    "colebrook|none|on": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1213.95,
+     "t_pre": 1194.4,
+     "cold_pct": -4.802865411444401,
+     "flow_mean": -11.445882671682499,
+     "flow_end": -41.74686014311799,
+     "onset": {
+      "t": 1194.4,
+      "ntpc": 4.059184444075703
+     },
+     "onset_dt": -237.40004399999998,
+     "onset_dN_pct": 8.694522421068939,
+     "period_pct": 7.777642057782397,
+     "alpha_ratio": null
+    },
+    "colebrook|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1303.13,
+     "t_pre": 1281.2,
+     "cold_pct": -4.802865411444401,
+     "flow_mean": -8.492014044585513,
+     "flow_end": -35.807087874727515,
+     "onset": {
+      "t": 1281.2,
+      "ntpc": 3.9425164900978777
+     },
+     "onset_dt": -150.60004400000003,
+     "onset_dN_pct": 5.570454590652707,
+     "period_pct": 18.333184321175434,
+     "alpha_ratio": 1.234718541013889
+    },
+    "blasius|none|off": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1298.74,
+     "t_pre": 1263.6,
+     "cold_pct": -0.5029049556271148,
+     "flow_mean": -3.5904956188340242,
+     "flow_end": -31.44993256753684,
+     "onset": {
+      "t": 1263.6,
+      "ntpc": 3.6297373467489997
+     },
+     "onset_dt": -168.20004400000016,
+     "onset_dN_pct": -2.8049666492458214,
+     "period_pct": 30.55539115247081,
+     "alpha_ratio": 0.9475392181277253
+    },
+    "blasius|kirillov|off": {
+     "status": "stopped:flow_reversal",
+     "t_stop": 1352.76,
+     "t_pre": 1326.3,
+     "cold_pct": -0.5029049556271148,
+     "flow_mean": -1.9322779062358277,
+     "flow_end": -27.876633361449255,
+     "onset": {
+      "t": 1326.3,
+      "ntpc": 3.7333869775302544
+     },
+     "onset_dt": -105.50004400000012,
+     "onset_dN_pct": -0.029496041269061468,
+     "period_pct": 53.33314024715672,
+     "alpha_ratio": null
+    }
+   }
+  },
+  "K10_N1p5": {
+   "tempa": {
+    "onset": {
+     "t": 1103.600046,
+     "ntpc": 3.5343147899352916
+    },
+    "t_end": 1163.700063,
+    "period": 3.0333303333333483,
+    "alpha": 0.09813188415455075
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1023.5600000000001,
+     "t_pre": 985.3,
+     "cold_pct": -0.8935066445175832,
+     "flow_mean": -6.861154555839856,
+     "flow_end": -7.460573322698371,
+     "onset": {
+      "t": 985.3,
+      "ntpc": 3.5823219218142492
+     },
+     "onset_dt": -118.30004600000007,
+     "onset_dN_pct": 1.3583151114798353,
+     "period_pct": 1.0990010869241562,
+     "alpha_ratio": 1.8821341173925856
+    },
+    "blasius|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1115.92,
+     "t_pre": 1077.8,
+     "cold_pct": -0.8935066445175832,
+     "flow_mean": -2.260326164473516,
+     "flow_end": -2.603219342682983,
+     "onset": {
+      "t": 1077.8,
+      "ntpc": 3.5781381466878686
+     },
+     "onset_dt": -25.800046000000066,
+     "onset_dN_pct": 1.2399392628345662,
+     "period_pct": 9.89011977203802e-05,
+     "alpha_ratio": 1.8822455292800842
+    },
+    "filonenko|none|on": {
+     "status": "cold only",
+     "t_stop": 3.0,
+     "cold_pct": -1.1667176581400263,
+     "flow_mean": null,
+     "flow_end": null,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "filonenko|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1090.08,
+     "t_pre": 1051.9,
+     "cold_pct": -1.1667953149862353,
+     "flow_mean": -3.1981088814443224,
+     "flow_end": -3.70059498841514,
+     "onset": {
+      "t": 1051.9,
+      "ntpc": 3.5685354051633613
+     },
+     "onset_dt": -51.70004599999993,
+     "onset_dN_pct": 0.9682390296846366,
+     "period_pct": 9.890119521127616e-05,
+     "alpha_ratio": 1.886204716737748
+    },
+    "filonenko|popov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1080.03,
+     "t_pre": 1041.8,
+     "cold_pct": -1.1667953149862353,
+     "flow_mean": -3.1868599900721586,
+     "flow_end": -3.7887069852876265,
+     "onset": {
+      "t": 1041.8,
+      "ntpc": 3.5523684623166103
+     },
+     "onset_dt": -61.800046000000066,
+     "onset_dN_pct": 0.5108111035477148,
+     "period_pct": 1.0990010869241562,
+     "alpha_ratio": 1.8839913951218943
+    },
+    "colebrook|none|on": {
+     "status": "cold only",
+     "t_stop": 3.0,
+     "cold_pct": -7.361838780751939,
+     "flow_mean": null,
+     "flow_end": null,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "blasius|none|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 819.33,
+     "t_pre": 782.1,
+     "cold_pct": -0.8935066445175832,
+     "flow_mean": -12.13082714301132,
+     "flow_end": -14.052934871931166,
+     "onset": {
+      "t": 782.1,
+      "ntpc": 3.4592229343876446
+     },
+     "onset_dt": -321.500046,
+     "onset_dN_pct": -2.124651028863833,
+     "period_pct": 5.49460982983363,
+     "alpha_ratio": 1.8788692096612123
+    },
+    "blasius|kirillov|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 904.36,
+     "t_pre": 867.6,
+     "cold_pct": -0.8935066445175832,
+     "flow_mean": -7.96346030678935,
+     "flow_end": -9.988112959578544,
+     "onset": {
+      "t": 867.6,
+      "ntpc": 3.4570494998109513
+     },
+     "onset_dt": -236.000046,
+     "onset_dN_pct": -2.1861462466322923,
+     "period_pct": 4.395707644105951,
+     "alpha_ratio": 1.8995961963834367
+    }
+   }
+  },
+  "K05_N1p5": {
+   "tempa": {
+    "onset": {
+     "t": 1360.000094,
+     "ntpc": 4.281853147517392
+    },
+    "t_end": 1412.900107,
+    "period": 2.433326000000003,
+    "alpha": 0.09758003310286767
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1303.6000000000001,
+     "t_pre": 1263.7,
+     "cold_pct": 0.7069270727447563,
+     "flow_mean": -4.550416265801661,
+     "flow_end": -3.3290121486528212,
+     "onset": {
+      "t": 1263.7,
+      "ntpc": 4.262044498386838
+     },
+     "onset_dt": -96.30009399999994,
+     "onset_dN_pct": -0.4626186010615263,
+     "period_pct": -4.1093000554249475,
+     "alpha_ratio": 1.835732853715115
+    },
+    "blasius|kirillov|on": {
+     "status": "complete",
+     "t_stop": 1412.9,
+     "t_pre": 1360.000094,
+     "cold_pct": 0.7069270727447563,
+     "flow_mean": 1.6435766330315489,
+     "flow_end": 3.139931197920287,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "filonenko|none|on": {
+     "status": "cold only",
+     "t_stop": 3.0,
+     "cold_pct": 0.37810731332545977,
+     "flow_mean": null,
+     "flow_end": null,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "filonenko|kirillov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1400.8,
+     "t_pre": 1356.1,
+     "cold_pct": 0.37804150815929916,
+     "flow_mean": 0.11958948461458657,
+     "flow_end": 1.5193200909887628,
+     "onset": {
+      "t": 1356.1,
+      "ntpc": 4.21045378552618
+     },
+     "onset_dt": -3.900094000000081,
+     "onset_dN_pct": -1.6674874063023148,
+     "period_pct": -1.3695657712936238,
+     "alpha_ratio": 1.6286203135062116
+    },
+    "filonenko|popov|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1379.43,
+     "t_pre": 1334.7,
+     "cold_pct": 0.37804150815929916,
+     "flow_mean": 0.046622675313720614,
+     "flow_end": 1.4071382573518143,
+     "onset": {
+      "t": 1334.7,
+      "ntpc": 4.180115181570611
+     },
+     "onset_dt": -25.300093999999945,
+     "onset_dN_pct": -2.376026510992524,
+     "period_pct": -2.7394329133608286,
+     "alpha_ratio": 1.6455954166968727
+    },
+    "colebrook|none|on": {
+     "status": "cold only",
+     "t_stop": 3.0,
+     "cold_pct": -6.78824597645773,
+     "flow_mean": null,
+     "flow_end": null,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "blasius|none|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 874.13,
+     "t_pre": 21.3,
+     "cold_pct": 0.7069270727447563,
+     "flow_mean": -7.223572009048856,
+     "flow_end": -11.394857367040323,
+     "onset": {
+      "t": 21.3,
+      "ntpc": 2.8183157464241444
+     },
+     "onset_dt": -1338.700094,
+     "onset_dN_pct": -34.17999988957592,
+     "period_pct": 4.109902796967502,
+     "alpha_ratio": 1.808557092845498
+    },
+    "blasius|kirillov|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 1015.57,
+     "t_pre": 970.6,
+     "cold_pct": 0.7069270727447563,
+     "flow_mean": -7.502817718230229,
+     "flow_end": -8.245333135654064,
+     "onset": {
+      "t": 970.6,
+      "ntpc": 3.982651443539315
+     },
+     "onset_dt": -389.40009399999997,
+     "onset_dN_pct": -6.9876685087052355,
+     "period_pct": 4.109902796967502,
+     "alpha_ratio": 1.6704526965696622
+    },
+    "filonenko|none|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 817.53,
+     "t_pre": 21.3,
+     "cold_pct": 0.37804150815929916,
+     "flow_mean": -8.259213416387341,
+     "flow_end": -12.852198915275848,
+     "onset": {
+      "t": 21.3,
+      "ntpc": 2.865780577489668
+     },
+     "onset_dt": -1338.700094,
+     "onset_dN_pct": -33.07148847103174,
+     "period_pct": 6.849637081097293,
+     "alpha_ratio": 1.828137042342753
+    }
+   }
+  },
+  "K02_N1p5": {
+   "tempa": {
+    "onset": null,
+    "t_end": 3590.000084,
+    "period": null,
+    "alpha": null
+   },
+   "variants": {
+    "blasius|none|on": {
+     "status": "complete",
+     "t_stop": 3590.0,
+     "t_pre": 3590.0,
+     "cold_pct": 0.228807980906387,
+     "flow_mean": -5.2346184592379785,
+     "flow_end": -3.806998307605458,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "blasius|kirillov|on": {
+     "status": "complete",
+     "t_stop": 3590.0,
+     "t_pre": 3590.0,
+     "cold_pct": 0.228807980906387,
+     "flow_mean": 1.1371243250242233,
+     "flow_end": 4.211145585081777,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "filonenko|none|on": {
+     "status": "complete",
+     "t_stop": 3590.0,
+     "t_pre": 3590.0,
+     "cold_pct": -0.12886787949277778,
+     "flow_mean": -7.046023178570057,
+     "flow_end": -6.070654194744273,
+     "onset": null,
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "colebrook|none|on": {
+     "status": "stopped:h_above_table",
+     "t_stop": 2382.71,
+     "t_pre": 2341.9,
+     "cold_pct": -7.874607404961131,
+     "flow_mean": -25.266407504914827,
+     "flow_end": -31.87389059894421,
+     "onset": {
+      "t": 2341.9,
+      "ntpc": 4.555681891050456
+     },
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "blasius|none|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 3128.8,
+     "t_pre": 3089.4,
+     "cold_pct": 0.228807980906387,
+     "flow_mean": -12.922309380038714,
+     "flow_end": -17.263088984504538,
+     "onset": {
+      "t": 3089.4,
+      "ntpc": 4.742803151678645
+     },
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "blasius|kirillov|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 3381.17,
+     "t_pre": 3307.5,
+     "cold_pct": 0.228807980906387,
+     "flow_mean": -7.502072412611107,
+     "flow_end": -10.959038457822368,
+     "onset": {
+      "t": 3307.5,
+      "ntpc": 4.732648354814473
+     },
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    },
+    "filonenko|none|off": {
+     "status": "stopped:h_above_table",
+     "t_stop": 3008.61,
+     "t_pre": 2968.7,
+     "cold_pct": -0.12886787949277778,
+     "flow_mean": -14.275571856513503,
+     "flow_end": -19.073811908813433,
+     "onset": {
+      "t": 2968.7,
+      "ntpc": 4.664490885043026
+     },
+     "onset_dt": null,
+     "onset_dN_pct": null,
+     "period_pct": null,
+     "alpha_ratio": null
+    }
+   }
+  }
+ }
+}

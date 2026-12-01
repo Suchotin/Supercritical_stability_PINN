@@ -1,0 +1,1730 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/m90b6t0r",
+    "id": "m90b6t0r",
+    "slide": 10,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Шапка с логотипом без коня (белая)",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "Другая 7",
+    "colors": {
+      "accent1": "#0055BB",
+      "accent2": "#00BBEE",
+      "accent3": "#FF5000",
+      "accent4": "#00B050",
+      "accent5": "#00FFCC",
+      "accent6": "#FF66CC",
+      "dk1": "#171616",
+      "lt1": "#FFFFFF",
+      "dk2": "#0055BB",
+      "lt2": "#E2E2E2",
+      "hlink": "#00BBEE",
+      "folHlink": "#FFAE89"
+    },
+    "fontScheme": {
+      "name": "Стандартная",
+      "majorFont": {
+        "latinTypeface": "Calibri Light"
+      },
+      "minorFont": {
+        "latinTypeface": "Calibri"
+      }
+    },
+    "typefaces": [
+      "Calibri",
+      "Calibri Light",
+      "Montserrat"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Шапка с логотипом без коня (белая)",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": [
+        {
+          "order": 1,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/17",
+          "id": "17",
+          "name": "Рисунок 4",
+          "bbox": [
+            0,
+            133.31,
+            103.18,
+            158.06
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.8678,
+            "top": 0.32381,
+            "right": 0,
+            "bottom": 0.4068
+          },
+          "asset": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          }
+        },
+        {
+          "order": 2,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/18",
+          "id": "18",
+          "name": "Рисунок 8",
+          "bbox": [
+            0,
+            661,
+            103.18,
+            59
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.61576,
+            "top": 0.01513,
+            "right": 0.20843,
+            "bottom": 0.88431
+          },
+          "asset": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image1.png",
+            "contentType": "image/png",
+            "byteLength": 85872
+          }
+        },
+        {
+          "order": 3,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/19",
+          "id": "19",
+          "name": "Рисунок 9",
+          "bbox": [
+            1228.71,
+            355.09,
+            51.57,
+            135.25
+          ],
+          "contentType": "image/png",
+          "imageCrop": {
+            "left": 0.05148,
+            "top": 0.45097,
+            "right": 0.86065,
+            "bottom": 0.31852
+          },
+          "asset": {
+            "assetId": "/ppt/media/image3.png",
+            "contentType": "image/png",
+            "byteLength": 85338
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image3.png",
+            "contentType": "image/png",
+            "byteLength": 85338
+          }
+        },
+        {
+          "order": 4,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/15",
+          "id": "15",
+          "name": "Заголовок 14",
+          "bbox": [
+            58.75,
+            37.7,
+            965.87,
+            54.93
+          ],
+          "geometry": "rect",
+          "text": "Образец заголовка",
+          "textPreview": "Образец заголовка",
+          "resolvedTextStyle": {
+            "anchor": 2,
+            "verticalAlignment": "middle",
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Образец заголовка",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Образец заголовка"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "kind": "image",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/20",
+          "id": "20",
+          "name": "Рисунок 10",
+          "bbox": [
+            1048.31,
+            17.89,
+            173.86,
+            92.72
+          ],
+          "contentType": "image/png",
+          "asset": {
+            "assetId": "/ppt/media/image4.png",
+            "contentType": "image/png",
+            "byteLength": 14348
+          },
+          "fillImage": {
+            "assetId": "/ppt/media/image4.png",
+            "contentType": "image/png",
+            "byteLength": 14348
+          }
+        },
+        {
+          "order": 6,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/14",
+          "id": "14",
+          "name": "Текст 19",
+          "bbox": [
+            58.75,
+            181.55,
+            141.57,
+            35.54
+          ],
+          "geometry": "rect",
+          "text": "Заголовок",
+          "textPreview": "Заголовок",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Заголовок",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Заголовок"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 7,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/16",
+          "id": "16",
+          "name": "Текст 26",
+          "bbox": [
+            58.75,
+            252.92,
+            173.21,
+            32.31
+          ],
+          "geometry": "rect",
+          "text": "Образец текста",
+          "textPreview": "Образец текста",
+          "resolvedTextStyle": {
+            "wrap": "square",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Образец текста",
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Образец текста"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "order": 8,
+          "kind": "shape",
+          "scope": "layout",
+          "aid": "template/layout//ppt/slideLayouts/slideLayout2.xml/12",
+          "id": "12",
+          "name": "Прямоугольник 11",
+          "bbox": [
+            1222.17,
+            677.5,
+            43.62,
+            32.31
+          ],
+          "geometry": "rect",
+          "text": "10",
+          "textPreview": "10",
+          "resolvedTextStyle": {
+            "wrap": "none",
+            "autoFit": "resizeShapeToFitText"
+          },
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "10",
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "10",
+                  "fontSize": 18.67,
+                  "typeface": "Montserrat",
+                  "color": "#8F9092"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xc3mho32",
+      "id": "2",
+      "name": "deck:solver",
+      "bbox": [
+        54.72,
+        5.76,
+        994.56,
+        113.28
+      ],
+      "text": "Численное решение модели",
+      "textPreview": "Численное решение модели",
+      "resolvedFontSize": 37.33,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 37.33,
+        "typeface": "Montserrat",
+        "color": "#0055BB",
+        "bold": true,
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "wrap": "square",
+        "autoFit": "resizeShapeToFitText",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Численное решение модели"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Численное решение модели",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Численное"
+            },
+            {
+              "index": 2,
+              "text": " "
+            },
+            {
+              "index": 3,
+              "text": "решение"
+            },
+            {
+              "index": 4,
+              "text": " "
+            },
+            {
+              "index": 5,
+              "text": "модели"
+            }
+          ],
+          "bulletCharacter": "",
+          "lineSpacingPercent": 100000
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/s3ydsbil",
+      "id": "3023",
+      "bbox": [
+        69.43,
+        126,
+        600.15,
+        178
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image.png",
+        "contentType": "image/png",
+        "byteLength": 58275
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image.png",
+        "contentType": "image/png",
+        "byteLength": 58275
+      }
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8zypc7mh",
+      "id": "3002",
+      "name": "grid-caption",
+      "bbox": [
+        68,
+        303,
+        610,
+        23
+      ],
+      "geometry": "rect",
+      "text": "Рисунок 4 — Контрольные объёмы канала, Δz = L/N",
+      "textPreview": "Рисунок 4 — Контрольные объёмы канала, Δz = L/N",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Рисунок 4 — Контрольные объёмы канала, Δz = L/N"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Рисунок 4 — Контрольные объёмы канала, Δz = L/N",
+          "resolvedTextStyle": {
+            "fontSize": 14,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Рисунок 4 — Контрольные объёмы канала, Δz = L/N",
+              "fontSize": 14,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/907qlcn2",
+      "id": "3003",
+      "name": "face-heading",
+      "bbox": [
+        68,
+        335,
+        610,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Донорные потоки при прямом течении, G > 0",
+      "textPreview": "Донорные потоки при прямом течении, G > 0",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Донорные потоки при прямом течении, G > 0"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Донорные потоки при прямом течении, G > 0",
+          "resolvedTextStyle": {
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Донорные потоки при прямом течении, G > 0",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/jy5wf614",
+      "id": "3024",
+      "bbox": [
+        76.15,
+        366,
+        372.17,
+        78.18
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image2.png",
+        "contentType": "image/png",
+        "byteLength": 23015
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image2.png",
+        "contentType": "image/png",
+        "byteLength": 23015
+      }
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v298nm58",
+      "id": "3005",
+      "name": "balance-heading",
+      "bbox": [
+        68,
+        454,
+        610,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Балансы массы и энергии, j = 1…N",
+      "textPreview": "Балансы массы и энергии, j = 1…N",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Балансы массы и энергии, j = 1…N"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Балансы массы и энергии, j = 1…N",
+          "resolvedTextStyle": {
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Балансы массы и энергии, j = 1…N",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/ixwvm10j",
+      "id": "3025",
+      "bbox": [
+        76.1,
+        484,
+        377.65,
+        88.67
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image3.png",
+        "contentType": "image/png",
+        "byteLength": 36915
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image3.png",
+        "contentType": "image/png",
+        "byteLength": 36915
+      }
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/h4rqpcne",
+      "id": "3007",
+      "name": "pressure-heading",
+      "bbox": [
+        68,
+        584,
+        610,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Перепад давления между камерами",
+      "textPreview": "Перепад давления между камерами",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Перепад давления между камерами"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Перепад давления между камерами",
+          "resolvedTextStyle": {
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Перепад давления между камерами",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/507ehgza",
+      "id": "3026",
+      "bbox": [
+        76.35,
+        614,
+        370.02,
+        92.62
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image4.png",
+        "contentType": "image/png",
+        "byteLength": 48040
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image4.png",
+        "contentType": "image/png",
+        "byteLength": 48040
+      }
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/j698rm54",
+      "id": "3009",
+      "name": "recovery-heading",
+      "bbox": [
+        706,
+        132,
+        525,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Восстановление расходов из h и I",
+      "textPreview": "Восстановление расходов из h и I",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Восстановление расходов из h и I"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Восстановление расходов из h и I",
+          "resolvedTextStyle": {
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Восстановление расходов из h и I",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/t0vahg7m",
+      "id": "3010",
+      "name": "chi-def",
+      "bbox": [
+        706,
+        162,
+        525,
+        22
+      ],
+      "geometry": "rect",
+      "text": "χj = (∂ρ/∂h)p при hj; ρj = ρ(hj), p = 25 МПа.",
+      "textPreview": "χj = (∂ρ/∂h)p при hj; ρj = ρ(hj), p = 25 МПа.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "χj = (∂ρ/∂h)p при hj; ρj = ρ(hj), p = 25 МПа."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "χj = (∂ρ/∂h)p при hj; ρj = ρ(hj), p = 25 МПа.",
+          "resolvedTextStyle": {
+            "fontSize": 14.13,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "χ",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "j",
+              "fontSize": 10.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 3,
+              "text": " = (∂ρ/∂h)p при ",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "h",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 5,
+              "text": "j",
+              "fontSize": 10.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 6,
+              "text": "; ",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 7,
+              "text": "ρ",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 8,
+              "text": "j",
+              "fontSize": 10.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 9,
+              "text": " = ρ(",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 10,
+              "text": "h",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 11,
+              "text": "j",
+              "fontSize": 10.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 12,
+              "text": "), p = 25 МПа.",
+              "fontSize": 14.13,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/kzydobip",
+      "id": "3027",
+      "bbox": [
+        714.77,
+        192,
+        316.82,
+        42.03
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image5.png",
+        "contentType": "image/png",
+        "byteLength": 17045
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image5.png",
+        "contentType": "image/png",
+        "byteLength": 17045
+      }
+    },
+    {
+      "order": 13,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/3u9wrqh8",
+      "id": "3028",
+      "bbox": [
+        714.14,
+        242,
+        240.41,
+        48.43
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image6.png",
+        "contentType": "image/png",
+        "byteLength": 12989
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image6.png",
+        "contentType": "image/png",
+        "byteLength": 12989
+      }
+    },
+    {
+      "order": 14,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/2t0fyl0n",
+      "id": "3029",
+      "bbox": [
+        714.25,
+        301,
+        295.62,
+        110.01
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image7.png",
+        "contentType": "image/png",
+        "byteLength": 35110
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image7.png",
+        "contentType": "image/png",
+        "byteLength": 35110
+      }
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/14vul07i",
+      "id": "3014",
+      "name": "ode-heading",
+      "bbox": [
+        706,
+        420,
+        525,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Система N + 1 ОДУ",
+      "textPreview": "Система N + 1 ОДУ",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Система N + 1 ОДУ"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Система N + 1 ОДУ",
+          "resolvedTextStyle": {
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Система N + 1 ОДУ",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 16,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/0fatsny5",
+      "id": "3030",
+      "bbox": [
+        714.03,
+        451,
+        252.84,
+        22.24
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image8.png",
+        "contentType": "image/png",
+        "byteLength": 9675
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image8.png",
+        "contentType": "image/png",
+        "byteLength": 9675
+      }
+    },
+    {
+      "order": 17,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/lg3alszq",
+      "id": "3031",
+      "bbox": [
+        714.23,
+        483,
+        243,
+        94.56
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image9.png",
+        "contentType": "image/png",
+        "byteLength": 30520
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image9.png",
+        "contentType": "image/png",
+        "byteLength": 30520
+      }
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e14bqlo7",
+      "id": "3017",
+      "name": "solver",
+      "bbox": [
+        706,
+        584,
+        525,
+        42
+      ],
+      "geometry": "rect",
+      "text": "Радо IIA, 5-й порядок. Допуски: rtol = 10⁻¹⁰,\natol = 10⁻¹²; шаг по времени не более 0,05 с.",
+      "textPreview": "Радо IIA, 5-й порядок. Допуски: rtol = 10⁻¹⁰, | atol = 10⁻¹²; шаг по времени не более 0,05 с.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Радо IIA, 5-й порядок. Допуски: rtol = 10⁻¹⁰,"
+          },
+          {
+            "index": 2,
+            "text": "atol = 10⁻¹²; шаг по времени не более 0,05 с."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Радо IIA, 5-й порядок. Допуски: rtol = 10⁻¹⁰,",
+          "resolvedTextStyle": {
+            "fontSize": 13.87,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Радо IIA, 5-й порядок. Допуски: rtol = 10⁻¹⁰,",
+              "fontSize": 13.87,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "atol = 10⁻¹²; шаг по времени не более 0,05 с.",
+          "resolvedTextStyle": {
+            "fontSize": 13.87,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "atol = 10⁻¹²; шаг по времени не более 0,05 с.",
+              "fontSize": 13.87,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/psfup07u",
+      "id": "3018",
+      "name": "friction-heading",
+      "bbox": [
+        706,
+        632,
+        525,
+        26
+      ],
+      "geometry": "rect",
+      "text": "Трение: Филоненко с поправкой Кириллова",
+      "textPreview": "Трение: Филоненко с поправкой Кириллова",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Трение: Филоненко с поправкой Кириллова"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Трение: Филоненко с поправкой Кириллова",
+          "resolvedTextStyle": {
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#0055BB",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Трение: Филоненко с поправкой Кириллова",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 20,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/edsbqdgf",
+      "id": "3032",
+      "bbox": [
+        714.27,
+        663,
+        288.52,
+        44.07
+      ],
+      "contentType": "image/png",
+      "asset": {
+        "assetId": "/ppt/media/forward_complete_image10.png",
+        "contentType": "image/png",
+        "byteLength": 30534
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/forward_complete_image10.png",
+        "contentType": "image/png",
+        "byteLength": 30534
+      }
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8bedsje5",
+      "id": "3020",
+      "name": "pressure-definitions",
+      "bbox": [
+        472,
+        619,
+        205,
+        84
+      ],
+      "geometry": "rect",
+      "text": "qv = Q̇(t)/(AL)\nρin = ρ(hin)\nA — площадь сечения\nDh — гидравлический диаметр",
+      "textPreview": "qv = Q̇(t)/(AL) | ρin = ρ(hin) | A — площадь сечения | Dh — гидравлический диаметр",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "qv = Q̇(t)/(AL)"
+          },
+          {
+            "index": 2,
+            "text": "ρin = ρ(hin)"
+          },
+          {
+            "index": 3,
+            "text": "A — площадь сечения"
+          },
+          {
+            "index": 4,
+            "text": "Dh — гидравлический"
+          },
+          {
+            "index": 5,
+            "text": "диаметр"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "qv = Q̇(t)/(AL)",
+          "resolvedTextStyle": {
+            "fontSize": 13.07,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "q",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "v",
+              "fontSize": 9.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 3,
+              "text": " = Q̇(t)/(AL)",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "ρin = ρ(hin)",
+          "resolvedTextStyle": {
+            "fontSize": 13.07,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ρ",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "in",
+              "fontSize": 9.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 3,
+              "text": " = ρ(",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "h",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 5,
+              "text": "in",
+              "fontSize": 9.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 6,
+              "text": ")",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 3,
+          "text": "A — площадь сечения",
+          "resolvedTextStyle": {
+            "fontSize": 13.07,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "A — площадь сечения",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 4,
+          "text": "Dh — гидравлический диаметр",
+          "resolvedTextStyle": {
+            "fontSize": 13.07,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "D",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "h",
+              "fontSize": 9.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 3,
+              "text": " — гидравлический диаметр",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9wnel4vq",
+      "id": "3021",
+      "name": "initial-definition",
+      "bbox": [
+        995,
+        450,
+        230,
+        34
+      ],
+      "geometry": "rect",
+      "text": "U0 — заданное начальное состояние.",
+      "textPreview": "U0 — заданное начальное состояние.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "U0 — заданное начальное"
+          },
+          {
+            "index": 2,
+            "text": "состояние."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "U0 — заданное начальное состояние.",
+          "resolvedTextStyle": {
+            "fontSize": 13.07,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "U",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "0",
+              "fontSize": 9.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 3,
+              "text": " — заданное начальное состояние.",
+              "fontSize": 13.07,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/m9cvq9wf",
+      "id": "3022",
+      "name": "friction-definitions",
+      "bbox": [
+        1016,
+        662,
+        215,
+        54
+      ],
+      "geometry": "rect",
+      "text": "ρ̄j — средняя плотность по температуре от теплоносителя до стенки; μj — вязкость.",
+      "textPreview": "ρ̄j — средняя плотность по температуре от теплоносителя до стенки; μj — вязкость.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 24,
+        "typeface": "Calibri",
+        "color": "tx1",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ρ̄j — средняя плотность по"
+          },
+          {
+            "index": 2,
+            "text": "температуре от теплоносителя"
+          },
+          {
+            "index": 3,
+            "text": "до стенки; μj — вязкость."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ρ̄j — средняя плотность по температуре от теплоносителя до стенки; μj — вязкость.",
+          "resolvedTextStyle": {
+            "fontSize": 12.8,
+            "typeface": "Montserrat",
+            "color": "#404040"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ρ̄",
+              "fontSize": 12.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 2,
+              "text": "j",
+              "fontSize": 9.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 3,
+              "text": " — средняя плотность по температуре от теплоносителя до стенки; ",
+              "fontSize": 12.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 4,
+              "text": "μ",
+              "fontSize": 12.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 5,
+              "text": "j",
+              "fontSize": 9.6,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            },
+            {
+              "index": 6,
+              "text": " — вязкость.",
+              "fontSize": 12.8,
+              "typeface": "Montserrat",
+              "color": "#404040"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

@@ -1,0 +1,23 @@
+{
+  "case": "K10_N1p5",
+  "random_states": 12,
+  "parity_max": [
+    1.0379549428493308e-15,
+    1.9396107745669957e-15,
+    2.220446049250313e-16
+  ],
+  "physics_id": "v13_plena_iapws95_filonenko_kirillov74_db_fast_20261004_v1_K10_N1p5",
+  "friction": "filonenko_kirillov74_db_fast",
+  "cold_mdot": 0.09025275058703335,
+  "checked_t": 864.36433619857,
+  "stationary_residual": 9.752613540237666e-14,
+  "sigma": -7.05263122259329e-14,
+  "period": 3.2685606745892852,
+  "jacobian_directional_relative_error": {
+    "0.0001": 1.2437505178952418e-09,
+    "1e-05": 6.422274443385648e-11,
+    "1e-06": 6.737800804021339e-10
+  },
+  "normalization_error": 1.408052810850884e-17,
+  "seconds": 9.550259113311768
+}

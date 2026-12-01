@@ -1,0 +1,1794 @@
+<html lang="ru">
+
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<title>Рекомендации по оценке погрешностей и неопределенностей результатов
+расчетных анализов безопасности атомных станций (РБ-166-20)</title>
+<style>
+p.MsoBodyText { hyphens: auto; -webkit-hyphens: auto; }
+
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:"Calibri Light";
+	panose-1:2 15 3 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:"Segoe UI";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:0cm;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+h1
+	{mso-style-link:"Заголовок 1 Знак";
+	margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:12.0pt;
+	margin-left:0cm;
+	text-align:left;
+	line-height:115%;
+	page-break-before:always;
+	page-break-after:avoid;
+	border:none;
+	padding:0cm;
+	font-size:20.0pt;
+	font-family:"Calibri Light","sans-serif";
+	color:#FF9900;
+	font-weight:normal;}
+h2
+	{mso-style-link:"Заголовок 2 Знак";
+	margin-top:18.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:0cm;
+	text-align:left;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:16.0pt;
+	font-family:"Calibri Light","sans-serif";
+	color:#FF9900;
+	font-weight:normal;}
+h3
+	{mso-style-link:"Заголовок 3 Знак";
+	margin-top:18.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:0cm;
+	text-align:left;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:14.0pt;
+	font-family:"Calibri Light","sans-serif";
+	color:#FF9900;
+	font-weight:normal;}
+h4
+	{mso-style-link:"Заголовок 4 Знак";
+	margin-top:18.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:0cm;
+	text-align:left;
+	line-height:115%;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Calibri Light","sans-serif";
+	color:#2E74B5;
+	font-weight:normal;}
+h5
+	{mso-style-link:"Заголовок 5 Знак";
+	margin-top:2.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Calibri Light","sans-serif";
+	color:#2E74B5;
+	font-weight:normal;}
+p.MsoToc1, li.MsoToc1, div.MsoToc1
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:5.0pt;
+	margin-left:0cm;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc2, li.MsoToc2, div.MsoToc2
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:5.0pt;
+	margin-left:12.0pt;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc3, li.MsoToc3, div.MsoToc3
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:5.0pt;
+	margin-left:24.0pt;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoToc5, li.MsoToc5, div.MsoToc5
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:5.0pt;
+	margin-left:48.0pt;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoFootnoteText, li.MsoFootnoteText, div.MsoFootnoteText
+	{mso-style-link:"Текст сноски Знак";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoHeader, li.MsoHeader, div.MsoHeader
+	{mso-style-link:"Верхний колонтитул Знак";
+	margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	text-align:justify;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";
+	color:#767171;}
+p.MsoFooter, li.MsoFooter, div.MsoFooter
+	{mso-style-link:"Нижний колонтитул Знак";
+	margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:10.0pt;
+	margin-left:0cm;
+	text-align:center;
+	line-height:115%;
+	font-size:10.0pt;
+	font-family:"Calibri","sans-serif";
+	color:#767171;}
+span.MsoFootnoteReference
+	{vertical-align:super;}
+p.MsoTitle, li.MsoTitle, div.MsoTitle
+	{mso-style-link:"Название Знак";
+	margin-top:18.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:0cm;
+	text-align:left;
+	line-height:115%;
+	font-size:28.0pt;
+	font-family:"Calibri Light","sans-serif";
+	color:#2E74B5;
+	letter-spacing:-.5pt;}
+p.MsoSignature, li.MsoSignature, div.MsoSignature
+	{mso-style-link:"Подпись Знак";
+	margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:212.6pt;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{mso-style-link:"Основной текст Знак";
+	margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:0cm;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+a:link, span.MsoHyperlink
+	{color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:#954F72;
+	text-decoration:underline;}
+p
+	{margin-right:0cm;
+	margin-left:0cm;
+	text-align:justify;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoAcetate, li.MsoAcetate, div.MsoAcetate
+	{mso-style-link:"Текст выноски Знак";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	font-size:9.0pt;
+	font-family:"Segoe UI","sans-serif";}
+p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
+	{margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:18.0pt;
+	text-align:left;
+	text-indent:-18.0pt;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";}
+p.MsoTocHeading, li.MsoTocHeading, div.MsoTocHeading
+	{margin-top:12.0pt;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:0cm;
+	margin-bottom:.0001pt;
+	text-align:left;
+	line-height:107%;
+	page-break-after:avoid;
+	font-size:16.0pt;
+	font-family:"Calibri Light","sans-serif";
+	color:#2E74B5;}
+span.a
+	{mso-style-name:"Верхний колонтитул Знак";
+	mso-style-link:"Верхний колонтитул";
+	font-family:"Times New Roman","serif";
+	color:#767171;}
+p.a0, li.a0, div.a0
+	{mso-style-name:"Вступление темы";
+	margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:2.0cm;
+	text-align:justify;
+	page-break-after:avoid;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";
+	font-style:italic;}
+span.a1
+	{mso-style-name:"Основной текст Знак";
+	mso-style-link:"Основной текст";}
+span.1
+	{mso-style-name:"Заголовок 1 Знак";
+	mso-style-link:"Заголовок 1";
+	font-family:"Calibri Light","sans-serif";
+	color:#FF9900;}
+span.2
+	{mso-style-name:"Заголовок 2 Знак";
+	mso-style-link:"Заголовок 2";
+	font-family:"Calibri Light","sans-serif";
+	color:#FF9900;}
+span.3
+	{mso-style-name:"Заголовок 3 Знак";
+	mso-style-link:"Заголовок 3";
+	font-family:"Calibri Light","sans-serif";
+	color:#FF9900;}
+span.4
+	{mso-style-name:"Заголовок 4 Знак";
+	mso-style-link:"Заголовок 4";
+	font-family:"Calibri Light","sans-serif";
+	color:#2E74B5;}
+span.a2
+	{mso-style-name:"Нижний колонтитул Знак";
+	mso-style-link:"Нижний колонтитул";
+	font-family:"Times New Roman","serif";
+	color:#767171;}
+span.a3
+	{mso-style-name:"Подпись Знак";
+	mso-style-link:Подпись;
+	font-family:"Times New Roman","serif";}
+p.a4, li.a4, div.a4
+	{mso-style-name:"Подпись статьи";
+	margin-top:6.0pt;
+	margin-right:0cm;
+	margin-bottom:6.0pt;
+	margin-left:0cm;
+	text-align:right;
+	font-size:12.0pt;
+	font-family:"Calibri","sans-serif";
+	font-style:italic;}
+span.a5
+	{mso-style-name:"Термин глоссария";
+	font-style:italic;}
+span.5
+	{mso-style-name:"Заголовок 5 Знак";
+	mso-style-link:"Заголовок 5";
+	font-family:"Calibri Light","sans-serif";
+	color:#2E74B5;}
+span.a6
+	{mso-style-name:"Название Знак";
+	mso-style-link:Название;
+	font-family:"Calibri Light","sans-serif";
+	color:#2E74B5;
+	letter-spacing:-.5pt;}
+span.a7
+	{mso-style-name:"Текст сноски Знак";
+	mso-style-link:"Текст сноски";}
+span.a8
+	{mso-style-name:"Текст выноски Знак";
+	mso-style-link:"Текст выноски";
+	font-family:"Segoe UI","sans-serif";}
+p.ConsPlusNonformat, li.ConsPlusNonformat, div.ConsPlusNonformat
+	{mso-style-name:ConsPlusNonformat;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:left;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:"Courier New";}
+p.ConsPlusNormal, li.ConsPlusNormal, div.ConsPlusNormal
+	{mso-style-name:ConsPlusNormal;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:left;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:"Arial","sans-serif";}
+p.a9, li.a9, div.a9
+	{mso-style-name:"РБ сноска";
+	mso-style-link:"РБ сноска Знак";
+	margin-top:0cm;
+	margin-right:0cm;
+	margin-bottom:0cm;
+	margin-left:7.1pt;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-indent:-7.1pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman","serif";}
+span.aa
+	{mso-style-name:"РБ сноска Знак";
+	mso-style-link:"РБ сноска";
+	font-family:"Times New Roman","serif";}
+p.ab, li.ab, div.ab
+	{mso-style-name:Рисунок;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:center;
+	line-height:150%;
+	font-size:14.0pt;
+	font-family:"Times New Roman","serif";}
+.MsoChpDefault
+	{font-family:"Calibri","sans-serif";}
+.MsoPapDefault
+	{margin-bottom:8.0pt;
+	line-height:107%;}
+ /* Page Definitions */
+ @page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 54.0pt 72.0pt 54.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+-->
+</style>
+
+</head>
+
+<body lang=RU link="#0563C1" vlink="#954F72">
+
+<div class=WordSection1>
+
+<p class=MsoNormal align=center style='text-align:center'>©Федеральная служба
+по экологическому, технологическому и атомному надзору</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=a4>Утверждено приказом Федеральной службы по экологическому,
+технологическому <br>
+и атомному надзору от 30 июля 2020 г. № 288</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoTitle>Руководство по безопасности при использовании атомной энергии
+«Рекомендации по оценке погрешностей и неопределенностей результатов расчетных
+анализов безопасности атомных станций» (РБ-166-20)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=a4>Введено в действие с 30 июля 2020 г.</p>
+
+<p class=a4>©Москва 2020</p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625732">Рекомендации по оценке погрешностей и
+неопределенностей результатов расчетных анализов безопасности атомных станций
+(РБ-166-20)</a></h1>
+
+</div>
+
+<h4>Федеральная служба по экологическому, технологическому и атомному надзору,
+Москва, 2020</h4>
+
+<p class=MsoNormal>Руководство по безопасности при использовании атомной
+энергии «Рекомендации по оценке погрешностей и неопределенностей результатов
+расчетных анализов безопасности атомных станций» (РБ-166-20)<sup>1</sup> (далее
+– Руководство по безопасности) разработано в соответствии со статьей 6
+Федерального закона от 21 ноября 1995 г. № 170-ФЗ «Об использовании атомной
+энергии» в целях содействия соблюдению требований федеральных норм и правил в
+области использования атомной энергии «Общие положения обеспечения безопасности
+атомных станций» (НП-001-15), утвержденных приказом Федеральной службы по
+экологическому, технологическому и атомному надзору от 17 декабря 2015 г. №
+522. При разработке Руководства по безопасности учтены положения документов
+МАГАТЭ, в том числе документа IAEA SSG-2 <br>
+(Rev. 1) «Deterministic safety analysis for Nuclear Power Plants», Vienna,
+Austria, 2019. </p>
+
+<p class=MsoNormal>Настоящее Руководство по безопасности содержит рекомендации
+Федеральной службы по экологическому, технологическому и атомному надзору по
+оценке погрешностей и неопределенностей результатов детерминистических анализов
+безопасности атомных станций, выполняемых с использованием программ для
+электронно-вычислительных машин в целях обоснования безопасности.</p>
+
+<p class=MsoNormal>Руководство по безопасности предназначено для применения
+работниками эксплуатирующих организаций, сотрудниками структурных подразделений
+Ростехнадзора, работниками иных организаций, осуществляющих деятельность в
+области использования атомной энергии.</p>
+
+<p class=MsoNormal>Выпускается впервые.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=a4><span class=MsoFootnoteReference>1</span> Разработаны в ФБУ «НТЦ
+ЯРБ» при участии Ковалевича О. М., Козловой Н. А., <br>
+Шевченко С. А., Яшникова Д. А. (ФБУ<span lang=EN-US>&nbsp;</span>«НТЦ ЯРБ»). </p>
+
+<p class=a4>При разработке учтены замечания и предложения АО ОКБ «ГИДРОПРЕСС», <br>
+АО «ОКБМ Африкантов», АО «НИКИЭТ», НИЦ «Курчатовский институт», <br>
+АО «АТОМПРОЕКТ», АО «ВНИИАЭС», ИБРАЭ РАН, ФГУП «НИТИ им. А.П. Александрова», <br>
+НИЯУ «МИФИ».</p>
+
+<p class=a4>&nbsp;</p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625733">Оглавление</a></h1>
+
+</div>
+
+<p class=MsoToc1 align=left style='text-align:left'><a href="#_Toc47625734">I.
+Общие положения<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>4</span></a></p>
+
+<p class=MsoToc1 align=left style='text-align:left'><a href="#_Toc47625735">II.
+Рекомендации по учету неопределенностей при проведении расчетных анализов
+безопасности атомных станций<span style='color:windowtext;display:none;
+text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>5</span></a></p>
+
+<p class=MsoToc1 align=left style='text-align:left'><a href="#_Toc47625736">III.
+Рекомендации по использованию методов оценки неопределенностей<span
+style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>8</span></a></p>
+
+<p class=MsoToc1 align=left style='text-align:left'><a href="#_Toc47625737">Приложение
+№ 1<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>11</span></a></p>
+
+<p class=MsoToc3 align=left style='text-align:left'><a href="#_Toc47625738">Перечень
+сокращений<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>11</span></a></p>
+
+<p class=MsoToc1 align=left style='text-align:left'><a href="#_Toc47625739">Приложение
+№ 2<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc3 align=left style='text-align:left'><a href="#_Toc47625740">Термины
+и определения<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>12</span></a></p>
+
+<p class=MsoToc1 align=left style='text-align:left'><a href="#_Toc47625741">Приложение
+№ 3<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>13</span></a></p>
+
+<p class=MsoToc3 align=left style='text-align:left'><a href="#_Toc47625742">Блок-схема
+процесса оценки неопределенностей результатов расчетов проектных аварий атомных
+станций<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>13</span></a></p>
+
+<p class=MsoToc1 align=left style='text-align:left'><a href="#_Toc47625743">Приложение
+№ 4<span style='color:windowtext;display:none;text-decoration:none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>15</span></a></p>
+
+<p class=MsoToc3 align=left style='text-align:left'><a href="#_Toc47625744">Описание
+подхода к определению наиболее ожидаемого значения параметра, важного для
+безопасности атомных станций, при проведении расчетного анализа запроектных
+аварий атомных станций<span style='color:windowtext;display:none;text-decoration:
+none'>. </span><span
+style='color:windowtext;display:none;text-decoration:none'>15</span></a></p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625734">I. Общие положения</a></h1>
+
+</div>
+
+<p class=MsoNormal>1. Руководство по безопасности «Рекомендации по оценке
+погрешностей и неопределенностей результатов расчетных анализов безопасности
+атомных станций» (РБ-166-20) (далее – Руководство по безопасности) разработано в
+соответствии со статьей 6 Федерального закона от 21 ноября 1995 г. № 170-ФЗ «Об
+использовании атомной энергии» в целях содействия соблюдению требований пунктов
+1.2.9 и 1.2.16 федеральных норм и правил в области использования атомной
+энергии «Общие положения обеспечения безопасности атомных станций» (НП-001-15),
+утвержденных приказом Федеральной службы по экологическому технологическому и
+атомному надзору от 17 декабря 2015 г. № 522 (зарегистрирован Минюстом России 2
+февраля 2016 г., регистрационный № 40939).</p>
+
+<p class=MsoNormal>2. Настоящее Руководство по безопасности содержит
+рекомендации Федеральной службы по экологическому, технологическому и атомному
+надзору по оценке погрешностей и неопределенностей результатов
+детерминистических анализов безопасности атомных станций, выполняемых с
+использованием программ для электронно-вычислительных машин в целях обоснования
+безопасности.</p>
+
+<p class=MsoNormal>3. Настоящее Руководство по безопасности предназначено для
+применения работниками эксплуатирующих организаций, сотрудниками структурных
+подразделений Ростехнадзора, работниками иных организаций, осуществляющих
+деятельность в области использования атомной энергии.</p>
+
+<p class=MsoNormal>4. Перечень сокращений приведен в приложении № 1 к
+настоящему Руководству по безопасности, термины и определения – в приложении №
+2.</p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625735">II. Рекомендации по учету неопределенностей при
+проведении расчетных анализов безопасности атомных станций</a></h1>
+
+</div>
+
+<p class=MsoNormal>5. При выполнении расчетных анализов безопасности АС с
+применением программ для ЭВМ рекомендуется анализировать и учитывать следующие
+неопределенности:</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>неопределенности, обусловленные допущениями и упрощениями,
+принятыми при разработке программы для ЭВМ, в том числе неопределенности,
+связанные с выбором метода численного решения используемой системы уравнений;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>неопределенности, связанные с разбиением расчетной модели
+(исходными данными по геометрии моделируемого объекта, начальными условиями, а
+также сценарию моделируемого режима в совокупности с исполняемой версией
+программы для ЭВМ) на элементы (контрольные объемы, конечные элементы), с
+выбором шага интегрирования используемой в программе для ЭВМ системы уравнений;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>неопределенности, обусловленные случайными событиями, такими как
+отказ оборудования, ошибка персонала;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>неопределенности, обусловленные работой систем управления для
+поддержания режимных параметров РУ;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>неопределенности геометрических размеров элементов и оборудования
+РУ;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>неопределенности данных о свойствах веществ и материалов,
+принимаемых при проведении расчетов с помощью программы для ЭВМ;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>неопределенности коэффициентов замыкающих соотношений,
+реализованных в программе для ЭВМ.</p>
+
+<p class=MsoNormal>6. Результаты оценки неопределенностей, обусловленных
+упрощениями и допущениями, принятыми при разработке программы для ЭВМ,
+рекомендуется представлять в отчете о верификации и валидации программы для ЭВМ
+с целью обоснования корректности физико-математической модели программы для
+ЭВМ, под которой понимаются уравнения, гипотезы, допущения, а также данные о
+физических константах и свойствах веществ и материалов, используемые в
+программе для ЭВМ для численного моделирования процессов и явлений, возможных
+на АС.</p>
+
+<p class=MsoNormal>7. Разбиение расчетной модели на элементы (контрольные
+объемы, конечные элементы) и выбор шага интегрирования используемой в программе
+для ЭВМ системы уравнений рекомендуется обосновывать в отчете о верификации и
+валидации программы для ЭВМ либо в ООБ АС.</p>
+
+<p class=MsoNormal>8. Неопределенности, обусловленные случайными событиями,
+такими как отказ оборудования, ошибка персонала, рекомендуется учитывать при
+составлении перечней проектных исходных событий и запроектных аварий АС.</p>
+
+<p class=MsoNormal>9. Неопределенности, обусловленные работой систем
+управления, а также неопределенности геометрических размеров элементов и
+оборудования РУ, неопределенности данных о свойствах веществ и материалов,
+коэффициентов замыкающих соотношений рекомендуется учитывать при проведении
+детерминистического анализа безопасности АС. Рекомендации по использованию
+методов оценки этих неопределенностей представлены в главе III настоящего
+Руководства по безопасности.</p>
+
+<p class=MsoNormal>10. В материалах, обосновывающих безопасность АС,
+рекомендуется подтверждать, что программа для ЭВМ используется в соответствии с
+областью применения, указанной в аттестационном паспорте.</p>
+
+<p class=MsoNormal>11. При обосновании значений погрешностей результата
+расчетного анализа безопасности АС рекомендуется учитывать результаты валидации
+программы для ЭВМ, при этом:</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>результаты валидации программы для ЭВМ, установленные в пункте
+2.5 аттестационного паспорта «Погрешность, обеспечиваемая программой для ЭВМ»,
+рекомендуется использовать в качестве значений погрешностей результата
+расчетного анализа безопасности АС только в том случае, когда эта возможность
+обоснована в отчете по верификации и валидации программы для ЭВМ и указана в
+аттестационном паспорте;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>в иных случаях расчетные анализы безопасности, выполненные с
+использованием программы для ЭВМ, рекомендуется сопровождать оценкой
+неопределенностей получаемых результатов.</p>
+
+<p class=MsoNormal>12. В случае если обоснование применимости программы для ЭВМ
+выполняется на основе кросс-верификации с прошедшей валидацию и экспертизу в
+соответствии с установленным порядком программой для ЭВМ, то в качестве
+значения погрешности результата расчетного анализа безопасности АС в ООБ АС
+рекомендуется использовать величины погрешностей, установленные в пункте 2.5
+аттестационного паспорта «Погрешность, обеспечиваемая программой для ЭВМ»,
+прошедшей экспертизу, с учетом отклонений результатов расчетов по программам
+для ЭВМ и неопределенностей получаемых результатов. </p>
+
+<p class=MsoNormal>13. Оценку неопределенностей результатов анализа проектных
+аварий АС рекомендуется выполнять с целью подтверждения консервативности
+подхода, принятого при выполнении указанного анализа.</p>
+
+<p class=MsoNormal>14. Оценку неопределенностей результатов анализа проектных
+аварий рекомендуется представлять в ООБ АС для тех исходных событий из каждой
+группы аварийных режимов (образованных по принципу одинакового воздействия на
+АС), для которых по итогам расчетов по программе для ЭВМ, выполненных на основе
+консервативного подхода, продемонстрирован наименьший запас до достижения
+приемочных критериев. Блок-схема процесса оценки неопределенностей результатов
+расчетов проектных аварий АС приведена в приложении № 3 к настоящему
+Руководству по безопасности.</p>
+
+<p class=MsoNormal>15. Результаты анализов запроектных аварий АС, выполненных с
+целью подтверждения соответствия приемочным критериям, принятым для параметров,
+важных для безопасности, рекомендуется сопровождать оценкой чувствительности
+(оценкой того, каким образом изменение значения одного параметра расчетной
+модели АС или параметра физико-математической модели программы для ЭВМ влияет
+на результат расчета по программе для ЭВМ) либо оценкой неопределенностей
+полученных результатов. В случае проведения оценки чувствительности результатов
+расчетов запроектных аварий АС ее рекомендуется выполнять с целью выявления
+наихудшего из возможных состояний РУ АС в отношении параметра, сравниваемого с
+приемочным критерием. В случае проведения оценки неопределенностей результатов
+расчетов запроектных аварий АС ее рекомендуется выполнять с целью определения
+наиболее ожидаемого значения параметра, сравниваемого с приемочным критерием.
+При этом под наиболее ожидаемым значением параметра понимается его среднее
+значение, полученное на основе статистической обработки результатов вариантных
+расчетов по программе для ЭВМ с учетом погрешности, обеспечиваемой программой
+для ЭВМ при расчете указанного параметра, установленной в аттестационном
+паспорте. Описание подхода к определению наиболее ожидаемого значения
+параметра, важного для безопасности АС, при проведении расчетного анализа
+запроектных аварий АС приведено в приложении № 4 к настоящему Руководству по
+безопасности.</p>
+
+<p class=MsoNormal>16. Оценку чувствительности и неопределенностей результатов
+анализа запроектных аварий АС рекомендуется представлять в ООБ АС для тех
+аварийных сценариев из перечня аварийных сценариев, обоснованных в ООБ АС, для
+которых по итогам выполнения расчета с применением программы для ЭВМ без оценки
+неопределенностей продемонстрированы наихудшие количественные значения
+параметров, сравниваемых с приемочным критерием.</p>
+
+<p class=MsoNormal>17. Результаты анализа запроектных аварий АС, выполненные в
+качестве основы для разработки (подтверждения эффективности) РУЗА, рекомендуется
+сопровождать оценкой чувствительности с целью определения необходимого объема
+технических и организационных средств для приведения РУ в контролируемое
+безопасное состояние, установленное в РУЗА. При этом в ООБ АС рекомендуется
+представлять подход к определению необходимого объема расчетного обоснования,
+которое сопровождается оценкой чувствительности.</p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625736">III. Рекомендации по использованию методов оценки
+неопределенностей</a></h1>
+
+</div>
+
+<p class=MsoNormal>18. Оценку влияния неопределенностей геометрических размеров
+элементов и оборудования РУ, данных о свойствах веществ и материалов,
+коэффициентов замыкающих соотношений, использованных в программе для ЭВМ, а
+также неопределенностей, обусловленных работой систем управления для
+поддержания режимных параметров РУ на результат расчетного анализа безопасности
+АС (далее – параметров, оказывающих влияние на результат расчетного анализа
+безопасности АС), рекомендуется выполнять с использованием:</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>статистических методов (метода Монте-Карло, метода, основанного
+на использовании соотношения Уилкса, метода, основанного на построении
+поверхностей отклика);</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>методов, основанных на обобщенной теории возмущения (методов
+линеаризации);</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>методов, основанных на использовании инженерных коэффициентов
+запаса;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>комбинации статистических методов и методов, основанных на
+использовании инженерных коэффициентов запаса;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>иных методов при условии их обоснования в ООБ АС или материалах,
+обосновывающих применение программы для ЭВМ.</p>
+
+<p class=MsoNormal>При этом выбор метода оценки указанных неопределенностей
+рекомендуется обосновывать в ООБ АС.</p>
+
+<p class=MsoNormal>19. Статистические методы и методы линеаризации
+рекомендуется применять для оценки статистических характеристик (толерантный
+интервал, доверительный интервал, среднее значение, стандартное отклонение)
+параметров, важных для безопасности АС, учитывая статистические характеристики
+(функцию распределения, диапазон изменения) параметров, оказывающих влияние на
+результат расчетного анализа безопасности АС.</p>
+
+<p class=MsoNormal>20. Методы, основанные на использовании инженерных
+коэффициентов запаса, рекомендуется применять при выполнении расчетного анализа
+безопасности АС на основе консервативного подхода.</p>
+
+<p class=MsoNormal>21. При выполнении оценки неопределенностей результата
+расчетного анализа безопасности АС по программе для ЭВМ, вне зависимости от
+используемого метода, в ООБ АС рекомендуется обосновывать выбор параметров,
+оказывающих влияние на результаты указанного анализа, а также их статистические
+характеристики.</p>
+
+<p class=MsoNormal>22. Обоснование выбора параметров, оказывающих влияние на
+результат расчетных анализов безопасности АС, для каждого из режимов рекомендуется
+выполнять путем проведения анализа чувствительности и/или с использованием
+экспертной оценки.</p>
+
+<p class=MsoNormal>23. Функции распределения и диапазоны варьирования значений
+параметров, оказывающих влияние на результат расчетного анализа безопасности
+АС, рекомендуется принимать:</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>для амплитудно-частотных характеристик режимных параметров РУ, а
+также геометрических размеров и иных технологических параметров систем и
+элементов оборудования РУ – в соответствии с проектно-конструкторской
+документацией РУ;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>для данных о свойствах веществ и материалов – в соответствии с
+документами по стандартизации в области использования атомной энергии и/или
+результатами аттестации справочных данных о свойствах веществ и материалов,
+проводимой в установленном порядке, и/или информацией, указанной в
+научно-технических справочниках;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>для коэффициентов эмпирических уравнений, использованных в
+программе для ЭВМ – в соответствии с информацией, представленной в отчете о
+верификации и валидации программы для ЭВМ.</p>
+
+<p class=MsoNormal>В случае отсутствия информации относительно функций
+распределения и диапазонов варьирования значений параметров, оказывающих
+влияние на результат расчетного анализа безопасности АС, рекомендуется
+обосновывать их выбор в ООБ АС, в том числе с использованием экспертной оценки.</p>
+
+<p class=MsoNormal>24. При использовании для оценки неопределенностей
+результата расчетного анализа безопасности АС статистических методов
+рекомендуется:</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>выполнить одновременное варьирование параметров, оказывающих
+влияние на результат расчетного анализа безопасности АС, с использованием
+генератора псевдослучайных чисел;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>провести необходимое количество вариантных расчетов с помощью
+программы для ЭВМ;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>выполнить статистический анализ результатов указанных расчетов.</p>
+
+<p class=MsoNormal>При этом, если целью статистического анализа является
+обоснование границ толерантных интервалов параметров, важных для безопасности
+АС, то рекомендуется проводить такое количество расчетов, чтобы обеспечить
+обоснование указанных границ с вероятностью не менее 0,95 при уровне доверия
+0,95.</p>
+
+<p class=MsoNormal>25. При сопоставлении границ толерантных интервалов
+параметра, важного для безопасности АС, и результатов расчетного анализа
+безопасности АС, полученных на основе консервативного подхода, рекомендуется
+сопоставить значения параметров, оказывающих влияние на результат расчетного
+анализа безопасности АС, принятые при проведении указанного анализа на основе
+консервативного подхода, с соответствующими значениями этих параметров, при
+проведении расчета с которыми получена граница толерантного интервала
+параметра, важного для безопасности АС.</p>
+
+<p class=MsoNormal>26. При использовании для оценки неопределенностей
+результата расчетного анализа безопасности АС метода линеаризации
+рекомендуется:</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>продемонстрировать, что параметры, оказывающие влияние на
+результат расчетного анализа безопасности АС, являются взаимно независимыми,
+либо установить и оценить степень их зависимости путем вычисления коэффициента
+корреляции;</p>
+
+<p class=MsoListParagraph style='margin-left:36.0pt'><span style='font-family:
+Symbol'>-<span style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</span></span>обосновывать доверительный интервал параметра, важного для
+безопасности АС, с доверительной вероятностью не менее 0,95 либо обосновывать
+для указанного параметра квантиль порядка не менее 95 %.</p>
+
+<p class=MsoNormal>            При использовании для оценки неопределенностей
+результата расчетного анализа безопасности АС методов, основанных на применении
+инженерных коэффициентов запаса, рекомендуется обосновывать указанные
+коэффициенты с доверительной вероятностью не менее 0,95 за исключением тех
+расчетов, в отношении которых коэффициенты запаса регламентируются в
+федеральных нормах и правилах в области использования атомной энергии и
+документах по стандартизации в области использования атомной энергии.</p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625737">Приложение № 1</a></h1>
+
+</div>
+
+<p class=a4>к руководству по безопасности при использовании атомной энергии «Рекомендации
+по оценке погрешностей и неопределенностей результатов расчетных анализов
+безопасности атомных станций», утвержденному приказом Федеральной службы по
+экологическому, технологическому и атомному надзору от 30 июля 2020 г. № 288 </p>
+
+<p class=MsoBodyText>&nbsp;</p>
+
+<h3><a name="_Toc47625738">Перечень сокращений</a></h3>
+
+<p class=MsoNormal>АС                   – атомная станция</p>
+
+<p class=MsoNormal>ООБ                – отчет по обоснованию безопасности</p>
+
+<p class=MsoNormal>РУЗА               – руководство по управлению запроектными
+авариями</p>
+
+<p class=MsoNormal>РУ                    – реакторная установка</p>
+
+<p class=MsoNormal>ЭВМ                – электронно-вычислительная машина</p>
+
+<p class=MsoNormalCxSpMiddle><span lang=EN-US>ASME</span><span lang=EN-US> </span></p>
+
+<p class=MsoNormal><span lang=EN-US>V</span>&amp;<span lang=EN-US>V</span>20-2009   –
+стандарт <span lang=EN-US>ASME</span> (<span lang=EN-US>American</span><span
+lang=EN-US> </span><span lang=EN-US>Society</span><span lang=EN-US> </span><span
+lang=EN-US>of</span><span lang=EN-US> </span><span lang=EN-US>Mechanical</span><span
+lang=EN-US> </span><span lang=EN-US>Engineers</span> – американское общество инженеров-механиков)
+по верификации и валидации программ для ЭВМ в области вычислительной
+гидродинамики</p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625739">Приложение № 2</a></h1>
+
+</div>
+
+<p class=a4>к руководству по безопасности при использовании атомной энергии
+«Рекомендации по оценке погрешностей и неопределенностей результатов расчетных
+анализов безопасности атомных станций», утвержденному приказом Федеральной
+службы по экологическому, технологическому и атомному надзору от 30 июля 2020
+г. № 288 </p>
+
+<p class=MsoBodyText>&nbsp;</p>
+
+<h3><a name="_Toc47625740">Термины и определения</a></h3>
+
+<p class=MsoNormal>В рамках настоящего Руководства по безопасности используются
+следующие термины и определения.</p>
+
+<p class=MsoNormal>Валидация программы для электронно-вычислительных машин –
+процесс обоснования адекватности воспроизведения программой для ЭВМ физического
+явления (либо совокупности физических явлений) с оценкой погрешности результата
+расчета, выполненного с помощью программы для ЭВМ, проведенной путем сравнения
+указанных результатов расчетов с измерениями, выполненными на экспериментальных
+установках (с доказательством представительности экспериментов).</p>
+
+<p class=MsoNormal>Верификация программы для электронно-вычислительных машин –
+процесс проверки того, что программа для ЭВМ работает корректно и не содержит
+ошибок программирования.</p>
+
+<p class=MsoNormal>Кросс-верификация – сопоставление результатов расчетов по
+программе для ЭВМ с результатами расчетов по другой программе для ЭВМ,
+прошедшей экспертизу в установленном порядке.</p>
+
+<p class=MsoNormal>Неопределенность результата расчета – неотрицательный
+параметр, характеризующий разброс значений, которые могли бы быть обоснованно
+приписаны рассчитываемой величине.</p>
+
+<p class=MsoNormal>Погрешность результата расчета по программе для
+электронно-вычислительной машины – отклонение результата расчета параметра от
+опорного значения этого параметра, которое используют в качестве основы для сопоставления
+со значениями величин того же рода.</p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625741">Приложение № 3</a></h1>
+
+</div>
+
+<p class=a4>к руководству по безопасности при использовании атомной энергии
+«Рекомендации по оценке погрешностей и неопределенностей результатов расчетных
+анализов безопасности атомных станций», утвержденному приказом Федеральной
+службы по экологическому, технологическому и атомному надзору от 30 июля 2020
+г. № 288 </p>
+
+<p class=MsoBodyText>&nbsp;</p>
+
+<h3><a name="_Toc47625742">Блок-схема процесса оценки неопределенностей
+результатов расчетов проектных аварий атомных станций</a></h3>
+
+<p class=MsoNormal>Блок-схема процесса оценки неопределенностей результатов
+расчетов проектных аварий АС представлена на рис. 1.</p>
+
+<p class=MsoNormal align=center style='text-align:center'><img width=562
+height=826 id="Рисунок 10" src="РБ-166-20.files/image001.jpg"></p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:11.0pt'>Рис. 1. Блок-схема процесса оценки неопределенностей
+результатов расчетов <br>
+проектных аварий атомных станций</span></p>
+
+<div style='border:none;border-bottom:solid windowtext 1.0pt;padding:0cm 0cm 1.0pt 0cm'>
+
+<h1><a name="_Toc47625743">Приложение № 4</a></h1>
+
+</div>
+
+<p class=a4>к руководству по безопасности при использовании атомной энергии
+«Рекомендации по оценке погрешностей и неопределенностей результатов расчетных
+анализов безопасности атомных станций», утвержденному приказом Федеральной
+службы по экологическому, технологическому и атомному надзору от 30 июля 2020
+г. № 288</p>
+
+<h3><a name="_Toc47625744">Описание подхода к определению наиболее ожидаемого
+значения параметра, важного для безопасности атомных станций, при проведении
+расчетного анализа запроектных аварий атомных станций</a></h3>
+
+<h4>1. Особенности оценки погрешности результатов расчетов по программе для
+электронно-вычислительных машин, предназначенной для моделирования запроектных аварий
+атомных станций,в процессе ее валидации</h4>
+
+<p class=MsoNormal>Для оценки погрешности результатов расчетов по программе для
+ЭВМ в процессе ее валидации рекомендуется использовать как эксперименты по
+отдельным процессам и явлениям, так и интегральные эксперименты, выполненные в
+условиях, приближенных к ожидаемым условиям на АС в ходе запроектной аварии.
+Результатом валидации программы для ЭВМ является оценка составляющей
+погрешности расчетов, связанной с упрощениями и приближениями
+физико-математических моделей, реализованных в программе для ЭВМ. Предлагаемый
+подход основывается на методике, описанной в стандарте ASME V&amp;V20-2009.</p>
+
+<p class=MsoNormal>Пусть <i>D</i> – значение параметра, измеренное в ходе
+эксперимента, использованного для валидации программы для ЭВМ, <i>S</i> –
+значение параметра, рассчитанное по программе для ЭВМ, <i>T</i> – «истинное»
+(неизвестное) значение параметра.</p>
+
+<p class=MsoNormal>Введем следующие обозначения для погрешности результата
+расчета по программе для ЭВМ <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=15 height=27 src="РБ-166-20.files/image002.png"></span> (отклонения
+результата расчета по программе для ЭВМ от «истинного» значения) и погрешности
+измерения в эксперименте, использованном для ее валидации <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=17 height=27 src="РБ-166-20.files/image003.png"></span> (отклонения
+результата измерения от «истинного» значения):</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=74 height=27 src="РБ-166-20.files/image004.png"></span>;
+ (1)</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=82 height=27 src="РБ-166-20.files/image005.png"></span> 
+(2)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>Графическое представление введенных обозначений приведено на
+рис. 2.</p>
+
+<p class=MsoNormal align=center style='text-align:center'><img width=398
+height=262 id="Рисунок 35" src="РБ-166-20.files/image006.png"></p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:11.0pt'>Рис. 2. Графическая иллюстрация используемых понятий при
+валидации программы <br>
+для электронно-вычислительной машины</span></p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Отклонение <i>E</i> результата расчета <i>S</i> от
+результата измерения <i>D</i> можно выразить через погрешности &#948;<i><sub>S</sub></i>
+и &#948;<i><sub>D</sub></i>, учитывая выражения (1) и (2):</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=288 height=27 src="РБ-166-20.files/image007.png"></span> 
+(3)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>Погрешность результата расчета по программе для ЭВМ &#948;<i><sub><span
+lang=EN-US>S</span></sub></i> имеет три составляющие:</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> –
+обусловленная упрощениями и допущениями, принятыми в физико-математической
+модели программы для ЭВМ;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image009.png"></span> –
+обусловленная численными методами, используемыми при проведении расчетов по
+программе для ЭВМ;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=40 height=29 src="РБ-166-20.files/image010.png"></span> –
+обусловленная неполнотой знаний об исходных данных для расчета по программе для
+ЭВМ.</p>
+
+<p class=MsoNormal>Таким образом, имеем:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=193 height=29 src="РБ-166-20.files/image011.png"></span>. 
+(4)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Целью валидации программы для ЭВМ в предлагаемом подходе
+является оценка погрешности <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span>,
+и для этого предложен следующий алгоритм. Комбинация выражений (3), (4) дает
+выражение для определения отклонения <i>E</i>:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=301 height=29 src="РБ-166-20.files/image012.png"></span>, 
+(5)</p>
+
+<p class=MsoNormal>откуда получаем:</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=238 height=29 src="РБ-166-20.files/image013.png"></span>. 
+(6)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>Смысл выражения (6) следующий: искомая погрешность <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> определяется
+не только отклонением результата расчета от измеренного значения <i>E</i>, но и
+погрешностями, обусловленными неполнотой знаний об исходных данных, численных
+методах и измерениях. В частном случае, когда погрешностями <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=17 height=27 src="РБ-166-20.files/image003.png"></span>,
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image009.png"></span> и
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=40 height=29 src="РБ-166-20.files/image010.png"></span> можно
+пренебречь, погрешность <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> совпадает
+с отклонением <i>E</i>.</p>
+
+<p class=MsoNormal>В правой части уравнения (6) знак и модуль известны только
+для отклонения <i>Е</i>. В предположении случайности и независимости всех
+величин в ASME V&amp;V20-2009 вводится неопределенность валидации <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=28 height=27 src="РБ-166-20.files/image014.png"></span>:</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.5pt'><img width=196 height=47 src="РБ-166-20.files/image015.png"></span>, 
+(7)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>где: <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=41 height=29 src="РБ-166-20.files/image016.png"></span>,
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image017.png"></span>,
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=18 height=27 src="РБ-166-20.files/image018.png"></span> –
+стандартные неопределенности, соответствующие <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=40 height=29 src="РБ-166-20.files/image010.png"></span>,
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image009.png"></span>,
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=17 height=27 src="РБ-166-20.files/image003.png"></span>.
+</p>
+
+<p class=MsoNormal>Неопределенность валидации программы для ЭВМ представляет
+собой оценку стандартного отклонения комбинации погрешностей <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=130 height=29 src="РБ-166-20.files/image019.png"></span>.
+Конечным количественным результатом валидации программы для ЭВМ является
+интервал (<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=122 height=27 src="РБ-166-20.files/image020.png"></span> ),
+в котором находится <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span>.
+Неопределенность измерений <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=18 height=27 src="РБ-166-20.files/image018.png"></span> предполагается
+известной, поскольку ее оценка является составной частью эксперимента. Таким
+образом, задачей оценки неопределенностей, согласно ASME V&amp;V20-2009, становится
+оценка неопределенностей <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=41 height=29 src="РБ-166-20.files/image016.png"></span> и
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image017.png"></span>.</p>
+
+<p class=MsoNormal>Для оценки неопределенности <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=41 height=29 src="РБ-166-20.files/image016.png"></span> требуется
+проведение вариантных расчетов по программе для ЭВМ с варьированием параметров
+ее расчетной модели с последующей статистической обработкой результатов
+указанных расчетов. Среднее значение результатов вариантных расчетов по
+программе для ЭВМ <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=9 height=27 src="РБ-166-20.files/image021.png"></span> и
+неопределенность <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=41 height=29 src="РБ-166-20.files/image016.png"></span> определяются
+на основе несмещенных оценок математического ожидания и стандартного отклонения
+результатов вариантных расчетов по программе для ЭВМ.</p>
+
+<p class=MsoNormal>Оценка неопределенности <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image017.png"></span> основана
+на экстраполяции Ричардсона. Для этого выполняется сравнение результатов
+расчетов по программе для ЭВМ с использованием на нескольких сетках разной
+степени детальности. Сначала определяется порядок аппроксимации <i>p</i> для
+расчетного значения либо на основе информации об используемой численной схеме,
+либо из анализа на основе расчетов на трех сетках из следующей системы
+уравнений:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:8.5pt'><img width=231 height=37 src="РБ-166-20.files/image022.png"></span> 
+(8)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.0pt'><img width=114 height=44 src="РБ-166-20.files/image023.png"></span>; 
+(9)</p>
+
+<span style='font-size:12.0pt;line-height:107%;font-family:"Calibri","sans-serif"'><br
+clear=all style='page-break-before:always'>
+</span>
+
+<p class=MsoNormal align=center style='margin-top:0cm;margin-right:0cm;
+margin-bottom:8.0pt;margin-left:0cm;text-align:center;line-height:107%'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=139 height=27 src="РБ-166-20.files/image024.png"></span>, 
+(10)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>где:</p>
+
+<p class=MsoNormal><i>p</i> – порядок аппроксимации;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=134 height=28 src="РБ-166-20.files/image025.png"></span><span
+style='font-family:"Times New Roman","serif"'>1</span>, <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=131 height=28 src="РБ-166-20.files/image026.png"></span> –
+коэффициенты измельчения сетки;</p>
+
+<p class=MsoNormal><i>d</i> – пространственная размерность сетки;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=15 height=29 src="РБ-166-20.files/image027.png"></span> –
+число элементов <i>j</i>-ой сетки, <i>j</i> меняется от 1 до 3;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=100 height=27 src="РБ-166-20.files/image028.png"></span>;
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=96 height=27 src="РБ-166-20.files/image029.png"></span>;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=13 height=29 src="РБ-166-20.files/image030.png"></span> –
+результат расчета по программе для ЭВМ на <i>j</i>-ой сетке, <i>j</i> меняется
+от 1 до 3.</p>
+
+<p class=MsoNormal>Система уравнений (8) – (10) решается итерационным методом.
+Далее рассчитывается коэффициент сходимости по сетке <i>GCI</i> по следующей
+формуле:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.0pt'><img width=77 height=42 src="РБ-166-20.files/image031.png"></span>, 
+(11)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>где:</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=13 height=27 src="РБ-166-20.files/image032.png"></span> –
+коэффициент надежности, рекомендуемое значение которого составляет 1,25 для анализа
+с использованием трех и более сеток;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=99 height=27 src="РБ-166-20.files/image033.png"></span> –
+модуль разницы между результатами расчетов по программе для ЭВМ с
+использованием двух сеток. </p>
+
+<p class=MsoNormal>Стандартная неопределенность  <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image017.png"></span><span
+lang=EN-US>  </span>результатов расчета определяется по формуле:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=101 height=27 src="РБ-166-20.files/image034.png"></span>, 
+(12)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>где<i> k</i> – коэффициент охвата, рекомендуемое значение
+которого составляет 1,15 для анализа с использованием трех и более сеток.</p>
+
+<p class=MsoNormal>Метод валидации программы для ЭВМ ASME V&amp;V20-2009
+предлагает способ оценки погрешности ее расчетной модели с использованием
+только одного измерения, выполненного в ходе проведения эксперимента.
+Практический же интерес представляет оценка погрешности <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span>,
+которая выполнена на основе обработки совокупности измерений, полученных в
+широком диапазоне изменения начальных и граничных условий (например, при различных
+температурах и давлениях теплоносителя, схемах подачи мощности). С этой целью
+проведена адаптация методики, описанной в ASME V&amp;V20-2009. </p>
+
+<p class=MsoNormal>Введем среднее относительное отклонение <i><span
+style='font-family:"Times New Roman","serif"'>Е</span></i><i><sub><span
+lang=EN-US style='font-family:"Times New Roman","serif"'>n</span></sub></i><i><sub><span
+style='font-family:"Times New Roman","serif"'>,%</span></sub></i> и
+относительную неопределенность  <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=63 height=29 src="РБ-166-20.files/image035.png"></span>,
+ которые в предположении о независимости экспериментальных и расчетных данных
+можно определить по формулам:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:8.5pt'><img width=228 height=41 src="РБ-166-20.files/image036.png"></span>; 
+(13)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:8.5pt'><img width=224 height=45 src="РБ-166-20.files/image037.png"></span>, 
+(14)</p>
+
+<p class=MsoNormal>где:</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=18 height=27 src="РБ-166-20.files/image038.png"></span> –
+среднее значение результата измерения в эксперименте;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=16 height=27 src="РБ-166-20.files/image039.png"></span> –
+среднее значение результата расчета по программе для ЭВМ;</p>
+
+<p class=MsoNormal><i>k</i> – номер вариантного расчета.</p>
+
+<p class=MsoNormal>В отличие от ASME V&amp;V20-2009, здесь введен
+дополнительный индекс <i>n</i> для обозначения порядкового номера измерения в
+совокупности измерений, а под <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=18 height=27 src="РБ-166-20.files/image038.png"></span> понимается
+результат усреднения нескольких повторных измерений. Относительная
+неопределенность валидации на <i>n</i>-м измерении находится аналогично (7):</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.5pt'><img width=395 height=47 src="РБ-166-20.files/image040.png"></span>.
+(15)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>Определим среднее относительное отклонение <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=20 height=27 src="РБ-166-20.files/image041.png"></span> и
+неопределенность валидации программы для <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.0pt'><img width=40 height=28 src="РБ-166-20.files/image042.png"></span> для
+совокупности измерений по формулам для среднего:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.0pt'><img width=161 height=40 src="РБ-166-20.files/image043.png"></span>; 
+(16)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.0pt'><img width=199 height=40 src="РБ-166-20.files/image044.png"></span>, 
+(17)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>где <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=41 height=29 src="РБ-166-20.files/image045.png"></span> –
+число измерений в эксперименте.</p>
+
+<p class=MsoNormal>Следует ожидать наличия разброса отклонений <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.0pt'><img width=30 height=28 src="РБ-166-20.files/image046.png"></span> и
+неопределенности валидации программы для ЭВМ <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.0pt'><img width=50 height=28 src="РБ-166-20.files/image047.png"></span>,
+полученных для совокупности измерений. Для оценки этих разбросов вычислим
+дисперсии <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.0pt'><img width=30 height=28 src="РБ-166-20.files/image046.png"></span> и
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.0pt'><img width=50 height=28 src="РБ-166-20.files/image047.png"></span> по
+формулам:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.0pt'><img width=241 height=41 src="РБ-166-20.files/image048.png"></span>; 
+(18)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.0pt'><img width=302 height=41 src="РБ-166-20.files/image049.png"></span>. 
+(19)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Полную неопределенность валидации программы для ЭВМ
+определим по формуле сложения дисперсий:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.5pt'><img width=231 height=47 src="РБ-166-20.files/image050.png"></span>. 
+(20)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Выражения (16), (20) позволяют оценить погрешность  <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> на
+совокупности измерений через интервал:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=231 height=29 src="РБ-166-20.files/image051.png"></span>. 
+(21)</p>
+
+<h4>2. Особенности оценки неопределенностей результатов расчетов по программе
+электронно-вычислительных машин, предназначенной <span style='font-family:"Times New Roman","serif"'>для</span>
+моделирования запроектных аварий атомных станций, <span style='font-family:
+"Times New Roman","serif"'>при</span> проведении расчетного анализа
+безопасности</h4>
+
+<p class=MsoNormal>Целью оценки неопределенностей результата расчета
+запроектной аварии АС является определение наиболее ожидаемого значения
+параметра, важного для безопасности, а также статистических характеристик его
+разброса.</p>
+
+<p class=MsoNormal>Принципиальной особенностью анализа безопасности АС в части
+тяжелых аварий является отсутствие измерений на натурном объекте в
+анализируемых режимах. В связи с этим, мы имеем картину, изображенную на рис.
+3.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><img width=438
+height=297 id="Рисунок 9" src="РБ-166-20.files/image052.png"></p>
+
+<p class=MsoNormal> </p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:11.0pt'>Рис. 3. Схематическое изображение относительного
+расположения результатов расчетов <br>
+и «истинного» значения</span></p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Применяя ту же логику рассуждений, что и в разделе 1, имеем:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=254 height=29 src="РБ-166-20.files/image053.png"></span>, 
+(22)</p>
+
+<p class=MsoNormal>где: </p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> –
+составляющая погрешности результата расчета по программе для ЭВМ, обусловленная
+упрощениями и допущениями, принятыми в расчетной модели программы для ЭВМ;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=40 height=29 src="РБ-166-20.files/image010.png"></span> –
+составляющая погрешности результата расчета по программе для ЭВМ, обусловленная
+неполнотой знаний об исходных данных для расчета по программе для ЭВМ;</p>
+
+<p class=MsoNormal><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=37 height=27 src="РБ-166-20.files/image054.png"></span> –
+составляющая погрешности результата расчета по программе для ЭВМ, обусловленная
+численными методами, используемыми при проведении расчетов по программе для
+ЭВМ.</p>
+
+<p class=MsoNormal>«Истинное» значение может быть выражено через результат
+расчета по программе для ЭВМ следующим образом:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=229 height=29 src="РБ-166-20.files/image055.png"></span>. 
+(23)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>Значения величин в скобках в правой части выражения (23) не
+известны, но их можно оценить. Оценка <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=40 height=29 src="РБ-166-20.files/image010.png"></span> и
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image009.png"></span> может
+быть выполнена с помощью стандартных неопределенностей <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=41 height=29 src="РБ-166-20.files/image016.png"></span> и
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image017.png"></span>,
+а для величины <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> можно
+использовать оценку, полученную в результате валидации программы для ЭВМ на
+экспериментах по отдельным процессам и явлениям и интегральных экспериментах.
+Основанием для переноса оценок <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> на
+условия АС является идентичность определяющих процессов в этих экспериментах и
+в ожидаемых условиях на натурном объекте (хотя это общее утверждение должно
+быть обосновано в каждом конкретном случае). Оценка <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> по
+методу, описанному выше, представлена двумя величинами: средним значением <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=11 height=27 src="РБ-166-20.files/image056.png"></span> и
+стандартной неопределенностью <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=28 height=27 src="РБ-166-20.files/image014.png"></span>.
+Полная величина стандартной неопределенности результата расчета по программе
+для ЭВМ может быть вычислена по формуле:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=197 height=30 src="РБ-166-20.files/image057.png"></span><span
+lang=EN-US> </span>,  (24)</p>
+
+<p class=MsoNormal>где <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=93 height=27 src="РБ-166-20.files/image058.png"></span>.</p>
+
+<p class=MsoNormal>Метод вычисления неопределенности  <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=35 height=27 src="РБ-166-20.files/image017.png"></span> описан
+в разделе 1.</p>
+
+<p class=MsoNormal>Величины  <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=9 height=27 src="РБ-166-20.files/image021.png"></span> и
+ <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=41 height=29 src="РБ-166-20.files/image016.png"></span> оцениваются
+на основе проведения и последующей статистической обработки результатов
+вариантных расчетов по программе для ЭВМ.</p>
+
+<p class=MsoNormal>Результатом оценки неопределенностей параметра, важного для
+безопасности, рассчитанного по программе для ЭВМ, является интервал для
+«истинного» значения результата расчета:</p>
+
+<span style='font-size:12.0pt;line-height:107%;font-family:"Calibri","sans-serif"'><br
+clear=all style='page-break-before:always'>
+</span>
+
+<p class=MsoNormal align=left style='margin-top:0cm;margin-right:0cm;
+margin-bottom:8.0pt;margin-left:0cm;text-align:left;line-height:107%'>&nbsp;</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=203 height=27 src="РБ-166-20.files/image059.png"></span>. 
+(25)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>Отметим, что оценкой «истинного» значения <i>T</i>
+параметра, важного для безопасности, является наиболее ожидаемое значение <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=69 height=27 src="РБ-166-20.files/image060.png"></span>,
+а статистическои&#774; характеристикои&#774; разброса значений является
+стандартная неопределенность <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=16 height=27 src="РБ-166-20.files/image061.png"></span>.
+При этом величина <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=11 height=27 src="РБ-166-20.files/image056.png"></span> может
+принимать как положительные, так и отрицательные значения.</p>
+
+<p class=MsoNormal>В простом случае, когда погрешность расчетной модели
+программы для ЭВМ оценена с использованием результатов измерений, выполненных в
+ходе проведения только одного интегрального эксперимента, после
+предварительного преобразования соотношения (24) с учетом выражения (7) для <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=28 height=27 src="РБ-166-20.files/image014.png"></span> (<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=93 height=27 src="РБ-166-20.files/image058.png"></span>)
+получим: </p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:7.0pt'><img width=318 height=33 src="РБ-166-20.files/image062.png"></span><span
+lang=EN-US> </span>,  (26)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>где индексом <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=23 height=27 src="РБ-166-20.files/image063.png"></span> обозначены
+величины, полученные при валидации программы для ЭВМ.</p>
+
+<p class=MsoNormal>Рассматривая практические аспекты использования результатов
+оценок <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span>,
+приведенных в относительных единицах, укажем на то, что при оценке интервала
+для <i>T</i> удобнее использовать значения <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=11 height=27 src="РБ-166-20.files/image056.png"></span> и
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=28 height=27 src="РБ-166-20.files/image014.png"></span>,
+отнесенные к результатам расчетов по программе для ЭВМ:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:7.0pt'><img width=64 height=37 src="РБ-166-20.files/image064.png"></span>; 
+(27)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:8.5pt'><img width=211 height=44 src="РБ-166-20.files/image065.png"></span>; 
+(28)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:7.0pt'><img width=67 height=38 src="РБ-166-20.files/image066.png"></span> ; 
+(29)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:7.0pt'><img width=99 height=38 src="РБ-166-20.files/image067.png"></span>.
+(30)</p>
+
+<p class=MsoNormal align=center style='text-align:center'>&nbsp;</p>
+
+<p class=MsoNormal>Тогда все члены в скобке в правой части формулы (25) будут
+оценены в процентах относительно результата расчета <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=10 height=30 src="РБ-166-20.files/image068.png"></span> и
+интервал для абсолютного «истинного» значения будет выглядеть следующим
+образом:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.5pt'><img width=323 height=30 src="РБ-166-20.files/image069.png"></span>. 
+(31)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>При валидации программы для ЭВМ в качестве нормирующих
+значений для оценки диапазона <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=44 height=27 src="РБ-166-20.files/image008.png"></span> использовались
+результаты измерений в эксперименте:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:7.0pt'><img width=64 height=37 src="РБ-166-20.files/image070.png"></span>; 
+(32)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:7.0pt'><img width=84 height=38 src="РБ-166-20.files/image071.png"></span>. 
+(33)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Из формулы (32) можно выразить:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.5pt'><img width=69 height=46 src="РБ-166-20.files/image072.png"></span>. 
+(34)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Подставляя формулы (34) в (27), получим выражение,
+связывающее <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:3.0pt'><img width=20 height=27 src="РБ-166-20.files/image041.png"></span> и
+<span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:4.0pt'><img width=20 height=28 src="РБ-166-20.files/image073.png"></span>:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:9.0pt'><img width=178 height=41 src="РБ-166-20.files/image074.png"></span>. 
+(35)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Аналогично для неопределенности валидации программы для ЭВМ:</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal align=center style='text-align:center'><span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:11.5pt'><img width=221 height=46 src="РБ-166-20.files/image075.png"></span>. 
+( 36)</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Таким образом, для того, чтобы использовать результаты
+валидации программы для ЭВМ, нормированные на результаты измерений, их значения
+нужно умножить на величину  <span
+style='font-size:12.0pt;font-family:"Calibri","sans-serif";position:relative;
+top:10.5pt'><img width=69 height=46 src="РБ-166-20.files/image072.png"></span>.</p>
+
+</div>
+
+</body>
+
+</html>

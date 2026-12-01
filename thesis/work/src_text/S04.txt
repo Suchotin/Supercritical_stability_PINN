@@ -1,0 +1,2844 @@
+
+=== PAGE 1 ===
+Full length article
+A novel Fourier time-sequential PINN approach for multi-frequency 
+analysis of nonlinear aerothermoelastic problems
+Zhaolin Chen a,c, Zhicheng Yang d,b, Yiting Zhang a, Changning Liu e,b, Zhichun Yang f,  
+Siu-Kai Lai a,b,*
+a Department of Civil and Environmental Engineering, The Hong Kong Polytechnic University, Kowloon, Hong Kong, China
+b The Hong Kong Polytechnic University Shenzhen Research Institute, Nanshan, Shenzhen, China
+c State Key Laboratory of Mechanics and Control for Aerospace Structures, Nanjing University of Aeronautics and Astronautics, Nanjing 210016, China
+d College of Urban and Rural Construction, Zhongkai University of Agriculture and Engineering, Guangzhou 510225, China
+e School of Automotive and Traffic Engineering, Jiangsu University, Zhenjiang 212013, China
+f School of Aeronautics, Northwestern Polytechnical University, Xi’an 710072, China
+A R T I C L E I N F O
+Keywords:
+Physics-informed neural network
+Aerothermoelastic analysis
+Nonlinearity
+Fourier feature
+Multiple frequencies
+A B S T R A C T
+Panel structures on supersonic vehicles experience severe thermal and aerodynamic loads, leading to nonlinear 
+aerothermoelastic responses that can jeopardize structural safety. Analyzing these responses is particularly 
+challenging because of strong nonlinearity and rich frequency content, especially in long-duration numerical 
+simulations. This work introduces a novel Fourier time-sequential physics-informed neural network (FT-PINN) 
+for aerothermoelastic analysis. By incorporating a primitive function, FT-PINN transforms integro-differential 
+governing equations into partial differential equations. Solution accuracy over long-duration time periods for 
+dynamic analysis is maintained through time-sequential training, normalization, and hard-constraint techniques, 
+while random Fourier feature mapping enhances the model ability to capture complex nonlinear and multi- 
+frequency behaviors. Numerical experiments demonstrate that FT-PINN accurately predicts aerothermoelastic 
+responses under various loading conditions, including thermal buckling, limit cycle oscillations, and both quasi- 
+periodic and chaotic motions. The proposed method reduces relative L2 error by two to three orders of magnitude 
+compared to existing PINN approaches. It also effectively handles cases involving viscoelastic damping, non- 
+uniform thickness and time-varying parameters, further highlighting its applicability and versatility.
+1. Introduction
+Multiphysics coupling problems are fundamental in mechanics due 
+to the complex interactions between different physical phenomena, with 
+aerothermoelastic behavior being a persistent challenge. As a classic 
+fluid–structure interaction problem, the aerothermoelastic problem fo­
+cuses on the stability and nonlinear responses of panels. Dowell [1] was 
+the first to establish a foundational model for two-dimensional panels by 
+considering geometric nonlinearity, using piston theory for aero­
+dynamic effect and a constant in-plane force to represent thermal effect. 
+Considering geometric nonlinearity allows for a more accurate depiction 
+of complex behaviors in highly deformed structures [2].
+Subsequently, Wang et al. [3] applied the Galerkin method to 
+analyze aerothermoelastic and damping effects through inter-modal 
+energy transfer. The Rayleigh–Ritz method is also a powerful 
+approach for aerothermoelastic analysis. It has been successfully applied 
+to predict the aerothermoelastic responses of functionally graded plates 
+[4–7], built-up plates [8], as well as metamaterial and orthotropic plates 
+[9–11]. The finite element method is another powerful computational 
+approach for such problems. It has been implemented under both 
+Kirchhoff [12–14] and Mindlin plate theories [15,16], combined with 
+model reduction techniques [17,18]. Across these studies, the stability 
+boundaries of various panels are examined, typically revealing three 
+types of aerothermoelastic responses, i.e., convergence to zero, thermal 
+buckling, and flutter [1,19–21].
+Accurately solving the governing equations of aerothermoelastic 
+problems is essential for effectively addressing these challenges. Existing 
+studies typically employ traditional numerical methods, e.g., the 
+Galerkin, Rayleigh–Ritz, and finite element methods. These approaches 
+are well-established and mature, offering reliable accuracy and 
+* Corresponding author.
+E-mail address: sk.lai@polyu.edu.hk (S.-K. Lai). 
+Contents lists available at ScienceDirect
+Advanced Engineering Informatics
+journal homepage: www.elsevier.com/locate/aei
+https://doi.org/10.1016/j.aei.2026.104446
+Received 10 October 2025; Received in revised form 29 December 2025; Accepted 7 February 2026  
+Advanced Engineering Informatics 72 (2026) 104446 
+Available online 23 February 2026 
+1474-0346/© 2026 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies. 
+
+=== PAGE 2 ===
+computational efficiency. However, these methods always require 
+cumbersome process for discretizing governing equations and gener­
+ating meshes. Recently, with the rapid advancement of artificial intel­
+ligence, some deep learning methods are proposed for solving governing 
+equations of engineering problems. Of these approaches, physics- 
+informed neural networks (PINNs) have shown considerable potential 
+and are attracting growing research interest [22]. As a meshless tech­
+nique for solving partial differential equations (PDEs) without the need 
+for equation discretization, PINNs offer a promising computing para­
+digm for aerothermoelastic analysis.
+Basically, PINNs learn the mapping from spatiotemporal coordinates 
+to the solutions of PDEs by incorporating physical laws, such as gov­
+erning equations and initial and boundary conditions, to constrain the 
+neural network training process. Since the introduction by Raissi et al. 
+[22], it has been gradually improved for better accuracy and efficiency 
+through various techniques including hard constraints [23–25], new 
+network architectures [26,27] and novel training strategies [28,29]. 
+Hitherto, PINN methods have been successfully applied to various fields 
+such as industrial machinery [30–32], civil engineering [33–35], solid 
+mechanics [36,37] and fluid mechanics [38,39]. In addition, PINNs 
+have also demonstrated practical utility in structural dynamics. Yan 
+et al. [40] extended PINNs to analyze the natural vibration character­
+istics of composite structures by integrating the extreme learning ma­
+chine. For structural response modeling, excellent performance in linear 
+and nonlinear systems has been achieved by introducing long short-term 
+memory networks and physics constraints into the framework, resulting 
+in the PI-LSTM method [41]. Meanwhile, to establish efficient surrogate 
+models for nonlinear structural dynamics, researchers have combined 
+PINNs with traditional time-stepping schemes. This includes the E-PINN 
+method that incorporates an explicit time-domain method [42], and the 
+RK-PINN method that integrates the Runge–Kutta algorithm with a 
+nerual network framework [43]. Both have been validated for effective 
+dynamic modeling and analysis.
+Despite these advancements, existing PINN-based methods are still 
+fraught with several limitations. One significant drawback is error 
+divergence over time, which hinders their ability to provide accurate 
+predictions in long-duration simulations. To address this issue, some 
+domain decomposition techniques and time-sequential training strate­
+gies have been proposed [44–49]. These approaches divide the time 
+domain into several short time segments so as to reduce the solving 
+difficulties in each time segment and thus raise the solution accuracy. 
+Spectral bias is another disadvantage of PINNs. This makes the fully- 
+connected PINN to more readily learn low-frequency functions, while 
+struggling to capture high-frequency functions [50,51]. To resolve this 
+problem, Liu et al. [52] proposed the MscaleDNN method by using 
+multiple neural networks. The input data were scaled by different ratios 
+and then passed to different networks. Although this method requires 
+more computational effort, it enhances solution accuracy for dynamic 
+problems with multiple frequencies. In addition, Wang et al. [26]
+introduced random Fourier feature mapping into PINNs, resulting in the 
+development of two methods (i.e., MFF-PINN and ST-MFF-PINN). They 
+showed that the random Fourier feature mapping technique enhances 
+the neural network’s ability to capture multi-frequency responses. Then 
+some similar approaches integrating PINNs with the random Fourier 
+feature mapping technique were developed and applied to structural 
+dynamics [53,54]. However, without known data within the solution 
+domain, these methods are effective only for short-duration simulations.
+The aerothermoelastic problem investigated in this work exhibits 
+strong nonlinearity and multi-frequency characteristics, and typically 
+requires long-duration simulations to capture the variation of steady- 
+state responses. Nevertheless, the preceding review highlights that 
+existing PINN methods are unable to provide accurate long-duration 
+solutions for nonlinear problems exhibiting multi-frequency character­
+istics. Therefore, this study aims to develop an effective approach within 
+the PINN framework for accurate aerothermoelastic analysis. The main 
+novelties of the proposed method are highlighted as follows: 
+• A new FT-PINN method that integrates a time-sequential training 
+strategy with random Fourier feature mapping is introduced.
+• The use of random Fourier feature mapping enhances the model 
+ability to capture the nonlinear and multi-frequency characteristics 
+inherent in aerothermoelastic responses, while the time-sequential 
+training strategy effectively reduces learning complexity for such 
+responses within each time segment. Compared with existing PINN 
+methods, the proposed FT-PINN method achieves a reduction in 
+relative L2 error by two to three orders of magnitude.
+• The method demonstrates excellent effectiveness and applicability 
+for aerothermoelastic analysis in a long duration under various 
+loading conditions, different damping models, non-uniform geo­
+metric parameters, and time-varying parameters, accurately 
+capturing a range of responses including thermal buckling, limit 
+cycle oscillations (LCO), quasi-periodic and chaotic motions.
+The structure of the paper is organized as follows. The aero­
+thermoelastic problem of panels and the limitations of the vanilla PINN 
+method for solving this problem are introduced in Sections 2. In Section 
+3, the newly proposed FT-PINN method incorporating a time-sequential 
+training strategy and the random Fourier feature mapping technique is 
+presented. In Section 4, numerical experiments are conducted on a two- 
+dimensional panel to verify the validity, performance and advantages of 
+the FT-PINN method for aerothermoelastic analysis. Finally, the con­
+tributions of this work are summarized in Section 5.
+2. Problem statement
+The present work focuses on the aerothermoelastic problem of panels 
+on supersonic vehicles, a classic fluid–structure interaction problem. As 
+shown in Fig. 1, the skin panel is subjected to substantial aerodynamic 
+loads from supersonic airflow and thermal loads resulting from aero­
+dynamic heating. The combined effects of inertial, elastic, and damping 
+forces, together with aerodynamic and thermal loads, can lead to static 
+or dynamic instability in the panel, resulting in various deformation and 
+vibration responses. Due to the influence of airflow, chordwise bending 
+deformation of the panel is of primary importance. To facilitate analysis, 
+researchers often neglect spanwise bending and focus on the chordwise 
+profile of the panel as the primary subject of investigation, as shown in 
+Fig. 1(b), which is the well-known two-dimensional panel model 
+commonly used for the aerothermoelastic problem [3,55–58].
+The governing equation of this model is expressed as follows: 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎩
+ρh ∂2w(x, t)
+∂t2
++ c ∂w(x, t)
+∂t
++ D ∂4w(x, t)
+∂x4
++ (NT −NG) ∂2w(x, t)
+∂x2
++Δp(x, t) = 0
+(x, t) ∈(0, l) × (0, T]
+(1) 
+where w(x, t) is the transverse displacement of the panel; T is the 
+duration time; l is the chordwise length of the panel; ρ is the panel 
+density; h is the panel thickness; c is the viscous damping coefficient; 
+D = Eh3/12
+(
+1 −ν2)
+is the bending stiffness; E is the elastic modulus; ν is 
+the Poisson’s ratio; and NT is the in-plane force induced by thermal 
+expansion. NG is the in-plane force generated by geometric nonlinearity 
+[59] and can be written as 
+NG =
+Eh
+2l(1 −ν2)
+∫l
+0
+(∂w(x, t)
+∂x
+)2
+dx
+(2) 
+The aerodynamic load Δp(x, t) can be presented by the piston theory as 
+follows [1]: 
+Δp(x, t) =
+ρaV2̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+Ma2 −1
+√
+[∂w
+∂x +
+Ma2 −2
+(Ma2 −1)V
+∂w
+∂t
+]
+dx
+(3) 
+where ρa and V are the density and speed of airflow, respectively; Ma =
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+2 
+
+=== PAGE 3 ===
+V/a∞ is the Mach number; and a∞ is the speed of sound.
+Substituting Eqs. (2) and (3) into Eq. (1), and multiplying each term 
+of Eq. (1) by l4/Dh, Eq. (1) can be transformed to the following 
+dimensionless form: 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+∂2W(ξ, τ)
+∂τ2
++ (C + ζ) ∂W(ξ, τ)
+∂τ
++ ∂4W(ξ, τ)
+∂ξ4
++
+[
+RT −6
+∫1
+0
+(∂W(ξ, τ)
+∂ξ
+)2
+dξ
+]
+∂2W(ξ, τ)
+∂ξ2
++ λ ∂W(ξ, τ)
+∂ξ
+= 0
+(ξ, τ) ∈(0, 1) × (0, Γ]
+(4) 
+where W = w/h is the dimensionless displacement; ξ = x/l and τ =
+t̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+D/ρhl4
+√
+are the dimensionless space and time coordinates, respec­
+tively; Γ = T̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+D/ρhl4
+√
+is the dimensionless duration time; RT = NTl2/D is 
+the dimensionless thermally induced in-plane force; C = c̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+l4/Dρh
+√
+is the 
+dimensionless viscous damping coefficient; λ and ζ are the dimensionless 
+aerodynamic stiffness and damping, respectively, as follows: 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+λ =
+ρaV2l3
+D̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+Ma2 −1
+√
+ζ = ρaV(Ma2 −2)
+(Ma2 −1)3/2̅̅̅̅̅̅̅̅̅
+l4
+Dρh
+√
+(5) 
+Boundary and initial conditions are necessary for solving Eq. (4). For 
+a simply supported panel, the boundary conditions are given by 
+⎧
+⎪
+⎨
+⎪
+⎩
+W(0, τ) = W(1, τ) = 0,
+τ ∈[0, Γ]
+∂2W(0, τ)
+∂ξ2
+= ∂2W(1, τ)
+∂ξ2
+= 0,
+τ ∈[0, Γ]
+(6) 
+and the initial conditions are written as 
+⎧
+⎨
+⎩
+W(ξ, 0) = h1(ξ),
+ξ ∈(0, 1)
+∂W(ξ, 0)
+∂τ
+= h2(ξ),
+ξ ∈(0, 1)
+(7) 
+where h1(ξ) and h2(ξ) are the given initial displacement and velocity, 
+respectively.
+We can obtain the nonlinear aerothermoelastic response of the panel 
+by solving Eq. (4), which is crucial for evaluate structural safety. Under 
+different aerodynamic and thermal loads, the panel exhibits different 
+types of aerothermoelastic response such as thermal buckling and 
+flutter. Because of the effects of geometric nonlinearity, the panel 
+displacement is not divergent but limited to a finite value. Therefore, the 
+panel flutter is usually manifested as limit cycle oscillations (LCO), 
+quasi-periodic and chaotic motions.
+Accurately solving the aerothermoelastic responses from Eq. (4) is 
+essential to study the aerothermoelastic problem. Recently, the rapid 
+development of PINNs has introduced a new computational paradigm 
+for solving governing equations in various engineering and scientific 
+fields, e.g., fluid mechanics, solid mechanics, structural dynamics, and 
+biomedical sciences. PINNs utilize neural networks to learn the mapping 
+from spatiotemporal coordinates to solutions of PDEs. Physical laws, 
+including PDEs, boundary conditions, and initial conditions, are incor­
+porated into the loss function to guide the training process. When the 
+loss function is minimized to a sufficiently low value, the network out­
+puts can be considered approximate solutions to the PDEs. Developing 
+an efficient PINN method for solving the nonlinear aerothermoelastic 
+equation (4) is promising and appealing. However, the vanilla PINN 
+approach proposed by Raissi et al. [22] has the following limitations and 
+difficulties in addressing such a problem: 
+(i) Integral term: PINNs require the derivatives of the network out­
+puts with respect to the network inputs. Based on the automatic 
+differentiation technique [60], these derivatives can be easily and 
+analytically calculated, so the vanilla PINN approach is suitable 
+Fig. 1. Schematic illustration of a panel subjected to aerodynamic and thermal loads: (a) supersonic vehicle with three-dimensional panel model; and (b) two- 
+dimensional panel model.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+3 
+
+=== PAGE 4 ===
+for solving PDEs. However, Eq. (4) is an integro-differential 
+equation (IDE), and the nonlinear integral term ∫1
+0
+(
+∂W(ξ,τ)
+∂ξ
+)2
+dξ 
+cannot be presented analytically by the PINN codes. Although 
+some numerical integration methods like Gaussian quadrature 
+have been employed in PINN to compute the integral terms [61], it 
+requires dense sample points in spatiotemporal domain. More­
+over, numerical integration errors can accumulate and amplify 
+when solving time-dependent aerothermoelastic problems, high­
+lighting the need for more accurate methods to handle the integral 
+term.
+(ii) Long-duration accurate solution: Aerothermoelastic analysis 
+typically requires accurately solving the governing equations 
+over long-duration periods to obtain steady-state responses. As 
+time progresses, the domain of the governing equations expands, 
+making it increasingly challenging for the network to learn the 
+mapping from the domain to the solution, and thus the vanilla 
+PINN often fails to provide accurate solutions for long-duration 
+problems. Furthermore, all terms of Eq. (4), including the aero­
+dynamic load, are dependent on the deformation of the panel. 
+This implies that the aerothermoelastic system lacks independent 
+external excitation, resulting in a self-excited vibration where the 
+instantaneous response is highly dependent on its previous states. 
+Consequently, maintaining high solution accuracy throughout 
+long-duration simulations is essential for reliable aero­
+thermoelastic analysis.
+(iii) Nonlinear and multi-frequency properties: Due to the effects 
+of geometric nonlinearity, the aerothermoelastic response of the 
+panel has strong nonlinear properties, leading to complex dy­
+namic motions like multi-period LCO, quasi-periodic motion, and 
+chaotic motion. These responses usually have multiple frequency 
+components. However, according to the neural tangent kernel 
+(NTK) theory [50,51], the fully-connected PINN tends to learn 
+the low-frequency components, while has difficulty in learning 
+high-frequency components. This phenomenon is commonly 
+observed in PINN and called “spectral bias” [26,62,63]. It seri­
+ously prevents the vanilla PINN from accurately predicting the 
+nonlinear and multi-frequency aerothermoelastic response.
+3. Proposed method: FT-PINN
+To address the above issues, we propose a novel Fourier time- 
+sequential physics-informed neural network (FT-PINN) for the 
+nonlinear aerothermoelastic analysis. The FT-PINN method converts Eq. 
+(4) from an IDE to a set of PDEs by introducing a primitive function. A 
+time-sequential training strategy, incorporating with a normalization 
+technique and hard constraint, is employed to guarantee solution ac­
+curacy in a long duration. Furthermore, this method incorporates 
+random Fourier feature mapping to preprocess input spatiotemporal 
+coordinates, enhancing its ability to capture the nonlinear and multi- 
+frequency characteristics of aerothermoelastic responses. The sche­
+matic diagram of the proposed FT-PINN method is illustrated in Fig. 2
+and its details are presented as follows.
+3.1. Transforming IDE to PDEs
+Due to the in-plane force generated by geometric nonlinearity, the 
+aerothermoelastic equation (4) is an IDE. Instead of calculating the 
+nonlinear integral term by numerical integration methods, we introduce 
+the following Φ function, which is defined as a primitive function of 
+(
+∂W(ξ,τ)
+∂ξ
+)2
+: 
+Φ(ξ, τ) =
+∫ξ
+0
+(∂W(ξ, τ)
+∂ξ
+)2
+dξ + constant
+(8) 
+Therefore, the nonlinear integral term in Eq. (4) can be computed by the 
+Φ function: 
+Fig. 2. Schematic diagram of the FT-PINN method.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+4 
+
+=== PAGE 5 ===
+∫1
+0
+(∂W(ξ, τ)
+∂ξ
+)2
+dξ = Φ(1, τ) −Φ(0, τ)
+(9) 
+In addition, a PDE describing the relationship between Φ and W can be 
+derived from Eq. (8) as follows: 
+∂Φ(ξ, τ)
+∂ξ
+=
+(∂W(ξ, τ)
+∂ξ
+)2
+(10) 
+Substituting Eq. (9) into Eq. (4), we can convert Eq. (4) to the following 
+system of PDEs: 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+∂2W(ξ, τ)
+∂τ2
++ (C + ζ) ∂W(ξ, τ)
+∂τ
++ ∂4W(ξ, τ)
+∂ξ4
++[RT −6Φ(1, τ) + 6Φ(0, τ) ] ∂2W(ξ, τ)
+∂ξ2
++ λ ∂W(ξ, τ)
+∂ξ
+= 0
+Φ(ξ, τ)
+∂ξ
+=
+(∂W(ξ, τ)
+∂ξ
+)2
+(ξ, τ) ∈(0, 1) × (0, Γ]
+(11) 
+Equation (11) is equivalent to Eq. (4). By solving Eq. (11), the aer­
+othermoelastic response can be obtained. Different from Eq. (4), all 
+terms of Eq. (11) are differential, and they can be analytically calculated 
+by the automatic differentiation technique. This treatment is inspired by 
+the A-PINN method [64]. The use of A-PINN solves IDEs by introducing 
+an auxiliary PDE and its boundary conditions. In contrast, our approach 
+incorporates only an additional PDE, without the necessity of imposing 
+additional boundary conditions.
+3.2. Time-sequential training strategy
+It is commonly observed in the vanilla PINN method that the solution 
+error grows rapidly as time evolves [44–47]. This is mainly because the 
+gradually increased time domain makes the mapping relationship from 
+the time coordinates to the solutions more and more difficult to be learn 
+by the neural network. To achieve long-duration and accurate aero­
+thermoelastic analysis, we use a time-sequential training strategy in the 
+present FT-PINN method. In this strategy, the whole time domain is 
+decomposed to M time segments with the same interval ΔΓ: 
+[0, Γ1], [Γ1, Γ2], ⋯, [Γn−1, Γn], ⋯, [ΓM−1, Γ]
+(12) 
+where [Γn−1, Γn] is the nth time segment and Γn −Γn−1 = ΔΓ. Since 
+training the neural network over the entire time domain is difficult, we 
+instead train it sequentially on individual time segments. After the 
+network is trained in the nth time segment, the solution of PDEs can be 
+predicted by it, and then we can use the solution at the end of the nth 
+time segment as the initial conditions to train the (n + 1)th time segment. 
+Because each time segment is much shorter than the whole time domain, 
+it is easy to train the network to satisfy the given physics laws in each 
+time segment. As a result, the loss function can be minimized to a suf­
+ficiently small value, which enables the attainment of satisfactory so­
+lutions. It is worth noting that, because the initial conditions of the (n +
+1)th time segment are taken from the solutions in the nth time segment, 
+the errors of solutions will accumulate over these time segments. To 
+ensure sufficient accuracy in long-duration aerothermoelastic analysis, 
+it is essential to minimize solution errors within each time segment. To 
+achieve this, the proposed FT-PINN method incorporates two key tech­
+niques, i.e., normalization and hard constraints.
+Taking the nth time segment as an example, where τ ∈[Γn−1, Γn]. 
+According to the min–max normalization method [65–67], we can get 
+the normalized dimensionless time coordinate as ̂
+τ =
+τ −τmin
+τmax −τmin
+= τ −Γn−1
+ΔΓ
+(13) 
+As shown in Fig. 2, ̂τ and ξ (the dimensionless space coordinate) are the 
+inputs of FT-PINN, and they keep in the same range of [0, 1] for each time 
+segment. Therefore, the same input data can be used to train the network 
+across all time segments, this eliminates the need for resampling for each 
+segment. Moreover, using ̂ τ instead of τ as the input can avoid the 
+training difficulty induced by the increase of τ. Consequently, the loss 
+function achieves a lower value when using ̂τ, which can improve so­
+lution accuracy.
+Let Wn and Φn denote the outputs of FT-PINN. Wn and Φn are expect 
+to be the approximate solutions of Eq. (11) in the nth time segment, so 
+they must satisfy the given physics laws including PDEs, boundary and 
+initial conditions. According to the boundary conditions in Eq. (6), the 
+boundary condition loss functions can be constructed as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Lb1(θ) = 1
+Nb
+∑Nb
+k=1
+[
+Wn
+(
+ξb
+k,̂ τb
+k
+) ]2,
+(
+ξb
+k,̂ τb
+k
+)
+∈{0, 1} × [0, 1]
+Lb2(θ) = 1
+Nb
+∑Nb
+k=1
+[
+∂2Wn
+(
+ξb
+k,̂ τb
+k
+)
+∂ξ2
+]2
+,
+(
+ξb
+k,̂ τb
+k
+)
+∈{0, 1} × [0, 1]
+(14) 
+where Lb1 and Lb2 are the boundary displacement and curvature losses, 
+respectively; θ is the trainable parameters of the neural network; 
+(
+ξb
+k,̂ τb
+k
+)
+and Nb are the coordinate and number of the sample points on bound­
+aries, respectively. Embedding the boundary conditions into loss func­
+tions to constrain the training process of the neural network is called 
+“soft constrains”. Because the loss functions cannot converge to zero, the 
+boundary conditions cannot be strictly satisfied, which is an important 
+source of solution errors. To address this issue, we impose hard 
+constraint to the network output Wn by introducing a trigonometric 
+auxiliary function. The final output after hard constraining is expressed 
+as ̂
+Wn(ξ,̂ τ) = sin(πξ)Wn(ξ,̂ τ)
+(15) 
+Obviously, ̂Wn automatically meets the given boundary displacement in 
+Eq. (6), so we only need to embed the other boundary conditions into the 
+loss function. Therefore, the boundary loss function (i.e., the boundary 
+curvature loss function) in terms of ̂Wn can be written as 
+Lb(θ) = 1
+Nb
+∑Nb
+k=1
+[
+∂2̂Wn
+(
+ξb
+k,̂ τb
+k
+)
+∂ξ2
+]2
+,
+(
+ξb
+k,̂ τb
+k
+)
+∈{0, 1} × [0, 1]
+(16) 
+For the system of PDEs in Eq. (11), considering ∂k
+∂τk = ∂k
+∂̂τ
+kΔΓ−k, the loss 
+functions in terms of ̂Wn and Φn can be formulated as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Lp1(θ) = 1
+Np
+∑Np
+k=1
+{
+∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ2∂̂τ2
++ (C + ζ) ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ∂̂τ
++∂4̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ4
++
+[
+RT −6Φn
+(
+1,̂ τp
+k
+)
++ 6Φn
+(
+0,̂ τp
+k
+) ] ∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ2
++ λ ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ
+}2
+Lp2(θ) = 1
+Np
+∑Np
+k=1
+[
+Φn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ
+−
+(∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ
+)2 ]2
+(
+ξp
+k,̂ τp
+k
+)
+∈(0, 1) × (0, 1]
+(17) 
+where Lp1 and Lp2 are the PDE losses for the first and second PDEs in Eq. 
+(11), respectively; 
+(
+ξp
+k,̂ τp
+k
+)
+and Np are the coordinate and number of the 
+sample points over the normalized spatiotemporal domain, respectively.
+According to the time-sequential training strategy, the initial con­
+ditions of the nth time segment is taken from the solutions in the (n −1)th 
+time segment. As shown in Fig. 2, the initial loss functions for the nth 
+time segment are expressed as 
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+5 
+
+=== PAGE 6 ===
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Li1(θ) = 1
+Ni
+∑Ni
+k=1
+[̂
+Wn
+(
+ξi
+k, 0
+)
+−̂ Wn−1
+(
+ξi
+k, 1
+) ]2,
+ξi
+k ∈(0, 1)
+Li2(θ) = 1
+Ni
+∑Ni
+k=1
+[
+∂̂Wn
+(
+ξi
+k, 0
+)
+∂̂τ
+−∂̂Wn−1
+(
+ξi
+k, 1
+)
+∂̂τ
+]2
+,
+ξi
+k ∈(0, 1)
+(18) 
+where Li1 and Li2 are the initial displacement and velocity losses, 
+respectively; ξi
+k and Ni are the space coordinate and number of the 
+sample points at the ̂ τ = 0, respectively; ̂ Wn−1
+(
+ξi
+k, 1
+)
+and ∂̂Wn−1
+(
+ξi
+k,
+1
+)
+/∂̂τ are the displacement and velocity at the end of the (n-1)th time 
+segment, i.e., the expected initial displacement and velocity of the nth 
+time segment. For the first time segment, ̂ Wn−1
+(
+ξi
+k, 1
+)
+and ∂̂Wn−1
+(
+ξi
+k,
+1
+)
+/∂̂τ are replaced with the given h1
+(
+ξi
+k
+)
+and h2
+(
+ξi
+k
+)
+ΔΓ as shown Eq. (7). 
+It is possible to impose hard constraints to initial conditions, but it may 
+lead to more complex mapping relationship for the neural network to 
+learn, and thus may cause adverse effects to the final solution accuracy 
+[48]. Therefore, we still employ soft constrains to embed the initial 
+conditions in the loss function.
+Finally, the total loss function L of the FT-PINN method is made up of 
+the above boundary, PDE and initial losses: 
+L(θ) = Lp1(θ) + λp2Lp2(θ) + λbLb(θ) + λi1Li1(θ) + λi2Li2(θ)
+(19) 
+where λp2, λb, λi1 and λi2 are the weights of these loss components, which 
+balance the effects of different physics laws.
+3.3. Random Fourier feature mapping
+The nonlinear aerothermoelastic behavior of panels often involves 
+multiple frequency components, particularly during the analysis of 
+panel flutter. However, the fully-connected neural networks typically 
+used in PINN methods struggle to capture high-frequency components 
+due to spectral bias, leading to suboptimal performance in multi- 
+frequency scenarios. To overcome this limitation, we integrate random 
+Fourier feature mapping into the FT-PINN method, which transforms 
+spatiotemporal coordinates into a set of sine and cosine functions. As 
+shown in Fig. 2, because the vibration frequency (in time domain) and 
+the wavenumber (in space domain) are generally different, inspired by 
+the separation of variables, we perform the random Fourier feature 
+mapping technique on the space and time coordinates, respectively: 
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪
+⎩
+a(ξ) =
+[
+cos(2πkξ)
+sin(2πkξ)
+]
+b(̂τ) =
+[
+cos(2πf̂τ)
+sin(2πf̂τ)
+]
+(20) 
+where a = [a1, a2, ⋯, a2m]T and b = [b1, b2, ⋯, b2m]T are the Fourier 
+feature mapping values; k = [k1, k2, ⋯, km]T and f =
+[
+f1, f2, ⋯, fm
+]T are 
+the mapping factors; m is the number of mapping dimension. Here, k and 
+f are in fact the nondimensional wavenumber and frequency vectors, 
+respectively. Their elements are randomly sampled from Gaussian dis­
+tributions N
+(
+0, σ2
+ξ
+)
+and N
+(
+0, σ2
+ˆτ
+)
+, respectively, where σξ and σˆτ are 
+standard deviations.
+Let Ψ(x, θ) denote a fully-connected neural network with trainable 
+parameters θ, 2m inputs, and 2 outputs. Instead of inputting ξ and ̂τ to 
+this network, we input the Fourier feature mapping values a and b to the 
+network, respectively, and get the outputs 
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪
+⎩
+[ Wξ
+Φξ
+]
+= Ψ(a(ξ), θ )
+[
+Wˆτ
+Φˆτ
+]
+= Ψ(b(̂τ), θ )
+(21) 
+where Wξ and Φξ are the network outputs corresponding to the space 
+coordinates ξ, while Wˆτ and Φˆτ are the network outputs corresponding to 
+the time coordinates ̂τ. Note that a and b are passed through the same 
+network, and k and f are kept fixed during training process, so the FT- 
+PINN method does not require more trainable parameters than the 
+PINN methods with a conventional fully-connected neural network. 
+Then, the outputs Wn and Φn of FT-PINN in the nth time segment before 
+hard constraining are computed by multiplying the corresponding 
+components together: 
+{ Wn = WξWˆτ
+Φn = ΦξΦˆτ
+(22) 
+Finally, after applying the hard constraint strategy according to Eq. 
+(15), the final output ̂Wn of FT-PINN can be obtained. Reviewing this 
+section, we found that the random Fourier feature mapping technique 
+constructs multiple waves with different wavenumbers and frequencies. 
+The outputs of FT-PINN are the nonlinear functions of these waves, so it 
+can significantly enhance the ability of FT-PINN to capture the multi- 
+frequency properties of aerothermoelastic behavior. It is important to 
+note that the multi-frequency properties are intrinsically linked to the 
+nonlinearity of the aerothermoelastic system. Going beyond the 
+fundamental-frequency response, nonlinearity can generate higher- 
+order harmonics, consequently leading to multi-frequency responses. 
+Although the vanilla PINN approach with nonlinear activation functions 
+can model nonlinear systems, it suffers from spectral bias, favoring the 
+learning of low-frequency responses and struggling to capture higher- 
+order responses. In contrast, the random Fourier feature mapping 
+technique in FT-PINN ensures effective representation of multiple fre­
+quencies, thereby enhancing its capacity to capture the nonlinear 
+behavior of the aerothermoelastic system. In addition, adjusting the 
+mapping dimension m and the standard deviations σξ and σˆτ allows FT- 
+PINN to tune its frequency learning to a desired range.
+To address the problem of error accumulation over time for aero­
+thermoelastic analysis, we embed the random Fourier feature mapping 
+technique [26,53,68] into a time-sequential training architecture, and 
+this allows FT-PINN to provide accurate solutions for nonlinear and 
+multi-frequency problems over long-duration periods. The detailed al­
+gorithm of the FT-PINN approach is presented in Appendix A. In the next 
+section, we will quantitatively compare FT-PINN with existing methods 
+to highlight its advantages through a series of numerical experiments.
+4. Results and discussion
+In this section, we demonstrate the effectiveness of the proposed FT- 
+PINN method by applying it to the nonlinear aerothermoelastic problem 
+described in Section 2. Furthermore, we conduct aerothermoelastic 
+analyses of panels under various loading conditions, with different 
+damping models, non-uniform thickness and time-varying parameters to 
+verify the applicability and robustness of FT-PINN.
+As described in Section 3, in the following numerical experiments, 
+the neural network architecture of FT-PINN has 2 inputs (ξ and ̂τ) and 2 
+outputs (̂Wn). The dimension numbers of the random Fourier feature 
+mapping technique for space and time coordinates are both set to be m =
+128. A fully-connected neural network with 256 input neurons and 2 
+output neurons follows the random Fourier feature mapping. And it has 
+2 hidden layers, each containing 256 neurons. The sine activation 
+function is used in the neural network due to its strong performance in 
+dynamic problems [47]. The network is initially pre-trained using the 
+Adam optimizer for 1,500 iterations, followed by training with a 
+modified L-BFGS optimizer that incorporates a reactivating optimization 
+algorithm (ROA) [48]. This algorithm helps avoid local optima and 
+enhances solution accuracy. All numerical simulations in this section are 
+performed on an NVIDIA RTX 4090 GPU with 24 GB of memory.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+6 
+
+=== PAGE 7 ===
+4.1. Verification of the proposed FT-PINN method
+The aerothermoelastic response of a simply-supported panel as 
+described in Section 2 is calculated by the proposed FT-PINN method in 
+this section. The panel is made of titanium alloy, and the material pa­
+rameters are E = 110 GPa, ν = 0.34 and ρ = 4400 kg/m3. The geo­
+metric parameters of the panel are h = 2 mm and l = 1 m. The viscous 
+damping coefficient is set to c = 10 N⋅s/m3. The parameters related to 
+the thermal and aerodynamic loads are as follows: NT = 2500 N/m, 
+ρa = 0.041 kg/m3, a∞= 295 m/s and Ma = 3. Based on these dimen­
+sional parameters, the dimensionless parameters of Eq. (4) can be 
+computed as: C = 0.37, RT = 30.2, λ = 136.9, ζ = 0.416. The initial 
+displacement is given by h1(ξ) = sin(πξ), and the initial velocity is set to 
+zero. The dimensionless simulation duration is selected as Γ = 30 to 
+verify the performance of FT-PINN for a long duration and guarantee 
+steady-state aerothermoelastic responses can be observed.
+Using FT-PINN, the entire time domain is split with a time interval of 
+ΔΓ = 0.15. The numbers of sample points in each time segment for 
+calculating PDE losses, boundary and initial condition losses are selected 
+as Np = 5000, Nb = 200 and Ni = 50, respectively. The weights of PDE, 
+boundary and initial condition losses are set to λp2 = 1, λb = 10, λi1 =
+10000 and λi2 = 10. The standard deviations of the random Fourier 
+feature mapping technique for the space and time coordinates are set to 
+σξ = 1 and σˆτ = 2, respectively. The hyperparameters of FT-PINN are 
+determined through a trial-and-error process and some representative 
+results are presented in Appendix B. To quantitatively assess the accu­
+racy of FT-PINN, the aerothermoelastic response is computed using the 
+traditional Galerkin method with Runge–Kutta integration, which serves 
+as the reference solution. The relative L2 error of FT-PINN is calculated 
+as follows: 
+ε =̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+1
+Nr
+∑
+Nr
+k
+[̂
+W
+(
+ξr
+k, τr
+k
+)
+−Wref
+(
+ξr
+k, τr
+k
+) ]2
+√̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+1
+Nr
+∑
+Nr
+k
+[
+Wref
+(
+ξr
+k, τr
+k
+) ]2
+√
+,
+(
+ξr
+k, τr
+k
+)
+∈(0, 1) × (0, Γ]
+(23) 
+where ̂ W and Wref denote the FT-PINN and reference solutions, 
+respectively; 
+(
+ξr
+k, τr
+k
+)
+is the coordinate of points uniformly sampled in the 
+whole spatiotemporal domain, and its number is Nr = 201 × 10,001 =
+2,010,201.
+To better demonstrate the performance of the proposed FT-PINN 
+method, some relevant PINN methods are applied to solve the aero­
+thermoelastic problem, including the vanilla PINN [22], MscaleDNN 
+[52,69], ST-MFF-PINN [26,53] and AT-PINN-HC [48] methods. Among 
+these methods, the AT-PINN-HC method was developed by the authors 
+for long-duration structural dynamic analysis, and both MscaleDNN and 
+ST-MFF-PINN were developed to deal with multiscale and multi- 
+frequency problems. MscaleDNN uses multiple neural networks with 
+scaled inputs, while ST-MFF-PINN employs the random Fourier feature 
+mapping technique. In this example, FT-PINN and ST-MFF-PINN have 
+the same fully-connected neural network and random Fourier feature 
+mapping dimension. The vanilla PINN and AT-PINN-HC methods do not 
+use the random Fourier feature mapping technique but incorporate a 
+larger fully-connected neural network with one additional hidden layer 
+of 256 neurons. MscaleDNN employs three fully-connected neural net­
+works, each identical to the one used in the vanilla PINN. The relative L2 
+errors and computational costs of these methods are listed in Table 1. 
+The aerothermoelastic responses of the panel predicted by these 
+methods are illustrated in Fig. 3 and compared with the reference so­
+lution. The responses in Fig. 3 are selected from the typical point at ξ =
+0.7, because the maximum aerothermoelastic response usually appears 
+around this point.
+From Table 1 and Fig. 3(a), it can be seen that the vanilla PINN, 
+MscaleDNN and ST-MFF-PINN methods cannot predict a satisfactory 
+result for the long-duration aerothermoelastic analysis. As time evolves, 
+the solution of the vanilla PINN method tends to zero. This phenomenon 
+has also been observed in long-duration free vibration [47,48]. Although 
+the solutions of MscaleDNN and ST-MFF-PINN show more fluctuations, 
+their overall trends also converge to zero. This is because zero solution 
+satisfies the given PDEs and boundary conditions for such a dynamic 
+system without any external load independent to the system motion. 
+Although zero solution violates the given nonzero initial conditions at 
+τ = 0, these initial conditions primarily constrain the neural network 
+near τ = 0 because the network is trained over the entire spatiotemporal 
+domain simultaneously. As a result, the solutions of the vanilla PINN, 
+MscaleDNN and ST-MFF-PINN methods are nonzero near τ = 0 and 
+gradually converge to zero, which cannot conform to the true solution. 
+Noted that ST-MFF-PINN can also provide satisfactory results for long- 
+duration simulations by utilizing plenty of known data inside the 
+spatiotemporal domain [53]. However, these data are generally un­
+available especially for forward problems. And the results shown here 
+demonstrate that ST-MFF-PINN is not suitable for long-duration aero­
+thermoelastic analysis without known data.
+In comparison, the AT-PINN-HC method predicts a better solution, 
+but noticeable discrepancies remain when compared to the reference 
+solution as shown in Fig. 3(b). As demonstrated in Fig. 3(c), the solution 
+obtained with the present FT-PINN method closely aligns with the 
+reference solution across the entire time domain. This is further evi­
+denced by a significantly low relative L2 error of 5.55E-03, which is 
+lower than other methods by 2 to 3 orders of magnitude. Both AT-PINN- 
+HC and FT-PINN employ a time-sequential training strategy, this allows 
+the initial conditions of each time segment to guide neural network 
+training and prevent the solution from converging to an unreasonable 
+zero. It is worth noting that the previous ST-MFF-PINN method usually 
+requires multiple random Fourier feature mappings for space or time 
+coordinates. In contrast, we only apply one random Fourier feature 
+mapping to the space and time coordinates in FT-PINN and the results 
+are satisfactory. The achievement is also attributed to the time- 
+sequential training strategy, which effectively reduces the learning 
+complexity for nonlinear and multi-frequency responses in each time 
+segment.
+Table 1 summarizes the computational costs of the vanilla PINN, 
+MscaleDNN, ST-MFF-PINN, AT-PINN-HC and FT-PINN for this example, 
+in terms of training time for performing 100 iterations and the maximum 
+allocated memory. Among all methods, the vanilla PINN requires the 
+least computational cost, closely followed by AT-PINN. Both ST-MFF- 
+PINN and FT-PINN incur computational cost that is roughly double 
+that of the vanilla PINN. This higher cost results from the separate input 
+of space and time coordinates to the neural network, necessitating 
+additional resources for computing the outputs and their derivatives. In 
+comparison, MscaleDNN has the highest cost as it employs three inde­
+pendent fully-connected neural networks. In general, FT-PINN signifi­
+cantly enhances the solution accuracy for aerothermoelastic analysis at a 
+Table 1 
+Relative L2 errors and computational costs of different methods for aerothermoelastic analysis.
+Method
+Vanilla PINN [22]
+MscaleDNN [52,69]
+ST-MFF-PINN [26,53]
+AT-PINN-HC [48]
+FT-PINN (This work)
+Relative L2 error
+1.12E+00
+1.06E+00
+1.00E+00
+2.70E-01
+5.55E-03
+Training time per 100 iterations (s)
+1.91
+5.48
+4.17
+1.98
+4.22
+Maximum allocated memory (GB)
+1.21
+3.65
+2.29
+1.21
+2.29
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+7 
+
+=== PAGE 8 ===
+reasonable training efficiency compared to the existing PINN methods. 
+In addition, we compare the computational cost of FT-PINN against the 
+traditional Galerkin method coupled with Runge–Kutta integration. The 
+latter method is employed in this study for generating reference solu­
+tions. As indicated in Table 2, while FT-PINN requires minor time and 
+memory to predict the aerothermoelastic response in the entire spatio­
+temporal domain using the trained network, its training process incurs 
+substantial computation time, exceeding that of the Galerkin method. 
+The prohibitively long training time remains a common drawback of 
+PINN-based methods compared to traditional numerical methods. Sig­
+nificant enhancements in training efficiency are essential for PINNs to 
+become a viable replacement in practical applications in the future.
+Furthermore, we compare the representative convergence plots of 
+the loss functions for the vanilla PINN, MscaleDNN, ST-MFF-PINN, AT- 
+PINN-HC and FT-PINN methods in Fig. 4. The five loss components of 
+the proposed FT-PINN method are also shown in Fig. 4. As illustrated in 
+Fig. 4(a), the loss function of FT-PINN converges faster than other 
+methods and reaches the lowest value. It indicates that the random 
+Fourier feature mapping technique improves the ability of FT-PINN to 
+learn the nonlinear and multi-frequency properties of the aero­
+thermoelastic system.
+To further reveal the advantages of FT-PINN over AT-PINN-HC and 
+the effects of the random Fourier feature mapping technique, some 
+detailed results including the frequency spectrum, phase plot and 
+Poincar´e map of the steady-state aerothermoelastic response are pre­
+sented in Fig. 5 and Fig. 6. From the frequency spectrum, the instanta­
+neous deformation shape, the phase plot, the Poincar´e map and the 
+displacement contour plots, the excellent accuracy of FT-PINN is further 
+verified, while AT-PINN-HC shows significant errors. According to the 
+phase plot and the Poincar´e map, the aerothermoelastic response of this 
+example is a triple-period LCO, which is a typical nonlinear dynamic 
+Fig. 3. Comparison of the performance of vanilla PINN, MscaleDNN, ST-MFF-PINN, AT-PINN-HC, and FT-PINN for aerothermoelastic analysis. The curves show the 
+time histories of displacement at ξ = 0.7: (a) reference solution versus solutions from vanilla PINN, MscaleDNN, and ST-MFF-PINN; (b) reference solution versus AT- 
+PINN-HC; and (c) reference solution versus FT-PINN.
+Table 2 
+Computational costs between FT-PINN and Galerkin method with Runge–Kutta 
+integration for aerothermoelastic analysis.
+Method
+Galerkin method with 
+Runge–Kutta integration
+FT-PINN 
+(training)
+FT-PINN 
+(prediction)
+Computation time
+0.76 h
+19.93 h
+0.89 s
+Maximum allocated 
+memory (GB)
+0.44
+2.29
+0.31
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+8 
+
+=== PAGE 9 ===
+phenomenon. From the frequency spectrum shown in Fig. 5(a), it can be 
+seen that the nonlinear response contains a strong fundamental fre­
+quency of 3.9 along with its 2nd to 7th harmonics showing a multi- 
+frequency property. The random Fourier feature mapping technique 
+makes FT-PINN well capture the nonlinear and multi-frequency prop­
+erties of the aerothermoelastic response. In contrast, AT-PINN-HC 
+without the random Fourier feature mapping technique can only learn 
+the response below the frequency of 5.0 and at some isolated frequency 
+points of the 3rd and 5th harmonics. In addition, we analyze the evo­
+lution of the relative L2 error with time to compare the error cumulation 
+in AT-PINN-HC and FT-PINN. As illustrated in Fig. 5(e), both the relative 
+L2 errors of AT-PINN-HC and FT-PINN generally increase with time. 
+While the relative L2 error of AT-PINN-HC exceeds 1.0E-01 beyond τ =
+6, that of FT-PINN remains below 1.0E-02 throughout the entire dura­
+tion. This demonstrates the capability of FT-PINN to provide accurate 
+long-term solutions, which is crucial for capturing the steady-state 
+response of aerothermoelastic problems.
+4.2. Aerothermoelastic analysis under various loading conditions
+In this section, we apply the FT-PINN method to analyze the aero­
+thermoelastic response of panels under various thermal and aero­
+dynamic loads. The dimensional and dimensionless loading parameters 
+of 6 cases are listed in Table 3. The types of the aerothermoelastic re­
+sponses in the 6 cases and the relative L2 errors of FT-PINN are also 
+summarized in Table 3. Some representative results are compared with 
+the reference solutions in Figs. 7–11. Note that the Case 4 in Table 3 has 
+been studied in Section 4.1 and thus the results are not redisplayed in 
+this section. Supplementary information is also presented in Appendix C.
+In Case 1, as shown in Fig. 7, the panel is stable under small thermal 
+and aerodynamic loads. After the initial perturbation, its response 
+gradually converges to zero, just like the damped free vibration. In Case 
+2, as shown in Fig. 8, the panel undergoes static instability (i.e., thermal 
+buckling) under a small aerodynamic load but a heavy thermal load. 
+After decaying oscillation, the response ultimately converges to a 
+nonzero position. The final buckling configuration is also presented in 
+Fig. 8(b).
+Fig. 4. Convergence plots of loss functions: (a) the total loss functions of vanilla PINN, MscaleDNN, ST-MFF-PINN, AT-PINN-HC, and FT-PINN; and (b) the total loss 
+function of FT-PINN and its components in the first time segment.
+Fig. 5. Comparison of the performance of AT-PINN-HC and FT-PINN methods for aerothermoelastic analysis: (a) frequency spectrum; (b) instantaneous deformation 
+shape at τ = 20; (c) phase plot; (d) Poincar´e map; and (e) evolution of the relative L2 error.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+9 
+
+=== PAGE 10 ===
+In Cases 3–6 as shown in Figs. 3, 5, 9, 10 and 11, the panel becomes 
+dynamically unstable and vibrates with a limited magnitude, which is 
+called panel flutter. Under different combinations of thermal and aero­
+dynamic loads, the panel flutter exhibits different characteristics. In 
+Case 3, as shown in Fig. 9, the vibration response is periodic, as evi­
+denced by a simple closed cycle in the phase plot and a single point in 
+the Poincar´e map, indicating a single-period LCO. In Fig. 9(e), the 
+response of Case 3 mainly contains a strong fundamental frequency of 
+17.0 along with its 3rd harmonic. As has been described in Figs. 3 and 5
+in Section 4.1, the response of Case 4 is also periodic, but its Poincar´e 
+map has three points, so it is a triple-period LCO. Obviously, the 
+response in Case 4 contains more frequencies than Case 3. In Case 5, it is 
+hard to say whether the response is periodic or not from Fig. 10(a) and 
+(c), but the Poincar´e map in Fig. 10(d) is a closed curve, indicating that 
+the response is a quasi-periodic motion. As shown in Fig. 10(e), the 
+quasi-periodic response has richer frequency content than in Cases 3 and 
+4. In Case 6, as illustrated in Fig. 11, the response is random and non- 
+periodic. Both phase plot and Poincar´e map indicate that the motion is 
+chaotic.
+In Cases 1–5, the FT-PINN method consistently produces satisfactory 
+results with relative L2 errors less than 6.0E-03. This robustness is 
+evident regardless of whether the aerothermoelastic response decays to 
+zero, converges to a non-zero equilibrium, or exhibits LCO or quasi- 
+periodic motion. Even in Cases 4 and 5, which exhibit complex fre­
+quency content, the solutions obtained by FT-PINN closely match the 
+reference results. However, in Case 6, significant discrepancies are 
+observed between the FT-PINN and reference solutions. This is mainly 
+caused by the nature of chaotic motion. In a chaotic system, any initial 
+minor errors can be exponentially amplified and thus lead to substantial 
+differences as time progresses. In addition, exact or analytical solutions 
+for a chaotic motion are generally not accessible. The reference solution 
+presented herein is computed by the traditional Galerkin method com­
+bined with Runge–Kutta integration. Due to the inevitable error of this 
+numerical method and the amplification effect of errors in the chaotic 
+system, the reference solution also deviates considerably from the exact 
+solution of chaotic motion. Therefore, the point-to-point errors shown in 
+Fig. 11 (a)-(d) and the relative L2 error of Case 6 listed in Table 3 are 
+indeed not very meaningful to evaluate the performance of FT-PINN. 
+Nevertheless, the FT-PINN solution qualitatively demonstrates that the 
+system in Case 6 enters a chaotic state which is in accordance with the 
+reference solution. Furthermore, we can quantitatively compare the FT- 
+PINN and reference solutions through statistical metrics, such as power 
+spectrum density, probability density and mean square value. Fig. 11
+(e)-(h) shows the highly similar power spectrum densities and proba­
+bility densities of the FT-PINN and reference solutions. The mean square 
+values of the FT-PINN and reference solutions are 0.515 and 0.514, 
+respectively, indicating a minor relative error of 1.95E-03. These 
+comparative results demonstrate the effectiveness of FT-PINN for the 
+aerothermoelastic analysis of a chaotic system.
+Fig. 6. Aerothermoelastic analysis results for τ ∈[20, 23]: (a) reference solution; (b)–(c) predicted solution and absolute error of AT-PINN-HC; and (d)–(e) predicted 
+solution and absolute error of FT-PINN.
+Table 3 
+Loading parameters, aerothermoelastic response types and relative L2 errors of FT-PINN under various loading conditions.
+Case No.
+NT (N/m)
+ρa
+(
+kg/m3)
+a∞(m/s)
+Ma
+RT
+λ
+ζ
+Aerothermoelastic response type
+Relative L2 error
+1
+0
+0.041
+295
+2
+0
+99.4
+0.345
+Convergence to zero
+3.08E-04
+2
+2000
+0.041
+295
+1.5
+24.1
+86.6
+0.120
+Thermal buckling
+3.17E-03
+3
+0
+0.089
+295
+4
+0
+385.9
+0.937
+Flutter (Single-period LCO)
+3.82E-03
+4
+2500
+0.041
+295
+3
+30.2
+136.9
+0.416
+Flutter (Triple-period LCO)
+5.55E-03
+5
+3000
+0.089
+295
+2
+36.2
+215.7
+0.748
+Flutter (Quasi-periodic motion)
+1.40E-03
+6
+4000
+0.089
+295
+2
+48.2
+215.7
+0.748
+Flutter (Chaotic motion)
+1.31E+00
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+10 
+
+=== PAGE 11 ===
+Fig. 7. Comparison of reference and FT-PINN predicted results for aerothermoelastic analysis under loading Case 1: (a) time history of displacement at ξ = 0.7; (b) 
+instantaneous deformation shape at τ = 30; and (c) phase plot.
+Fig. 8. Comparison of reference and FT-PINN predicted results for aerothermoelastic analysis under loading Case 2: (a) time history of displacement at ξ = 0.7; (b) 
+instantaneous deformation shape at τ = 30; and (c) phase plot.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+11 
+
+=== PAGE 12 ===
+4.3. Aerothermoelastic analysis with viscoelastic damping
+The above examples use viscous damping as the damping model for 
+the panel. In this section, we replace the viscous damping effect by the 
+Kelvin−Voigt viscoelastic damping model [57] to verify the applica­
+bility of FT-PINN.
+Using the Kelvin−Voigt viscoelastic damping model, the governing 
+equation (1) of the panel is modified as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+ρh ∂2w(x, t)
+∂t2
++ D
+(
+1 + g ∂
+∂t
+) ∂4w(x, t)
+∂x4
++
+(
+1 + g ∂
+∂t
+)[
+(NT −NG) ∂2w(x, t)
+∂x2
+]
++ Δp(x, t) = 0
+(x, t) ∈(0, l) × (0, T]
+(24) 
+where g is the viscoelastic damping coefficient.
+Equation (24) can be further transformed to a dimensionless form as 
+follows: 
+Fig. 9. Comparison of reference and FT-PINN predicted results for aerothermoelastic analysis under loading Case 3: (a) time history of displacement at ξ = 0.7; (b) 
+instantaneous deformation shape at τ = 20; (c) phase plot; (d) Poincar´e map; and (e) frequency spectrum.
+Fig. 10. Comparison of reference and FT-PINN predicted results for aerothermoelastic analysis under loading Case 5: (a) time history of displacement at ξ = 0.7; (b) 
+instantaneous deformation shape at τ = 20; (c) phase plot; (d) Poincar´e map; and (e) frequency spectrum.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+12 
+
+=== PAGE 13 ===
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+∂2W(ξ, τ)
+∂τ2
++ ζ ∂W(ξ, τ)
+∂τ
++
+(
+1 + G ∂
+∂τ
+) ∂4W(ξ, τ)
+∂ξ4
++
+(
+1 + G ∂
+∂τ
+){[
+RT −6
+∫1
+0
+(∂W(ξ, τ)
+∂ξ
+)2
+dξ
+]
+∂2W(ξ, τ)
+∂ξ2
+}
++λ ∂W(ξ, τ)
+∂ξ
+= 0
+(ξ, τ) ∈(0, 1) × (0, Γ]
+(25) 
+where G = g̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+D/ρhl4
+√
+is the dimensionless viscoelastic damping coeffi­
+cient. When solving Eq. (25) by the traditional Galerkin method, its 
+discrete form needs to be derived. When solving Eq. (25) by the present 
+FT-PINN method, we just need to modify the first PDE loss function in 
+Eq. (17) as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Lp1(θ) = 1
+Np
+∑Np
+k=1
+{
+∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ2∂̂τ2
++ ζ ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ∂̂τ
++
+(
+1 + G∂
+ΔΓ∂̂τ
+) ∂4̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ4
++
+(
+1 + G∂
+ΔΓ∂̂τ
+)[
+(
+RT −6Φn
+(
+1,̂ τp
+k
+)
++ 6Φn
+(
+0,̂ τp
+k
+) ) ∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ2
+]
++ λ ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ
+}2
+(
+ξp
+k,̂ τp
+k
+)
+∈(0, 1) × (0, 1]
+(26) 
+In this example, the parameters of the panel, the network architec­
+ture and hyperparameters of FT-PINN are the same as those used in 
+Fig. 11. Comparison of reference and FT-PINN predicted results for aerothermoelastic analysis under loading Case 6: (a) time history of displacement at ξ = 0.7; (b) 
+instantaneous deformation shape at τ = 20; (c) phase plot; (d) Poincar´e map; (e) power spectrum density; (f) probability density histogram of the reference solution; 
+(g) probability density histogram of the FT-PINN solution; and (h) probability density curve obtained by kernel density estimation.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+13 
+
+=== PAGE 14 ===
+Section 4.1. The viscoelastic damping coefficient is given by g = 1E-04 s, 
+so the value of G is equal to 3.07E-04. The thermal and aerodynamic 
+loads are selected as Case 5 listed in Table 3. Fig. 12 compares the so­
+lutions predicted by FT-PINN with the reference solutions. It can be seen 
+that, after replacing the viscous damping effect by the viscoelastic 
+damping effect, the aerothermoelastic response changes from a quasi- 
+periodic motion to a single-period LCO, and its frequency spectrum 
+mainly contains a fundamental frequency of 8.4 along with its 3rd and 
+5th harmonics. The FT-PINN results demonstrate remarkable agreement 
+with the reference solutions with a relative L2 error of 3.63E-03, indi­
+cating the applicability of FT-PINN for aerothermoelastic analysis with 
+various damping models.
+4.4. Aerothermoelastic analysis with non-uniform thickness
+The panel studied in the above examples has a uniform thickness. In 
+this section, we consider a more complex panel with a non-uniform 
+thickness. Consider a panel with linearly varying thickness as given by 
+h(x) = h0
+(
+1 + β x
+l
+)
+(27) 
+where h0 is the thickness of the panel on the left end and β is the 
+thickness varying factor. The governing equation of this panel is 
+expressed as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+ρh(x) ∂2w(x, t)
+∂t2
++ c ∂w(x, t)
+∂t
++ ∂2
+∂x2
+[
+D(x) ∂2w(x, t)
+∂x2
+]
++
+β
+ln(1 + β)
+[
+2NT
+2 + β −
+Eh0
+2l(1 −ν2)
+∫l
+0
+(∂w(x, t)
+∂x
+)2
+dx
+]
+∂2w(x, t)
+∂x2
++Δp(x, t) = 0
+(x, t) ∈(0, l) × (0, T]
+(28) 
+Equation (28) can be further transformed to a dimensionless form as 
+follows: 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+(1 + βξ) ∂2W(ξ, τ)
+∂τ2
++ (C + ζ) ∂W(ξ, τ)
+∂τ
++ (1 + βξ)3∂4W(ξ, τ)
+∂ξ4
++6β(1 + βξ)2∂3W(ξ, τ)
+∂ξ3
++ 6β2(1 + βξ) ∂2W(ξ, τ)
+∂ξ2
++
+β
+ln(1 + β)
+[
+2RT
+2 + β −6
+∫1
+0
+(∂W(ξ, τ)
+∂ξ
+)2
+dξ
+]
+∂2W(ξ, τ)
+∂ξ2
++λ ∂W(ξ, τ)
+∂ξ
+= 0
+(ξ, τ) ∈(0, 1) × (0, Γ]
+(29) 
+Note that the dimensionless variables in Eq. (29) are not expressed as the 
+same as those in Eq. (4). They are expressed by replacing h and D with h0 
+and D0 = Eh3
+0/12
+(
+1 −ν2)
+in the dimensionless variables of Eq. (4). The 
+solution of Eq. (29) using conventional numerical techniques, such as 
+the finite element method, imposes stringent demands on spatial dis­
+cretization, necessitating a high density of elements to capture the non- 
+uniform thickness. Similarly, applying the Galerkin method or the 
+Rayleigh −
+Ritz method to this equation requires a complex and 
+cumbersome discretization process. In contrast, the FT-PINN method 
+can easily address this problem by simply modifying the first PDE loss 
+function in Eq. (17) as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Lp1(θ) = 1
+Np
+∑Np
+k=1
+{(
+1 + βξp
+k
+)∂
+2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ2∂̂τ2
++ (C + ζ) ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ∂̂τ
++
+(
+1 + βξp
+k
+)3∂4̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ4
++ 6β
+(
+1 + βξp
+k
+)2∂3̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ3
++ 6β2(
+1 + βξp
+k
+) ∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ2
++
+β
+ln(1 + β)
+[ 2RT
+2 + β −6Φn
+(
+1,̂ τp
+k
+)
++ 6Φn
+(
+0,̂ τp
+k
+) ] ∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ2
++ λ ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ
+}2
+(
+ξp
+k,̂ τp
+k
+)
+∈(0, 1) × (0, 1]
+(30) 
+In this example, the parameters of the panel are same as those used in 
+previous examples except the thickness. Here, the thickness linearly 
+varies from 1.8 mm to 2.2 mm with the same average thickness as 
+previous examples, i.e., h0 = 1.8 mm and β = 2/9. The network archi­
+tecture and hyperparameters of FT-PINN are the same as those used in 
+Section 4.1. The aerothermoelastic response of this panel is solved by 
+FT-PINN under the loading Case 5, and the results are compared to the 
+panel with a uniform thickness of 2 mm. Because the dimensionless 
+variables of the panels with uniform and non-uniform thicknesses have 
+different expressions, we transform their aerothermoelastic responses to 
+dimensional forms for comparison. As illustrated in Fig. 13, although the 
+two panels have the same average thickness, their responses are much 
+different. Unlike the quasi-periodic motion of the uniform panel, the 
+response of the non-uniform panel is an off-center single-period LCO, 
+and its frequency spectrum mainly contains the first five harmonics. We 
+calculate the peak-peak values of the vibration displacements over the 
+two panels and compare them in Fig. 13(b). It can be found that the 
+deformation of the non-uniform panel is significantly lower than the 
+uniform panel. This example demonstrates the potential of the FT-PINN 
+method for aerothermoelastic analysis in complex scenarios, as well as 
+its applicability in structural design for response suppression.
+4.5. Aerothermoelastic analysis with time-varying parameters
+The structural and loading parameters in the above examples are 
+constant. It means these aerothermoelastic systems are time-invariant. 
+In this section, we consider a panel under time-varying loading condi­
+tions and investigate the validity of FT-PINN for solving the time- 
+varying system. Suppose that the thermally induced in-plane force NT 
+and the Mach number Ma of airflow are time-varying, so the speed of 
+airflow V is also time-varying, and the governing equation (1) of the 
+panel needs to be rewritten as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+ρh ∂2w(x, t)
+∂t2
++ c ∂w(x, t)
+∂t
++ D ∂4w(x, t)
+∂x4
++ [NT(t) −NG ] ∂2w(x, t)
+∂x2
++
+ρaV(t)2̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+Ma(t)2 −1
+√
+⎧
+⎨
+⎩
+∂w
+∂x +
+Ma(t)2 −2
+[
+Ma(t)2 −1
+]
+V(t)
+∂w
+∂t
+⎫
+⎬
+⎭= 0
+(x, t) ∈(0, l) × (0, T]
+(31) 
+Equation (31) can be further transformed to a dimensionless form as 
+follows: 
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+14 
+
+=== PAGE 15 ===
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+∂2W(ξ, τ)
+∂τ2
++ [C + ζ(τ) ] ∂W(ξ, τ)
+∂τ
++ ∂4W(ξ, τ)
+∂ξ4
++
+[
+RT(τ) −6
+∫1
+0
+(∂W(ξ, τ)
+∂ξ
+)2
+dξ
+]
+∂2W(ξ, τ)
+∂ξ2
++ λ(τ) ∂W(ξ, τ)
+∂ξ
+= 0
+(ξ, τ) ∈(0, 1) × (0, Γ]
+(32) 
+where λ(τ) and ζ(τ) are expressed as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+λ(τ) =
+ρaV(t)2l3
+D̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+Ma(t)2 −1
+√
+ζ(τ) =
+ρaV(t)
+[
+Ma(t)2 −2
+]
+[
+Ma(t)2 −1
+]3/2̅̅̅̅̅̅̅̅̅
+l4
+Dρh
+√
+(33) 
+in which t = τ̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+ρhl4/D
+√
+.
+Fig. 13. Comparison of aerothermoelastic responses predicted by FT-PINN for panels with uniform and non-uniform thicknesses under loading Case 5: (a) time 
+history of displacement at ξ = 0.7; (b) peak-peak value of the vibration displacement over the panel; (c) phase plot; (d) Poincar´e map; and (e) frequency spectrum.
+Fig. 12. Comparison of reference and FT-PINN predicted results for aerothermoelastic analysis with viscoelastic damping under loading Case 5: (a) time history of 
+displacement at ξ = 0.7; (b) instantaneous deformation shape at τ = 20; (c) phase plot; (d) Poincar´e map; and (e) frequency spectrum.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+15 
+
+=== PAGE 16 ===
+Accordingly, the first PDE loss function in Eq. (17) needs to be 
+modified as 
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Lp1(θ) = 1
+Np
+∑Np
+k=1
+{
+∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ2∂̂τ2
++
+[
+C + ζ
+(̂ τp
+kΔΓ + Γn−1
+) ] ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+ΔΓ∂̂τ
++ ∂4̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ4
++
+[
+RT
+(̂ τp
+kΔΓ + Γn−1
+)
+−6Φn
+(
+1,̂ τp
+k
+)
++ 6Φn
+(
+0,̂ τp
+k
+) ] ∂2̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ2
++ λ
+(̂ τp
+kΔΓ + Γn−1
+) ∂̂Wn
+(
+ξp
+k,̂ τp
+k
+)
+∂ξ
+}2
+(
+ξp
+k,̂ τp
+k
+)
+∈(0, 1) × (0, 1]
+(34) 
+As can be seen from Eq. (34), to solve Eq. (32) with time-varying pa­
+rameters by the present FT-PINN method, we just need to get the values 
+of these parameters at each sample point and substitute them into the 
+PDE loss function.
+In this example, the structural parameters of the panel and the 
+network architecture of FT-PINN are the same as those used in Section 
+4.1. The density and sound speed of airflow are given by ρa =
+0.089 kg/m3 and a∞= 295 m/s. As time evolves, we make NT linearly 
+increase from 1000 N/m to 3000 N/m and Ma linearly increase from 2 
+to 3. The value ranges of the corresponding dimensionless parameters 
+for thermal and aerodynamic loads are RT ∈[12.1, 36.2], λ ∈[215.7,
+297.2] and ζ ∈[0.748, 0.902]. Fig. 14 compares the aerothermoelastic 
+responses predicted by FT-PINN with the reference solutions. As illus­
+trated in Fig. 14(a), the panel is stable for 0 ≤τ ≤5 and the aero­
+thermoelastic response gradually decays because the thermal and 
+aerodynamic loads are low. After τ = 5, the panel becomes dynamically 
+unstable and vibrates with increasing amplitude as the thermal and 
+aerodynamic loads increase. The evolution of the aerothermoelastic 
+response can also be observed in Fig. 14(c) and (d). Fig. 14 shows the 
+excellent agreement between the FT-PINN results with the reference 
+one, and the relative L2 error is only 1.67E-03. It proves that the pro­
+posed FT-PINN method is applicable to the aerothermoelastic analysis of 
+time-varying systems.
+5. Conclusion
+A novel FT-PINN method is proposed herein for nonlinear and multi- 
+frequency aerothermoelastic analysis. The FT-PINN framework trans­
+forms the governing equations of aerothermoelastic problems from an 
+integro-differential form into a system of PDEs by introducing a primi­
+tive function. To ensure solution accuracy over long durations, a time- 
+sequential training strategy is employed, further enhanced by the 
+normalization and hard-constraint techniques. In addition, the method 
+incorporates random Fourier feature mapping to pre-process the input 
+spatiotemporal coordinates, significantly improving its ability to cap­
+ture the nonlinear and multi-frequency characteristics inherent in aer­
+othermoelastic responses.
+We conducted a series of numerical experiments to validate the 
+effectiveness and performance of the FT-PINN method for nonlinear 
+aerothermoelastic analysis. The key advantage of FT-PINN is its ability 
+to provide accurate aerothermoelastic responses with nonlinear and 
+multi-frequency properties over long-duration periods. Compared to 
+existing PINN-based methods, FT-PINN achieves two to three orders of 
+magnitude reduction in relative L2 error. Furthermore, the method 
+effectively solves aerothermoelastic problems under diverse loading 
+conditions, accurately predicting responses such as decay to zero, 
+thermal buckling, LCOs, quasi-periodic and chaotic motions. Complex 
+aerothermoelastic problems involving viscoelastic damping, non- 
+uniform thickness and time-varying parameters have also been suc­
+cessfully addressed using FT-PINN. These results demonstrate the 
+excellent accuracy, effectiveness, and applicability of the proposed 
+method.
+Despite these advancements, technical limitations remain in the 
+present FT-PINN method. For example, the hard-constraint technique 
+employed in FT-PINN is based on trigonometric functions and only 
+suitable for structures with regular geometric shapes. Future work will 
+Fig. 14. Comparison of reference and FT-PINN predicted results for aerothermoelastic analysis with time-varying parameters: (a) time history of displacement at ξ =
+0.7; (b) instantaneous deformation shape at τ = 20; (c) phase plot; (d) Poincar´e map; and (e) frequency spectrum. (Note: Curves in figures (c), (d) and (e) are 
+computed by using the response at ξ = 0.7 after τ = 10.).
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+16 
+
+=== PAGE 17 ===
+extend the present method by incorporating universal approximate 
+distance functions [70,71] to constrain boundary conditions, thus 
+enabling its application to complex-shaped structures. This approach 
+also struggles to solve strongly nonlinear dynamic problems with 
+localized high-gradient solutions. This limitation can be alleviated by 
+improving its sampling strategy, for instance, by adding more sample 
+points around high-gradient regions, as demonstrated in methods like 
+GW-PINN [29], PIPINN [72], and PMTPINN [73]. Furthermore, this 
+method does not yet match the accuracy and efficiency of well- 
+established numerical methods, e.g., the Galerkin and finite element 
+methods. However, as an extension of the PINN framework, the FT-PINN 
+approach exhibits its inherent advantages and offers a meshless and 
+universal approach, eliminating the cumbersome processes of PDE dis­
+cretization and fine mesh generation required by traditional means. 
+With continued advances in artificial intelligence, FT-PINN is expected 
+to become a promising tool for tackling complex nonlinear dynamic 
+problems in a variety of structures subjected to multi-physics coupling 
+loads.
+Declaration of generative AI and AI-assisted technologies in the 
+writing process
+During the preparation of this work, the authors used ChatGPT in 
+order to improve the readability and language of the manuscript. After 
+using this tool, the authors reviewed and edited the content as needed 
+and take full responsibility for the content of the publication.
+CRediT authorship contribution statement
+Zhaolin Chen: Writing – original draft, Software, Methodology, 
+Investigation, Conceptualization. Zhicheng Yang: Writing – review & 
+editing, Methodology, Investigation. Yiting Zhang: Writing – review & 
+editing, Methodology, Investigation. Changning Liu: Writing – review 
+& editing, Methodology, Investigation. Zhichun Yang: Writing – review 
+& editing, Methodology, Investigation. Siu-Kai Lai: Writing – review & 
+editing, Supervision, Methodology, Investigation, Conceptualization.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgments
+This work was supported by the National Natural Science Foundation 
+of China (Grant Nos.: 12302228, 12372024, 52408165, and 52202471), 
+the General Research Fund from the Research Grants Council of the 
+Hong Kong Special Administrative Region (Project No.: PolyU 
+15210624), and The Hong Kong Polytechnic University (Project No.: 1- 
+9BGZ).
+Appendix A. Algorithm of FT-PINN
+Algorithm A1: FT-PINN algorithm. 
+Inputs: Parameters of dimensionless PDEs, loss function weights, number of sample points, simulation duration Γ, time 
+interval ΔΓ, mapping dimension m and standard deviations (σξ and σˆτ) of the random Fourier feature mapping 
+technique, number of hidden layers, number of neurons in each hidden layer, initial displacement h1(ξ) and initial 
+velocity h2(ξ).
+Outputs: Trained neural network parameters and the solution of PDEs.
+1: Build and initialize a fully-connected neural network Ψ(x, θ).
+2: Calculate the number of time segments by M = Γ/ΔΓ.
+3: Collect sample points 
+(
+ξp
+k,̂ τp
+k
+)
+, 
+(
+ξb
+k,̂ τb
+k
+)
+and ξi
+k in (ξ,̂ τ) ∈[0, 1] × [0, 1].
+4: Collect mapping factors k and f from Gaussian distributions N
+(
+0, σ2
+ξ
+)
+and N
+(
+0, σ2
+ˆτ
+)
+.
+5: Set initial conditions for the first time segment bŷ
+W0
+(
+ξi
+k, 1
+)
+= h1
+(
+ξi
+k
+)
+, ∂̂W0
+(
+ξi
+k, 1
+)
+/∂̂τ = h2
+(
+ξi
+k
+)
+ΔΓ.
+6: For n = 1, 2, ⋯, M do
+(a) Compute the Fourier feature mapping values a and b of the coordinates of the sample points by Eq. (20);
+(b) Input a to the neural network Ψ and get the outputs Wξ and Φξ;
+(c) Input b to the neural network Ψ and get the outputs Wˆτ and Φˆτ;
+(d) Compute Wn and Φn by Wn = WξWˆτ and Φn = ΦξΦˆτ, respectively;
+(e) Impose hard constraints to Wn and get ̂Wn by Eq. (15);
+(f) Compute the total loss by substituting ̂Wn and Φn into Eqs. (16)–(19);
+(g) Update the trainable parameters θ of the network until the optimizer meets its convergence criteria;
+(h) Input 
+(
+ξb
+k, 1
+)
+to the trained neural network and get ̂Wn
+(
+ξi
+k, 1
+)
+and ∂̂Wn
+(
+ξi
+k, 1
+)
+/∂̂τ;
+(i) Save the trained neural network for the nth time segment;
+End.
+7: Predict the solution of PDEs in the entire spatiotemporal domain by using the trained neural networks.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+17 
+
+=== PAGE 18 ===
+Appendix B. Selection of hyperparameters in FT-PINN
+As shown in Sections 3 and 4, the proposed FT-PINN method contains many hyperparameters, such as the time interval ΔΓ, the loss function 
+weights (λp2, λb, λi1 and λi2), the mapping dimension m, and the standard deviations (σξ and σˆτ) of the random Fourier feature mapping technique. 
+These hyperparameters significantly influence the solution accuracy of FT-PINN. We select the proper values of these hyperparameters through a trial- 
+and-error process and the control variate method. In this section, we take Case 4 (discussed in Section 4.1) as an example and present representative 
+results to illustrate parametric sensitivity and identify the optimal hyperparameters.
+Time interval
+The time interval ΔΓ is the key parameter in the time-sequential training strategy of FT-PINN. Fig. B1 shows the relative L2 errors of FT-PINN for 
+τ ∈[0, 3] with different time intervals of ΔΓ = 0.075, 0.15, 0.3 and 0.6. It can be seen that, as ΔΓ decreases from 0.6 to 0.15, the relative L2 error 
+gradually decreases. Generally, shortening the time interval is benefit to reduce the loss function and enhance the solution accuracy. However, a 
+smaller ΔΓ implies that more time segments are required, raising the cumulative error of the initial conditions in each time segment. As illustrated in 
+Fig. B1, when ΔΓ decreases from 0.15 to 0.075, the relative L2 error slightly increases. Therefore, a time interval of ΔΓ = 0.15 is selected to guarantee 
+the best solution accuracy.
+Fig. B1. Relative L2 error of FT-PINN for τ ∈[0, 3] with different time intervals ΔΓ.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+18 
+
+=== PAGE 19 ===
+Hyperparameters of random Fourier feature mapping
+The mapping dimension m and standard deviations (σξ and σˆτ) are the core parameters of the random Fourier feature mapping. We choose the first 
+time segment of Case 4 as an example to investigate the solution accuracy with different values of m, σξ and σˆτ. As shown in Fig. B2(a), the relative L2 
+error gradually decreases with the increase of m. When m is larger than 128, the result shows no obvious improvement, so m = 128 is selected 
+considering that a larger m leads to more computational cost. As shown in Fig. B2(b) and (c), the relative L2 error firstly decreases and then increases as 
+σξ and σˆτ increase from 0.25 to 8. Compared to σˆτ, the relative L2 error is more sensitive to σξ. When σξ increases from 1 to 8, the relative L2 error 
+rapidly increases by three orders of magnitude. The best solution accuracy is achieved with σξ = 1 and σˆτ = 2, which tune the wavenumber and 
+frequency bands of the random Fourier feature mapping technique to proper ranges. Hence, the standard deviations are set to σξ = 1 and σˆτ = 2.
+Fig. B2. Relative L2 error of FT-PINN in the first time segment of Case 4 with different hyperparameters of the random Fourier feature mapping: (a) mapping 
+dimension m; (b) standard deviation σξ; and (c) standard deviation σˆτ. In each figure, except the parameter studied, other parameters are given by m = 128, σξ = 1 
+and σˆτ = 2.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+19 
+
+=== PAGE 20 ===
+Loss function weights
+Fig. B3. Convergence plots of the total loss function and its components for FT-PINN in the first time segment of Case 4 with varying λp2: (a) total loss L; (b) first PDE 
+loss Lp1; (c) second PDE loss Lp2; (d) boundary curvature loss Lb; (e) initial displacement loss Li1; and (f) initial velocity loss Li2. In each figure, except the weight λp2, 
+other weights are given by λb = 10, λi1 = 10000 and λi2 = 10.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+20 
+
+=== PAGE 21 ===
+According to Eq. (19), the total loss function L of FT-PINN has five components, i.e., Lp1, Lp2, Lb, Li1 and Li2. The weight of the first PDE loss Lp1 is 
+given by one. The weights of the other four components (i.e., λp2, λb, λi1 and λi2) balance the effects of different physics laws, and influence the 
+evolution of each loss and the solution accuracy. Taking λp2, the weight of the second PDE loss, as an example, Fig. B3 compares the convergence plots 
+of the total loss function and its five components in the first time segment of Case 4 with λp2 = 0.01, 0.1, 1, 10 and 100. It can be seen from Fig. B3(c), 
+higher λp2 enables FT-PINN to better learn the second PDE and leads to a reduction in Lp2. However, the evolution of other loss components and the 
+total loss have no simple trend of change with the increasing λp2, indicating that it is hard to determine the loss function weights through these 
+convergence plots. Therefore, we directly compare the solution accuracy with different weight values to find the optimal combination. Fig. B4 shows 
+the relative L2 errors of FT-PINN in the first time segment of Case 4 with different weight values. For each increasing loss function weight, the relative 
+L2 error firstly decreases and then increases. Compared to λp2, λb and λi2, the relative L2 error is more sensitive to λi1. According to Fig. B4, the optimal 
+loss function weights λp2 = 1, λb = 10, λi1 = 10000 and λi2 = 10 are selected.
+Fig. B4. Relative L2 error of FT-PINN in the first time segment of Case 4 with different loss function weights: (a) λp2, weight of the second PDE loss; (b) λb, weight of 
+the boundary curvature loss; (c) λi1, weight of the initial displacement loss; and (d) λi2, weight of the initial velocity loss. In each figure, except the weight studied, 
+other weights are given by λp2 = 1, λb = 10, λi1 = 10000 and λi2 = 10.
+Appendix C. Results of aerothermoelastic analysis under various loading conditions
+Figs. C1-C5 present representative solutions and error contours of FT-PINN for aerothermoelastic analysis under Cases 1, 2, 3, 5, and 6, as listed in 
+Table 3. Note that the contours for Case 4 are provided in Section 4.1 and are not repeated here.
+Fig. C1. Results of aerothermoelastic analysis under loading Case 1 for τ ∈[3, 6]: (a) reference solution; (b) FT-PINN solution; and (c) absolute error.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+21 
+
+=== PAGE 22 ===
+Fig. C2. Results of aerothermoelastic analysis under loading Case 2 for τ ∈[3, 6]: (a) reference solution; (b) FT-PINN solution; and (c) absolute error.
+Fig. C3. Results of aerothermoelastic analysis under loading Case 3 for τ ∈[20, 23]: (a) reference solution; (b) FT-PINN solution; and (c) absolute error.
+Fig. C4. Results of aerothermoelastic analysis under loading Case 5 for τ ∈[20, 23]: (a) reference solution; (b) FT-PINN solution; and (c) absolute error.
+Fig. C5. Results of aerothermoelastic analysis under loading Case 6 for τ ∈[20, 23]: (a) reference solution; (b) FT-PINN solution; and (c) absolute error.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+22 
+
+=== PAGE 23 ===
+Data availability
+Data will be made available on request.
+References
+[1] E.H. Dowell, Nonlinear oscillations of a fluttering plate, AIAA J. 4 (1966) 
+1267–1275.
+[2] Z. Yang, S.K. Lai, Z. Chen, J. Yang, A. Liu, J. Fu, Dynamic analysis of electrically 
+prestressed highly aligned graphene-reinforced dielectric porous arches under 
+large deformation, Commun. Nonlinear Sci. Numer. Simul. 147 (2025) 108876.
+[3] X. Wang, Z. Yang, S. Zhou, G. Zhang, Complex damping influences on the 
+oscillatory/static instability characteristics of heated panels in supersonic airflow, 
+Mech. Syst. Sig. Process. 165 (2022) 108369.
+[4] Z. Su, L. Wang, K. Sun, D. Wang, Vibration characteristic and flutter analysis of 
+elastically restrained stiffened functionally graded plates in thermal environment, 
+Int. J. Mech. Sci. 157–158 (2019) 872–884.
+[5] P. Li, Z. Yang, W. Tian, Nonlinear aeroelastic analysis and active flutter control of 
+functionally graded piezoelectric material plate, Thin-Walled Struct. 183 (2023) 
+110323.
+[6] K. Zhou, J. Su, Z. Hu, H. Hua, Vibration and flutter analysis of functionally graded 
+carbon nanotube-reinforced composite regular polygon built-up structures in 
+supersonic airflow, Compos. Struct. 271 (2021) 114144.
+[7] J. Su, W. He, K. Zhou, Study on vibration behavior of functionally graded porous 
+material plates immersed in liquid with general boundary conditions, Thin-Walled 
+Struct. 182 (2023) 110166.
+[8] K. Zhou, Z. Hu, H. Hua, Investigations on the aero-thermo-elastic characteristics of 
+arbitrary polygon built-up structures in supersonic airflow, Int. J. Mech. Sci. 196 
+(2021) 106300.
+[9] K. Zhou, J. Su, H. Hua, Aero-thermo-elastic flutter analysis of supersonic 
+moderately thick orthotropic plates with general boundary conditions, Int. J. Mech. 
+Sci. 141 (2018) 46–57.
+[10] W. Tian, T. Zhao, Z. Yang, Supersonic meta-plate with tunable-stiffness nonlinear 
+oscillators for nonlinear flutter suppression, Int. J. Mech. Sci. 229 (2022) 107533.
+[11] W. Tian, Z. Yang, M. Li, Y. Gu, T. Zhao, Theoretical modeling and mechanism 
+analysis of nonlinear metastructure for supersonic aeroelastic suppression, Mech. 
+Syst. Sig. Process. 224 (2025) 111931.
+[12] D.Y. Xue, C. Mei, Finite element nonlinear panel flutter with arbitrary 
+temperatures in supersonic flow, AIAA J. 31 (1993) 154–162.
+[13] G. Jiang, F. Li, Aerothermoelastic analysis of composite laminated trapezoidal 
+panels in supersonic airflow, Compos. Struct. 200 (2018) 313–327.
+[14] O.S. Hussein, S.B. Mulani, Nonlinear aeroelastic stability analysis of in-plane 
+functionally graded metal nanocomposite thin panels in supersonic flow, Thin- 
+Walled Struct. 139 (2019) 398–411.
+[15] K. Abdel-Motagaly, X. Guo, B. Duan, C. Mei, Active control of nonlinear panel 
+flutter under yawed supersonic flow, AIAA J. 43 (2005) 671–680.
+[16] V. Pasha Zanussi, H. Shahverdi, V. Khalafi, M.M. Navardi, Nonlinear flutter 
+analysis of arbitrary functionally graded plates using Isogeometric approach, Thin- 
+Walled Struct. 182 (2023) 110236.
+[17] X. Guo, C. Mei, Application of aeroelastic modes on nonlinear supersonic panel 
+flutter at elevated temperatures, Comput. Struct. 84 (2006) 1619–1628.
+[18] A.G. Cunha-Filho, Y.P.J. Briend, A.M.G. de Lima, M.V. Donadon, An efficient 
+iterative model reduction method for aeroviscoelastic panel flutter analysis in the 
+supersonic regime, Mech. Syst. Sig. Process. 104 (2018) 575–588.
+[19] E.H. Dowell, Panel flutter: a review of the aeroelastic stability of plates and shells, 
+AIAA J. 8 (1970) 385–399.
+[20] D.Y. Xue, C. Mei, Finite element nonlinear flutter and fatigue life of two- 
+dimensional panels with temperature effects, J. Aircr. 30 (1993) 993–1000.
+[21] D. Xie, M. Xu, H. Dai, E.H. Dowell, Proper orthogonal decomposition method for 
+analysis of nonlinear panel flutter with thermal effects in supersonic flow, J. Sound 
+Vib. 337 (2015) 263–283.
+[22] M. Raissi, P. Perdikaris, G.E. Karniadakis, Physics-informed neural networks: a 
+deep learning framework for solving forward and inverse problems involving 
+nonlinear partial differential equations, J. Comput. Phys. 378 (2019) 686–707.
+[23] G. Cao, X. Wang, Parametric extended physics-informed neural networks for solid 
+mechanics with complex mixed boundary conditions, J. Mech. Phys. Solids 194 
+(2025) 105944.
+[24] L. Lu, R. Pestourie, W. Yao, Z. Wang, F. Verdugo, S.G. Johnson, Physics-informed 
+neural networks with hard constraints for inverse design, SIAM J. Sci. Comput. 43 
+(2021) B1105–B1132.
+[25] Y. Wang, J. Sun, W. Li, Z. Lu, Y. Liu, CENN: conservative energy method based on 
+neural networks with subdomains for solving variational problems involving 
+heterogeneous and complex geometries, Comput. Methods Appl. Mech. Eng. 400 
+(2022) 115491.
+[26] S. Wang, H. Wang, P. Perdikaris, On the eigenvector bias of Fourier feature 
+networks: from regression to solving multi-scale PDEs with physics-informed 
+neural networks, Comput. Methods Appl. Mech. Eng. 384 (2021) 113938.
+[27] A.D. Jagtap, Y. Shin, K. Kawaguchi, G.E. Karniadakis, Deep Kronecker neural 
+networks: a general framework for neural networks with adaptive activation 
+functions, Neurocomputing 468 (2022) 165–180.
+[28] B. Moseley, A. Markham, T. Nissen-Meyer, Finite basis physics-informed neural 
+networks (FBPINNs): a scalable domain decomposition approach for solving 
+differential equations, Adv. Comput. Math. 49 (2023) 62.
+[29] X. Zhang, Y. Zhu, J. Wang, L. Ju, Y. Qian, M. Ye, J. Yang, GW-PINN: a deep 
+learning algorithm for solving groundwater flow equations, Adv. Water Resour. 
+165 (2022) 104243.
+[30] Z. Zhou, B. Johns, Y. Fang, Y. Bai, E. Abdi, Physics-informed neural network for 
+load sway prediction in travelling autonomous mobile cranes, Adv. Eng. Inf. 65 
+(2025) 103269.
+[31] S. Xie, W. Cheng, Z. Nie, Q. Huang, J. Xing, X. Chen, R. Zhang, Y. Yang, Bayesian 
+physics-informed neural networks with iterative ensemble Kalman inversion for 
+RUL prediction and uncertainty quantification, Adv. Eng. Inf. 69 (2026) 103907.
+[32] S. Luo, Y. Wang, H. Dai, X. Long, Z. Peng, A Hilbert-based physics-informed neural 
+network for instantaneous meshing frequency estimation of planetary gear set, 
+Adv. Eng. Inf. 65 (2025) 103250.
+[33] Y.-F. Li, W.-Y. He, W.-X. Ren, Y.-H. Shao, Moving load induced dynamic response 
+analysis of bridge based on physics-informed neural network, Adv. Eng. Inf. 65 
+(2025) 103215.
+[34] Y.-F. Li, W.-Y. He, W.-X. Ren, L. Lu, Main girder dynamic alignment reconstruction 
+of cable-stayed bridge based on physics-informed neural network, Adv. Eng. Inf. 68 
+(2025) 103581.
+[35] Z.-J. He, T.-L. Huang, B. Chen, Physics-informed graph transformer network for 
+predicting cable-stayed bridge structural deflection response, Adv. Eng. Inf. 69 
+(2026) 103897.
+[36] L. Li, S. Li, H. Gao, C.Q. Chen, ENNStressNet - an unsupervised equilibrium-based 
+neural network for end-to-end stress mapping in elastoplastic solids, J. Mech. Phys. 
+Solids 200 (2025) 106117.
+[37] H. Li, Y. Miao, Z.S. Khodaei, M.H. Aliabadi, Finite-PINN: a physics-informed neural 
+network with finite geometric encoding for solid mechanics, J. Mech. Phys. Solids 
+203 (2025) 106222.
+[38] M. Raissi, A. Yazdani, G.E. Karniadakis, Hidden fluid mechanics: Learning velocity 
+and pressure fields from flow visualizations, Science 367 (2020) 1026–1030.
+[39] W. Cao, J. Song, W. Zhang, Solving high-dimensional parametric engineering 
+problems for inviscid flow around airfoils based on physics-informed neural 
+networks, J. Comput. Phys. 516 (2024) 113285.
+[40] C.A. Yan, R. Vescovini, L. Dozio, A framework based on physics-informed neural 
+networks and extreme learning for the analysis of composite structures, Comput. 
+Struct. 265 (2022) 106761.
+[41] F. Liu, J. Li, L. Wang, PI-LSTM: physics-informed long short-term memory network 
+for structural response modeling, Eng. Struct. 292 (2023) 116500.
+[42] C. Su, J. Liang, Z. He, E-PINN: a fast physics-informed neural network based on 
+explicit time-domain method for dynamic response prediction of nonlinear 
+structures, Eng. Struct. 321 (2024) 118900.
+[43] W. Zhai, D. Tao, Y. Bao, Parameter estimation and modeling of nonlinear 
+dynamical systems based on Runge–Kutta physics-informed neural network, 
+Nonlinear Dyn. 111 (2023) 21117–21130.
+[44] C.L. Wight, J. Zhao, Solving Allen-Cahn and Cahn-Hilliard equations using the 
+adaptive physics informed neural networks, Comm. Comput. Phys. 29 (2021) 
+930–954.
+[45] R. Mattey, S. Ghosh, A novel sequential method to train physics informed neural 
+networks for Allen Cahn and Cahn Hilliard equations, Comput. Methods Appl. 
+Mech. Eng. 390 (2022) 114474.
+[46] S. Wang, S. Sankaran, P. Perdikaris, Respecting causality for training physics- 
+informed neural networks, Comput. Methods Appl. Mech. Eng. 421 (2024) 116813.
+[47] Z. Chen, S.K. Lai, Z. Yang, AT-PINN: Advanced time-marching physics-informed 
+neural network for structural vibration analysis, Thin-Walled Struct. 196 (2024) 
+111423.
+[48] Z. Chen, S.K. Lai, Z. Yang, Y.Q. Ni, Z. Yang, K.C. Cheung, AT-PINN-HC: a refined 
+time-sequential method incorporating hard-constraint strategies for predicting 
+structural behavior under dynamic loads, Comput. Methods Appl. Mech. Eng. 436 
+(2025) 117691.
+[49] Z. Yang, S.K. Lai, Z. Chen, J. Fu, An augmented physics-informed neural network 
+approach with trainable scaling for nonlinear dynamic analysis, Engineering 
+Applications of Artificial Intelligence 168 (2026) 113991.
+[50] S. Wang, X. Yu, P. Perdikaris, When and why PINNs fail to train: a neural tangent 
+kernel perspective, J. Comput. Phys. 449 (2022) 110768.
+[51] A. Jacot, F. Gabriel, C. Hongler, Neural tangent kernel: convergence and 
+generalization in neural networks, in: Proceedings of the 32nd Conference on 
+Neural Information Processing Systems (NeurIPS 2018), Montreal, Canada, 2018: 
+pp. 8580-8589.
+[52] Z. Liu, W. Cai, J.X. Zhi-Qin, Multi-scale deep neural network (MscaleDNN) for 
+solving Poisson-Boltzmann equation in complex domains, Comm. Comput. Phys. 
+28 (2020) 1970–2001.
+[53] T. Zhang, R. Yan, S. Zhang, D. Yang, C. Zhan, Multi-frequency superposed vortex- 
+induced vibration modeling based on multiple Fourier features physics-informed 
+neural network, Thin-Walled Struct. 212 (2025) 113159.
+[54] K. Du, Z. Huang, J. Li, D. Tao, Z. Chen, A label-free physics informed neural 
+network with hard constraints and Fourier features spectrally-enhanced for multi- 
+frequency seismic structural dynamic response, Eng. Appl. Artif. Intel. 166 (2026) 
+113640.
+[55] B.A. Miller, J.J. McNamara, S.M. Spottswood, A.J. Culler, The impact of flow 
+induced loads on snap-through behavior of acoustically excited, thermally buckled 
+panels, J. Sound Vib. 330 (2011) 5736–5752.
+[56] R. Deshmukh, A.J. Culler, B.A. Miller, J.J. McNamara, Response of skin panels to 
+combined self- and boundary layer-induced fluctuating pressure, J Fluid Struct 58 
+(2015) 216–235.
+[57] X. Wang, Z. Yang, W. Wang, W. Tian, Nonlinear viscoelastic heated panel flutter 
+with aerodynamic loading exerted on both surfaces, J. Sound Vib. 409 (2017) 
+306–317.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+23 
+
+=== PAGE 24 ===
+[58] X. Wang, Z. Yang, Z. Chen, Y. Gu, W. Wang, Y. Zhao, Y. Wang, Study on coupled 
+modes panel flutter stability using an energy method, J. Sound Vib. 468 (2020) 
+115051.
+[59] C.-C. Kuo, L. Morino, J. Dugundji, Nonlinear interaction of panel flutter with 
+harmonic forcing excitation, AIAA J. 11 (1973) 419–420.
+[60] A.G. Baydin, B.A. Pearlmutter, A.A. Radul, J.M. Siskind, Automatic differentiation 
+in machine learning: a survey, J. Mach. Learn. Res. 18 (2018) 1–43.
+[61] L. Lu, X. Meng, Z. Mao, G.E. Karniadakis, DeepXDE: a deep learning library for 
+solving differential equations, SIAM Rev. 63 (2021) 208–228.
+[62] Z.-Q.-J. Xu, Y. Zhang, T. Luo, Y. Xiao, Z. Ma, Frequency principle: fourier analysis 
+sheds light on deep neural networks, Comm. Comput. Phys. 28 (2020) 1746–1767.
+[63] N. Rahaman, A. Baratin, D. Arpit, F. Draxler, M. Lin, F. Hamprecht, Y. Bengio, A. 
+Courville, On the spectral bias of neural networks, in: Proceedings of the 36th 
+International Conference on Machine Learning, Long Beach, 2019: pp. 5301-5310.
+[64] L. Yuan, Y.-Q. Ni, X.-Y. Deng, S. Hao, A-PINN: auxiliary physics informed neural 
+networks for forward and inverse problems of nonlinear integro-differential 
+equations, J. Comput. Phys. 462 (2022) 111260.
+[65] E.-I. Jeon, S. Kim, S. Park, J. Kwak, I. Choi, Semantic segmentation of seagrass 
+habitat from drone imagery based on deep learning: a comparative study, Eco. 
+Inform. 66 (2021) 101430.
+[66] G.S. Kumar, K. Premalatha, Securing private information by data perturbation 
+using statistical transformation with three dimensional shearing, Appl. Soft 
+Comput. 112 (2021) 107819.
+[67] W. Tao, G. Wang, Z. Sun, S. Xiao, L. Pan, Q. Wu, M. Zhang, Feature optimization 
+method for white feather broiler health monitoring technology, Eng. Appl. Artif. 
+Intel. 123 (2023) 106372.
+[68] M. Tancik, P.P. Srinivasan, B. Mildenhall, S. Fridovich-Keil, N. Raghavan, U. 
+Singhal, R. Ramamoorthi, J.T. Barron, R. Ng, Fourier features let networks learn 
+high frequency functions in low dimensional domains, in: Proceedings of the 34th 
+Conference on Neural Information Processing Systems (NeurIPS 2020), Vancouver, 
+Canada, 2020: pp. 7537-7547.
+[69] X. Huang, H. Liu, B. Shi, Z. Wang, Kang Yang, Y. Li, M. Wang, H. Chu, J. Zhou, F. 
+Yu, B. Hua, B. Dong, L. Chen, A universal PINNs method for solving partial 
+differential equations with a point source, in: Proceedings of the 31st International 
+Joint Conference on Artificial Intelligence (IJCAI-22), Vienna, Austria, 2022: pp. 
+3839-3846.
+[70] N. Sukumar, A. Srivastava, Exact imposition of boundary conditions with distance 
+functions in physics-informed deep neural networks, Comput. Methods Appl. 
+Mech. Eng. 389 (2022) 114333.
+[71] J. Wang, Y.L. Mo, B. Izzuddin, C.-W. Kim, Exact dirichlet boundary physics- 
+informed neural network EPINN for solid mechanics, Comput. Methods Appl. 
+Mech. Eng. 414 (2023) 116184.
+[72] S. Tian, B. Li, Z. Zhang, Data-driven Ai- and Bi-soliton of the cylindrical 
+Korteweg–de Vries equation via prior-information physics-informed neural 
+networks, Chin. Phys. Lett. 41 (2024) 030201.
+[73] S. Tian, Z. Niu, B. Li, Mix-training physics-informed neural networks for high-order 
+rogue waves of cmKdV equation, Nonlinear Dyn. 111 (2023) 16467–16482.
+Z. Chen et al.                                                                                                                                                                                                                                    
+Advanced Engineering Informatics 72 (2026) 104446 
+24 

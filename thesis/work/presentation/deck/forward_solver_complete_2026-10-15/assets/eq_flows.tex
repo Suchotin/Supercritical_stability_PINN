@@ -1,0 +1,15 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria.ttc}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,FontIndex=1]
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,xcolor}
+\definecolor{ink}{HTML}{262626}
+\begin{document}
+\color{ink}$\displaystyle
+\begin{aligned}
+G_0&=\frac{I/\Delta z-\sum\nolimits_{j=1}^{N}b_j}{\sum\nolimits_{j=1}^{N}a_j},\qquad G_j=a_jG_0+b_j,\\[4pt]
+I&=\Delta z\sum\nolimits_{j=1}^{N}G_j,\qquad \sum\nolimits_{j=1}^{N}a_j\ne0.
+\end{aligned}$
+\end{document}

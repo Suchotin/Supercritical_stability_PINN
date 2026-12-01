@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "device": "cuda",
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_inlet_backflow_v1",
+  "source_signature": {
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "d0a438560242f18ebb38fef639462d5fc70793df32278fd4115da4eebe16fb00",
+    "full_momentum.py": "a53ef3fb76d3bb2cb5a1e8ea1ebfdd6f65fa2c0b08db44102b4755064c8c25be",
+    "run_cold.py": "5603f94dc9d6998a0bc620fed709ea3c8cf247a1413495ab067225e9130dc67c",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc2.0-Transient-Water-Vertical.xlsx": "c7972aa6f76a944928d65b876a37f284801ad8f45e655bde8478ed828239ddeb",
+    "boundary_config.json": "c0162623071c1ba79e0c2a9b063d860b12d4f2ecf2772a649f1fd6ca0c44cfa8"
+  },
+  "eos_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "seconds": 31.884336233139038,
+  "checks": {
+    "forward_pressure_max_difference": 0.0,
+    "reverse_pressure_balance": true,
+    "zero_crossing_derivatives_finite": true,
+    "donor_fluxes_conservation_and_scope_guards": true,
+    "reverse_neural_residual_difference": 3.469446951953614e-18,
+    "reverse_neural_gradient_difference": 1.1102230246251565e-16,
+    "nncg_hvp_finite": true,
+    "inherited_windows": 658,
+    "inherited_history_forward": true,
+    "last_inherited_window_residual_difference": 0.0,
+    "causal_continuity_max": 8.659739592076221e-14,
+    "parent_failed_candidate_audit_under_new_model": {
+      "finite": true,
+      "loss": 7.07765806084453e-08,
+      "parts": [
+        2.3984463154241514e-08,
+        4.5075626835403674e-08,
+        1.3492044113021675e-11
+      ],
+      "maximum": [
+        0.0006690185386823492,
+        0.0007513897809291361,
+        5.7947007517073695e-06
+      ],
+      "hstar_min": -1.8299154861131548,
+      "hstar_max": 1.6635396316431157,
+      "inside_tabulated_EOS": true,
+      "forward_flow": false,
+      "min_flow_kg_s": -6.905708531186468e-06,
+      "convective_dp_Pa": [
+        9285.178219819138,
+        9289.186433489413,
+        9292.715943379648
+      ],
+      "times": 99,
+      "boundary_flow_supported": true,
+      "boundary_rejection_reasons": [],
+      "inlet_backflow": true,
+      "min_inlet_flow_kg_s": -6.905708531186468e-06,
+      "min_outlet_flow_kg_s": 0.05062707884126807,
+      "min_cell_flow_kg_s": 0.0002661703131657996,
+      "internal_donor_inconsistencies": 0,
+      "boundary_model": "inlet_backflow_donor_density_v1"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{gathered}
+        \delta_{\text{ст}}(t)=G_{\mathrm{in}}(t)/G_{\mathrm s}-1,\qquad a_j=\bigl|\delta_{\text{ст}}(t_j)\bigr|,\\[2pt]
+        \hat\sigma=\frac{\sum_j(t_j-\bar t)\,(\ln a_j-\overline{\ln a})}{\sum_j(t_j-\bar t)^2},\qquad
+        P=2\bar\tau,\qquad \mathrm{DR}=e^{\hat\sigma P}
+        \end{gathered}$
+\end{document}

@@ -1,0 +1,11 @@
+{
+  "source": "/Users/suchotin/pinn/thesis/figures/chapter2/network_scheme.tex",
+  "source_sha256": "33e08efaeacaa3462c07729581bcdb0a476ed70ebadeae1f3c84606db40c0dd9",
+  "render": "XeLaTeX standalone; bundled pdftoppm300dpi",
+  "png": "/Users/suchotin/pinn/thesis/work/chapter3/academic_rewrite_20261007/structure/architecture_complete.png",
+  "size_px": [
+    2318,
+    1390
+  ],
+  "visual_qa": "Full original resolution viewed; all blocks, arrows, labels and output present; no clipping."
+}

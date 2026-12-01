@@ -1,0 +1,27 @@
+{
+  "status": "stopped",
+  "pid": 827015,
+  "updated_unix": 1790985101.6818373,
+  "accepted_tau_s": 1721.1120481491419,
+  "accepted_churkin_s": 1723.1120481491419,
+  "windows": 658,
+  "target_tau_s": 1848.0,
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1",
+  "error": "RuntimeError: Window failed physical/residual acceptance; accepted history preserved",
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 2e-07,
+    "current_target": 2e-07,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 0,
+    "promotions": 0,
+    "window_t0": 1721.1120481491419,
+    "physical_failure": "forward_flow",
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "28ff797c13c683bf7f2fcd396f5b8290ff4c4c8984590e64a7fe5552939e5e30"
+  },
+  "acceptance_target": 2e-07
+}

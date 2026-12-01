@@ -1,0 +1,23 @@
+[
+  {
+    "id": "pino_scheme",
+    "file": "S18_Li_2023_PINO_arXiv_2111.03794v4.pdf",
+    "page": 3,
+    "bbox": [72, 72, 540, 240],
+    "what": "Рис. 2 препринта PINO: архитектура нейронного оператора (подъём P, L блоков интегральный оператор + нелинейность, проекция Q), функционал по данным и невязка уравнения через производные по цепному правилу; в тексте 1.5.1 — fig:ch1-alt-pino, файл figures/chapter1/src_pino_scheme.png"
+  },
+  {
+    "id": "hurley_lstm_forecast",
+    "file": "S11_Hurley_Duarte_2025_Recurrent_DWO.pdf",
+    "page": 5,
+    "bbox": [309, 471, 556, 726],
+    "what": "Рис. 7 статьи Hurley–Duarte: прогноз массового расхода LSTM при изменяющемся колебательном режиме (опыт 407.01), вверху 890–1110 с, внизу 1088–1103 с, прогноз против эксперимента; в тексте 1.5.2 — fig:ch1-alt-rnn, файл figures/chapter1/src_hurley_lstm_forecast.png"
+  },
+  {
+    "id": "neurosem_scheme",
+    "file": "S17_Shukla_2024_NeuroSEM_arXiv_2407.21217v2.pdf",
+    "page": 3,
+    "bbox": [90, 69, 518, 245],
+    "what": "Рис. 1 препринта NeuroSEM: сопряжение PINN и классического решателя X (объёмная сила, скорость переноса, граничные условия), сильные стороны сети и решателя; в тексте 1.5.2 — fig:ch1-alt-neurosem, файл figures/chapter1/src_neurosem_scheme.png"
+  }
+]

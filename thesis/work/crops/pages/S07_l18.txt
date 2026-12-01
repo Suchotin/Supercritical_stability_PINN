@@ -1,0 +1,77 @@
+page 18/20 size=612x792 rotation=0
+DRAWING cluster=(108,124,183,183)
+DRAWING cluster=(197,124,256,183)
+DRAWING cluster=(270,124,345,183)
+DRAWING cluster=(356,124,415,183)
+DRAWING cluster=(429,124,504,183)
+DRAWING cluster=(182,390,296,485)
+DRAWING cluster=(370,390,480,485)
+TEXT (108,74,197,86) E Extra Results
+TEXT (108,99,400,109) E.1 Extra results for loss landscapes when varying the λ parameter
+TEXT (133,178,136,182) 1
+TEXT (121,170,153,183) 1.0 0.5 0.0 0.5 1.0
+TEXT (167,173,171,176) 2
+TEXT (156,163,174,182) 1.0 0.5 0.0 0.5 1.0
+TEXT (175,155,178,160) 50
+TEXT (174,150,179,155) 100
+TEXT (174,146,180,150) 150
+TEXT (175,141,180,146) 200
+TEXT (175,136,180,141) 250
+TEXT (109,185,179,204) (a) λ = 1 × 10−6
+TEXT (212,176,215,181) 1
+TEXT (199,168,232,181) 1.0 0.5 0.0 0.5 1.0
+TEXT (247,173,250,177) 2
+TEXT (233,165,257,181) 1.0 0.5 0.0 0.5 1.0
+TEXT (256,139,262,164) 50 100 150 200 250 300 350 400
+TEXT (190,185,260,204) (b) λ = 1 × 10−5
+TEXT (295,178,297,182) 1
+TEXT (282,170,315,183) 1.0 0.5 0.0 0.5 1.0
+TEXT (328,173,332,176) 2
+TEXT (317,163,336,182) 1.0 0.5 0.0 0.5 1.0
+TEXT (335,137,342,161) 0.25 0.50 0.75 1.00 1.25 1.50 1.75 2.00
+TEXT (336,132,343,137) ×103
+TEXT (271,185,341,204) (c) λ = 1 × 10−3
+TEXT (373,178,375,182) 1
+TEXT (360,169,392,183) 1.0 0.5 0.0 0.5 1.0
+TEXT (407,173,410,177) 2
+TEXT (395,163,414,182) 1.0 0.5 0.0 0.5 1.0
+TEXT (415,152,419,160) 0.5 1.0
+TEXT (415,147,419,152) 1.5
+TEXT (415,143,420,148) 2.0
+TEXT (415,139,420,144) 2.5
+TEXT (414,132,421,137) ×104
+TEXT (349,185,419,204) (d) λ = 1 × 10−1
+TEXT (454,178,456,182) 1
+TEXT (441,170,474,184) 1.0 0.5 0.0 0.5 1.0
+TEXT (487,173,491,177) 2
+TEXT (476,163,495,183) 1.0 0.5 0.0 0.5 1.0
+TEXT (495,132,502,160) 0.5 1.0 1.5 2.0 2.5 3.0 ×105
+TEXT (433,185,497,204) (e) λ = 1 × 101
+TEXT (181,204,457,223) λ 1 × 10−6 1 × 10−5 1 × 10−3 1 × 10−1 1 × 101
+TEXT (155,222,452,244) Relative error 1.69 1.65 1.00 1.08 0.982 Absolute error 0.987 0.987 0.623 0.647 0.595
+TEXT (118,254,494,294) Figure E.1: Loss landscapes when varying the λ parameter in F, for the 1D convection equation in §3.1. In this
+TEXT (108,316,300,326) E.2 Extra curriculum regularization results
+TEXT (108,336,504,368) We include extra curriculum regularization results for §3.1 in Fig. E.2. These results demonstrate that curric
+TEXT (188,486,287,495) 10−2 10−1 100
+TEXT (137,469,179,476) Regular β = 10
+TEXT (128,459,179,465) Curriculum β = 10
+TEXT (137,449,179,455) Regular β = 20
+TEXT (128,438,179,445) Curriculum β = 20
+TEXT (137,428,179,434) Regular β = 30
+TEXT (128,418,179,424) Curriculum β = 30
+TEXT (137,407,179,414) Regular β = 40
+TEXT (128,397,179,403) Curriculum β = 40
+TEXT (134,499,289,508) (a) Relative error (log scale) for different β
+TEXT (386,486,484,495) 10−2 10−1 100
+TEXT (324,469,366,476) Regular β = 10
+TEXT (314,459,366,465) Curriculum β = 10
+TEXT (324,449,366,455) Regular β = 20
+TEXT (314,438,366,445) Curriculum β = 20
+TEXT (324,428,366,434) Regular β = 30
+TEXT (314,418,366,424) Curriculum β = 30
+TEXT (324,407,366,414) Regular β = 40
+TEXT (314,397,366,403) Curriculum β = 40
+TEXT (320,499,478,508) (b) Absolute error (log scale) for different β
+TEXT (118,516,496,555) Figure E.2: Training the PINN gradually on more difﬁcult problems improves performance. 1D con- vection exampl
+TEXT (108,571,505,614) We include extra curriculum regularization results for the convection example in §3.1 in Fig. E.3, showing how
+TEXT (301,742,311,752) 18

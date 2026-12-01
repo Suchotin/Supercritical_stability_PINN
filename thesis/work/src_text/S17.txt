@@ -1,0 +1,1982 @@
+
+=== PAGE 1 ===
+NeuroSEM: A hybrid framework for simulating multiphysics
+problems by coupling PINNs and spectral elements
+Khemraj Shuklaa,1, Zongren Zoua,1, Chi Hin Chanb, Additi Pandeya, Zhicheng Wanga,
+George Em Karniadakisa,c,d,2
+aDivision of Applied Mathematics, Brown University, Providence, RI 02906, USA
+bDepartment of Aeronautics, Imperial College London, South Kensington, London SW7 2AZ, UK
+cSchool of Engineering, Brown University, Providence, RI 02906, USA
+dPacific Northwest National Laboratory, Richland, WA 99354, USA
+Abstract
+Multiphysics problems that are characterized by complex interactions among fluid dynamics,
+heat transfer, structural mechanics, and electromagnetics, are inherently challenging due to
+their coupled nature. While experimental data on certain state variables may be available, in-
+tegrating these data with numerical solvers remains a significant challenge. Physics-informed
+neural networks (PINNs) have shown promising results in various engineering disciplines, par-
+ticularly in handling noisy data and solving inverse problems in partial differential equations
+(PDEs). However, their effectiveness in forecasting nonlinear phenomena in multiphysics
+regimes, particularly involving turbulence, is yet to be fully established.
+This study introduces NeuroSEM, a hybrid framework integrating PINNs with the high-
+fidelity Spectral Element Method (SEM) solver, Nektar++. NeuroSEM leverages the strengths
+of both PINNs and SEM, providing robust solutions for multiphysics problems. PINNs are
+trained to assimilate data and model physical phenomena in specific subdomains, which are
+then integrated into the Nektar++ solver. We demonstrate the efficiency and accuracy of
+NeuroSEM for thermal convection in cavity flow and flow past a cylinder. The framework
+effectively handles data assimilation by addressing those subdomains and state variables
+where the data is available.
+We applied NeuroSEM to the Rayleigh-B´enard convection system, including cases with
+missing thermal boundary conditions and noisy datasets. Finally, we applied the proposed
+NeuroSEM framework to real particle image velocimetry (PIV) data to capture flow pat-
+terns characterized by horseshoe vortical structures. Our results indicate that NeuroSEM
+accurately models the physical phenomena and assimilates the data within the specified
+subdomains. The framework’s plug-and-play nature facilitates its extension to other multi-
+physics or multiscale problems. Furthermore, NeuroSEM is optimized for efficient execution
+on emerging integrated GPU-CPU architectures. This hybrid approach enhances the accu-
+racy and efficiency of simulations, making it a powerful tool for tackling complex engineering
+challenges in various scientific domains.
+Keywords:
+physics-informed machine learning, PINNs, spectral element method, data
+1These authors contributed equally to this work.
+2Corresponding author: George Em Karniadakis (george karniadakis@brown.edu).
+Preprint submitted to Elsevier
+arXiv:2407.21217v2  [cs.LG]  15 Oct 2024
+
+=== PAGE 2 ===
+assimilation, PIV, multiphysics problems, heat transfer, domain decomposition
+1. Introduction
+Data assimilation has been routinely employed in geophysics and weather forecasting
+[1–9] but is not as often utilized in engineering applications, e.g., in multiphysics problems
+such as mixed heat convection, magneto-hydrodynamics, hypersonics, etc., due to the in-
+creased volume of data available for engineering applications.
+Hence, it is important to
+develop computational methods that seamlessly integrate data into numerical simulations.
+However, for existing methods like finite element methods (FEM), which are typically used
+in complex industrial engineering problems, incorporating the data into FEM codes requires
+elaborate data assimilation techniques such as 3D-VAR, 4D-VAR and Kalman filters [1–3]
+that increase computational cost substantially. Physics-informed neural networks (PINNs)
+[10], first proposed in 2017 [11, 12], enable seamless (at no extra cost) integration of mul-
+timodal data, which may be scattered measurements (e.g., distributed thermocouples) or
+images (e.g., infrared camera). PINNs can also make predictions like FEM without requir-
+ing any data in solving forward problems, but at the present time, they are not as accurate
+as the existing high-fidelity solvers, and are also comparatively more expensive.
+PINNs have proven to be very effective in solving severely ill-posed problem and have
+been successfully employed to incorporate the experimental data into PDEs.
+Examples
+include problems in fluid mechanics [13–18], non-destructive evaluation of materials [19, 20],
+gray box learning of model [21–23], and many more. Rigorous reviews of the work related
+to PINNs have been presented in [24, 25]. In this work, we leverage the advantages of both
+PINNs and classical numerical methods by integrating them into a unified framework, called
+NeuroSEM, that can scale up to any size of multiphysics or multiscale problems by using
+standard domain decomposition techniques. As an example of existing numerical methods,
+we employ the high-order spectral element (SEM) solver Nektar++ [26], but any other solver,
+e.g., OpenFOAM [27] can also be employed. The main idea is to limit the use of PINNs only
+in those subdomains and state variables for which data is available, and employ SEM in the
+rest of the domain. Coupling is done via Dirichlet boundary conditions as we demonstrate in
+various scenarios that we consider herein but this coupling can be extended to impose proper
+interface conditions, including fluxes, stresses, etc., using standard domain decomposition
+methods, such as discontinuous Galerkin [28] or the conservative PINNs [29]. A schematic
+view of PINNs + X where X can be any existing high-fidelity solver is presented in Fig. 1.
+This coupling is simplified in NeuroSEM because in the data subdomains, PINNs can infer
+the interface boundary conditions, e.g., see our previous work on hidden fluid mechanics [13]
+or the work on missing thermal boundary conditions [30]. The rest of the domain, however
+complex its geometry is, can be covered by spectral elements, leading to a high-accuracy
+forecasting. This type of coupling avoids costly iterations and is amenable to parallelization
+and easy implementation in the emerging integrated GPU-CPU computer architectures.
+Prototype problem: As a proof of concept, we consider the Rayleigh-B´enard convection
+2
+
+=== PAGE 3 ===
+Figure 1: Coupling PINNs and X, where X can be any existing numerical methods, e.g. SEM, FVM and
+FDM. In this study, we choose SEM as the backbone and propose the NeuroSEM method to solve the
+multiphysics problem.
+described by the following form [31] defined on the spatial-temporal domain Ω× [0, T ]:
+∇· u = 0,
+(1a)
+∂u
+∂t + (u · ∇)u = −∇p + 1
+Re∇2u + RiTk,
+(1b)
+∂T
+∂t + u · ∇T = 1
+Pe∇2T,
+(1c)
+where u = [u, v]T, p, T are the non-dimensional velocity, pressure and temperature, respec-
+tively, k is a unit vector, describing the direction of the gravity (g), and Re, Ri and Pe are
+Reynolds, Richardson and P´eclet numbers, respectively. The spatial and temporal domains,
+along with the associated initial and boundary conditions, vary depending on the specific
+problem. In this study, we focus on two different problem setups: (1) steady-state flows on
+a square domain, and (2) an unsteady flow past a cylinder. We consider multiple scenarios,
+assuming that some data (probably noisy) are available for velocity u or temperature T or
+both in the entire domain or in a small region, which could be a case of an experiment using
+PIV for velocity data or an infrared camera for the temperature data, where the spatial
+extent of data is rather limited.
+The paper is organized as follows: in Sec. 2, we present the methodology and discuss in
+detail how we couple PINNs with SEM solvers to address the multiphysics problem; in Sec.
+3, we demonstrate the effectiveness of the proposed NeuroSEM method by employing it to
+solve (1) with different domains under various scenarios; we summarize in Sec. 4.
+2. Methodology: NeuroSEM
+In this work, we consider a combination of the PINNs method and the spectral element
+method (SEM) as the backbone for the integration of machine learning and conventional
+numerical techniques.
+3
+
+=== PAGE 4 ===
+2.1. Physics-informed neural networks (PINNs)
+The PINNs method [10] leverages NNs and modern machine learning techniques to solve
+PDEs and has proven to be effective in addressing forward and inverse problems across
+various disciplines [13–23, 29, 30, 32–47]. In PINNs, the sought solution to (1) is modeled
+with NNs, denoted as uθ, pθ, Tθ where θ is the NN parameter, and the physics-informed
+loss function is constructed via automatic differentiation (AD) [10, 48] to encode the PDE
+information:
+L(θ) = wDLD(θ) + wPDELPDE(θ),
+(2)
+where LD and LPDE are loss functions for data and PDE, respectively, and wD, wPDE are
+hyperparameters representing belief weights. When PINNs are employed to solve inverse
+problems, in which some of the PDE terms are unknown, these terms are modeled with
+additional NNs and then considered in LPDE.
+Certain optimization techniques such as
+stochastic gradient descent [49, 50] are employed to obtain the minimizer θ∗= arg minθ L(θ)
+and the approximated solution uθ∗, pθ∗, Tθ∗. Despite being an effective method for solving
+severely ill-posed inverse problems, PINNs may lack high accuracy and efficiency in solving
+PDE systems on large domains, especially for forward problems, due to the following reasons:
+(1) the high cost of AD in computing high-order partial derivatives; (2) the large number
+of residual points required by the physics-informed loss function; and (3) the difficulty of
+training NNs such that the global minimum of the loss function is obtained [24, 25, 51, 52].
+2.2. Integration of PINNs with Nektar++
+Spectral element methods (SEM) are high-order weighted-residual discretization tech-
+niques for the solution of PDEs on unstructured mesh [53]. In SEM simulation, the com-
+putational domain is partitioned into subdomains (elements), while the unknown variables
+of the PDE are approximated by high-order tensor-product polynomial expansions within
+each element, followed by the construction of the variational form of the PDE on the Gaus-
+sian quadrature points. Compared with low-order finite element method (FEM), SEM can
+achieve exponential (spectral) convergence to the exact solution by increasing the order
+the polynomial expansions while keeping the minimum element size fixed; compared with
+spectral methods, SEM can simulate physical phenomena in the complex geometry.
+Let Ω⊂Rd (d = 2 or 3) denote the computational domain, and Γ := ∂Ωdenote the
+boundary. In Nektar++, the coupled unsteady equation (1) is solved by the high-order time-
+splitting scheme [54]. Using the test functions ∀q ∈H1(Ω) and ∀φ ∈H1
+0(Ω) = {v ∈H1(Ω) :
+v|∂Ω= 0}, where H1(Ω) is the approximation space, the weak form of the time-splitting
+scheme can be formulated as follows:
+Z
+Ω
+∇pn+1 · ∇q =
+Z
+Ω
+∇·
+ ˆu
+∆t −N
+ u∗,n+1
++ f n+1
+
+q,
+(3)
+γ0
+ν∆t
+Z
+Ω
+φun+1 +
+Z
+Ω
+∇φ · ∇un+1 = 1
+ν
+Z
+Ω
+ ˆu
+∆t −∇pn+1
+
+φ
+(4)
+where the superscript n + 1 denotes the solution at time step n + 1, f = RiT ˆk is the body
+force, ν =
+1
+Re is the kinematic viscosity. We set ˆu = PJ−1
+k=0 αkun−k (J is the order of temporal
+accuracy, J = 1 or 2). N
+ u∗,n+1) is the explicit approximation of the nonlinear term, i.e.,
+4
+
+=== PAGE 5 ===
+N
+ u∗,n+1) ≈N(un+1) = un+1 · ∇un+1, where u∗,n+1 = PJ−1
+k=0 βkun−k, αk and βk are the
+coefficients of the stiffly-stable integrators, see [53]. We note that the pressure equation has
+to be solved with the following consistent boundary condition,
+∂pn+1
+∂n
+= −
+"
+ˆu
+∆t +
+J−1
+X
+k=0
+βkN(un−q) + ν
+J−1
+X
+k=0
+βk(∇× ω)n−k
+#
+· n,
+(5)
+where ω = ∇× u is the vorticity field, and n denotes the unit normal direction vector of
+the boundary face.
+Since its first introduction by [55], SEM has undertaken significant developments at both
+the fundamental and at the application levels, which are well documented in [53, 56, 57], and
+several openly accessible SEM libraries have been released, e.g. Nektar++ [26], Nek5000 [58]
+and Libparanumal [59]. Nevertheless, the use of SEM may be limited due to the following
+reasons: (1) the initial and boundary conditions must be noise-free, and (2) assimilation of
+sparse and/or noisy data is prohibited.
+In this study, we mainly focus on two ways of integrating machine learning models,
+specifically PINNs, into Nektar++ to assimilate data and solve the multiphysics problem
+under different cases:
+1. Case A: replacing T with a NN surrogate model and solve u from Eqs. (1a) and (1b).
+2. Case B: replacing u with a NN surrogate model and solve T from Eq. (1c).
+3. Case C: solving the entire system (1) by imposing the boundary condition using the
+PINNs model.
+In all cases, NN surrogate models are obtained from training PINNs to fit the data and
+satisfy corresponding physics, and we denote them as Tθ∗and uθ∗, respectively. We note
+that by providing a NN surrogate model, which can be evaluated anywhere in the domain,
+and decoupling the system of (1) into Eqs. (1a) and (1b) and Eq. (1c), we are in fact solving
+the Navier-Stokes (NS) equation in Case A and an advection equation in Case B; in Case C
+we solve the coupled system (1) and impose the boundary conditions (Dirichlet, Neumann,
+and Robin) using PINNs to unify the solution. We present the details of the integration as
+follows.
+2.2.1. Case A: Integration of the PINNs model for T into Nektar++
+In this case, we solve Eqs. (1a) and (1b) and call the PINNs model to infer the value of
+the temperature T at every time step and add it as the bodyforce. A detailed workflow for
+the integration performed in Case (A) is shown in Fig. 2, which presents a typical work flow
+of solving the NS equation using SEM in Nektar++ . The numerical method is mainly based
+on an implicit-explicit approach derived by Karniadakis et al.[54]. For each time step, the NS
+solver solves a Poisson and a Helmholtz equations, which is represented by PS and HS in Fig.
+2. We add a C++ class as PINNBodyForce.cpp, which is a derived class of BodyForce.cpp.
+In BodyForce.cpp, we call PINNs PINN.pt, PyTorch traced model, and feed it with input of
+x, y, t to compute the temperature T, and then add it as the bodyforce in Eq. (1b). To ease
+the usage of interface for seamless experience, the user has to only provide the name of the
+PINNs model in Session file (session.xml) of Nektar++, which includes the flow condition
+and mesh file (mesh.xml). An example of the session file for solving Eqs. (1a) and (1b) is
+5
+
+=== PAGE 6 ===
+Figure 2: Case A: Integration of PINNs for T in Nektar++. The algorithm presented here to solve Eqs.
+(1a) and (1b) is motivated by the work of [54].
+shown in code listing 1 of Appendix A. Lines 16-19 of code listing 1 are the changes, which
+the user needs to make to call the PINNs model in SEM solver. Lines 22-24 are required to
+update the force using the PINNs model. To run the solver, users are required to invoke the
+following command on the terminal:
+Command for T →(u v)
+$ IncNavierStokesSolver mesh . xml s e s s i o n . xml
+2.2.2. Case B: Integration of the PINNs model for [u, v]T into Nektar++
+To integrate the PINNs model of u = [u, v]T to compute θ, we solve only Eq. (1c),
+where the advection velocities are inferred from the PINNs model.
+A workflow for the
+integration is shown in Fig. 3. To integrate the PINNs model in Nektar++, we modify the
+ADRSolver of Nektar++, specifically the C++ class UnsteadyAdvection.cpp. The member
+variables Vx and Vy are initialized by inferring them from the PINN.pt model, which is fed
+with input of x, y, t. We add an IF loop to check if the parameters ax and ay are defined
+as “PINN” or user-defined values. If they are defined as “PINN”, the function FUNCTION
+NAME="PINNAdvectionVelocity" is evaluated from the PyTorch [60] traced model. At the
+usage level, the user has to make changes in session file (session.xml), which is shown in
+code listing 2 of Appendix A. The lines 14-15 will be initialized with PINNs and lines 17-20
+are to be added in the session file to infer advection velocities (Vx = u, Vy = v) from the
+PINNs model traced by PyTorch. Finally, to run the solver a user need to type the following
+command on the terminal:
+Command for (u v) →T
+$ ADRSolver mesh . xml s e s s i o n . xml
+6
+
+=== PAGE 7 ===
+Figure 3: Case (B): Integration of the PINNs model for u in Nektar++. The integration computes T by
+solving Eq. (1c), which is a linear advection PDE. The advection velocity u in Eq. (1c) is computed by the
+pre-trained PINNs model.
+2.2.3. Case C: Integration of the PINNs model for the boundary conditions of [u, v]T and T
+into Nektar++
+In this section, we discuss the integration of the SEM solver with the PINNs model, which
+is trained in a small subdomain Ωc, as illustrated in Fig. 10. PINNs provide continuous
+approximation of U = [u, v, T, p]⊤in Ωc. We solve Eq. (1) in the domain Ωs = Ω/Ωc
+while imposing the value of U from the PINNs boundary condition. To integrate the PINNs
+model with SEM solver, we write a parser which will infer the value of u, v, T and p from
+PINNs at Ωc and pass it to Nektar++ as boundary conditions on Ωc. Through this interface
+we can impose the following boundary conditions on ∂Ωc
+1. Dirichlet boundary condition:
+USEM|∂Ωc = UPINN|∂Ωc.
+2. Neumann boundary condition:
+∇USEM · n|∂Ωc = ∇UPINN · n|∂Ωc.
+3. Robin boundary condition:
+∇USEM · n|∂Ωc + RUSEM|∂Ωc = ∇UPINN · n|∂Ωc + RUPINN|∂Ωc.
+In the Robin boundary condition when the coefficient R is zero we recover the Neumann
+boundary condition. However, If R approaches infinity, the Robin boundary condition ap-
+proaches the Dirichlet boundary condition. The more general boundary condition is the
+Robin one but the coefficient R has to be optimized for accurate results.
+The usage of
+integrated framework can be invoked by the following command
+7
+
+=== PAGE 8 ===
+Command for Integration of PINN model for the boundary conditions
+$ IncNavierStokesSolver mesh . xml s e s s i o n . xml
+An example of the session file for this integration is shown in code listing 3 of Appendix A.
+2.3. NeuroSEM versus existing data assimilation approach
+NeuroSEM is fundamentally different from conventional data assimilation methods such
+as 3D-VAR and 4D-VAR [1–9]. For instance, 3D-VAR seeks to find an optimal model state
+by minimizing the difference between model predictions and available observations at a spe-
+cific time. It adjusts the model’s state variables in three dimensions at a single time step,
+without explicitly considering the system’s time evolution, assuming that observations and
+model states are valid simultaneously. In contrast, NeuroSEM seamlessly incorporates both
+temporal and spatial dimensions simultaneously. This enables us to handle unsteady flow
+around a cylinder as well as PIV data for any flow. However, from an implementation stand-
+point, 3D-VAR minimizes a cost function that balances the difference between the model
+and observations (weighted by their uncertainties) with a background model forecast. As a
+result, having a background model is a core requirement, which is typically unavailable in
+most cases except for problems related to climate modeling. However, while 4D-VAR can
+be applied to time-dependent systems, it relies on the adjoint of the numerical model, which
+calculates the gradient of the cost function with respect to the initial conditions. Developing
+and maintaining an accurate adjoint model is complex, error-prone, and computationally
+demanding. Moreover, adjoint models are challenging to implement for nonlinear systems
+or models with physical parameterizations (e.g., turbulence, convection). In contrast, Neu-
+roSEM can effectively handle nonlinear systems seamlessly, as PDEs are encoded in PINNs
+using an efficient and precise automatic differentiation method [61, 62]. Finally, 4D-VAR
+is most suitable for weakly nonlinear systems, as strong nonlinearities in the model or ob-
+servation operator can lead to difficulties in the convergence of the minimization process.
+3. Computational experiments
+(a) The steady-state flow example
+(b) The unsteady flow example
+Figure 4: Problem setups for the Rayleigh-B´enard convection (1) with buoyancy driven thermal convection.
+8
+
+=== PAGE 9 ===
+In this work, we test the proposed NeuroSEM method, which integrates PINNs into
+Nektar++ for solving the multiphysics problem (1), on the following two examples: (1)
+steady-state flows on a square domain in Sec. 3.1, and (2) an unsteady flow past a cylinder
+in Sec.
+3.2.
+The problem setups including the computational domains are displayed in
+Fig. 4. The details regarding the hyperparameter and the training of PINNs can be found in
+Appendix B. The code for reproducing the results of PINNs will be made publicly available at
+https://github.com/ZongrenZou/NeuroSEM upon the acceptance of the paper. We remark
+that in some cases we will refer to SEM as the “reference method”, meaning that the SEM
+providing the reference value is the one applied to solve the entire coupled multiphysics
+problem, rather than the SEM component in the NeuroSEM method.
+3.1. A steady-state flow example
+For the steady-state example, we solve the steady-state of Eq. (1) on a square domain,
+defined as Ω= [0, 1]2 (shown in Fig.
+4(a)).
+Here the unit normal vector and the non
+dimensional temperature are defined as k = [0, 1]⊤and
+T =
+˜T −Tr
+TH −TC
+,
+(6)
+respectively, where ˜T, TH, TC, Tr =
+TH+Tc
+2
+refer to the temperature, the hot temperature
+along the bottom wall (y = 0), cold temperature along the top walls (y = 1), and reference
+temperature, respectively. The Rayleigh and Prandtl numbers are given as Ra = αg∆TH3
+κν
+and Pr =
+ν
+κ, respectively, where H = 1 and α, g, ∆T, ν, κ refer to the thermal expansion
+coefficient, acceleration due to gravity, the non-dimensional temperature difference between
+the bottom and top wall (∆T = Ty=0 −Ty=1), kinematic viscosity, and thermal diffusivity of
+the fluid, respectively. The relation between Ra and Pr is defined as:
+Ra = GrPr,
+(7)
+where Gr is Grashof number and defined as Gr = RiRe2. In our case, the P´eclet number
+Pe ≫1, indicating that there is a strong coupling wherein buoyancy forces are significant,
+leading to rigorous convection. For the Rayleigh-B´enard problem setup, we will compare
+the Nusselt number, Nu = ∂T
+∂y |y=0/∆T
+H , which measures the ratio between convective and
+conductive heat transfer, across different scenarios.
+In this example, we specifically consider the following four scenarios for different data
+availability and targets:
+1. Scenario A: Given some data of u = (u, v) at scattered points across the domain Ω, we
+aim to obtain continuous fields u(x, y) and T(x, y) via SEM and PINNs, respectively.
+2. Scenario B: Given some data of T at scattered points across the domain Ω, we aim
+to obtain continuous fields u(x, y) and T(x, y) via PINNs and SEM, respectively.
+3. Scenario C: Given some data of u = (u, v) and T at scattered points across the
+domain Ωbut we have unknown thermal boundary conditions on ∂Ω, we aim to obtain
+continuous fields u(x, y) and T(x, y) via SEM and PINNs, respectively, as well as
+recover the missing thermal boundary conditions.
+9
+
+=== PAGE 10 ===
+Figure 5: Scenario A: Streamline plots obtained from NeuroSEM (top row) and SEM (bottom row). The
+left, center and right subfigures show the streamline plots for Ra = 104, 105 and 106, respectively. The errors
+of u = [u, v]T are presented in Table 1.
+4. Scenario D: Given some data of u = (u, v) and T at scattered points in a small
+subdomain, we aim to obtain continuous fields u(x, y) and T(x, y) across the entire
+domain Ωvia PINNs in the subdomain and SEM in the remaining domain.
+We note that the first two scenarios (Scenario A and Scenario B) are only for the veri-
+fication of the NeuroSEM method. One can use SEM to solve the coupled system directly
+because the boundary condition of the multiphysics problem is fully specified, while in the
+rest two scenarios (Scenario C and Scenario D), SEM cannot be directly applied because
+of the missing boundary conditions.
+Ra = 104
+Ra = 105
+Ra = 106
+Relative L2-error of u
+0.090%
+0.181%
+0.336%
+Relative L2-error of v
+0.091%
+0.176%
+0.336%
+Table 1: Scenario A: The relative L2-error of u = [u, v]T from the NeuroSEM method for different Rayleigh
+numbers (Ra).
+In Scenario A, we assume that scattered data of u are available across Ω, and we
+assimilate these data by first solving T from Eq. (1c) using the PINNs method to obtain a
+10
+
+=== PAGE 11 ===
+NN surrogate for T. Specifically, we have Nu = 10, 000 data of u, {xi, yi, ui}Nu
+i=1, randomly
+sampled from the domain Ω, and construct the PINNs loss function L(θ), as follows:
+L(θ) =wu
+Nu
+Nu
+X
+i=1
+|ui · ∇Tθ(xi, yi) −1
+Pe∇2Tθ(xi, yi)|2 + wbLb,Tθ(θ)
+(8)
+where Lb,Tθ(θ) is the loss function for the boundary conditions of T, and wu and wb are
+weighting coefficients for different terms in the loss function. We note that in this scenario,
+the NN surrogate takes as input x, y and outputs T, and we are in fact solving an advection-
+diffusion system using the PINNs method. The trained NN model, denoted as Tθ∗where
+θ∗denotes the minimizer of the loss function (8) obtained from solving the optimization
+problem with certain optimizers, e.g. Adam [50], is then fed as a forcing function to the
+SEM solver to solve the NS equations of u, i.e. Eqs. (1a) and (1b), with the boundary
+conditions of u. The workflow of Scenario A is illustrated in Fig. 2. We present the
+results of the NeuroSEM method in Fig. 5, from which we observe that the streamline plots
+obtained from NeuroSEM for different Ra are shown to agree with the ones obtained from
+the reference method, which solves the coupled problem (1) using SEM. Furthermore, our
+approach is able to recover the correct vortices around the corner, which are often difficult
+to be reconstructed from PINNs as the lone framework, especially when Ra is large. The
+errors of u = [u, v]T from our approach for different Rayleigh numbers are also presented in
+Table 1. We can see that the errors are small and increase as the Rayleigh number grows.
+In particular for this scenario, we have conducted a comprehensive study over variants of
+PINNs, e.g. separable PINNs [63] and self-adaptive PINNs [64], for the purpose of accuracy
+and efficiency (see Appendix C).
+Ra = 104
+Ra = 105
+Ra = 106
+Relative L2-error of T
+0.57%
+1.02%
+2.43%
+Table 2: Scenario B: The relative L2-error of T from the NeuroSEM method for different Rayleigh numbers
+(Ra).
+In Scenario B, we assume that we have scattered data of T across Ω, and we assimilate
+these data by first solving u from Eqs. (1b) and (1b) using the PINNs method to obtain a
+NN surrogate for u. Specifically, we have NT = 5, 000 data of T, {xi, yi, Ti}NT
+i=1, randomly
+sampled from the domain, and construct the PINNs loss function L(θ) as follows:
+L(θ) =wT
+NT
+NT
+X
+i=1
+||(uθ · ∇uθ)(xi, yi) + ∇pθ(xi, yi) −1
+Re(∇2uθ)(xi, yi) −RiTiˆk||2
+2+
+wf
+Nf
+Nf
+X
+i=1
+|(∇· uθ)(xf
+i , yf
+i )|2 + Lb,uθ(θ),
+(9)
+where xf
+i , yf
+i , i = 1, ..., Nf are residual points for Eq. (1a) and Lb,u(θ) is the regular PINNs
+loss function for the boundary conditions of u. Here, we set the residual points for Eq. (1a)
+to be the same as the points where we have data of T. We note that in this scenario the NN
+surrogate takes as input x, y and outputs u, p where p denotes the pressure. The trained
+11
+
+=== PAGE 12 ===
+(a) Ra = 104
+(b) Ra = 105
+(c) Ra = 106
+Figure 6: Scenario B: Reconstructed T from NeuroSEM and SEM. The top, middle, and bottom rows show
+T plots for Ra = 104, Ra = 105 and Ra = 106, respectively. To validate the results, we also present plots of
+T obtained from SEM by solving (1). The errors of T are presented in Table 2.
+NN surrogate for u, denoted as uθ∗, is then fed as a continuous and differentiable function
+to evaluate the advection velocity (u) to the SEM solver to solve the advection-diffusion
+system of T, i.e. Eq. (1c), with the boundary conditions of T. The workflow of Scenario
+B is illustrated in Fig. 3. Similarly as in the previous scenario, we test our approach for
+Ra = 104, 105, 106 and compare the reconstructed temperature T from NeuroSEM with the
+reference obtained from solving the coupled problem (1) using SEM. The reconstructions
+of T and their accuracy are presented in Fig. 6 and Table 2, showing the high accuracy of
+the NeuroSEM method in addressing different Rayleigh numbers. We also observe that the
+error of T increases with the Rayleigh number. We further compare the Nusselt number,
+Nu = ∂θ
+∂y|y=0/∆T
+H , for this scenario, and the result is shown in Fig. 7. In Fig. 7, we plot
+12
+
+=== PAGE 13 ===
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+x
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+Nu
+(a) Ra = 104
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+x
+0
+1
+2
+3
+4
+5
+6
+7
+Nu
+(b) Ra = 105
+nektar++
+NeuroSEM
+Ouertatani et. al 2008
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+x
+0
+2
+4
+6
+8
+10
+12
+14
+Nu
+(c) Ra = 106
+Figure 7: Scenario B: Nusselt number (Nu = ∂T
+∂y |y=0/ ∆T
+H ) comparison between Nektar++, NeuroSEM
+and Ouetatani et.al [65] for (a) Ra = 104, (b) Ra = 105, (c) Ra = 106 from left to right.
+the Nusselt numbers for Ra = 104, 105, 106 obtained from Nektar++ and NeuroSEM,
+and compare them against the results of [65]. The results from NeuroSEM show excellent
+agreement with both SEM and [65].
+In Scenario C, we consider the case where we have noisy data of u and T at scattered
+points across the domain but the boundary conditions of T are not fully specified. Under
+this circumstance, we are unable to employ the SEM solver because of the missing boundary
+condition. Without loss of generality, we assume that the Dirichlet boundary conditions of T
+are missing while the Neumann boundary conditions are known. Specifically, we have Nu =
+1, 000 measurements of u, {xu
+i , yu
+i , ui}Nu
+i=1, and NT = 100 measurements of T, {xT
+i , yT
+i , Ti}NT
+i=1,
+both of which are randomly sampled from the domain Ω(the locations of these measurements
+are displayed in Fig. 8) and corrupted by additive Gaussian noises of mean zero and scale
+0.01. We observe that the average absolute values of the uncorrupted data are 0.0936, 0.0899,
+and 0.2062 for u, v, and T, respectively. Therefore, the relative magnitudes of the additive
+noise are approximately 10%, 10%, and 5% for each variable, respectively. The PINNs loss
+function L(θ) is constructed as follows:
+L(θ) =wu
+Nu
+Nu
+X
+i=1
+|ui · ∇Tθ(xu
+i , yu
+i ) −1
+Pe∇2Tθ(xu
+i , yu
+i )|2+
+wT
+NT
+NT
+X
+i=1
+|Tθ(xT
+i , yT
+i ) −Ti|2 + wbLNeumann,Tθ(θ),
+(10)
+where LNeumann,Tθ(θ) denotes the loss function for the Neumann boundary conditions of T.
+The trained NN surrogate Tθ∗is then fed to the SEM solver as a forcing function to solve the
+NS equations of u, i.e. Eqs. (1a) and (1b). The workflow of Scenario C for the integration
+is in fact the same as the one of Scenario A. Results for Ra = 104 are displayed in Fig. 8.
+We can see that given noisy data, our approach is able to reconstruct the velocity field with
+relative small errors: relative L2-errors are 0.87% and 0.93% for u and v, respectively. To
+test the robust performance of NeuroSEM in handling noisy data, we further consider four
+different noise levels of the additive Gaussian noise in obtaining data of u and T: (1) 0.01
+13
+
+=== PAGE 14 ===
+Figure 8: Scenario C: Streamline plots for Ra = 104 obtained from NeuroSEM and SEM. The left figure
+shows the location of noisy data points for (u, v) (blue), taken as residual points, and T (green), which
+completely lie inside the domain and no data on the boundary are considered. The data points are corrupted
+by 0.01 additive Gaussian noise. The figure in the center shows the streamline plot obtained from NeuroSEM.
+To validate these results we present corresponding streamline plots obtained from SEM by solving Eq. (1)
+using SEM with reference results shown in the right figure. The relative L2-errors for u and v are 0.87% and
+0.93%, respectively.
+for u and 0.025 for T, (2) 0.025 for u and 0.01 for T, (3) 0.01 for u and 0.05 for T, and
+(4) 0.05 for u and 0.01 for T. The results of NeuroSEM for these four cases are presented
+in Table 3. We note that, in this scenario, increasing the noise scale for the T data leads to
+a more significant performance degradation in the accuracy of NeuroSEM compared to the
+data of u.
+Noise level (1)
+Noise level (2)
+Noise level (3)
+Noise level (4)
+Relative L2-error of u
+2.95%
+0.63%
+6.06%
+1.31%
+Relative L2-error of v
+3.14%
+0.68%
+6.44%
+1.92%
+Table 3: Scenario C: The relative L2-error of u from the NeuroSEM method for four noise levels: (1) 0.01
+for u and 0.025 for T, (2) 0.025 for u and 0.01 for T, (3) 0.01 for u and 0.05 for T, and (4) 0.05 for u and
+0.01 for T.
+In Scenario D, we assume that we have scattered data of u and T inside a cut-out
+region, defined as Ωc = [0.4, 0.6]2, and we wish to solve the multiphysics problem on the
+rest of domain, denoted as Ωs := Ω/Ωc. SEM solvers cannot be directly applied because the
+boundary conditions on the cut-out region are unknown. In this regard, we employ PINNs
+for the coupled system in Ωc to assimilate the data of u and T while satisfying the PDE
+defined in (1). In this way, the boundary conditions on ∂Ωc can be obtained from evaluating
+the trained PINNs and their derivatives on ∂Ωc, and further integrated into the SEM solver.
+Specifically in this scenario, we consider Ra = 104 and assume that we have Nu = 50 data
+of u, {xu
+i , yu
+i , ui}Nu
+i=1, and NT = 50 data of T, {xT
+i , yT
+i , Ti}NT
+i=1, both of which are randomly
+14
+
+=== PAGE 15 ===
+Figure 9: Scenario D: Results of u = [u, v]T and T from employing PINNs on a cut-out Ωc = [0.4, 0.6]2
+with data of u and T for Ra = 104 (top row) and the references (bottom row) obtained from SEM.
+Figure 10: Scenario D: The computational domain and boundary conditions for NeuroSEM utilize a sur-
+rogate model to evaluate the flow field in Ωc. The left subfigure illustrates the domain (Ωs = Ω/Ωc) where
+NeuroSEM is executed, with boundary conditions prescribed on ∂Ωand ∂Ωc (from the PINNs model). The
+right subfigure depicts the discretization of the fluid domain with triangles and the Dirichlet boundary con-
+dition on Ωc.
+sampled from the subdomain Ωc. We construct the following loss function for PINNs:
+L(θ) =wu
+Nu
+Nu
+X
+i=1
+||uθ(xu
+i , yu
+i ) −ui||2
+2 + wT
+NT
+NT
+X
+i=1
+|Tθ(xT
+i , yT
+i ) −Ti|2 + wf1
+Nf
+Nf
+X
+i=1
+|(∇· uθ)(xf
+i , yf
+i )|2+
+wf2
+Nf
+Nf
+X
+i=1
+||(uθ · ∇uθ)(xf
+i , yf
+i ) + ∇pθ(xf
+i , yf
+i ) −1
+Re(∇2uθ)(xf
+i , yf
+i ) −RiTθ(xf
+i , yf
+i )ˆk||2
+2+
+wf3
+Nf
+Nf
+X
+i=1
+|uθ(xf
+i , yf
+i ) · ∇Tθ(xf
+i , yf
+i ) −1
+Pe∇2Tθ(xf
+i , yf
+i )|2,
+15
+
+=== PAGE 16 ===
+Figure 11: Scenario D: A comparison between the solutions obtained from SEM and NeuroSEM for Ra =
+104. The left subfigure shows the temperature T obtained from the SEM solver, with a white dashed box
+indicating the position of the cut-out. The middle and rightmost subfigures display the temperature profiles
+obtained from NeuroSEM, overlaid with the temperature (blue dots) obtained from SEM in the cut-out
+region, along profiles P1 and P2, respectively.
+0.6 0.4 0.2 0.0 0.2 0.4 0.6
+T|x = 0.5
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+y
+(a)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+x
+0.3
+0.2
+0.1
+0.0
+0.1
+0.2
+0.3
+T|y = 0.5
+(b)
+0.3 0.2 0.1 0.0 0.1 0.2 0.3
+u|x = 0.5
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+y
+(c)
+SEM
+NeuroSEM
+Ouertatani et. al 2008
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+x
+0.3
+0.2
+0.1
+0.0
+0.1
+0.2
+0.3
+v|y = 0.5
+(d)
+Figure 12: Scenario D: A comparison of results obtained from NeuroSEM, SEM and [65] for (a) T(x =
+0.5, y), (b) T(x, y = 0.5), (c) u(x = 0.5, y), (d) v(x, y = 0.5)|
+where wf1, wf2, wf3 are hyperparameters to balance different loss terms from Eq. (1), and
+xf
+i , yf
+i , i = 1, ..., Nf are residual points. Here, we randomly sample Nf = 1000 residual points
+from the subdomain Ωc. We note that in this scenario, we model u, p and T with NNs, train
+them simultaneously based on the PINNs loss function (11) such that they fit the data and
+satisfy the physics on the subdomain Ωc, and no boundary condition of u or T is imposed
+in the training. We denote the trained NNs for u and T as uθ∗and Tθ∗, respectively. The
+results of uθ∗and Tθ∗are displayed in Fig. 9, from which we can see that PINNs agree with
+the reference solutions on Ωc. Subsequently, we evaluate uθ∗and Tθ∗at the boundary of Ωc to
+provide the boundary conditions for the SEM solver. In particular, we compute their values
+to construct the Dirichlet boundary conditions in this study for the SEM solver to be applied
+on the rest of the domain Ωs (the computational domain, the boundary condition, and the
+mesh are displayed in Fig. 10). We note, however, that Neumann and Robin conditions
+can be easily constructed in a similar way due to the differentiability and the mesh-free
+property of NNs, i.e. the value and derivatives of any order of the NN surrogate can be
+16
+
+=== PAGE 17 ===
+evaluated at any given coordinate. Results from the NeuroSEM are presented in Figs. 11
+and 12. As shown, they agree with the reference solution, demonstrating the effectiveness
+of our approach in addressing the multiphysics problem (1), where scattered data are only
+available in a small subdomain.
+3.2. An unsteady-state flow example
+Figure 13: SEM vs NeuroSEM for time-dependent flow past cylinder for t = 2.0 and t = 5.0 when Nt = 21,
+where Nt denotes the number of total snapshots used for training (one snapshot per 0.25 second), from which
+data of u, v are sampled. We note that the surrogate model of T(x, y, t) is trained on t ∈[0, 5].
+(a) Lift and drag forces
+(b) Nusselt number
+Figure 14: A comparison between (a) lift and drag forces and (b) Local Nusselt number at T=20 computed
+using NeuroSEM and SEM solvers (Angle = ±π corresponds to the front stagnation point and Angle = 0
+corresponds to the rear stagnation point).
+In this section, we demonstrate the effectiveness of the NeuroSEM method in addressing
+the multiphysics problem (1) for an unsteady flow past a cylinder (domain shown in Fig.
+17
+
+=== PAGE 18 ===
+4(b)). We set the P´eclet and the Reynolds number to be 71 and 100, respectively, and set
+k = [0, 1]T. In this example, we assume that we have access to Nt = 21 snapshots, uniformly
+distributed on t ∈[0, 5] (one snapshot every ∆t = 0.25 seconds). In each snapshot, Nu =
+2, 000 measurements of u at random locations are available, denoted as {xi, yi, ti, ui}Nu,t
+i=1
+where Nu,t = Nu × Nt. We note that in this study we consider the scenario where the
+locations are different in different snapshots. We construct the PINNs loss function L(θ) as
+follows:
+L(θ) =wu,t
+Nu,t
+Nu,t
+X
+i=1
+|ui · ∇Tθ(xi, yi, ti) −1
+Pe∇2Tθ(xi, yi, ti)|2 + wbLb,Tθ(θ) + wiLi,Tθ(θ),
+(12)
+where Lb,Tθ(θ) and Li,Tθ(θ) are the loss functions for the boundary and initial conditions of T,
+respectively, and wu,t, wb, wi are weighting coefficients for the three terms in the PINNs loss
+function. In this scenario, the NN surrogate takes as input x, y, t and outputs T and we are
+in fact solving a time-dependent advection-diffusion system, in which the advection velocity
+(u) is also time-dependent, using the PINNs method. The trained NN model, denoted as Tθ∗
+where θ∗denotes the minimizer of the loss function (8), is then fed as a forcing function to the
+SEM solver to solve the time-dependent NS equations of u, i.e. Eqs. (1a) and (1b), with the
+boundary conditions of u (shown in Fig. 4(b)). We note that the workflow of NeuroSEM in
+this example is, in fact, the same as the one in Scenario A of the steady-state flow example
+in Sec. 3.1, and therefore it can be found in Fig. 2.
+Results from NeuroSEM are shown in Fig. 13, in which we present the vorticity field,
+denoted as ω, at t = 2.0 and t = 5.0 while the NN surrogate for T is trained with snap-
+shots from t ∈[0, 5] via the PINNs method. We observe that, compared to the reference,
+NeuroSEM is able to yield an accurate computation of the vorticity field by solving only the
+decoupled NS equation, i.e., Eqs. (1a) and (1c), with the pre-trained PINN as the forcing
+function. In addition, we also compute the lift and drag forces and Nusselt number for a
+larger time domain t ∈[0, 20] (with the same number of measurements per snapshot and one
+snapshot every ∆t = 0.25 seconds), and display them in Fig. 14(a) and 14(b), respectively.
+To generate training data, we ran the SEM solver using a polynomial degree of four, because
+lower dissipation is required for longer time integration, and the fidelity of the data impacts
+the convergence of the PINN. The results show excellent agreement for both the forces and
+the Nusselt number. We also computed the drag and lift using a polynomial degree of 1.
+The relative L2 error between lift and drag calculated by SEM and NeuroSEM was 2.39%
+and 10.41%, respectively, and shows a significant divergence at later times.
+In a manner similar to the previous example, we also examine a scenario in which the
+boundary conditions for T are partially missing and noisy data of T from the interior domain
+are available. Specifically, we assume that the Dirichlet boundary condition on the external
+boundary is missing and instead we have access to 1, 000 noisy measurements of T in the
+interior domain for every snapshot (one snapshot every ∆t = 0.25 seconds). In each snapshot,
+Nu = 5, 000 noisy measurements of u are available at random locations. The computation
+is conducted on time domain t ∈[0, 5]. We also assume that the noise scale for u and T
+in the interior is 0.01, while the averages of the absolute value of these data before being
+corrupted by the noise are 0.9598, 0.1296 for u, v and 0.0763 for T. The relative L2-errors of
+the velocity magnitude (
+√
+u2 + v2) and the pressure p obtained from NeuroSEM are 2.58%
+18
+
+=== PAGE 19 ===
+and 7.11%, respectively, compared to the reference obtained.
+3.3. NeuroSEM with Particle Imaging Velocimetry (PIV) data
+(a) PIV data.
+(b) PINNs processed PIV data.
+Figure 15: A representative snapshot of the velocity magnitude (
+√
+u2 + v2). (a) The PIV data extracted
+from particles with orginal fluid domain, and (b) PINNs processed PIV data shown in (a).
+We further showcase the presented NeuroSEM method in tackling real PIV data, which
+are collected for a horseshoe vortex flow in a rectangular domain (as shown in Fig. 15)
+[0, 35]×[−20, 0] (mm). The original PIV dataset has 51 snapshots of velocity with ∆t = 0.001
+and in total 725, 423 data of u. We consider the following Navier-Stokes equation (Eq. (1)
+with Ri = 0) with Reynolds number Re = 833.33:
+∇· u = 0,
+(13a)
+∂u
+∂t + (u · ∇)u = −∇p + 1
+Re∇2u.
+(13b)
+To simulate this flow with SEM, the initial and boundary conditions are required. Therefore,
+we first train PINNs to fit the PIV data while satisfying the Navier-Stokes equation thus
+resulting into a continuous approximation of flowfields (u, v, p) in space and time.
+A
+representative snapshot of the velocity magnitude computed from PIV and PINNs is shown
+in Fig. 15. In addition to the continuous approximation of flow fields, using PINNs instead
+of regular NNs for processing PIV data offers the advantage of improved regularization. This
+enhancement is due to the incorporation of physics through the physics-informed loss term
+in the loss function of PINNs.
+To integrate PINNs into the NeuroSEM solver, we present two cases.
+The first case
+pertains to the domain illustrated in Fig. 16(a), where time-dependent boundary conditions
+(L, B, R, T in Fig. 16[a]) are imposed using PINNs in NeuroSEM framework. The results
+of NeuroSEM, which utilizes initial conditions derived from a PINN trained on PIV data
+and the fluid domain (depicted in Fig. 16(a)), are shown in Fig. 17. In Fig. 17(a), we
+compare the magnitude of the velocity, Umag =
+√
+u2 + v2, as obtained from NeuroSEM (left
+subfigure) and PIV (right subfigure) at a nondimensionalized time t = 0.5. The results show
+excellent agreement. To further demonstrate the accuracy of the prediction, we computed
+the vorticity near the wall of the domain, marked by a white dashed box in Fig. 17(a). The
+vorticity contours, which highlight the high vorticity values near the wall corresponding to
+19
+
+=== PAGE 20 ===
+horseshoe vortices, are clearly observed in both the NeuroSEM and PIV data, as shown in
+Fig. 17(b).
+We now conduct a computational experiment for the fluid domain shown in Fig. 16. A
+small cut-out is taken from the original domain, and PINN is used to infer the flow fields
+within this cut-out. The NeuroSEM solver is run in the subdomain, which is discretized
+with quadrilateral meshes.
+At each time step, boundary conditions for u, v, and p are
+imposed on ∂Ωc using the PINN. The results of this experiment are presented in Fig. 18 at
+t = 4 × 10−2. The left subfigure shows Umag from NeuroSEM, with a black square indicating
+the domain used for training.
+The middle and right subfigures compare Umag obtained
+from NeuroSEM and PIV along the profiles P1 and P2, respectively, demonstrating excellent
+agreement between the results from NeuroSEM and PIV.
+Figure 16: Domain setup for NeuroSEM to assimilate PIV data. (a) shows the entire domain discretized with
+quadrilateral meshes, where boundary conditions (L, R, B, T) are imposed by inferring the flow variables in
+Equation 13 using PINN. In (b), the PINN is applied within a subdomain, while Equation 13 is solved in
+the fluid domain, discretized with quadrilateral meshes.
+4. Summary
+In this work, we present a new computational paradigm by seamlessly coupling deep
+learning with standard numerical solvers, hence leveraging the relative strengths of both
+methods. Specifically, we develop a novel NeuroSEM framework, offering a unique algorith-
+mic and software interface for integrating PINNs [10] with the high-fidelity solver Nektar++
+[26] for data assimilation purposes. We demonstrate the efficacy of the proposed framework
+through five scenarios of thermal convection. We present results for four scenarios addressing
+steady-state flow problems, followed by a final scenario that deals with unsteady-state flow
+conditions. In the first scenario, we reconstruct [u, v]⊤throughout the entire domain using
+given data on [u, v]⊤. In this case, we integrate the PINNs model for T in the Navier-Stokes
+(NS) solver as a forcing function. In the second scenario, we perform a reconstruction of
+T across the entire domain with some measurements of T. Here, we solve the advection-
+diffusion equation using the spectral element method by integrating the PINNs model for
+the given advection velocities. In the third scenario, we have noisy data for u and T at
+20
+
+=== PAGE 21 ===
+(a) Magnitude of flow velocity obtained from NeuroSEM and PIV
+(b) Vorticity from NeuroSEM and PIV
+Figure 17: (a) Comparison of the flow velocity magnitude
+ √
+u2 + v2
+from NeuroSEM (left) and PIV (right).
+The white dashed box highlights the formation of the horseshoe vortex. (b) Vorticity plot in the regions
+outlined by the white dashed box in (a). The high vorticity indicates the presence of the horseshoe vortex
+near the bottom boundary.
+Figure 18:
+Comparison of the flow velocity magnitude
+ √
+u2 + v2
+between NeuroSEM and PIV. The left
+subfigure shows Umag from NeuroSEM, with a black square marking the location of the cutout. The middle
+and right subfigures present the profiles of Umag from NeuroSEM, overlaid with Umag (blue crosses) obtained
+from PIV in the cutout region along profiles P1 and P2, respectively.
+21
+
+=== PAGE 22 ===
+scattered points across the domain, but the boundary conditions for T are not fully speci-
+fied. Therefore, we develop a PINNs model as a surrogate for T and integrate it into the NS
+solver as a body force. In the fourth scenario, we address the case where data is provided in
+a small subdomain. We obtain PINNs surrogates for u, v, T, and p within the subdomain
+and integrate these models into the SEM solver of Eq. (1), imposing the solutions obtained
+from the PINNs as appropriate boundary conditions on the boundaries of the subdomain.
+Finally, we set up a problem for an unsteady flow example describing thermal convection
+for flow past a cylinder. This setup is similar to the first scenario, except that while inte-
+grating the PINNs model into Nektar++, we need to pass an array of time, as the body
+force in this case is time-dependent. To extend the applicability of the proposed NeuroSEM
+framework, we employed NeuroSEM to integrate the real PIV data for a horseshoe vortex
+flow. Through these five scenarios, we have addressed multiple possible cases that may arise
+in CFD problems pertaining to data assimilation. Although we focused on Rayleigh-B´enard
+Convection, the proposed framework can be seamlessly extended to other physical problems
+and in three-dimensions. Despite considering sufficient data with small noise in the presented
+study, NeuroSEM can easily address sparse data with large noise by employing certain un-
+certainty quantification techniques for PINNs [35, 37, 39, 66, 67]. The NeuroSEM framework
+integrates the PINNs model through PyTorch’s differentiable framework [60], therefore, for
+large computational domain, inference of the solution from the PINNs model can be easily
+offloaded to GPUs or any accelerator.
+Despite the capability and flexibility of the PINNs method in handling nonlinearity,
+physics-informed machine learning and noisy data, its convergence rate across all arbitrary
+PDEs is still lacking, making it hard to perform convergence analysis for NeuroSEM (unlike
+conventional data assimilation methods such as 3D-VAR, 4D-VAR and Kalman filters [1–3].
+The error of NeuroSEM will be bounded from below by O(hn+1), where h is the length of
+the edge of a mesh element in the SEM step and n the polynomial order, and from above
+by the error from PINNs:
+O(hn+1) ≤E ≤O(LPINN),
+where (LPINN) represents the total loss of PINNs.
+Another limitation of the presented
+approach is that successful training of PINNs, which often requires sufficient data [10, 17,
+23, 30, 32], is essential for NeuroSEM to perform accurate computations. For time-dependent
+problems, such as those considered in this work, PINNs must be well-trained across the entire
+time domain to serve effectively as a surrogate model.
+Acknowledgements
+We acknowledge the support of the MURI/AFOSR FA9550-20-1-0358 project and the
+DOE-MMICS SEA-CROGS DE-SC0023191 award. G.E.K. is supported by the ONR Van-
+nevar Bush Faculty Fellowship (N00014-22-1-2795). We also thank Dr. Chris Cantwell from
+Imperial College, London and Dr. Ann Almgren from Lawrence Berkeley National Labora-
+tory for insightful discussions, and Prof. Shengze Cai from Zhejiang University for his help
+with the horseshow vortex flow and PIV data.
+22
+
+=== PAGE 23 ===
+References
+[1] Kody Law, Andrew Stuart, and Kostas Zygalakis. Data assimilation. Cham, Switzer-
+land: Springer, 214:52, 2015.
+[2] Steven J Fletcher. Data assimilation for the geosciences: From theory to application.
+Elsevier, 2022.
+[3] Geir Evensen, Femke C Vossepoel, and Peter Jan Van Leeuwen.
+Data assimilation
+fundamentals: A unified formulation of the state and parameter estimation problem.
+Springer Nature, 2022.
+[4] Alan E Gelfand, Peter Diggle, Peter Guttorp, and Montserrat Fuentes. Handbook of
+Spatial Statistics. CRC press, 2010.
+[5] Alberto Carrassi, Marc Bocquet, Laurent Bertino, and Geir Evensen. Data assimilation
+in the geosciences: An overview of methods, issues, and perspectives. Wiley Interdisci-
+plinary Reviews: Climate Change, 9(5):e535, 2018.
+[6] Rolf H Reichle. Data assimilation methods in the earth sciences. Advances in water
+resources, 31(11):1411–1418, 2008.
+[7] Fran¸cois Bouttier and Philippe Courtier. Data assimilation concepts and methods march
+1999. Meteorological training course lecture series. ECMWF, 718:59, 2002.
+[8] Boris Khattatov William Lahoz and Richard Menard. Data assimilation. Springer,
+2010.
+[9] Mark Asch, Marc Bocquet, and Ma¨elle Nodet. Data assimilation: methods, algorithms,
+and applications. SIAM, 2016.
+[10] Maziar Raissi, Paris Perdikaris, and George E Karniadakis. Physics-informed neural
+networks: A deep learning framework for solving forward and inverse problems involving
+nonlinear partial differential equations. Journal of Computational Physics, 378:686–707,
+2019.
+[11] Maziar Raissi, Paris Perdikaris, and George Em Karniadakis. Physics informed deep
+learning (Part I): Data-driven solutions of nonlinear partial differential equations. arXiv
+preprint arXiv:1711.10561, 2017.
+[12] Maziar Raissi, Paris Perdikaris, and George Em Karniadakis. Physics informed deep
+learning (Part II): Data-driven discovery of nonlinear partial differential equations.
+arXiv preprint arXiv:1711.10566, 2017.
+[13] Maziar Raissi, Alireza Yazdani, and George Em Karniadakis. Hidden fluid mechanics:
+Learning velocity and pressure fields from flow visualizations. Science, 367(6481):1026–
+1030, 2020.
+23
+
+=== PAGE 24 ===
+[14] Muhammad M Almajid and Moataz O Abu-Al-Saud. Prediction of porous media fluid
+flow using physics informed neural networks. Journal of Petroleum Science and Engi-
+neering, 208:109205, 2022.
+[15] Chen Cheng and Guang-Tao Zhang. Deep learning method based on physics informed
+neural network with resnet block for solving fluid flow problems. Water, 13(4):423,
+2021.
+[16] Henning Wessels, Christian Weißenfels, and Peter Wriggers.
+The neural particle
+method–An updated Lagrangian physics informed neural network for computational
+fluid dynamics. Computer Methods in Applied Mechanics and Engineering, 368:113127,
+2020.
+[17] Xiaowei Jin, Shengze Cai, Hui Li, and George Em Karniadakis. NSFnets (Navier-Stokes
+flow nets): Physics-informed neural networks for the incompressible Navier-Stokes equa-
+tions. Journal of Computational Physics, 426:109951, 2021.
+[18] Hamidreza Eivazi, Mojtaba Tahani, Philipp Schlatter, and Ricardo Vinuesa. Physics-
+informed neural networks for solving Reynolds-averaged Navier–Stokes equations.
+Physics of Fluids, 34(7), 2022.
+[19] Khemraj Shukla, Patricio Clark Di Leoni, James Blackshire, Daniel Sparkman, and
+George Em Karniadakis. Physics-informed neural network for ultrasound nondestructive
+quantification of surface breaking cracks. Journal of Nondestructive Evaluation, 39:1–20,
+2020.
+[20] Khemraj Shukla, Ameya D Jagtap, James L Blackshire, Daniel Sparkman, and
+George Em Karniadakis. A physics-informed neural network for quantifying the mi-
+crostructural properties of polycrystalline nickel using ultrasound data: A promising
+approach for solving inverse problems. IEEE Signal Processing Magazine, 39(1):68–77,
+2021.
+[21] Elham Kiyani, Khemraj Shukla, George Em Karniadakis, and Mikko Karttunen. A
+framework based on symbolic regression coupled with extended physics-informed neural
+networks for gray-box learning of equations of motion from data. Computer Methods in
+Applied Mechanics and Engineering, 415:116258, 2023.
+[22] Zhen Zhang, Zongren Zou, Ellen Kuhl, and George Em Karniadakis. Discovering a
+reaction–diffusion model for Alzheimer’s disease by combining PINNs with symbolic
+regression. Computer Methods in Applied Mechanics and Engineering, 419:116647, 2024.
+[23] Zongren Zou, Xuhui Meng, and George Em Karniadakis. Correcting model misspecifi-
+cation in physics-informed neural networks (PINNs). Journal of Computational Physics,
+505:112918, 2024.
+[24] George Em Karniadakis, Ioannis G Kevrekidis, Lu Lu, Paris Perdikaris, Sifan Wang, and
+Liu Yang. Physics-informed machine learning. Nature Reviews Physics, 3(6):422–440,
+2021.
+24
+
+=== PAGE 25 ===
+[25] Salvatore Cuomo, Vincenzo Schiano Di Cola, Fabio Giampaolo, Gianluigi Rozza, Maziar
+Raissi, and Francesco Piccialli. Scientific machine learning through physics–informed
+neural networks: Where we are and what’s next.
+Journal of Scientific Computing,
+92(3):88, 2022.
+[26] Chris D Cantwell, David Moxey, Andrew Comerford, Alessandro Bolis, Gabriele
+Rocco, Gianmarco Mengaldo, Daniele De Grazia, Sergey Yakovlev, J-E Lombard, Dirk
+Ekelschot, et al. Nektar++: An open-source spectral/hp element framework. Computer
+Physics Communications, 192:205–219, 2015.
+[27] Hrvoje Jasak. OpenFOAM: Open source CFD in research and industry. International
+Journal of Naval Architecture and Ocean Engineering, 1(2):89–94, 2009.
+[28] Bernardo Cockburn, George Em Karniadakis, and Chi-Wang Shu.
+Discontinuous
+Galerkin methods: theory, computation and applications, volume 11. Springer Science
+& Business Media, 2012.
+[29] Ameya D Jagtap, Ehsan Kharazmi, and George Em Karniadakis. Conservative physics-
+informed neural networks on discrete domains for conservation laws: Applications to
+forward and inverse problems. Computer Methods in Applied Mechanics and Engineer-
+ing, 365:113028, 2020.
+[30] Shengze Cai, Zhicheng Wang, Sifan Wang, Paris Perdikaris, and George Em Karni-
+adakis. Physics-informed neural networks for heat transfer problems. Journal of Heat
+Transfer, 143(6):060801, 2021.
+[31] Friedrich H Busse. Non-linear properties of thermal convection. Reports on Progress in
+Physics, 41(12):1929, 1978.
+[32] Shengze Cai, Zhiping Mao, Zhicheng Wang, Minglang Yin, and George Em Karni-
+adakis. Physics-informed neural networks (PINNs) for fluid mechanics: A review. Acta
+Mechanica Sinica, 37(12):1727–1738, 2021.
+[33] Kevin Linka, Amelie Sch¨afer, Xuhui Meng, Zongren Zou, George Em Karniadakis, and
+Ellen Kuhl. Bayesian physics informed neural networks for real-world nonlinear dynam-
+ical systems. Computer Methods in Applied Mechanics and Engineering, 402:115346,
+2022.
+[34] Alexander Henkes, Henning Wessels, and Rolf Mahnken. Physics informed neural net-
+works for continuum micromechanics. Computer Methods in Applied Mechanics and
+Engineering, 393:114790, 2022.
+[35] Zongren Zou, Xuhui Meng, Apostolos F Psaros, and George E Karniadakis. NeuralUQ:
+A comprehensive library for uncertainty quantification in neural differential equations
+and operators. SIAM Review, 66(1):161–190, 2024.
+[36] Zhiping Mao, Ameya D Jagtap, and George Em Karniadakis. Physics-informed neural
+networks for high-speed flows. Computer Methods in Applied Mechanics and Engineer-
+ing, 360:112789, 2020.
+25
+
+=== PAGE 26 ===
+[37] Zongren Zou, Xuhui Meng, and George Em Karniadakis. Uncertainty quantification for
+noisy inputs-outputs in physics-informed neural networks and neural operators. arXiv
+preprint arXiv:2311.11262, 2023.
+[38] Khemraj Shukla, Ameya D Jagtap, and George Em Karniadakis.
+Parallel physics-
+informed neural networks via domain decomposition. Journal of Computational Physics,
+447:110683, 2021.
+[39] Apostolos F Psaros, Xuhui Meng, Zongren Zou, Ling Guo, and George Em Karniadakis.
+Uncertainty quantification in scientific machine learning: Methods, metrics, and com-
+parisons. Journal of Computational Physics, 477:111902, 2023.
+[40] George S Misyris, Andreas Venzke, and Spyros Chatzivasileiadis.
+Physics-informed
+neural networks for power systems.
+In 2020 IEEE power & energy society general
+meeting (PESGM), pages 1–5. IEEE, 2020.
+[41] Lu Lu, Raphael Pestourie, Wenjie Yao, Zhicheng Wang, Francesc Verdugo, and Steven G
+Johnson. Physics-informed neural networks with hard constraints for inverse design.
+SIAM Journal on Scientific Computing, 43(6):B1105–B1132, 2021.
+[42] Zongren Zou and George Em Karniadakis. L-HYDRA: Multi-head physics-informed
+neural networks. arXiv preprint arXiv:2301.02152, 2023.
+[43] Ehsan Haghighat, Maziar Raissi, Adrian Moure, Hector Gomez, and Ruben Juanes. A
+physics-informed deep learning framework for inversion and surrogate modeling in solid
+mechanics. Computer Methods in Applied Mechanics and Engineering, 379:113741, 2021.
+[44] Paula Chen, Tingwei Meng, Zongren Zou, J´erˆome Darbon, and George Em Karni-
+adakis.
+Leveraging multitime Hamilton–Jacobi PDEs for certain scientific machine
+learning problems. SIAM Journal on Scientific Computing, 46(2):C216–C248, 2024.
+[45] Paula Chen, Tingwei Meng, Zongren Zou, J´erˆome Darbon, and George Em Karniadakis.
+Leveraging Hamilton–Jacobi PDEs with time-dependent Hamiltonians for continual sci-
+entific machine learning. In 6th Annual Learning for Dynamics & Control Conference,
+pages 1–12. PMLR, 2024.
+[46] Francisco Sahli Costabal, Yibo Yang, Paris Perdikaris, Daniel E Hurtado, and Ellen
+Kuhl. Physics-informed neural networks for cardiac activation mapping. Frontiers in
+Physics, 8:42, 2020.
+[47] Umair bin Waheed, Ehsan Haghighat, Tariq Alkhalifah, Chao Song, and Qi Hao. PIN-
+Neik: Eikonal solution using physics-informed neural networks.
+Computers & Geo-
+sciences, 155:104833, 2021.
+[48] Lu Lu, Xuhui Meng, Zhiping Mao, and George Em Karniadakis. DeepXDE: A deep
+learning library for solving differential equations. SIAM review, 63(1):208–228, 2021.
+26
+
+=== PAGE 27 ===
+[49] L´eon Bottou. Large-scale machine learning with stochastic gradient descent. In Pro-
+ceedings of COMPSTAT’2010: 19th International Conference on Computational Statis-
+ticsParis France, August 22-27, 2010 Keynote, Invited and Contributed Papers, pages
+177–186. Springer, 2010.
+[50] Diederik Kingma and Jimmy Ba. Adam: A method for stochastic optimization. In
+International Conference on Learning Representations (ICLR), San Diega, CA, USA,
+2015.
+[51] Sifan Wang, Yujun Teng, and Paris Perdikaris. Understanding and mitigating gradi-
+ent flow pathologies in physics-informed neural networks. SIAM Journal on Scientific
+Computing, 43(5):A3055–A3081, 2021.
+[52] Aditi Krishnapriyan, Amir Gholami, Shandian Zhe, Robert Kirby, and Michael W Ma-
+honey. Characterizing possible failure modes in physics-informed neural networks. Ad-
+vances in Neural Information Processing Systems, 34:26548–26560, 2021.
+[53] George Em Karniadakis and Spencer Sherwin. Spectral/hp Element Methods for Com-
+putational Fluid Dynamics, 2nd edition. Oxford University Press, Oxford, UK, 2005.
+[54] George Em Karniadakis, Moshe Israeli, and Steven A Orszag.
+High-order splitting
+methods for the incompressible Navier-Stokes equations.
+Journal of Computational
+Physics, 97(2):414–443, 1991.
+[55] Anthony T Patera. A spectral element method for fluid dynamics: Laminar flow in a
+channel expansion. Journal of Computational Physics, 54(3):468–488, 1984.
+[56] M. O. Deville, P. F. Fischer, and E. H. Mund. High-Order Methods for Incompress-
+ible Fluid Flow. Cambridge Monographs on Applied and Computational Mathematics.
+Cambridge University Press, 2002.
+[57] Jan S. Hesthaven and Tim Warburton. Nodal Discontinuous Galerkin Methods: Algo-
+rithms, Analysis, and Applications. Springer Publishing Company, Incorporated, 1st
+edition, 2007.
+[58] James W. Lottes Paul F. Fischer and Stefan G. Kerkemeier. Nek5000 Web page, 2008.
+http://nek5000.mcs.anl.gov.
+[59] N. Chalmers, A. Karakus, A. P. Austin, K. Swirydowicz, and T. Warburton. libParanu-
+mal: a performance portable high-order finite element library, 2022. Release 0.5.0.
+[60] Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et al. PyTorch:
+an imperative style, high-performance deep learning library. Advances in Neural Infor-
+mation Processing Systems, 32, 2019.
+[61] Atilim Gunes Baydin, Barak A Pearlmutter, Alexey Andreyevich Radul, and Jef-
+frey Mark Siskind. Automatic differentiation in machine learning: a survey. Journal of
+machine learning research, 18(153):1–43, 2018.
+27
+
+=== PAGE 28 ===
+[62] Khemraj Shukla and Yeonjong Shin. Randomized forward mode of automatic differen-
+tiation for optimization algorithms. arXiv preprint arXiv:2310.14168, 2023.
+[63] Junwoo Cho, Seungtae Nam, Hyunmo Yang, Seok-Bae Yun, Youngjoon Hong, and
+Eunbyung Park. Separable physics-informed neural networks. Advances in Neural In-
+formation Processing Systems, 36, 2024.
+[64] Levi McClenny and Ulisses Braga-Neto. Self-adaptive physics-informed neural networks
+using a soft attention mechanism. arXiv preprint arXiv:2009.04544v2, 2020.
+[65] Nasreddine Ouertatani, Nader Ben Cheikh, Brahim Ben Beya, and Taieb Lili. Numerical
+simulation of two-dimensional Rayleigh–B´enard convection in an enclosure. Comptes
+Rendus M´ecanique, 336(5):464–470, 2008.
+[66] Zongren Zou, Tingwei Meng, Paula Chen, J´erˆome Darbon, and George Em Karniadakis.
+Leveraging viscous hamilton–jacobi pdes for uncertainty quantification in scientific ma-
+chine learning. SIAM/ASA Journal on Uncertainty Quantification, 12(4):1165–1191,
+2024.
+[67] Tingwei Meng, Zongren Zou, J´erˆome Darbon, and George Em Karniadakis. HJ-sampler:
+A Bayesian sampler for inverse problems of a stochastic process by leveraging Hamilton-
+Jacobi PDEs and score-based generative models. arXiv preprint arXiv:2409.09614, 2024.
+[68] Zhicheng Wang, Xuhui Meng, Xiaomo Jiang, Hui Xiang, and George Em Karniadakis.
+Solution multiplicity and effects of data and eddy viscosity on Navier-Stokes solutions
+inferred by physics-informed neural networks. arXiv preprint arXiv:2309.06010, 2023.
+[69] Jeremy Yu, Lu Lu, Xuhui Meng, and George Em Karniadakis.
+Gradient-enhanced
+physics-informed neural networks for forward and inverse pde problems.
+Computer
+Methods in Applied Mechanics and Engineering, 393:114823, April 2022.
+[70] Levi D. McClenny and Ulisses M. Braga-Neto. Self-adaptive physics-informed neural
+networks. Journal of Computational Physics, 474:111722, 2023.
+[71] Jonathan Heek, Anselm Levskaya, Avital Oliver, Marvin Ritter, Bertrand Rondepierre,
+Andreas Steiner, and Marc van Zee. Flax: A neural network library and ecosystem for
+JAX. 2023.
+[72] Patrick Kidger and Cristian Garcia. Equinox: Neural networks in JAX via callable
+PyTrees and filtered transformations. Differentiable Programming workshop at Neural
+Information Processing Systems 2021, 2021.
+28
+
+=== PAGE 29 ===
+Appendix A. Session file for the integration of PINNs into Nektar++
+In this section, we present details for the integration of physics-informed neural networks
+(PINNs) [10] into solvers based on spectral element methods (SEM) for solving the multi-
+physics problem (1) in different cases. Specifically, we present the Session file (session.xml)
+for Nektar++ [26] for following three cases:
+1. Case (A): Given a neural network (NN) surrogate of T trained using the PINN method,
+we solve Eqs. (1a) and (1b) using Nektar++. The session file for Nektar++ is provided
+in Listing 1, where PINN model is parsed as bodyforcing function.
+2. Case (B): Given a NN surrogate of u, trained using the PINN method, we solve Eq.
+(1c) using Nektar++. The session file for Nektar++ is provided in Listing 2, where
+PINN model is parsed to compute the advection velocities.
+3. Case (C): Given the PINN model trained in a subdomain, we integrate it with Nek-
+tar++ by inferring the boundary values of [u, v]T, p, and T from the PINN and im-
+posing them as boundary conditions to solve Eq. (1). The session file for Nektar++
+to solve the problem is shown in Listing 3.
+Listing 1: Session file (session.xml) for Nektar++ for integrating PINN for T →(u v)
+1 <?xml version=” 1.0 ” encoding=” utf −8”?>
+2 <NEKTAR>
+3
+<EXPANSIONS>
+4
+<E COMPOSITE=”C[ 9 ] ” NUMMODES=”2” TYPE=”MODIFIED” FIELDS=”u , v , p”/>
+5
+</EXPANSIONS>
+6
+<CONDITIONS>
+7
+<PARAMETERS>
+8
+<P> FineTime
+= 100
+</P>
+9
+<P> TimeStep
+=
+0.01
+</P>
+10
+<P> NumSteps
+= FinTime/TimeStep
+</P>
+11
+<P> IO CheckSteps
+=
+1000
+</P>
+12
+<P> IO InfoSteps
+=
+100
+</P>
+13
+<P> Re
+=
+118.68
+</P>
+14
+<P> Kinvis
+= 1/Re
+</P>
+15
+</PARAMETERS>
+16
+<FUNCTION NAME=”PINNBodyForce”>
+17
+<E VAR=”u” VALUE=”PINN. pt” />
+18
+<E VAR=”v” VALUE=”PINN. pt” />
+19
+</FUNCTION>
+20
+</CONDITIONS>
+21
+<FORCING>
+22
+<FORCE TYPE=”Body”>
+23
+<BODYFORCE> BodyForce </BODYFORCE>
+24
+</FORCE>
+25
+</FORCING>
+26 </NEKTAR>
+Listing 2: Session file (session.xml) for Nektar++ for integrating PINN for (u v) →T
+1 <?xml version=” 1.0 ” encoding=” utf −8”?>
+2 <NEKTAR>
+3
+<EXPANSIONS>
+29
+
+=== PAGE 30 ===
+4
+<E COMPOSITE=”C[ 9 ] ” NUMMODES=”2” TYPE=”MODIFIED” FIELDS=”u” />
+5
+</EXPANSIONS>
+6
+<CONDITIONS>
+7
+<PARAMETERS>
+8
+<P> FineTime
+= 1000
+</P>
+9
+<P> TimeStep
+=
+0.01
+</P>
+10
+<P> NumSteps
+= FinTime/TimeStep
+</P>
+11
+<P> IO CheckSteps
+=
+1000
+</P>
+12
+<P> IO InfoSteps
+=
+100
+</P>
+13
+<P> epsilon
+=
+0.011867816581938534
+</P>
+14
+<P> ax
+= ”PINN”
+</P>
+15
+<P> ay
+= ”PINN”
+</P>
+16
+</PARAMETERS>
+17
+<FUNCTION NAME=”PINNAdvectionVelocity”>
+18
+<E VAR=”Vx” VALUE=”PINN. pt” />
+19
+<E VAR=”Vy” VALUE=”PINN. pt” />
+20
+</FUNCTION>
+21
+</CONDITIONS>
+22 </NEKTAR>
+Listing 3: Session file (session.xml) of Nektar++ integration of PINN model for the boundary conditions
+1 <?xml version=” 1.0 ” encoding=” utf −8” ?>
+2 <NEKTAR>
+3
+<EXPANSIONS>
+4
+<E COMPOSITE=”C[ 1 7 ] ” NUMMODES=”3” TYPE=”MODIFIED” FIELDS=”u , v , theta
+, p” />
+5
+</EXPANSIONS>
+6
+<CONDITIONS>
+7
+<PARAMETERS>
+8
+<P> TimeStep
+= 0.1
+</P>
+9
+<P> TFinal
+= 400
+</P>
+10
+<P> NumSteps
+= TFinal/TimeStep </P>
+11
+<P> IO CheckSteps
+= 200/TimeStep
+</P>
+12
+<P> IO InfoSteps
+= 1
+</P>
+13
+<P> IO CFLSteps
+= 1
+</P>
+14
+<P> Ra
+= 10000
+</P>
+15
+<P> Pr
+= 0.71
+</P>
+16
+<P> Kinvis
+= (Pr/Ra) ˆ0.5
+</P>
+17
+</PARAMETERS>
+18
+19
+<BOUNDARYREGIONS>
+20
+<B ID=”0”> C[ 9 ]
+</B>
+<!−−l e f t b i g
+−−>
+21
+<B ID=”1”> C[ 1 0 ]
+</B>
+<!−−r i g h t b i g
+−−>
+22
+<B ID=”2”> C[ 1 1 ]
+</B>
+<!−−top big
+−−>
+23
+<B ID=”3”> C[ 1 2 ]
+</B>
+<!−−bot big
+−−>
+24
+<B ID=”4”> C[ 1 3 ]
+</B>
+<!−−bot small
+−−>
+25
+<B ID=”5”> C[ 1 4 ]
+</B>
+<!−−r i g h t s m a l l−−>
+26
+<B ID=”6”> C[ 1 5 ]
+</B>
+<!−−top small
+−−>
+27
+<B ID=”7”> C[ 1 6 ]
+</B>
+<!−−l e f t s m a l l −−>
+28
+</BOUNDARYREGIONS>
+29
+<BOUNDARYCONDITIONS>
+30
+<REGION REF=”0”>
+31
+<D VAR=”u”
+VALUE=”0” />
+30
+
+=== PAGE 31 ===
+32
+<D VAR=”v”
+VALUE=”0” />
+33
+<N VAR=” theta ”
+VALUE=”0” />
+34
+<N VAR=”p”
+VALUE=”0” USERDEFINEDTYPE=”H” />
+35
+</REGION>
+36
+<REGION REF=”1”>
+37
+<D VAR=”u”
+VALUE=”0” />
+38
+<D VAR=”v”
+VALUE=”0” />
+39
+<N VAR=” theta ”
+VALUE=”0” />
+40
+<N VAR=”p”
+VALUE=”0” USERDEFINEDTYPE=”H” />
+41
+</REGION>
+42
+<REGION REF=”2”>
+43
+<D VAR=”u”
+VALUE=”0” />
+44
+<D VAR=”v”
+VALUE=”0” />
+45
+<D VAR=” theta ”
+VALUE=” −0.5” />
+46
+<N VAR=”p”
+VALUE=”0” USERDEFINEDTYPE=”H” />
+47
+</REGION>
+48
+<REGION REF=”3”>
+49
+<D VAR=”u”
+VALUE=”0” />
+50
+<D VAR=”v”
+VALUE=”0” />
+51
+<D VAR=” theta ”
+VALUE=” 0.5 ” />
+52
+<N VAR=”p”
+VALUE=”0” USERDEFINEDTYPE=”H” />
+53
+</REGION>
+54
+<!−−bot
+small −−>
+55
+<REGION REF=”4”>
+56
+<D VAR=”u”
+FILE=” RBCavity bot small u . f l d ” />
+57
+<D VAR=”v”
+FILE=” RBCavity bot small v . f l d ” />
+58
+<D VAR=” theta ”
+FILE=” RBCavity bot small theta . f l d ” />
+59
+<D VAR=”p”
+FILE=” RBCavity bot small p . f l d ” />
+60
+</REGION>
+61
+<!−−right
+small −−>
+62
+<REGION REF=”5”>
+63
+<D VAR=”u”
+FILE=” RBCavity right small u . f l d ” />
+64
+<D VAR=”v”
+FILE=” RBCavity right small v . f l d ” />
+65
+<D VAR=” theta ”
+FILE=” RBCavity right small theta . f l d ” />
+66
+<D VAR=”p”
+FILE=” RBCavity right small p . f l d ” />
+67
+</REGION>
+68
+<!−−top
+small −−>
+69
+<REGION REF=”6”>
+70
+<D VAR=”u”
+FILE=” RBCavity top small u . f l d ” />
+71
+<D VAR=”v”
+FILE=” RBCavity top small v . f l d ” />
+72
+<D VAR=” theta ”
+FILE=” RBCavity top small theta . f l d ” />
+73
+<D VAR=”p”
+FILE=” RBCavity top small p . f l d ” />
+74
+</REGION>
+75
+<!−−l e f t
+small −−>
+76
+<REGION REF=”7”>
+77
+<D VAR=”u”
+FILE=” RBCavity left small u . f l d ” />
+78
+<D VAR=”v”
+FILE=” RBCavity left small v . f l d ” />
+79
+<D VAR=” theta ”
+FILE=” RBCavity left small theta . f l d ” />
+80
+<D VAR=”p”
+FILE=” RBCavity left small p . f l d ” />
+81
+</REGION>
+82
+</BOUNDARYCONDITIONS>
+83
+</CONDITIONS>
+84 </NEKTAR>
+31
+
+=== PAGE 32 ===
+Appendix B. Details of PINNs
+In this section, we present details of PINNs in the numerical experiments, including the
+NN architecture and the training procedure.
+Appendix B.1. The steady-state flow example
+Recall that in the steady-state flow example we considered four scenarios. In Scenario
+A, we employed a NN with four hidden layers, each of which has 100 neurons and is equipped
+with hyperbolic tangent activation function. The NN takes as input the spatial coordinates
+x, y, and outputs the temperature T. In Scenario B, we employed a NN with the same
+number of hidden layers and the same widths and activation functions of these hidden lay-
+ers, and . The NN takes as input the spatial coordinate x, y and outputs u, v and p. In
+both scenarios, Adam optimizer [50] was employed for 100, 000 iterations with the follow-
+ing piecewise constant learning rate scheduler for stable training of PINNs [17, 23, 68] for
+Ra = 104, 105: 1 × 10−3 for the first 50, 000 iterations and 1 × 10−4 for another 50, 000
+iterations. For Ra = 106, Adam optimizer was employed for 300, 000 iterations with the
+following piecewise constant learning rate scheduler: 1× 10−3 for the first 200, 000 iterations
+and 1 × 10−4 for another 100, 000 iterations. In Scenario C, we only considered Ra = 104
+and the NN architecture and the training procedure were the same as the ones in Scenario
+A with Ra = 104. In Scenario D, we employed two NNs, which have four hidden layers (100
+neurons and hyperbolic tangent activation function) and output u, v, p and T, respectively.
+Adam optimizer was employed for 600, 000 iterations with the following piecewise constant
+learning rate scheduler: 1 × 10−3 for 200, 000 iterations, 5 × 10−4 for another 200, 000 iter-
+ations, and 1 × 10−4 for the last 200, 000 iterations. For all scenarios of this example, the
+weighting coefficients in the PINN loss function are set to one.
+Appendix B.2. The unsteady-state flow example
+In the flow past cylinder example, we employed a NN to model the time-dependent be-
+havior of T. The NN has four hidden layers (100 neurons and hyperbolic tangent activation
+function for each layer) and takes as input x, y, t and output T. Adam optimizer was em-
+ployed for 1, 000, 000 iterations with a piecewise constant learning rate scheduler: 1 × 10−3
+for 500, 000 iterations, 5 × 10−4 for another 200, 000 iterations, 1 × 10−4 for the following
+200, 000 iterations, and 1×10−5 for the last 100, 000 iterations. In this example, the weighting
+coefficients in the PINN loss function are set to one.
+Appendix B.3. The real PIV data example
+In this example, we employed a NN to model the time-dependent behavior of u and p.
+The NN has five hidden layers (100 neurons and hyperbolic tangent activation function for
+each layer) and takes as input x, y, t and output u, v, p. 1, 000, 000 residual points are ran-
+domly sampled across the spatial-temporal domain according the Latin hypercube sampling
+method. Adam optimizer was employed for 1, 000 epochs with learning rate 1 × 10−3. The
+mini-batch training strategy was adopted and the batch size was chosen as 50, 000. The
+weight coefficient for the data loss term is set to 10 while the weight coefficient for the PDE
+loss term is set to one.
+32
+
+=== PAGE 33 ===
+Appendix C. Acceleration of training of PINNs
+In this section, we build up on the vanilla implementation of the PINNs method for the
+steady-state flow example and explore other variations of PINNs such as separable PINNs
+[63], gradient-enhanced PINNs [69] and self-adaptive PINNs [64, 70] as well as their different
+combinations for Ra = 104 and Ra = 105 to observe the accuracy and accelerate the training
+process. For this section, we implemented the vanilla PINN with five layers, 32 neurons in
+each of these layers and tanh activation function. Adam[50] optimizer with a learning rate
+of 10−4 was employed for 600, 000 iterations for both values of the Rayleigh number. For the
+case with Ra = 105, the NN parameter was initialized as the one obtained from the Ra = 104
+case. A systematic evaluation of each model’s speed and accuracy is given in Table C.7 for
+Ra = 104 and Table C.8 for Ra = 105. The following subsections discuss the implementation
+details of each of these methods.
+Appendix C.1. Using separable PINNs
+In separable PINNs [63], instead of feeding a stacked matrix of x, y coordinates to-
+gether into the NN, we have separated sub-networks, which take on each independent
+one-dimensional coordinate as input and generate a final output by an aggregation mod-
+ule involving a simple outer product and summation. Before feeding the inputs into the
+sub-networks, there is a step where we ensure that each input has at least two dimensions,
+so that the dense layer can process it properly. Our implementation is detailed in Table
+C.4 for Ra = 104 and Ra = 105. Moreover, we observed that the convergence, in this case,
+is sensitive to the choice of the seed, and also the training time is sensitive to the kind of
+relative error printed at regular intervals (e.g., every 100 epochs).
+Number of collocation points for Ra = 104
+100 × 100
+Number of collocation points for Ra = 105
+1000 × 1000
+Number of layers for Ra = 104
+5
+Number of layers for Ra = 105
+6
+Neurons per layer
+32
+Activation function
+tanh
+Learning rate
+10−4
+Value of the weighting coefficients
+1.0
+Iterations
+600000
+ML Framework
+JAX-Flax [71]
+GPU
+GeForce RTX 3090
+Table C.4: Separable PINNs implementation details.
+Appendix C.2. Using self-adaptive PINNs
+In the vanilla implementation of the PINNs method, each term in the loss function
+is weighted heuristically. In this section, our implementation of the self-adaptive method
+[64, 70], in which the weighting coefficients are automatically computed based on the resid-
+ual value by penalizing more the high residual value, is such that we introduced flexible
+33
+
+=== PAGE 34 ===
+adaptability to the weighting coefficients corresponding to the residual and boundary loss
+terms, denoted by wu and wb, respectively, and reformulated our loss function as following:
+L(θ) = Lb(θ, wb) + Lu(θ, wu)
+(C.1)
+Each loss term can be expanded, taking into consideration that we have both Dirichlet and
+Neumann boundary terms, as follows:
+L(θ) = 1
+Nb
+Nb
+X
+i=1
+(wi
+b ∇xT i
+θNN)2
+lb + 1
+Nb
+Nb
+X
+i=1
+(wi
+b ∇xT i
+θNN)2
+rb + 1
+Nb
+Nb
+X
+i=1
+ wi
+b(T i
+θNN −T i
+θtb)
+2 +
+1
+Nb
+Nb
+X
+i=1
+ wi
+b(T i
+θNN −T i
+θbb)
+2 + 1
+Nu
+Nu
+X
+i=1
+(wi
+uf i)2
+(C.2)
+where tb, bb correspond to top and bottom boundaries respectively and lb, rb correspond to
+the left and right boundaries respectively, f i corresponds to the residual term given in equa-
+tion 8 which is supposed to be 0 at each collocation point i and each wj = (w1
+j, w2
+j, · · · , wNi
+j )
+are trainable, self-adaptive weighting coefficients, j ∈{b, u} such that Nb is the number of
+boundary points, Nu is the number of collocation points. In our implementation, we per-
+formed gradient ascent on the loss function L with respect to wi for i ∈{b, u}. Table C.5
+highlights the implementation details. It is also important to note that the training for this
+part is done via serialization techniques [72] to save and restore the state of the model and
+training parameters after every 200, 000 iterations, until 600, 000 iterations were reached.
+The time was measured by summing up the training times of each of the three parts but the
+error was measured once the training for all 600, 000 iterations was completed.
+Number of collocation points
+10000
+Number of boundary points
+1000
+Number of layers
+5
+Neurons per layer
+32
+Activation function
+tanh
+Learning rate
+10−4
+Value of the weighting coefficients
+adaptive; randomly initialized from U[0.01, 1]
+Iterations
+600000
+ML Framework
+JAX-Equinox [72]
+GPU
+GeForce RTX 3090
+Table C.5: Self-adaptive PINNs implementation details.
+Appendix C.3. Using gradient-enhanced PINNs
+In gradient-enhanced PINNs [69], an additional loss term to the equation (8) is introduced
+to enforce the gradient of the PDE residual to be 0 at some Ng points. Denoting the weighting
+coefficient by wg, this loss function term is expressed as:
+Lg(θ) =wg
+Ng
+Ng
+X
+i=1
+|ui · ∇2Tθ(xi, yi) −1
+Pe∇3Tθ(xi, yi)|2,
+(C.3)
+34
+
+=== PAGE 35 ===
+Corresponding to the two input dimensions x, y, we have gradient of residuals computed
+with respect to both x, y and incorporated in our final loss function. For Ra = 104, we
+fixed wg = 10−4 and for Ra = 105, we fixed wg = 10−6. A detailed information of our
+implementation is given in table C.6.
+Number of collocation points
+10000
+Number of boundary points
+1000
+Number of gradient calculation points
+100
+Number of layers
+5
+Neurons per layer
+32
+Activation function
+tanh
+Learning rate
+10−4
+Weighting coefficients for Ra = 104
+wb = 1.0, wu = 1.0, wg = 10−4
+Weighting coefficients for Ra = 105
+wb = 1.0, wu = 1.0, wg = 10−6
+Iterations
+600000
+ML Framework
+JAX-Equinox [72]
+GPU
+GeForce RTX 3090
+Table C.6: Gradient-enhanced PINNs implementation details.
+Appendix C.4. Implementation details about combinations of aforementioned variations of
+the PINNs class performed for Ra = 104:
+• Separable, self-adaptive PINNs: In our implementation of separable PINNs, we intro-
+duced self-adaptive weighting coefficients that are initialized from a uniform distribu-
+tion between 0.01 −1.00, and trained with a learning rate of 10−4, Adam optimizer
+[50] for 600, 000 iterations.
+• Gradient-enhanced, self-adaptive PINNs: In our implementation of gradient-enhanced
+PINNs, we introduced self-adaptive weighting coefficients, all initialized from a uniform
+distribution, and we further multiplied the initialized value of wg, which is from a
+uniform distribution between 0.01 −1.00 by 10−4, and trained with a learning rate of
+10−4 and Adam [50] optimizer for 600, 000 iterations. The gradient of the residual was
+calculated only on 100 collocation points.
+• Gradient-enhanced, separable PINNs: In our implementation of separable PINNs, we
+introduced an additional loss term to enforce the gradient of the PDE residual to be
+0 on 100 × 100 collocation points. We trained the model with a learning rate of 10−4
+and Adam [50] optimizer for 600, 000 iterations, and the weighting coefficients of the
+data and residual loss terms were set to 1.0, with wg = 10−4.
+• Separable, gradient-enhanced, self-adaptive PINNs: Combining the aforementioned
+three approaches, we implemented this model with Adam [50] optimizer, a learning
+rate of 10−4 and trained for 600, 000 iterations.
+35
+
+=== PAGE 36 ===
+Method
+Avg. Training Time (sec)
+Relative L2-error (%)
+Vanilla PINNs
+1481.96
+0.19
+Separable PINNs
+769.03
+5.82
+Self-adaptive PINNs
+4023.30
+0.19
+Separable, self-adaptive PINNs
+856.73
+7.02
+Gradient-enhanced PINNs
+2194.03
+0.52
+Gradient-enhanced, self-adaptive
+PINNs
+6118.57
+1.31
+Separable,
+gradient-enhanced
+PINNs
+1404.67
+2.16
+Separable,
+gradient-enhanced,
+self-adaptive PINNs
+1601.98
+7.67
+Table C.7: Average training time and relative L2-error for various models corresponding to Ra = 104 over
+three runs on GeForce RTX 3090 GPU. Note that due to compilation differences, training times may vary by
+approximately 30 to a few hundred seconds. Note that due to difference in the GPU nodes, slightly different
+error values may be observed.
+Method
+Avg. Training Time (sec)
+Relative L2-error (%)
+Vanilla PINNs
+1487.18
+0.52
+Gradient-enhanced PINNs
+2233.48
+1.02
+Separable PINNs
+1889.35
+2.23
+Self-adaptive PINNs
+4000.69
+0.27
+Table C.8: Average training time and relative L2-error for various models corresponding to Ra = 105 over
+three runs on GeForce RTX 3090 GPU. Note that due to compilation differences, training times may vary by
+approximately 30 to a few hundred seconds. Note that due to difference in the GPU nodes, slightly different
+error values may be observed.
+36

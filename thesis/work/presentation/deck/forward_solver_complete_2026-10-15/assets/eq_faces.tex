@@ -1,0 +1,16 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{Cambria.ttc}[Path=/Applications/Microsoft Word.app/Contents/Resources/DFonts/,FontIndex=1]
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,xcolor}
+\definecolor{ink}{HTML}{262626}
+\begin{document}
+\color{ink}$\displaystyle
+\begin{aligned}
+G_{j-1/2}&=G_{j-1},&h_{j-1/2}&=h_{j-1},\\[2pt]
+G_{j+1/2}&=G_j,&h_{j+1/2}&=h_j,\\[2pt]
+G_0&=G_{\rm in},\quad h_0=h_{\rm in},&G_N&=G_{\rm out},\quad h_N=h_{\rm out}.
+\end{aligned}$
+\end{document}

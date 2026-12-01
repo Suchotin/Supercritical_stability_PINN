@@ -1,0 +1,1102 @@
+2026-10-03 18:22:44 MSK
+######## K20_N0p5 churkin_matrix_20260929/K20_N0p5/blasius/results
+total 160120
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      522 2026-10-03 18:22:41.412508351 +0300 acceptance_policy.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 82344967 2026-10-03 18:22:40.014508283 +0300 continuous_networks.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 68619136 2026-10-03 18:22:44.293508493 +0300 continuous_networks.pt.writing
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 11576304 2026-10-03 18:22:40.615508312 +0300 diagnostics.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     8624 2026-10-03 14:28:45.992817808 +0300 effective_adaptive_train.py
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    14079 2026-10-03 18:07:40.012464002 +0300 failed_window.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     3959 2026-10-03 14:31:24.450825604 +0300 manifest.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      389 2026-10-01 00:16:50.515801154 +0300 optimizer_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      134 2026-10-03 18:22:41.297508346 +0300 optimizer_status.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      574 2026-10-03 02:51:22.558759109 +0300 pre_acceleration_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      993 2026-10-03 18:22:41.297508346 +0300 state.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  1291956 2026-10-03 18:22:40.213508292 +0300 trace.npz
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147        0 2026-09-29 13:08:44.142578017 +0300 .training.lock
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      674 2026-10-03 14:28:45.978817807 +0300 training_policy.json
+=== state.json
+{
+  "status": "optimizing",
+  "pid": 3954456,
+  "updated_unix": 1791040961.298714,
+  "accepted_tau_s": 1501.239013671779,
+  "accepted_churkin_s": 1503.239013671779,
+  "windows": 7820,
+  "target_tau_s": 2549.100022,
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N0p5",
+  "candidate_tau_end": 1501.246826171779,
+  "window_s": 0.0078125,
+  "nt": 32,
+  "attempt": 0,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 0.005,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 253,
+    "promotions": 14,
+    "window_t0": 1501.231201171779,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "0752267789c7693554bada13a0e9c1105735afa6a7e4493b0f43967e09cc0700"
+  },
+  "acceptance_target": 0.005
+}=== acceptance_policy.json
+{
+  "name": "five-failures-unbounded-125-v1",
+  "initial_target": 1e-07,
+  "current_target": 0.005,
+  "attempts_before_raise": 5,
+  "ceiling": null,
+  "sequence": "1, 2, 5 times powers of ten",
+  "consecutive_failures": 0,
+  "total_residual_failures": 253,
+  "promotions": 14,
+  "window_t0": 1501.239013671779,
+  "physical_failure": null,
+  "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+  "effective_train_sha256": "0752267789c7693554bada13a0e9c1105735afa6a7e4493b0f43967e09cc0700"
+}=== manifest.json
+{
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N0p5",
+  "source_signature": {
+    "case_config.json": "bb102840586246de4957b3864e64f318bfb03146ca2fd766792ede8d45d25ffb",
+    "read_strict_xlsx.py": "d6813eafd6d185bd0a5ad84364919cb4459f8adddf8a6e713d4ddf2a2eec050a",
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "40c9da76942cd97dd9148db32133356ae3db5d116035c71b2570c53091c765f2",
+    "full_momentum.py": "023ab1509690b6683af64daf8c006f1d566c6785e4c98e88a4fcac81c277cb0d",
+    "run_cold.py": "cae0b2fe28b40933c9b5feb046d42d9a2256b685fecf4fa4f7e2a0418ee08216",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc0.5-Transient-Water-Vertical.xlsx": "a50a4ce313ade99a1a4107d0e0ab349a7fd6257359306f52233d300edca0f025"
+  },
+  "scenario": "cold_ramp",
+  "momentum_flux_coefficient": 1.0,
+  "target": 0.001,
+  "duration": 2549.100022,
+  "case": "K20_N0p5",
+  "pressure_drop_Pa": 120000.0,
+  "nspc_nominal": 0.5,
+  "nspc_effective": 0.4997121280905034,
+  "inlet_enthalpy_J_kg": 1855277.566,
+  "device": "cuda",
+  "active_friction_model": "blasius",
+  "pressure_boundary": "large_plena",
+  "reversible_coefficients": [
+    1.0,
+    -1.0
+  ],
+  "eos_model": "IAPWS-95",
+  "viscosity_model": "IAPWS R12-08",
+  "eos_table_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "eos_metadata": {
+    "format_version": 1,
+    "physics_id": "water25_iapws95_r1208_20260928_v1",
+    "pressure_MPa": 25.0,
+    "h_pc": 2152539.0,
+    "rho_pc": 317.0348,
+    "Cp_pc": 76444.66,
+    "beta_pc": 0.1285075,
+    "h_lo": -3.5292416188378857,
+    "h_hi": 3.621184256492754,
+    "temperature_K": [
+      280.0,
+      1173.0
+    ],
+    "enthalpy_J_kg": [
+      53115.42075433908,
+      4306656.069314565
+    ],
+    "density": "IAPWS-95 R6-95(2018)",
+    "viscosity": "IAPWS R12-08, industrial option without critical enhancement",
+    "interpolation": "C2 cubic rho(h*), analytic chi from same cubic; C2 cubic log(mu)",
+    "accepted_domain": "Only h_lo <= h* <= h_hi; guards outside are not physical EOS",
+    "parameter_box": {
+      "N_SPC": [
+        0.5,
+        2.5
+      ],
+      "K_out": [
+        2.0,
+        20.0
+      ],
+      "Q10_W": [
+        21336.0,
+        106680.0
+      ]
+    },
+    "parameter_note": "Bounds are unchanged; EOS is a 25 MPa isobar. All cold inlets covered. A future trajectory must still pass the enthalpy-domain audit.",
+    "sources": [
+      "https://iapws.org/technical-guidance/release/IAPWS-95",
+      "https://iapws.org/technical-guidance/release/viscosity"
+    ],
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "python": "3.14.4"
+    }
+  },
+  "kin": 20.0,
+  "kout": 20.0,
+  "eos_hstar_bounds": [
+    -3.5292416188378857,
+    3.621184256492754
+  ],
+  "time_origin": "tau=0 is Churkin t=2 s",
+  "power": "Excel ramp; final power held beyond the table",
+  "initial_window": 0.25,
+  "max_window": 8.0,
+  "min_window": 0.0078125,
+  "lbfgs": 1800,
+  "rounds": 4,
+  "lm_evals": 240,
+  "pid": 3954456,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 0.001,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 241,
+    "promotions": 12,
+    "window_t0": 1480.457763671859,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "0752267789c7693554bada13a0e9c1105735afa6a7e4493b0f43967e09cc0700"
+  },
+  "acceptance_target": 0.001
+}=== superseded_by.json
+cat: churkin_matrix_20260929/K20_N0p5/blasius/results/superseded_by.json: No such file or directory
+=== pre_acceleration_rollback.json
+{
+  "case": "K20_N0p5",
+  "backup": "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N0p5/blasius/results/before_k20_acceleration_1790937347287369481",
+  "archive": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/archived_acceleration_1790985081084348777/K20_N0p5/blasius",
+  "checkpoint_sha256": "e0f7206877102d6e51e4c37590ce0e4ba12b1f0f7e601e7614b5881a20fddcea",
+  "restored_churkin_s": 1450.0358886718614,
+  "runner": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py"
+}
+=== launch.json
+{
+  "pid": 3954456,
+  "command": [
+    "/home/suchotin/pinn/.venv/bin/python",
+    "-u",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py",
+    "--bundle",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N0p5/blasius",
+    "--output",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N0p5/blasius/results",
+    "--duration",
+    "2549.100022",
+    "--target",
+    "1e-07",
+    "--attempts",
+    "5"
+  ],
+  "physical_gpu": 0,
+  "started_unix": 1791026916.3756812,
+  "previous_pid": 827007,
+  "log": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/K20_N0p5_blasius_restored.log",
+  "acceptance_ceiling": null,
+  "attempts_before_raise": 5,
+  "status": "starting",
+  "restored_unix": 1790803010.5159402,
+  "original_pid": 2507478,
+  "resumed_from_churkin_s": 1482.457763671859,
+  "resume_report": "/home/suchotin/pinn/Supercritical_stability_PINN/optimizer_rollback_20261001/resumed.json",
+  "log_offset": 4936726,
+  "nncg_deployment": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/deployment.json",
+  "extra_optimizer": "NNCG",
+  "nncg_seconds": 180.0,
+  "rollback_report": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/rollback.json",
+  "migration_report": "/home/suchotin/pinn/Supercritical_stability_PINN/gpu2_migration_20261003/report.json"
+}
+=== proc 3954456
+3954456 (python) R 1 3954456 3954456 0 -1 4194304 25803497 0 58 0 1361548 39081 
+/home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N0p5/blasius --output /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N0p5/blasius/results --duration 2549.100022 --target 1e-07 --attempts 5 
+######## K20_N1p0 churkin_matrix_20260929/K20_N1p0/blasius/results
+total 24548
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      524 2026-10-03 18:22:37.363508152 +0300 acceptance_policy.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 21315271 2026-10-03 18:22:38.489508207 +0300 continuous_networks.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  3188951 2026-10-03 18:22:38.673508217 +0300 diagnostics.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     8624 2026-10-03 02:51:28.822759417 +0300 effective_adaptive_train.py
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    13439 2026-10-03 17:49:51.637411438 +0300 failed_window.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     4009 2026-10-03 02:51:45.068760216 +0300 manifest.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      388 2026-10-01 00:16:50.545801155 +0300 optimizer_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      146 2026-10-03 18:22:38.851508225 +0300 optimizer_status.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      574 2026-10-03 02:51:22.672759114 +0300 pre_acceleration_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      999 2026-10-03 18:22:38.851508225 +0300 state.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147   513936 2026-10-03 18:22:38.552508211 +0300 trace.npz
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147        0 2026-09-29 13:08:43.031577963 +0300 .training.lock
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147      674 2026-10-03 02:51:28.806759416 +0300 training_policy.json
+=== state.json
+{
+  "status": "optimizing",
+  "pid": 827010,
+  "updated_unix": 1791040958.8521237,
+  "accepted_tau_s": 1494.5263671875684,
+  "accepted_churkin_s": 1496.5263671875684,
+  "windows": 1998,
+  "target_tau_s": 1677.700112,
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N1p0",
+  "candidate_tau_end": 1494.5341796875684,
+  "window_s": 0.0078125,
+  "nt": 32,
+  "attempt": 0,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 0.0005,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 218,
+    "promotions": 11,
+    "window_t0": 1494.5185546875684,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "4fcc04e14516dbeec4fe89030615c490a025ba492d26844b77654a6205b8be91"
+  },
+  "acceptance_target": 0.0005
+}=== acceptance_policy.json
+{
+  "name": "five-failures-unbounded-125-v1",
+  "initial_target": 1e-07,
+  "current_target": 0.0005,
+  "attempts_before_raise": 5,
+  "ceiling": null,
+  "sequence": "1, 2, 5 times powers of ten",
+  "consecutive_failures": 0,
+  "total_residual_failures": 218,
+  "promotions": 11,
+  "window_t0": 1494.5185546875684,
+  "physical_failure": null,
+  "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+  "effective_train_sha256": "4fcc04e14516dbeec4fe89030615c490a025ba492d26844b77654a6205b8be91"
+}=== manifest.json
+{
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N1p0",
+  "source_signature": {
+    "case_config.json": "36efd3524b6062df62866568dc15080fdd3a3577b657f06541c4a4f86037d1dd",
+    "read_strict_xlsx.py": "d6813eafd6d185bd0a5ad84364919cb4459f8adddf8a6e713d4ddf2a2eec050a",
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "bdc545108bdc2fb87ccd86a0cbab5ade4a26bfed8a969169d5933b46b0e61594",
+    "full_momentum.py": "aa31dca757c6a96ff47db2d4f69de5aff81cce0e27fc52c24e654e34f6eb624d",
+    "run_cold.py": "a99c3edf8d72fb808cb5515b252acd0a22655e6722e8a357e1f084b6aa8bbeba",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc1.0-Transient-Water-Vertical.xlsx": "4ba84c23ec71b36ac4625a1a7a68f81ce5236d0f9e6c51d40194abf1902f2917"
+  },
+  "scenario": "cold_ramp",
+  "momentum_flux_coefficient": 1.0,
+  "target": 4.9999999999999996e-06,
+  "duration": 1677.700112,
+  "case": "K20_N1p0",
+  "pressure_drop_Pa": 120000.0,
+  "nspc_nominal": 1.0,
+  "nspc_effective": 0.9997439352435473,
+  "inlet_enthalpy_J_kg": 1557825.966,
+  "device": "cuda",
+  "active_friction_model": "blasius",
+  "pressure_boundary": "large_plena",
+  "reversible_coefficients": [
+    1.0,
+    -1.0
+  ],
+  "eos_model": "IAPWS-95",
+  "viscosity_model": "IAPWS R12-08",
+  "eos_table_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "eos_metadata": {
+    "format_version": 1,
+    "physics_id": "water25_iapws95_r1208_20260928_v1",
+    "pressure_MPa": 25.0,
+    "h_pc": 2152539.0,
+    "rho_pc": 317.0348,
+    "Cp_pc": 76444.66,
+    "beta_pc": 0.1285075,
+    "h_lo": -3.5292416188378857,
+    "h_hi": 3.621184256492754,
+    "temperature_K": [
+      280.0,
+      1173.0
+    ],
+    "enthalpy_J_kg": [
+      53115.42075433908,
+      4306656.069314565
+    ],
+    "density": "IAPWS-95 R6-95(2018)",
+    "viscosity": "IAPWS R12-08, industrial option without critical enhancement",
+    "interpolation": "C2 cubic rho(h*), analytic chi from same cubic; C2 cubic log(mu)",
+    "accepted_domain": "Only h_lo <= h* <= h_hi; guards outside are not physical EOS",
+    "parameter_box": {
+      "N_SPC": [
+        0.5,
+        2.5
+      ],
+      "K_out": [
+        2.0,
+        20.0
+      ],
+      "Q10_W": [
+        21336.0,
+        106680.0
+      ]
+    },
+    "parameter_note": "Bounds are unchanged; EOS is a 25 MPa isobar. All cold inlets covered. A future trajectory must still pass the enthalpy-domain audit.",
+    "sources": [
+      "https://iapws.org/technical-guidance/release/IAPWS-95",
+      "https://iapws.org/technical-guidance/release/viscosity"
+    ],
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "python": "3.14.4"
+    }
+  },
+  "kin": 20.0,
+  "kout": 20.0,
+  "eos_hstar_bounds": [
+    -3.5292416188378857,
+    3.621184256492754
+  ],
+  "time_origin": "tau=0 is Churkin t=2 s",
+  "power": "Excel ramp; final power held beyond the table",
+  "initial_window": 0.25,
+  "max_window": 8.0,
+  "min_window": 0.0078125,
+  "lbfgs": 1800,
+  "rounds": 4,
+  "lm_evals": 240,
+  "pid": 827010,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 4.9999999999999996e-06,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 1,
+    "total_residual_failures": 144,
+    "promotions": 5,
+    "window_t0": 1487.6357421875393,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "4fcc04e14516dbeec4fe89030615c490a025ba492d26844b77654a6205b8be91"
+  },
+  "acceptance_target": 4.9999999999999996e-06
+}=== superseded_by.json
+cat: churkin_matrix_20260929/K20_N1p0/blasius/results/superseded_by.json: No such file or directory
+=== pre_acceleration_rollback.json
+{
+  "case": "K20_N1p0",
+  "backup": "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p0/blasius/results/before_k20_acceleration_1790937273720979372",
+  "archive": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/archived_acceleration_1790985081084348777/K20_N1p0/blasius",
+  "checkpoint_sha256": "1cd9b05be096683d366cd435175293eb8c9f088d8d4df0ae73cc0738e8da0385",
+  "restored_churkin_s": 1489.6357421875393,
+  "runner": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py"
+}
+=== launch.json
+{
+  "pid": 827010,
+  "command": [
+    "/home/suchotin/pinn/.venv/bin/python",
+    "-u",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py",
+    "--bundle",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p0/blasius",
+    "--output",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p0/blasius/results",
+    "--duration",
+    "1677.700112",
+    "--target",
+    "1e-07",
+    "--attempts",
+    "5"
+  ],
+  "physical_gpu": 0,
+  "started_unix": 1790985082.896649,
+  "previous_pid": 352521,
+  "log": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/K20_N1p0_blasius_restored.log",
+  "acceptance_ceiling": null,
+  "attempts_before_raise": 5,
+  "status": "starting",
+  "restored_unix": 1790803010.5469246,
+  "original_pid": 2507480,
+  "resumed_from_churkin_s": 1489.6357421875393,
+  "resume_report": "/home/suchotin/pinn/Supercritical_stability_PINN/optimizer_rollback_20261001/resumed.json",
+  "log_offset": 0,
+  "nncg_deployment": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/deployment.json",
+  "extra_optimizer": "NNCG",
+  "nncg_seconds": 180.0,
+  "rollback_report": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/rollback.json"
+}
+=== proc 827010
+827010 (python) R 1 827010 827010 0 -1 4194304 1094855 0 6 0 5570511 17493 0 0 2
+/home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p0/blasius --output /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p0/blasius/results --duration 1677.700112 --target 1e-07 --attempts 5 
+######## K20_N1p5 churkin_matrix_20260929/K20_N1p5/blasius/results
+total 8156
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     522 2026-10-03 18:19:47.477499794 +0300 acceptance_policy.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 6745446 2026-10-03 18:19:47.950499817 +0300 continuous_networks.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 1184434 2026-10-03 18:19:48.014499820 +0300 diagnostics.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    8624 2026-10-03 14:28:40.928817559 +0300 effective_adaptive_train.py
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147   13439 2026-10-03 17:30:52.572355396 +0300 failed_window.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    3959 2026-10-03 14:28:53.926818198 +0300 manifest.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     388 2026-10-01 00:16:50.572801157 +0300 optimizer_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     146 2026-10-03 18:19:48.068499823 +0300 optimizer_status.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     574 2026-10-03 02:51:22.781759120 +0300 pre_acceleration_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    1007 2026-10-03 18:19:48.068499823 +0300 state.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  292115 2026-10-03 18:19:47.975499818 +0300 trace.npz
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147       0 2026-09-29 13:08:42.160577920 +0300 .training.lock
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     674 2026-10-03 14:28:40.913817558 +0300 training_policy.json
+=== state.json
+{
+  "status": "optimizing",
+  "pid": 3954455,
+  "updated_unix": 1791040788.0696034,
+  "accepted_tau_s": 1197.2498240921582,
+  "accepted_churkin_s": 1199.2498240921582,
+  "windows": 612,
+  "target_tau_s": 1217.100051,
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N1p5",
+  "candidate_tau_end": 1197.2618847028798,
+  "window_s": 0.012060610721584375,
+  "nt": 32,
+  "attempt": 0,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 2e-05,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 190,
+    "promotions": 7,
+    "window_t0": 1197.2377634814366,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "c7a0464444dd930eedca8815b200d5acd0a76467036d3ff9ad2436a31796ee6b"
+  },
+  "acceptance_target": 2e-05
+}=== acceptance_policy.json
+{
+  "name": "five-failures-unbounded-125-v1",
+  "initial_target": 1e-07,
+  "current_target": 2e-05,
+  "attempts_before_raise": 5,
+  "ceiling": null,
+  "sequence": "1, 2, 5 times powers of ten",
+  "consecutive_failures": 0,
+  "total_residual_failures": 190,
+  "promotions": 7,
+  "window_t0": 1197.2377634814366,
+  "physical_failure": null,
+  "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+  "effective_train_sha256": "c7a0464444dd930eedca8815b200d5acd0a76467036d3ff9ad2436a31796ee6b"
+}=== manifest.json
+{
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N1p5",
+  "source_signature": {
+    "case_config.json": "ac661035a641cbcde284051834ed4fe2136c88926e584e1efe3e779fd1ddd948",
+    "read_strict_xlsx.py": "d6813eafd6d185bd0a5ad84364919cb4459f8adddf8a6e713d4ddf2a2eec050a",
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "f6335ee9b6996fcc36172bcf87a4c7f5c9672d647e77ca42d45547b5b39a3394",
+    "full_momentum.py": "c11dc9a688605391781f54aa254ffc8cb6e52a357bc571c0a3878661168e85b0",
+    "run_cold.py": "4966da83a3316b453de5e22e0cbaf2f0fd419d26b2014d8d7f2644d5e8a8e5df",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc1.5-Transient-Water-Vertical.xlsx": "a773d46dfe84b4a1fe73049e9e0968fc2d1d03c825cf440d9acf4e8daf19cec8"
+  },
+  "scenario": "cold_ramp",
+  "momentum_flux_coefficient": 1.0,
+  "target": 1e-05,
+  "duration": 1217.100051,
+  "case": "K20_N1p5",
+  "pressure_drop_Pa": 120000.0,
+  "nspc_nominal": 1.5,
+  "nspc_effective": 1.4997517604991637,
+  "inlet_enthalpy_J_kg": 1260388.632,
+  "device": "cuda",
+  "active_friction_model": "blasius",
+  "pressure_boundary": "large_plena",
+  "reversible_coefficients": [
+    1.0,
+    -1.0
+  ],
+  "eos_model": "IAPWS-95",
+  "viscosity_model": "IAPWS R12-08",
+  "eos_table_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "eos_metadata": {
+    "format_version": 1,
+    "physics_id": "water25_iapws95_r1208_20260928_v1",
+    "pressure_MPa": 25.0,
+    "h_pc": 2152539.0,
+    "rho_pc": 317.0348,
+    "Cp_pc": 76444.66,
+    "beta_pc": 0.1285075,
+    "h_lo": -3.5292416188378857,
+    "h_hi": 3.621184256492754,
+    "temperature_K": [
+      280.0,
+      1173.0
+    ],
+    "enthalpy_J_kg": [
+      53115.42075433908,
+      4306656.069314565
+    ],
+    "density": "IAPWS-95 R6-95(2018)",
+    "viscosity": "IAPWS R12-08, industrial option without critical enhancement",
+    "interpolation": "C2 cubic rho(h*), analytic chi from same cubic; C2 cubic log(mu)",
+    "accepted_domain": "Only h_lo <= h* <= h_hi; guards outside are not physical EOS",
+    "parameter_box": {
+      "N_SPC": [
+        0.5,
+        2.5
+      ],
+      "K_out": [
+        2.0,
+        20.0
+      ],
+      "Q10_W": [
+        21336.0,
+        106680.0
+      ]
+    },
+    "parameter_note": "Bounds are unchanged; EOS is a 25 MPa isobar. All cold inlets covered. A future trajectory must still pass the enthalpy-domain audit.",
+    "sources": [
+      "https://iapws.org/technical-guidance/release/IAPWS-95",
+      "https://iapws.org/technical-guidance/release/viscosity"
+    ],
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "python": "3.14.4"
+    }
+  },
+  "kin": 20.0,
+  "kout": 20.0,
+  "eos_hstar_bounds": [
+    -3.5292416188378857,
+    3.621184256492754
+  ],
+  "time_origin": "tau=0 is Churkin t=2 s",
+  "power": "Excel ramp; final power held beyond the table",
+  "initial_window": 0.25,
+  "max_window": 8.0,
+  "min_window": 0.0078125,
+  "lbfgs": 1800,
+  "rounds": 4,
+  "lm_evals": 240,
+  "pid": 3954455,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 1e-05,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 178,
+    "promotions": 6,
+    "window_t0": 1196.9241876026788,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "c7a0464444dd930eedca8815b200d5acd0a76467036d3ff9ad2436a31796ee6b"
+  },
+  "acceptance_target": 1e-05
+}=== superseded_by.json
+cat: churkin_matrix_20260929/K20_N1p5/blasius/results/superseded_by.json: No such file or directory
+=== pre_acceleration_rollback.json
+{
+  "case": "K20_N1p5",
+  "backup": "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p5/blasius/results/before_k20_acceleration_1790937356397211887",
+  "archive": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/archived_acceleration_1790985081084348777/K20_N1p5/blasius",
+  "checkpoint_sha256": "24c7e2ca53b14ad93303b2afedc4b3c38f38b55f16dab6069c0150b017fdf120",
+  "restored_churkin_s": 1196.9100656121689,
+  "runner": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py"
+}
+=== launch.json
+{
+  "pid": 3954455,
+  "command": [
+    "/home/suchotin/pinn/.venv/bin/python",
+    "-u",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py",
+    "--bundle",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p5/blasius",
+    "--output",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p5/blasius/results",
+    "--duration",
+    "1217.100051",
+    "--target",
+    "1e-7",
+    "--attempts",
+    "5"
+  ],
+  "physical_gpu": 0,
+  "started_unix": 1791026916.3744578,
+  "log": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/K20_N1p5_blasius_restored.log",
+  "previous_pid": 827012,
+  "reference_end_churkin_s": 1159.100051,
+  "run_target_churkin_s": 1219.100051,
+  "power_policy": "unchanged np.interp: hold final workbook power",
+  "acceptance_ceiling": null,
+  "attempts_before_raise": 5,
+  "status": "starting",
+  "restored_unix": 1790803010.573532,
+  "original_pid": 2893874,
+  "resumed_from_churkin_s": 1198.9362482134004,
+  "resume_report": "/home/suchotin/pinn/Supercritical_stability_PINN/optimizer_rollback_20261001/resumed.json",
+  "log_offset": 482905,
+  "nncg_deployment": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/deployment.json",
+  "extra_optimizer": "NNCG",
+  "nncg_seconds": 180.0,
+  "rollback_report": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/rollback.json",
+  "migration_report": "/home/suchotin/pinn/Supercritical_stability_PINN/gpu2_migration_20261003/report.json"
+}
+=== proc 3954455
+3954455 (python) R 1 3954455 3954455 0 -1 4194304 339049 0 196 0 1401333 3189 0 
+/home/suchotin/pinn/.venv/bin/python -u /home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py --bundle /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p5/blasius --output /home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N1p5/blasius/results --duration 1217.100051 --target 1e-7 --attempts 5 
+######## K20_N2p0 cold_plenum_iapws95_20260929/results_cold_plena_eos95
+total 8108
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     530 2026-10-03 02:51:41.646760048 +0300 acceptance_policy.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 7114942 2026-10-03 02:51:40.150759974 +0300 continuous_networks.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  754453 2026-10-03 02:51:41.677760049 +0300 diagnostics.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    8544 2026-10-03 02:51:29.668759458 +0300 effective_adaptive_train.py
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147   13183 2026-10-03 02:51:41.679760049 +0300 failed_window.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    3660 2026-10-03 02:51:39.922759963 +0300 manifest.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     144 2026-10-03 02:51:40.266759980 +0300 optimizer_status.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     578 2026-10-03 02:51:22.858759123 +0300 pre_acceleration_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     989 2026-10-03 02:51:41.680760049 +0300 state.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  316258 2026-10-03 02:51:40.179759976 +0300 trace.npz
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147       0 2026-09-29 00:54:20.259410072 +0300 .training.lock
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     674 2026-10-03 02:51:29.652759458 +0300 training_policy.json
+=== state.json
+{
+  "status": "stopped",
+  "pid": 827015,
+  "updated_unix": 1790985101.6818373,
+  "accepted_tau_s": 1721.1120481491419,
+  "accepted_churkin_s": 1723.1120481491419,
+  "windows": 658,
+  "target_tau_s": 1848.0,
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1",
+  "error": "RuntimeError: Window failed physical/residual acceptance; accepted history preserved",
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 2e-07,
+    "current_target": 2e-07,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 0,
+    "promotions": 0,
+    "window_t0": 1721.1120481491419,
+    "physical_failure": "forward_flow",
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "28ff797c13c683bf7f2fcd396f5b8290ff4c4c8984590e64a7fe5552939e5e30"
+  },
+  "acceptance_target": 2e-07
+}=== acceptance_policy.json
+{
+  "name": "five-failures-unbounded-125-v1",
+  "initial_target": 2e-07,
+  "current_target": 2e-07,
+  "attempts_before_raise": 5,
+  "ceiling": null,
+  "sequence": "1, 2, 5 times powers of ten",
+  "consecutive_failures": 0,
+  "total_residual_failures": 0,
+  "promotions": 0,
+  "window_t0": 1721.1120481491419,
+  "physical_failure": "forward_flow",
+  "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+  "effective_train_sha256": "28ff797c13c683bf7f2fcd396f5b8290ff4c4c8984590e64a7fe5552939e5e30"
+}=== manifest.json
+{
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1",
+  "source_signature": {
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "d0a438560242f18ebb38fef639462d5fc70793df32278fd4115da4eebe16fb00",
+    "full_momentum.py": "6f7705cfdb62f21d8166d64133cda1dba002da3ac37da33396b4108d665a2805",
+    "run_cold.py": "387e9c8c21773adefb121700645cb7534a27f1460521e93ca42e825447c7a9b9",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc2.0-Transient-Water-Vertical.xlsx": "c7972aa6f76a944928d65b876a37f284801ad8f45e655bde8478ed828239ddeb"
+  },
+  "scenario": "cold_ramp",
+  "momentum_flux_coefficient": 1.0,
+  "target": 2e-07,
+  "duration": 1848.0,
+  "case": "Kout20-Nspc2.0",
+  "pressure_drop_Pa": 120000.0,
+  "device": "cuda",
+  "active_friction_model": "blasius",
+  "pressure_boundary": "large_plena",
+  "reversible_coefficients": [
+    1.0,
+    -1.0
+  ],
+  "eos_model": "IAPWS-95",
+  "viscosity_model": "IAPWS R12-08",
+  "eos_table_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "eos_metadata": {
+    "format_version": 1,
+    "physics_id": "water25_iapws95_r1208_20260928_v1",
+    "pressure_MPa": 25.0,
+    "h_pc": 2152539.0,
+    "rho_pc": 317.0348,
+    "Cp_pc": 76444.66,
+    "beta_pc": 0.1285075,
+    "h_lo": -3.5292416188378857,
+    "h_hi": 3.621184256492754,
+    "temperature_K": [
+      280.0,
+      1173.0
+    ],
+    "enthalpy_J_kg": [
+      53115.42075433908,
+      4306656.069314565
+    ],
+    "density": "IAPWS-95 R6-95(2018)",
+    "viscosity": "IAPWS R12-08, industrial option without critical enhancement",
+    "interpolation": "C2 cubic rho(h*), analytic chi from same cubic; C2 cubic log(mu)",
+    "accepted_domain": "Only h_lo <= h* <= h_hi; guards outside are not physical EOS",
+    "parameter_box": {
+      "N_SPC": [
+        0.5,
+        2.5
+      ],
+      "K_out": [
+        2.0,
+        20.0
+      ],
+      "Q10_W": [
+        21336.0,
+        106680.0
+      ]
+    },
+    "parameter_note": "Bounds are unchanged; EOS is a 25 MPa isobar. All cold inlets covered. A future trajectory must still pass the enthalpy-domain audit.",
+    "sources": [
+      "https://iapws.org/technical-guidance/release/IAPWS-95",
+      "https://iapws.org/technical-guidance/release/viscosity"
+    ],
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "python": "3.14.4"
+    }
+  },
+  "kin": 20.0,
+  "kout": 20.0,
+  "eos_hstar_bounds": [
+    -3.5292416188378857,
+    3.621184256492754
+  ],
+  "time_origin": "tau=0 is Churkin t=2 s",
+  "power": "Excel ramp; final power held beyond the table",
+  "initial_window": 0.25,
+  "max_window": 8.0,
+  "min_window": 0.0078125,
+  "lbfgs": 1800,
+  "rounds": 4,
+  "lm_evals": 240,
+  "pid": 827015,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 2e-07,
+    "current_target": 2e-07,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 0,
+    "promotions": 0,
+    "window_t0": 1721.1120481491419,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "28ff797c13c683bf7f2fcd396f5b8290ff4c4c8984590e64a7fe5552939e5e30"
+  },
+  "acceptance_target": 2e-07
+}=== superseded_by.json
+cat: cold_plenum_iapws95_20260929/results_cold_plena_eos95/superseded_by.json: No such file or directory
+=== pre_acceleration_rollback.json
+{
+  "case": "K20_N2p0",
+  "backup": "/home/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929/results_cold_plena_eos95/before_k20_acceleration_1790937363161214623",
+  "archive": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/archived_acceleration_1790985081084348777/K20_N2p0/blasius",
+  "checkpoint_sha256": "0d01081f250daaba761abd9446831b9e6fde73e6f5af4676aeb5de1e02fb1b6b",
+  "restored_churkin_s": 1723.112048149142,
+  "runner": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py"
+}
+=== launch.json
+{
+  "pid": 827015,
+  "command": [
+    "/home/suchotin/pinn/.venv/bin/python",
+    "-u",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py",
+    "--bundle",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929",
+    "--output",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929/results_cold_plena_eos95",
+    "--duration",
+    "1848.0",
+    "--target",
+    "2e-07",
+    "--attempts",
+    "5"
+  ],
+  "physical_gpu": 0,
+  "started_unix": 1790985082.906918,
+  "previous_pid": 352509,
+  "log": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/K20_N2p0_blasius_restored.log",
+  "acceptance_ceiling": null,
+  "attempts_before_raise": 5,
+  "status": "starting",
+  "resumed_from_churkin_s": 1723.112048149142,
+  "resume_report": "/home/suchotin/pinn/Supercritical_stability_PINN/optimizer_rollback_20261001/resumed.json",
+  "log_offset": 0,
+  "nncg_deployment": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/deployment.json",
+  "extra_optimizer": "NNCG",
+  "nncg_seconds": 180.0,
+  "rollback_report": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/rollback.json"
+}
+=== proc 827015
+cat: /proc/827015/stat: No such file or directory
+
+######## K20_N2p5 churkin_matrix_20260929/K20_N2p5/blasius/results
+bash: line 1: /proc/827015/cmdline: No such file or directory
+total 3196
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     529 2026-10-03 02:55:14.620770526 +0300 acceptance_policy.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147 2632918 2026-10-03 02:51:27.792759366 +0300 continuous_networks.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  304575 2026-10-03 02:55:14.632770527 +0300 diagnostics.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    8623 2026-10-03 02:51:27.005759327 +0300 effective_adaptive_train.py
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147   14079 2026-10-03 02:55:14.634770527 +0300 failed_window.pt
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    3954 2026-10-03 02:51:27.716759362 +0300 manifest.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     360 2026-10-03 02:55:07.770770189 +0300 optimizer_status.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     573 2026-10-03 02:51:22.876759124 +0300 pre_acceleration_rollback.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147    1000 2026-10-03 02:55:14.635770527 +0300 state.json
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147  234432 2026-10-03 02:51:27.814759367 +0300 trace.npz
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147       0 2026-09-29 13:08:42.745577949 +0300 .training.lock
+-rw-rw-r--  1 suchotin dpt_yandex_search_tech_multisearch_vision_neural_dep23567_dep58147     674 2026-10-03 02:51:26.989759327 +0300 training_policy.json
+=== state.json
+{
+  "status": "stopped",
+  "pid": 827016,
+  "updated_unix": 1790985314.63708,
+  "accepted_tau_s": 1431.6584472656264,
+  "accepted_churkin_s": 1433.6584472656264,
+  "windows": 224,
+  "target_tau_s": 1466.600075,
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N2p5",
+  "error": "RuntimeError: Window failed physical/residual acceptance; accepted history preserved",
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 1e-07,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 2,
+    "promotions": 0,
+    "window_t0": 1431.658447265626,
+    "physical_failure": "forward_flow",
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "97ad384567efd2f4c16d4b39c56a4e034fc82dcd9d31f49f62319483596cd441"
+  },
+  "acceptance_target": 1e-07
+}=== acceptance_policy.json
+{
+  "name": "five-failures-unbounded-125-v1",
+  "initial_target": 1e-07,
+  "current_target": 1e-07,
+  "attempts_before_raise": 5,
+  "ceiling": null,
+  "sequence": "1, 2, 5 times powers of ten",
+  "consecutive_failures": 0,
+  "total_residual_failures": 2,
+  "promotions": 0,
+  "window_t0": 1431.658447265626,
+  "physical_failure": "forward_flow",
+  "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+  "effective_train_sha256": "97ad384567efd2f4c16d4b39c56a4e034fc82dcd9d31f49f62319483596cd441"
+}=== manifest.json
+{
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_K20_N2p5",
+  "source_signature": {
+    "case_config.json": "79bdbb4f58bed36eeb93a5e2506f63a2b4bc735ab84094a00b3e41761f4f2287",
+    "read_strict_xlsx.py": "d6813eafd6d185bd0a5ad84364919cb4459f8adddf8a6e713d4ddf2a2eec050a",
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "526cf5a812a4102873c2cc1cbca21bf36f7e9a42a83625004b86326b12ec139a",
+    "full_momentum.py": "7cf75e655698088162736420cb3c4f95e61439be5b6bcf2d3b657628862b030c",
+    "run_cold.py": "9dd979e73281444ee7f12dd28c8ff2ca55139209ef68ea345f2d7cc656294465",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc2.5-Transient-Water-Vertical.xlsx": "01ae72369d637468035bfa09bec0e8225d21b528df7ef0f5484ded1bce8aef2f"
+  },
+  "scenario": "cold_ramp",
+  "momentum_flux_coefficient": 1.0,
+  "target": 1e-07,
+  "duration": 1466.600075,
+  "case": "K20_N2p5",
+  "pressure_drop_Pa": 120000.0,
+  "nspc_nominal": 2.5,
+  "nspc_effective": 2.499577888795875,
+  "inlet_enthalpy_J_kg": 665626.7042,
+  "device": "cuda",
+  "active_friction_model": "blasius",
+  "pressure_boundary": "large_plena",
+  "reversible_coefficients": [
+    1.0,
+    -1.0
+  ],
+  "eos_model": "IAPWS-95",
+  "viscosity_model": "IAPWS R12-08",
+  "eos_table_sha256": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+  "eos_metadata": {
+    "format_version": 1,
+    "physics_id": "water25_iapws95_r1208_20260928_v1",
+    "pressure_MPa": 25.0,
+    "h_pc": 2152539.0,
+    "rho_pc": 317.0348,
+    "Cp_pc": 76444.66,
+    "beta_pc": 0.1285075,
+    "h_lo": -3.5292416188378857,
+    "h_hi": 3.621184256492754,
+    "temperature_K": [
+      280.0,
+      1173.0
+    ],
+    "enthalpy_J_kg": [
+      53115.42075433908,
+      4306656.069314565
+    ],
+    "density": "IAPWS-95 R6-95(2018)",
+    "viscosity": "IAPWS R12-08, industrial option without critical enhancement",
+    "interpolation": "C2 cubic rho(h*), analytic chi from same cubic; C2 cubic log(mu)",
+    "accepted_domain": "Only h_lo <= h* <= h_hi; guards outside are not physical EOS",
+    "parameter_box": {
+      "N_SPC": [
+        0.5,
+        2.5
+      ],
+      "K_out": [
+        2.0,
+        20.0
+      ],
+      "Q10_W": [
+        21336.0,
+        106680.0
+      ]
+    },
+    "parameter_note": "Bounds are unchanged; EOS is a 25 MPa isobar. All cold inlets covered. A future trajectory must still pass the enthalpy-domain audit.",
+    "sources": [
+      "https://iapws.org/technical-guidance/release/IAPWS-95",
+      "https://iapws.org/technical-guidance/release/viscosity"
+    ],
+    "versions": {
+      "iapws": "1.5.5",
+      "numpy": "2.4.4",
+      "scipy": "1.17.1",
+      "python": "3.14.4"
+    }
+  },
+  "kin": 20.0,
+  "kout": 20.0,
+  "eos_hstar_bounds": [
+    -3.5292416188378857,
+    3.621184256492754
+  ],
+  "time_origin": "tau=0 is Churkin t=2 s",
+  "power": "Excel ramp; final power held beyond the table",
+  "initial_window": 0.25,
+  "max_window": 8.0,
+  "min_window": 0.0078125,
+  "lbfgs": 1800,
+  "rounds": 4,
+  "lm_evals": 240,
+  "pid": 827016,
+  "acceptance_policy": {
+    "name": "five-failures-unbounded-125-v1",
+    "initial_target": 1e-07,
+    "current_target": 1e-07,
+    "attempts_before_raise": 5,
+    "ceiling": null,
+    "sequence": "1, 2, 5 times powers of ten",
+    "consecutive_failures": 0,
+    "total_residual_failures": 2,
+    "promotions": 0,
+    "window_t0": 1431.658447265626,
+    "physical_failure": null,
+    "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+    "effective_train_sha256": "97ad384567efd2f4c16d4b39c56a4e034fc82dcd9d31f49f62319483596cd441"
+  },
+  "acceptance_target": 1e-07
+}=== superseded_by.json
+cat: churkin_matrix_20260929/K20_N2p5/blasius/results/superseded_by.json: No such file or directory
+=== pre_acceleration_rollback.json
+{
+  "case": "K20_N2p5",
+  "backup": "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N2p5/blasius/results/before_k20_acceleration_1790937411873191541",
+  "archive": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/archived_acceleration_1790985081084348777/K20_N2p5/blasius",
+  "checkpoint_sha256": "97a194a4565fc22814b550cc0f9461219baa8f8976f84e5c1c580a749b3d4197",
+  "restored_churkin_s": 1433.658447265626,
+  "runner": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py"
+}
+=== launch.json
+{
+  "pid": 827016,
+  "command": [
+    "/home/suchotin/pinn/.venv/bin/python",
+    "-u",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py",
+    "--bundle",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N2p5/blasius",
+    "--output",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N2p5/blasius/results",
+    "--duration",
+    "1466.600075",
+    "--target",
+    "1e-07",
+    "--attempts",
+    "5"
+  ],
+  "physical_gpu": 2,
+  "started_unix": 1790985082.9093401,
+  "previous_pid": 352526,
+  "log": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/K20_N2p5_blasius_restored.log",
+  "acceptance_ceiling": null,
+  "attempts_before_raise": 5,
+  "status": "starting",
+  "resumed_from_churkin_s": 1433.658447265626,
+  "resume_report": "/home/suchotin/pinn/Supercritical_stability_PINN/optimizer_rollback_20261001/resumed.json",
+  "log_offset": 0,
+  "nncg_deployment": "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/deployment.json",
+  "extra_optimizer": "NNCG",
+  "nncg_seconds": 180.0,
+  "rollback_report": "/home/suchotin/pinn/Supercritical_stability_PINN/acceleration_restore_all_20261003/rollback.json"
+}
+=== proc 827016
+cat: /proc/827016/stat: No such file or directory
+
+bash: line 1: /proc/827016/cmdline: No such file or directory

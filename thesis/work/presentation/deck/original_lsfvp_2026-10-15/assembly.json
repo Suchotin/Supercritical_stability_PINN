@@ -1,0 +1,12 @@
+{
+  "slide_count": 16,
+  "replaced_slide": 9,
+  "small_condition_edit": 10,
+  "existing_parts_changed": [
+    "[Content_Types].xml",
+    "ppt/slides/slide9.xml",
+    "ppt/slides/slide10.xml",
+    "ppt/slides/_rels/slide9.xml.rels"
+  ],
+  "source_sha256": "169df3f781dff4e541b4e001c823889fc20824e034d31bbe472184f904c1ec89"
+}

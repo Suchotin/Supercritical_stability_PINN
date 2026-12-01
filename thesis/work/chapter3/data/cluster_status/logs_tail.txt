@@ -1,0 +1,33 @@
+######## K20_N2p0
+ipy": "1.17.1", "python": "3.14.4"}}, "kin": 20.0, "kout": 20.0, "eos_hstar_bounds": [-3.5292416188378857, 3.621184256492754], "time_origin": "tau=0 is Churkin t=2 s", "power": "Excel ramp; final power held beyond the table", "initial_window": 0.25, "max_window": 8.0, "min_window": 0.0078125, "lbfgs": 1800, "rounds": 4, "lm_evals": 240, "pid": 827015, "accepted_tau_s": 1721.1120481491419}
+  resume failed-window weights: held-out loss=7.089489e-08
+{"t0": 1721.1120481491419, "t1": 1721.1214337349268, "loss": 7.089489261081377e-08, "parts": [2.397156702657955e-08, 4.53762926990847e-08, 1.318061040561618e-11], "maximum": [0.0006690185386823492, 0.0007513897809291361, 5.803486929919332e-06], "seconds": 1.3432304859161377, "extra_optimizer": null, "optimizer_policy": "original-lbfgs-with-nncg-instead-of-lm-v1", "warm_started_failed_window": true, "optimization_goal": 2e-07, "fresh_audit": {"finite": true, "loss": 7.076404248156522e-08, "parts": [2.3951593194908708e-08, 4.5212108985329574e-08, 1.2740079954151289e-11], "maximum": [0.0006690185386823492, 0.0007513897809291361, 5.80646353703661e-06], "hstar_min": -1.8299154861131548, "hstar_max": 1.6635396316431157, "inside_tabulated_EOS": true, "forward_flow": false, "min_flow_kg_s": -6.905708531186468e-06, "convective_dp_Pa": [9285.178219819138, 9288.710881460944, 9292.715944034886], "times": 99}, "accepted": false, "nt": 32, "acceptance_target": 2e-07, "acceptance_ceiling": null, "residual_failures_since_raise": 0, "total_tolerance_promotions": 0, "physical_failure_reason": "forward_flow"}
+Traceback (most recent call last):
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py", line 23, in <module>
+    run_adaptive.main()
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/adaptive_acceptance_20260930/run_adaptive.py", line 65, in main
+    core.run_training(output, duration=args.duration, target=gate.current, resume=not args.fresh,
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929/run_cold.py", line 120, in run_training
+    return _train(output, duration, target, resume, ns, device, initial_window,
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929/results_cold_plena_eos95/effective_adaptive_train.py", line 95, in _train
+    raise RuntimeError('Window failed physical/residual acceptance; accepted history preserved')
+RuntimeError: Window failed physical/residual acceptance; accepted history preserved
+
+######## K20_N2p5
+ 536, "accepted_steps": 530, "stop": "wall_budget", "error": null, "initial_selection_loss": 0.00015886304746999283, "selection_loss": 0.00015886304746999283, "training_loss": 0.00015886304746999283, "control_loss": 0.00013624502079255524, "seconds": 180.01107867388055, "budget_seconds": 180.0, "calls": {"value": 5588, "gradient": 536, "hvp": 4600}, "last_step": {"iteration": 535, "accepted": true, "loss": 1588.6304735767908, "next_loss": 1588.6304735767908, "gradient_norm": 177788.11712438712, "damping": 1e+20, "alpha": 0.0009765625, "damping_retry": 0, "line_search_evaluations": 11, "hvp_calls": 2, "seconds": 0.141643560025841, "cg": 0, "cg_status": "converged", "cg_residual": 0.028411793735162196, "cg_relative": 1.598070455703418e-07}}, "optimizer_policy": "original-lbfgs-with-nncg-instead-of-lm-v1", "warm_started_failed_window": true, "optimization_goal": 1e-07, "fresh_audit": {"finite": true, "loss": 0.0001317102769688842, "parts": [5.4847377456635967e-05, 4.010833029245157e-05, 9.806784546932393e-08], "maximum": [0.10421212462310632, 0.05894286226748812, 0.0005554808986244689], "hstar_min": -2.321045707834073, "hstar_max": 1.9465962653895876, "inside_tabulated_EOS": true, "forward_flow": false, "min_flow_kg_s": -0.00021153806630960274, "convective_dp_Pa": [9201.881958506629, 9202.936003881361, 9203.907081722815], "times": 99}, "accepted": false, "nt": 32, "acceptance_target": 1e-07, "acceptance_ceiling": null, "residual_failures_since_raise": 0, "total_tolerance_promotions": 0, "physical_failure_reason": "forward_flow"}
+Traceback (most recent call last):
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/friction_nncg_20261002/run_nncg.py", line 23, in <module>
+    run_adaptive.main()
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/adaptive_acceptance_20260930/run_adaptive.py", line 65, in main
+    core.run_training(output, duration=args.duration, target=gate.current, resume=not args.fresh,
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N2p5/blasius/run_cold.py", line 120, in run_training
+    return _train(output, duration, target, resume, ns, device, initial_window,
+  File "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N2p5/blasius/results/effective_adaptive_train.py", line 95, in _train
+    raise RuntimeError('Window failed physical/residual acceptance; accepted history preserved')
+RuntimeError: Window failed physical/residual acceptance; accepted history preserved
+
+######## K20_N1p5 (last lines)
+convective_dp_Pa": [9029.60577630533, 9035.108907668271, 9041.505140243667], "times": 99}, "accepted": true, "nt": 32, "acceptance_target": 2e-05, "acceptance_ceiling": null, "residual_failures_since_raise": 0, "total_tolerance_promotions": 7, "physical_failure_reason": null}
+  polish 1: original held-out loss=2.048e-05 (1800 итераций)
+  polish 2: original held-out loss=1.990e-05 (600 итераций)
+{"t0": 1197.2498240921582, "t1": 1197.2618847028798, "loss": 1.9902479889523383e-05, "parts": [5.240726510008969e-06, 1.882148135841822e-05, 5.143095148167689e-10], "maximum": [0.016796117293608907, 0.0114814026749372, 3.538838160855559e-05], "seconds": 383.41605710983276, "extra_optimizer": null, "optimizer_policy": "original-lbfgs-with-nncg-instead-of-lm-v1", "warm_started_failed_window": false, "optimization_goal": 2e-05, "fresh_audit": {"finite": true, "loss": 1.9970643618969813e-05, "parts": [5.317172031584086e-06, 1.8652519825935667e-05, 5.0198214169039e-10], "maximum": [0.016796117293608907, 0.01148179003924372, 3.536492241198124e-05], "hstar_min": -1.4242018534243448, "hstar_max": 2.083883705816125, "inside_tabulated_EOS": true, "forward_flow": true, "min_flow_kg_s": 0.016000627561717006, "convective_dp_Pa": [9029.605776305338, 9035.64934446699, 9041.845077272907], "times": 99}, "accepted": true, "nt": 32, "acceptance_target": 2e-05, "acceptance_ceiling": null, "residual_failures_since_raise": 0, "total_tolerance_promotions": 7, "physical_failure_reason": null}

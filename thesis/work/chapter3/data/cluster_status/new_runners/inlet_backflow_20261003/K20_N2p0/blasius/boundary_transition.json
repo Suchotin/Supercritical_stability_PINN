@@ -1,0 +1,22 @@
+{
+  "parent_output": "/home/suchotin/pinn/Supercritical_stability_PINN/cold_plenum_iapws95_20260929/results_cold_plena_eos95",
+  "parent_physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1",
+  "physics_id": "v13_full_momentum_plena_iapws95_25mpa_20260929_v1_inlet_backflow_v2_signed_donor",
+  "parent_source_signature": {
+    "physical_eos.py": "5920401d4910242e3454fadf546715e9ab02343ec66521f795254d14c4b87991",
+    "water25_iapws95.npz": "3a2a758a5dd9267bfb4d31d5852b11fc0d8af4bd6e63f9fc7b86a1cc96b274eb",
+    "pinn_v13_cold_iapws95.ipynb": "d0a438560242f18ebb38fef639462d5fc70793df32278fd4115da4eebe16fb00",
+    "full_momentum.py": "6f7705cfdb62f21d8166d64133cda1dba002da3ac37da33396b4108d665a2805",
+    "run_cold.py": "387e9c8c21773adefb121700645cb7534a27f1460521e93ca42e825447c7a9b9",
+    "v13_exact_profile_cache.py": "e0f4b35a524cce1c64c48d46cb205abafe6875ad2fe1f893c9ebbd78167913dc",
+    "v13_cubic_25mpa.npz": "4b2f30e776f1f445c2206d4b520d784f062d0e8cfe0f5134ae13721adc94fafc",
+    "Churkin-Kout20-Nspc2.0-Transient-Water-Vertical.xlsx": "c7972aa6f76a944928d65b876a37f284801ad8f45e655bde8478ed828239ddeb"
+  },
+  "parent_checkpoint_sha256": "0d01081f250daaba761abd9446831b9e6fde73e6f5af4676aeb5de1e02fb1b6b",
+  "parent_failed_sha256": "3670097e5dc79effe79df5fdec235ca91dddc8075d58d2f29668b7432680be8e",
+  "parent_trace_sha256": "8e7b0cc3d896361364a544d343721c105dfb7c466e19f0b7762db90c7064c2ad",
+  "inherited_churkin_s": 1723.1120481491419,
+  "inherited_windows": 658,
+  "method": "Exact inherited neural prefix; new operator equals parent for supported forward flow",
+  "created_unix": 1791041907.9646618
+}

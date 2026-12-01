@@ -1,0 +1,83 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <LINK rel="shortcut icon" type="image/x-icon" href="https://dlib.rsl.ru/favicon.ico" />
+    <title>Просмотр документа</title>
+    <meta name="google-site-verification" content="f1g8eEuuo29HDWSC-T-lZvJ6TOdxxA-d0lxqyiJ0u3o" />
+    <link rel="stylesheet" type="text/css" href="/css/jqueryui/overcast/jquery-ui-1.8.9.custom.css" />
+    <link rel="stylesheet" type="text/css" href="/css/viewer/main.css" />
+    <link rel="stylesheet" type="text/css" href="/css/infoForm.css" />
+    <link rel="stylesheet" type="text/css" href="/css/downloadConfirm.css" />
+    <link rel="stylesheet" type="text/css" href="/css/loaderMobile.css" />
+    <script type="text/javascript" src="/js/libs/jquery-1.7.2.min.js"></script>
+    <script type="text/javascript" src="/js/libs/jquery-ui-1.8.19.custom.min.js"></script>
+    <script type="text/javascript" src="https://search.rsl.ru/js/serviceMenu.js"></script>
+
+    <style>
+        .maincontainer, .logo {
+            display: none;
+        }
+    </style>
+</head>
+
+<body style="overflow-y: auto;">
+    <div class="logo" id="logoBlock">
+        <a id="logoImage" title="Российская Государственная Библиотека" href="/"><img src="/i/logo.png" alt="РГБ" /></a>
+        <div class="logoText">
+            <span class="logoName">РОССИЙСКАЯ ГОСУДАРСТВЕННАЯ БИБЛИОТЕКА</span>
+            <br />
+            <a class="captionLogo" href="/">Просмотр документа</a>
+        </div>
+    </div>
+
+<div class="menu-wrapper-block">
+    </div>
+
+	<div class="maincontainer">
+<h1 class="notFound">Документ не найден</h1>
+<div class="line"></div>
+<div class="text_block">
+    <p>
+        Не удалось найти документ с таким идентификатором. Попробуйте поискать другие документы.
+    </p>
+    <p>
+        <a class="searchLink" href="http://search.rsl.ru">search.rsl.ru</a>
+    </p>
+</div>
+<div class="line"></div>
+	</div>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            location.href = location.href.replace('https://dlib.rsl.ru/', 'https://viewer.rsl.ru/rsl');
+        });
+
+
+    <!-- Yandex.Metrika counter -->
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter963545 = new Ya.Metrika({id:963545,
+                        clickmap:true,
+                        trackLinks:true, webvisor:true});
+            } catch(e) {}
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = (d.location.protocol == "https:" ? "https:" : "http:") + "//mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+    </script>
+    <noscript><div><img src="//mc.yandex.ru/watch/963545" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+        
+</body>
+</html>

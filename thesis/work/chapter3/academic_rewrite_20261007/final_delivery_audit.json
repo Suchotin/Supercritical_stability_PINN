@@ -1,0 +1,37 @@
+{
+  "output": "/Users/suchotin/pinn/thesis/review/ВКР_переработанная_верификация_2026-10-07.docx",
+  "sha256": "60db8bac46272bcde8f2efdb7245b60e4ab453f88b39ef28ae63d8b056c8bb0f",
+  "final_render": "render_final_v4",
+  "page_count": 103,
+  "visual_review": {
+    "coverage": "All 103 pages reviewed across render iterations; unchanged pages verified pixel-identical to reviewed predecessors.",
+    "final_changed_pages_vs_v3": [
+      98,
+      99
+    ],
+    "final_changed_pages_inspected": [
+      98,
+      99
+    ],
+    "blocking_layout_findings": []
+  },
+  "scientific_review": {
+    "trajectory_cases": 8,
+    "field_and_restart_cases": 7,
+    "missing_field_case": "Kout=2,Nspc=1.5",
+    "restart_initial_states": 17,
+    "restart_integrations_including_controls": 51,
+    "manufactured_solution_cases": 8,
+    "manufactured_solution_meshes_per_case": 5,
+    "chapter3_figures": 16,
+    "chapter3_tables": 16,
+    "new_training": false,
+    "experiments": "Local numerical verification of archived fixed series, not experimental validation against physical measurements."
+  },
+  "original_preserved_sha256": "7b4391da95dc737696185eea1627ba9b956606d7717b6a92cd8de43084e491e5",
+  "limitations": [
+    "Kout=2 has no locally available field export; remote access failed, so field/restart/balance checks are explicitly unavailable.",
+    "Late oscillatory fidelity is not established by the accepted training loss.",
+    "No nonlinear Hopf continuation or Lyapunov coefficient evaluation was performed."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "parent_hashes": {
+    "friction_nncg_20261002/run_nncg.py": "37f06d23feb9559f1c087029c532bcbfc02ffdd6abe34621a8e0ae416914039d",
+    "friction_nncg_20261002/nncg_polish.py": "ad019e9f7ae6b1a6b782587029adece85a70f4e76149ddf52095770f44bad073",
+    "friction_nncg_20261002/v13_nncg.py": "ff927a3f28bf52ad6e49518fb924d1da2b23417b84a80220c974e9be07135bc8",
+    "training_resume_20260929/resume_policy.py": "05c66791267d64e62190f7102f1d77e2dfea733a25f0567a72b87c4449cc86eb",
+    "adaptive_acceptance_20260930/run_adaptive.py": "de106013b76683f465562ed53d6eb8516983f7f731c3134e8e57d7c8f6c653f6",
+    "adaptive_acceptance_20260930/adaptive_gate.py": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2"
+  },
+  "current_hashes": {
+    "friction_nncg_20261002/run_nncg.py": "37f06d23feb9559f1c087029c532bcbfc02ffdd6abe34621a8e0ae416914039d",
+    "friction_nncg_20261002/nncg_polish.py": "ad019e9f7ae6b1a6b782587029adece85a70f4e76149ddf52095770f44bad073",
+    "friction_nncg_20261002/v13_nncg.py": "ff927a3f28bf52ad6e49518fb924d1da2b23417b84a80220c974e9be07135bc8",
+    "training_resume_20260929/resume_policy.py": "05c66791267d64e62190f7102f1d77e2dfea733a25f0567a72b87c4449cc86eb",
+    "adaptive_acceptance_20260930/run_adaptive.py": "de106013b76683f465562ed53d6eb8516983f7f731c3134e8e57d7c8f6c653f6",
+    "adaptive_acceptance_20260930/adaptive_gate.py": "78a2245718bf3876534bab3105a52d6accec8d8e21901c2fc24c1027515760d9"
+  },
+  "only_runtime_change": "adaptive physical gate: forward_flow -> boundary_flow_supported"
+}

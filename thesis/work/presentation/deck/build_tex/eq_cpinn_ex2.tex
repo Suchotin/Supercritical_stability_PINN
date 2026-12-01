@@ -1,0 +1,21 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+\color{ink}$\displaystyle \begin{aligned}
+        \mathcal L(\Theta_2)=\;&W_u\,\frac{1}{N_u}\sum_{i}\bigl(u_2(z^i,0)-u_0(z^i)\bigr)^2&&(1)\\
+        +\;&W_{\mathcal F}\,\frac{1}{N_{\mathcal F}}\sum_{i}\Bigl(\frac{\partial u_2}{\partial t}
+            +\frac{\partial f(u_2)}{\partial z}-q\Bigr)^2_{(z^i,\,t^i)}&&(2)\\
+        +\;&W_I\,\frac{1}{N_I}\Bigl[\sum_{i}\bigl(f(u_2)-f(u_1)\bigr)^2_{(z_1,\,t^i)}
+            +\sum_{i}\bigl(f(u_2)-f(u_3)\bigr)^2_{(z_2,\,t^i)}\Bigr]&&(3)\\
+        +\;&W_I\,\frac{1}{N_I}\Bigl[\sum_{i}\frac{(u_2-u_1)^2}{4}\Big|_{(z_1,\,t^i)}
+            +\sum_{i}\frac{(u_2-u_3)^2}{4}\Big|_{(z_2,\,t^i)}\Bigr]&&(4)
+        \end{aligned}$
+\end{document}

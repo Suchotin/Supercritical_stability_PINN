@@ -1,0 +1,15 @@
+{
+  "name": "five-failures-unbounded-125-v1",
+  "initial_target": 1e-07,
+  "current_target": 2e-06,
+  "attempts_before_raise": 5,
+  "ceiling": null,
+  "sequence": "1, 2, 5 times powers of ten",
+  "consecutive_failures": 0,
+  "total_residual_failures": 128,
+  "promotions": 4,
+  "window_t0": 1270.904296875066,
+  "physical_failure": null,
+  "policy_sha256": "fb2321eeb1cf74b7af5ef8e9170fc32e062e0d262be21696441bea50302760f2",
+  "effective_train_sha256": "a472e302e566fd73cecdf6ade06dcb05d20e3b5ef77aa591b5e0e26fc69f618b"
+}

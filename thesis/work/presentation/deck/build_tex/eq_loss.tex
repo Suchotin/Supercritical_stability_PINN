@@ -1,0 +1,16 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+\color{ink}$\displaystyle \mathcal L(\theta)=\frac{\mathcal L_r(\theta)}{\mathcal L_{r,\mathrm{acc}}}
+        +\Bigl(\frac{e_h}{10^{-3}\,\Delta\hat h_k}\Bigr)^2
+        +\Bigl(\frac{e_I}{10^{-3}\,\Delta\hat I_k}\Bigr)^2
+        +\Bigl(\frac{e_G}{\varepsilon_G}\Bigr)^2$
+\end{document}

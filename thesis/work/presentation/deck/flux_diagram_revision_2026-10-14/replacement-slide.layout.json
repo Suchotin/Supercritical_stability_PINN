@@ -1,0 +1,1007 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/5rxd2a",
+    "id": "5rxd2a",
+    "slide": 1,
+    "layoutId": "ec6fe2d0-a9e1-4dd5-bbb8-e03a18d15930",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "e9ec4ce4-d2c2-41f9-88fc-e57d923b4a1d",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "Montserrat"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "ec6fe2d0-a9e1-4dd5-bbb8-e03a18d15930",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "e9ec4ce4-d2c2-41f9-88fc-e57d923b4a1d",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "e9ec4ce4-d2c2-41f9-88fc-e57d923b4a1d",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0byx0vm9",
+      "id": "1",
+      "name": "point-heading",
+      "bbox": [
+        68,
+        129,
+        618,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Поточечная невязка (PINN) в точке zᵢ",
+      "textPreview": "Поточечная невязка (PINN) в точке zᵢ",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Поточечная невязка (PINN) в точке zᵢ"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Поточечная невязка (PINN) в точке zᵢ",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Поточечная невязка",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " (PINN) в точке ",
+              "anchor": 1,
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "index": 3,
+              "text": "zᵢ",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/ql4bqp8b",
+      "id": "2",
+      "bbox": [
+        89,
+        166,
+        377.78,
+        59.36
+      ],
+      "alt": "eq_res_point",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "ea279404-5761-4875-8273-dced737f7935",
+        "contentType": "image/png",
+        "byteLength": 24303
+      }
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e9wfy54j",
+      "id": "3",
+      "name": "point-explanation",
+      "bbox": [
+        68,
+        232,
+        620,
+        49
+      ],
+      "geometry": "rect",
+      "text": "Малость невязки в точках коллокации не гарантирует выполнения баланса между ними.",
+      "textPreview": "Малость невязки в точках коллокации не гарантирует выполнения баланса между ними.",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Малость невязки в точках коллокации не гарантирует выполнения баланса"
+          },
+          {
+            "index": 2,
+            "text": "между ними."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Малость невязки в точках коллокации не гарантирует выполнения баланса между ними.",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Малость невязки в точках коллокации не гарантирует выполнения баланса между ними.",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/907exk36",
+      "id": "4",
+      "name": "fv-heading",
+      "bbox": [
+        68,
+        292,
+        618,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Конечно-объёмная невязка для объёма j",
+      "textPreview": "Конечно-объёмная невязка для объёма j",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Конечно-объёмная невязка для объёма j"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Конечно-объёмная невязка для объёма j",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 18.67,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Конечно-объёмная невязка",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " для объёма ",
+              "anchor": 1,
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "index": 3,
+              "text": "j",
+              "fontSize": 18.67,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "italic": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/lcfup4ry",
+      "id": "5",
+      "bbox": [
+        89,
+        333,
+        500.87,
+        47.07
+      ],
+      "alt": "eq_res_fv",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "3118f651-14b1-499c-9f86-18c71553a2d5",
+        "contentType": "image/png",
+        "byteLength": 24327
+      }
+    },
+    {
+      "order": 6,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/yp4bup8n",
+      "id": "6",
+      "bbox": [
+        89,
+        386,
+        348.53,
+        37.39
+      ],
+      "alt": "eq_source",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "0f8f8802-360e-4565-995c-58d54102d0e5",
+        "contentType": "image/png",
+        "byteLength": 21832
+      }
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/mdgf254f",
+      "id": "7",
+      "name": "shared-flux-explanation",
+      "bbox": [
+        68,
+        433,
+        615,
+        52
+      ],
+      "geometry": "rect",
+      "text": "Поток определяется по противопоточной схеме и входит в соседние балансы с противоположными знаками.",
+      "textPreview": "Поток определяется по противопоточной схеме и входит в соседние балансы с противоположными знаками.",
+      "resolvedFontSize": 17.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 17.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Поток определяется по противопоточной схеме и входит в соседние"
+          },
+          {
+            "index": 2,
+            "text": "балансы с противоположными знаками."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Поток определяется по противопоточной схеме и входит в соседние балансы с противоположными знаками.",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Поток определяется по противопоточной схеме и входит в соседние балансы ",
+              "anchor": 1,
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "index": 2,
+              "text": "с противоположными знаками",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB"
+            },
+            {
+              "index": 3,
+              "text": ".",
+              "anchor": 1,
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/gv2tkvq9",
+      "id": "8",
+      "bbox": [
+        89,
+        487,
+        453.03,
+        68.6
+      ],
+      "alt": "eq_res_sum",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "02b644f9-6794-4119-96cd-a83b28aaae6f",
+        "contentType": "image/png",
+        "byteLength": 32903
+      }
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/w3ix8fmh",
+      "id": "9",
+      "name": "global-defect",
+      "bbox": [
+        68,
+        570,
+        620,
+        76
+      ],
+      "geometry": "rect",
+      "text": "Дефект общего баланса энергии равен сумме локальных невязок. Для массы справедливо аналогичное равенство.",
+      "textPreview": "Дефект общего баланса энергии равен сумме локальных невязок. Для массы справедливо аналогичное равенство.",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 16,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Дефект общего баланса энергии равен сумме локальных невязок. Для массы"
+          },
+          {
+            "index": 2,
+            "text": "справедливо аналогичное равенство."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Дефект общего баланса энергии равен сумме локальных невязок. Для массы справедливо аналогичное равенство.",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 16,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Дефект общего баланса энергии",
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#0055BB"
+            },
+            {
+              "index": 2,
+              "text": " равен сумме локальных невязок. Для массы справедливо аналогичное равенство.",
+              "anchor": 1,
+              "fontSize": 16,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/503a1kbm",
+      "id": "10",
+      "bbox": [
+        712,
+        126,
+        530,
+        335.4
+      ],
+      "alt": "Общая грань и единый поток энергии; локальные виртуальные объёмы LSFVP-PINN. На рисунке расшифрованы R_i, R_j, Φ_f, G_f, h_f и условные обозначения.",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "a96b44d8-9792-42d9-b023-026764775a13",
+        "contentType": "image/png",
+        "byteLength": 219209
+      }
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vqh0vehc",
+      "id": "11",
+      "name": "diagram-caption",
+      "bbox": [
+        710,
+        466,
+        532,
+        34
+      ],
+      "geometry": "rect",
+      "text": "Рисунок 9 — Формирование потоков на гранях.\nСхема б — по описанию Zhang и др. (2026)",
+      "textPreview": "Рисунок 9 — Формирование потоков на гранях. | Схема б — по описанию Zhang и др. (2026)",
+      "resolvedFontSize": 13.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 13.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "center",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Рисунок 9 — Формирование потоков на гранях."
+          },
+          {
+            "index": 2,
+            "text": "Схема б — по описанию Zhang и др. (2026)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Рисунок 9 — Формирование потоков на гранях.",
+          "resolvedTextStyle": {
+            "fontSize": 13.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Рисунок 9 — Формирование потоков на гранях.",
+              "fontSize": 13.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        },
+        {
+          "index": 2,
+          "text": "Схема б — по описанию Zhang и др. (2026)",
+          "resolvedTextStyle": {
+            "fontSize": 13.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Схема б — по описанию Zhang и др. (2026)",
+              "fontSize": 13.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "center"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wrqh4jyh",
+      "id": "12",
+      "name": "lsfvp-heading",
+      "bbox": [
+        711,
+        510,
+        532,
+        26
+      ],
+      "geometry": "rect",
+      "text": "LSFVP-PINN: баланс вокруг частицы",
+      "textPreview": "LSFVP-PINN: баланс вокруг частицы",
+      "resolvedFontSize": 17.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 17.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "LSFVP-PINN: баланс вокруг частицы"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "LSFVP-PINN: баланс вокруг частицы",
+          "resolvedTextStyle": {
+            "anchor": 1,
+            "fontSize": 17.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left",
+            "verticalAlignment": "top",
+            "wrap": "square",
+            "autoFit": "none",
+            "insets": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "LSFVP-PINN",
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#0055BB",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": ": баланс вокруг частицы",
+              "anchor": 1,
+              "fontSize": 17.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left",
+              "verticalAlignment": "top",
+              "wrap": "square",
+              "autoFit": "none",
+              "insets": {
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xszixoz2",
+      "id": "13",
+      "name": "source-free-note",
+      "bbox": [
+        711,
+        539,
+        532,
+        23
+      ],
+      "geometry": "rect",
+      "text": "Для закона сохранения без источника:",
+      "textPreview": "Для закона сохранения без источника:",
+      "resolvedFontSize": 15.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Для закона сохранения без источника:"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Для закона сохранения без источника:",
+          "resolvedTextStyle": {
+            "fontSize": 15.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Для закона сохранения без источника:",
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/t4na54bi",
+      "id": "14",
+      "bbox": [
+        787.18,
+        562,
+        381.64,
+        66.48
+      ],
+      "alt": "eq_res_lsfvp",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "bf062f1c-e75f-4db3-b375-a2768c6840bd",
+        "contentType": "image/png",
+        "byteLength": 34092
+      }
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/juh0zyx8",
+      "id": "15",
+      "name": "lsfvp-flux-explanation",
+      "bbox": [
+        711,
+        644,
+        528,
+        45
+      ],
+      "geometry": "rect",
+      "text": "Потоки в центрах граней восстанавливаются методом наименьших квадратов.",
+      "textPreview": "Потоки в центрах граней восстанавливаются методом наименьших квадратов.",
+      "resolvedFontSize": 15.33,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 15.33,
+        "typeface": "Montserrat",
+        "color": "#404040",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Потоки в центрах граней восстанавливаются методом наименьших"
+          },
+          {
+            "index": 2,
+            "text": "квадратов."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Потоки в центрах граней восстанавливаются методом наименьших квадратов.",
+          "resolvedTextStyle": {
+            "fontSize": 15.33,
+            "typeface": "Montserrat",
+            "color": "#404040",
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Потоки в центрах граней восстанавливаются методом наименьших квадратов.",
+              "fontSize": 15.33,
+              "typeface": "Montserrat",
+              "color": "#404040",
+              "alignment": "left"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

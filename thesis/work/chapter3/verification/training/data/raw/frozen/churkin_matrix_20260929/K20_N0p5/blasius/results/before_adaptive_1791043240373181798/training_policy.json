@@ -1,0 +1,16 @@
+{
+  "name": "original-lbfgs-with-nncg-instead-of-lm-v1",
+  "sha256": "ad019e9f7ae6b1a6b782587029adece85a70f4e76149ddf52095770f44bad073",
+  "inner_target_factor": 1.0,
+  "original_residual_steps": 1200,
+  "acceptance": "unchanged five-failure policy and physical gates",
+  "base_optimizer_sha256": "05c66791267d64e62190f7102f1d77e2dfea733a25f0567a72b87c4449cc86eb",
+  "nncg_sha256": "ff927a3f28bf52ad6e49518fb924d1da2b23417b84a80220c974e9be07135bc8",
+  "extra_optimizer": "NNCG",
+  "nncg_seconds": 180.0,
+  "nncg_rank": 32,
+  "nncg_refresh": 5,
+  "nncg_scale": 10000000.0,
+  "lbfgs": "unchanged original settings, including direct residual polish",
+  "windows": "unchanged"
+}

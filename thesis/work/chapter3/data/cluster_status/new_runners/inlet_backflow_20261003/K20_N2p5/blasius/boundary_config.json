@@ -1,0 +1,13 @@
+{
+  "model": "inlet_backflow_signed_donor_v2",
+  "inlet_density": "reservoir if Gin>=0; first CV if Gin<0",
+  "inlet_enthalpy_flux": "Gin*h_reservoir if Gin>=0; Gin*h_first_CV if Gin<0 (already present)",
+  "reversible_coefficients": [
+    1.0,
+    -1.0
+  ],
+  "irreversible_reverse_coefficient": "same K at the same physical boundary; explicit diagnostic assumption",
+  "outlet_backflow": "unsupported: no downstream reservoir enthalpy is specified",
+  "internal_transport": "G_L^+ + G_R^- and (Gh)_L^+ + (Gh)_R^- at reverse donor faces; exact legacy when both donors nonnegative",
+  "architecture": "unchanged continuous causal separable MLP; inherited history frozen"
+}

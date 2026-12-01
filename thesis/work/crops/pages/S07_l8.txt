@@ -1,0 +1,73 @@
+page 8/20 size=612x792 rotation=0
+IMAGE bbox=(230,84,338,148) 655x386px
+IMAGE bbox=(340,84,345,148) 32x385px
+IMAGE bbox=(374,84,482,148) 655x386px
+IMAGE bbox=(484,84,489,148) 32x385px
+DRAWING cluster=(131,80,208,150)
+DRAWING cluster=(218,82,357,160)
+DRAWING cluster=(374,84,482,148)
+TEXT (124,142,127,148) 0
+TEXT (124,132,127,138) 5
+TEXT (122,122,127,128) 10
+TEXT (122,112,127,118) 15
+TEXT (122,102,127,108) 20
+TEXT (122,92,127,99) 25
+TEXT (122,82,127,89) 30
+TEXT (149,153,191,160) Training duration
+TEXT (113,113,120,117) β
+TEXT (131,73,209,78) Regular training Curriculum training
+TEXT (118,164,206,184) (a) Curriculum regularization schematic
+TEXT (227,147,341,161) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (227,145,229,150) 0
+TEXT (227,135,229,140) 1
+TEXT (227,125,229,130) 2
+TEXT (227,115,229,120) 3
+TEXT (227,105,229,110) 4
+TEXT (227,95,229,100) 5
+TEXT (227,84,229,89) 6
+TEXT (216,114,227,118) x
+TEXT (349,145,357,150) 1.00
+TEXT (349,137,357,142) 0.75
+TEXT (349,129,357,134) 0.50
+TEXT (349,121,357,126) 0.25
+TEXT (346,113,354,118) 0.00
+TEXT (346,105,354,111) 0.25
+TEXT (346,98,354,103) 0.50
+TEXT (346,90,354,95) 0.75
+TEXT (346,82,354,87) 1.00
+TEXT (225,165,350,174) (b) Regular training PINN solution
+TEXT (268,175,308,184) for β = 30
+TEXT (371,147,485,161) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (371,145,373,150) 0
+TEXT (371,135,373,140) 1
+TEXT (371,125,373,130) 2
+TEXT (371,115,373,120) 3
+TEXT (371,105,373,110) 4
+TEXT (371,94,373,99) 5
+TEXT (371,84,373,89) 6
+TEXT (361,114,371,118) x
+TEXT (493,145,501,150) 1.00
+TEXT (493,137,501,142) 0.75
+TEXT (493,129,501,134) 0.50
+TEXT (493,121,501,126) 0.25
+TEXT (490,113,498,118) 0.00
+TEXT (490,105,498,111) 0.25
+TEXT (490,98,498,103) 0.50
+TEXT (490,90,498,95) 0.75
+TEXT (490,82,498,87) 1.00
+TEXT (378,164,486,174) (c) Curriculum training PINN
+TEXT (396,175,467,184) solution for β = 30
+TEXT (118,192,494,251) Figure 4: Schematic outlining curriculum regularization and example result for 1D convection from §3.1 The tra
+TEXT (144,269,468,298) Regular PINN Curriculum training 1D convection: β = 20 Relative error 7.50 × 10−1 9.84 × 10−3
+TEXT (249,291,457,310) Absolute error 4.32 × 10−1 5.42 × 10−3
+TEXT (144,308,457,327) 1D convection: β = 30 Relative error 8.97 × 10−1 2.02 × 10−2
+TEXT (249,320,457,339) Absolute error 5.42 × 10−1 1.10 × 10−2
+TEXT (144,337,457,356) 1D convection: β = 40 Relative error 9.61 × 10−1 5.33 × 10−2
+TEXT (249,349,457,368) Absolute error 5.82 × 10−1 2.69 × 10−2
+TEXT (118,372,494,391) Table 1: Training the PINN gradually on more difﬁcult problems improves performance. 1D convection example in 
+TEXT (108,417,506,482) regularization” method to warm start the NN training by ﬁnding a good initialization for the weights. Instead 
+TEXT (108,488,505,564) Figure 4 shows the training procedure for an example convection case ( §3.1) with β = 30. As Fig. 4(c) shows, 
+TEXT (108,571,504,647) Curriculum regularization also works well for the reaction example in §A. In this case, we start by training w
+TEXT (108,659,437,669) 5.2 Sequence-to-sequence learning vs learning the entire space-time solution
+TEXT (108,679,506,722) The original PINN approach of [28] trains the NN model to predict the entire space-time at once (i.e., predict
+TEXT (304,742,308,752) 8

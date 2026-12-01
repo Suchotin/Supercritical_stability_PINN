@@ -1,0 +1,17 @@
+{
+  "source": "/Users/suchotin/pinn/thesis/work/presentation/output/Prezentatsiya_VKR_editable_formulas_2026-10-15.pptx",
+  "source_sha256": "b167c9889dd347e0f304fa665774052eca0c01c3833493c1da6d87ea425dee53",
+  "font": "STIX Two Math",
+  "native_math_count": 25,
+  "changed_parts": [
+    "ppt/slides/slide5.xml",
+    "ppt/slides/slide6.xml",
+    "ppt/slides/slide7.xml",
+    "ppt/slides/slide8.xml",
+    "ppt/slides/slide9.xml",
+    "ppt/slides/slide10.xml",
+    "ppt/slides/slide11.xml",
+    "ppt/slides/slide13.xml",
+    "ppt/slides/slide14.xml"
+  ]
+}

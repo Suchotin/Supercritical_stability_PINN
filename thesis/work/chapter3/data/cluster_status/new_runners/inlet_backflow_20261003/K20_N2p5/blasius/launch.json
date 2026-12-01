@@ -1,0 +1,31 @@
+{
+  "case": "K20_N2p5",
+  "variant": "blasius",
+  "pid": 1176994,
+  "physical_gpu": 3,
+  "command": [
+    "/home/suchotin/pinn/.venv/bin/python",
+    "-u",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/inlet_backflow_20261003/friction_nncg_20261002/run_nncg.py",
+    "--bundle",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/inlet_backflow_20261003/K20_N2p5/blasius",
+    "--output",
+    "/home/suchotin/pinn/Supercritical_stability_PINN/inlet_backflow_20261003/K20_N2p5/blasius/results",
+    "--duration",
+    "1466.600075",
+    "--target",
+    "1e-07",
+    "--attempts",
+    "5",
+    "--device",
+    "cuda"
+  ],
+  "log": "/home/suchotin/pinn/Supercritical_stability_PINN/inlet_backflow_20261003/K20_N2p5/blasius/continuation.log",
+  "output": "/home/suchotin/pinn/Supercritical_stability_PINN/inlet_backflow_20261003/K20_N2p5/blasius/results",
+  "parent_output": "/home/suchotin/pinn/Supercritical_stability_PINN/churkin_matrix_20260929/K20_N2p5/blasius/results",
+  "started_unix": 1791042110.6402917,
+  "status": "starting",
+  "resumed_from_churkin_s": 1433.6584472656264,
+  "boundary_model": "inlet_backflow_signed_donor_v2",
+  "target": 1e-07
+}

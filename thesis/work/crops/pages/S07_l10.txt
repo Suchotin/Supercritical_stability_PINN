@@ -1,0 +1,66 @@
+page 10/20 size=612x792 rotation=0
+IMAGE bbox=(121,88,225,149) 655x386px
+IMAGE bbox=(227,88,232,149) 32x385px
+IMAGE bbox=(255,88,358,149) 655x386px
+IMAGE bbox=(360,88,365,149) 32x385px
+IMAGE bbox=(395,91,498,152) 655x386px
+IMAGE bbox=(500,91,505,152) 33x385px
+DRAWING cluster=(110,86,239,161)
+DRAWING cluster=(255,88,358,149)
+DRAWING cluster=(377,82,519,161)
+TEXT (119,149,228,162) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (119,147,121,152) 0
+TEXT (119,137,121,142) 1
+TEXT (119,127,121,132) 2
+TEXT (119,117,121,122) 3
+TEXT (119,108,121,113) 4
+TEXT (119,98,121,103) 5
+TEXT (119,88,121,93) 6
+TEXT (109,117,119,121) x
+TEXT (233,135,238,139) 0.2
+TEXT (233,122,238,127) 0.4
+TEXT (233,110,238,115) 0.6
+TEXT (233,98,238,103) 0.8
+TEXT (233,86,238,91) 1.0
+TEXT (124,165,227,174) (a) Exact solution for ρ = 5,
+TEXT (164,175,186,184) ν = 3
+TEXT (252,149,361,162) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (252,147,254,152) 0
+TEXT (252,137,254,142) 1
+TEXT (252,127,254,132) 2
+TEXT (252,117,254,122) 3
+TEXT (252,108,254,113) 4
+TEXT (252,98,254,103) 5
+TEXT (252,88,254,93) 6
+TEXT (242,117,252,121) x
+TEXT (366,135,371,139) 0.2
+TEXT (366,122,371,127) 0.4
+TEXT (366,110,371,115) 0.6
+TEXT (366,98,371,103) 0.8
+TEXT (366,86,371,91) 1.0
+TEXT (256,165,359,174) (b) Regular PINN prediction
+TEXT (277,175,338,184) for ρ = 5, ν = 3
+TEXT (392,152,501,166) 0.0 0.2 0.4 0.6 0.8 1.0 t
+TEXT (391,150,393,155) 0
+TEXT (391,140,393,145) 1
+TEXT (391,130,393,136) 2
+TEXT (391,120,393,126) 3
+TEXT (391,111,393,116) 4
+TEXT (391,101,393,107) 5
+TEXT (391,91,393,97) 6
+TEXT (381,120,392,124) x
+TEXT (507,137,512,143) 0.2
+TEXT (507,124,512,130) 0.4
+TEXT (507,112,512,117) 0.6
+TEXT (507,99,512,105) 0.8
+TEXT (391,165,505,174) (c) seq2seq PINN prediction for
+TEXT (424,175,472,184) ρ = 5, ν = 3
+TEXT (118,192,494,221) Figure 6: Predicting the entire state space vs seq2seq learning for 1D reaction-diffusion. The regular PINN is
+TEXT (107,266,338,276) 1) For 1D convection ( §3.1), higher β values from 30-40.
+TEXT (108,283,309,293) 2) For 1D reaction ( §A), ρ coefﬁcients from 5-10.
+TEXT (108,299,421,309) 3) For 1D reaction-diffusion ( §3.2), a ﬁxed ρ = 5 and ν coefﬁcients from 2-6.
+TEXT (108,316,504,414) For these cases, we ﬁnd that posing the problem as seq2seq learning results in signiﬁcantly lower error. The d
+TEXT (108,420,504,463) These initial results are promising, and further developments may lead to still better ways of using PINNs and
+TEXT (108,495,188,507) 6 Conclusions
+TEXT (108,525,506,722) PINNs—and SciML more generally—hold great promise for expanding the scope of ML methodology to important probl
+TEXT (301,742,311,752) 10

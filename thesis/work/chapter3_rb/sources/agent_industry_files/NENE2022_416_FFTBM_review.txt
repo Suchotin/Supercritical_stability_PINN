@@ -1,0 +1,839 @@
+=== PAGE 1 ===
+ 
+ 
+416.1 
+Review of Application of FFTBM Method for Code Accuracy 
+Quantification  
+Qingling Cai 
+University of Pisa, Italy; Xi’an Jiaotong University, China 
+Qingling_cai@outlook.com  
+Francesco D’Auria, Jianqiang Shan 
+University of Pisa, Italy, Xi’an Jiaotong University, China 
+francesco.saverio.dauria@unipi.it, jqshan@mail.xjtu.edu.cn  
+ABSTRACT 
+The fast Fourier transform based method (FFTBM) was proposed in the 1990s and is used 
+for accuracy quantification of computer codes. FFTBM provides frequency-based measures for 
+each single TH variables as well as the whole transient calculations. The measurement-
+prediction discrepancies in the frequency domain are assessed by the average amplitude (AA). 
+An AA close to 0 indicates good agreement between measured and predicted results. AA is 
+dependent to the proper selection of time windows, weighting factors, number of discrete data 
+used. This paper summarized the application of FFTBM from publications in the last 30 years, 
+including the relevant experimental tests, codes, number of selected parameters and AAtot, etc. 
+It attempts to provide some insights and guidelines for FFTBM application. 
+1 
+INTRODUCTION 
+The assessment of a thermal-hydraulic system code involves the comparison of calculated 
+results against experimental data from separate effect tests and integral effect tests. The FFTBM 
+is a well-established tool proposed in 1990s, already part of the Uncertainty Method based on 
+the Accuracy Extrapolation (UMAE) [1], to quantitively evaluate the accuracy of system code 
+calculations [2, 3]. It is applied to a set of time-dependent scalar quantities featuring the reactor 
+thermal–fluid–dynamic behavior (such as primary and secondary pressure, coolant and 
+cladding temperatures and flowrates) and for each of them provides quantification (by the 
+“average amplitude”) of the discrepancy to show the measurement–prediction discrepancies in 
+the frequency domain. Moreover, each of such scalar quantities is assigned a weighting factor 
+to account for their different relevance, and then all average amplitudes are averaged – with 
+proper weighting – to obtain a single quantity that characterizes the overall discrepancy. This 
+method has been successfully applied to the past international standard problems (ISPs) and 
+standard problem exercises (SPEs) organized by CSNI and IAEA. The comparisons between 
+the experimental data and calculated results were done for different transients and accidents on 
+different experimental facilities.  
+The article by Prošek et al. [4] reviewed applications of FFTBM to the calculation 
+analyses of ISPs and SPEs until the year 2002, i.e. ISP-21 [5], ISP-22 [6], ISP-27 [7], ISP-33 
+[8], ISP-35 [9], ISP-39 [10], ISP-42 [11], as well as Institut Jozef Stefan (IJS) calculations of 
+IAEA-SPE-2 and IAEA-SPE-4, DCMN calculations of IAEA-SPE-1–4, participants to IAEA-
+SPE-4 calculations and SBLOCA database[12]. The first large FFTBM application was to the 
+ISP-27 on BETHSY facility, where the FFTBM results showed differences between pre- and 
+=== PAGE 2 ===
+416.2 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+post-test calculations for the same user. The first application of FFTBM to containment code 
+calculations was to ISP-35 performed on the NUPEC facility. The need for potential further 
+efforts to refine the weighting factors was expressed. The application to ISP-39 performed on 
+the FARO facility was the first application of FFTBM to severe accidents. The application 
+confirmed the capabilities of the FFTBM method only in ranking generic calculation results. 
+The application to ISP-42 performed on the PANDA facility showed that ten variables were not 
+enough to completely characterize the transient. The application of FFTBM to the ISP-13 post-
+test calculations of the LOFT L2-5 test was performed in the frame of the BEMUSE program 
+[13]. In addition, FFTBM has been applied to evaluate the code capability in the single variable 
+prediction.  
+This paper investigates reports and articles published the last 30 years that include the 
+FFTBM application to accuracy quantification, and summarizes the tests, codes and FFTBM 
+results (AAtot) over the years. The quantitative comparison between thermal–hydraulic code 
+results and experimental measurements with qualitative evaluation may assist the decision 
+whether or not the simulation needs to be improved. The results showed the maturity of the 
+method and its usefulness to the thermal–hydraulic code analysis.  
+2 
+THE FAST FOURIER TRANSFORM BASED METHOD (FFTBM) METHOD 
+The simplest formulation about the accuracy of a given code calculation, with reference 
+to the experimental measured trend, is obtained by the difference function:  
+       
+( )
+( )
+( )
+exp
+calc
+F t
+F
+t
+F
+t
+∆
+=
+−
+ 
+(1) 
+The FFTBM characterizes each calculation through two values: 
+· A dimensionless average amplitude, AA:  
+       
+(
+)
+(
+)
+2
+0
+2
+exp
+0
+m
+m
+n
+n
+n
+n
+F f
+AA
+F
+f
+=
+=
+∆
+= ∑
+∑
+
+
+ 
+(2) 
+· A weighted frequency, WF:  
+       
+(
+)
+(
+)
+2
+0
+2
+0
+m
+m
+n
+n
+n
+n
+n
+F f
+f
+WF
+F f
+=
+=
+∆
+⋅
+=
+∆
+∑
+∑
+
+
+ 
+(3) 
+The most significant information is given by AA, which represents the relative magnitude 
+of the discrepancy deriving from the comparison between the addressed calculation and the 
+corresponding experimental trend (AA=1 means a calculation affected by a 100% of error). The 
+WF factor characterizes the kind of error, because its value emphasizes whether the error has 
+more relevance at low or high frequencies, and depending on transient, high frequency errors 
+can be more acceptable than low frequency ones (in other words, analyzing thermal-hydraulic 
+transients, better accuracy is generally represented by low AA values at high WF values [14].  
+Trying to give an overall picture of the accuracy of a given calculation, average indexes 
+of performance are obtained by defining: 
+=== PAGE 3 ===
+416.3 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+       (
+)
+(
+) (
+)
+var
+1
+N
+f
+tot
+i
+i
+AA
+AA
+w
+=
+=
+⋅
+∑
+ 
+(4) 
+With 
+       
+(
+)
+var
+1
+N
+f
+i
+i
+w
+=
+∑
+ 
+(5) 
+Where Nvar is the number of analyzed parameters and (wf)i are weighting factors (Table 
+1) that take into account the different importance of each parameter from the viewpoint of safety 
+analyses. 
+Table 1: Weighting factor components for the analyzed quantities 
+Quantity 
+wexp 
+wsaf 
+wnorm 
+Pressure drops 
+0.7 
+0.7 
+0.5 
+Mass inventories 
+0.8 
+0.9 
+0.9 
+Flow rates 
+0.5 
+0.8 
+0.5 
+Primary pressure 
+1.0 
+1.0 
+1.0 
+Secondary pressure 
+1.0 
+0.6 
+1.1 
+Fluid temperatures 
+0.8 
+0.8 
+2.4 
+Clad temperatures 
+0.9 
+1.0 
+1.2 
+Collapsed levels 
+0.8 
+0.9 
+0.6 
+Following the quantitative evaluation of accuracy, the Quantitative Assessment (QA) can 
+be managed by means of the application of the FFT method. Obviously, the most suitable factor 
+for the definition of an acceptability criterion is the average amplitude AA. With reference to 
+the accuracy of a given calculation, we can define the following acceptability criterion:  
+        (
+)tot
+AA
+K
+<
+ 
+(6) 
+Where K is an acceptability factor that is valid for the whole transient. It’s noted that 
+AAtot ≤ 0.3 characterize very good predictions; 0.3 ≺ AAtot ≤ 0.5 characterize good code 
+predictions; 0.5 ≺ AAtot ≤ 0.7 characterize poor code predictions and AAtot > 0.7 characterize 
+very poor code predictions. The difficulty in getting the value AAtot = 0.3 (e.g. very good 
+knowledge of boundary conditions and a very detailed nodalization are necessary), led to the 
+decision of assuming K = 0.4 as reference threshold value identifying acceptable accuracy of a 
+code calculation. The same criterion can be used to evaluate the code capability in the single 
+variable prediction. In particular, acceptability factor AA= 0.1 has been fixed for the primary 
+pressure, because of its importance.  
+3 
+FFTBM APPLICATIONS 
+3.1 
+Loss of coolant accidents (LOCA) 
+A best-estimate safety analysis methodology for small break LOCAs including the DVI 
+line and cold leg break accidents needs to be developed to identify the uncertainties involved 
+in the safety analysis results. Such a best-estimate safety analysis methodology will contribute 
+to defining a more precise specification of the safety margin, and will thus lead to a greater 
+operational flexibility. However, such an effort is lacking because the available integral effect 
+test data are not sufficient. 
+=== PAGE 4 ===
+416.4 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+There were five SBLOCA ISP exercises based on four integral test facilities, LOBI, 
+SPES, BETHSY, ROSA IV/LSTF and the recorded data during a steam generator tube rupture 
+transient in the DOEL-2 PWR (Belgium) [15]. SBLOCA was investigated in IAEA SPE-2 and 
+IAEA SPE-4. FFTBM was applied to code accuracy quantification, which could be found in 
+the comparison reports of each exercise and review papers [4, 12]. In addition, LOCA has been 
+investigated in other tests including PKL I2.2 test, BETHSY 6.2TC test, etc [16]; [17]; 
+[18][19][4]. Table 2 presented the AAtot for each calculation. The FFTBM results of ISP could 
+be found in the review paper by Prošek et al. [4]. The minimum AAtot in table 2 is 0.164 by 
+ATHLET code, although with 12 selected parameters. While the calculation with 7-pipe steam 
+generator nodalization results in the largest AAtot of 0.4663.  
+Table 2 summary of FFTBM applied to LOCA tests 
+Ref. 
+Tests 
+Code 
+AAtot 
+Nvar 
+Notes 
+[20] 
+IAEA SPE-2 
+TRACE 
+0.233-0.315 
+17 
+ 
+RELAP5 
+0.211-0.302 
+APROS 
+0.237-0.268 
+[21] 
+IAEA 
+SPE-4 
+SBLOCA 
+experiment 
+APROS 
+0.335 
+12 
+New models 
+RELAP5 
+0.289 
+TRACE 
+0.369 
+[16] 
+PKL I2.2  
+ATHLET 
+0.164 
+12 
+ 
+[17] 
+SB-CL-32 test 
+SOCRAT/V1 
+0.38 
+-- 
+ 
+[18] 
+SBLOCA 
+RELAP5/MOD3.2 
+0.3884 
+0.3995 
+0.4663 
+0.4086 
+0.3776 
+25 
+SG 
+nodalization 
+with 
+5 pipes,  
+3 pipes,  
+7 pipes,  
+12 pipes,  
+12 pipes-A 
+[19] 
+RD-14M 
+large 
+LOCA test B9401 
+FIREBIRD-III MODI-77 
+0.295; 0.264 
+23; 
+24 
+Blind; 
+open 
+quantitative 
+analysis 
+CATHENA 3.5d Rev. 0 
+0.277; 0.229 
+RELAP5/MOD3.2 
+0.357; 0.361 
+RELAP5/MOD3.2.2g 
+0.312; 0.273 
+RELAP5/CANDU 
+0.313; 0.26 
+FIREBIRD-III MODI-77 
+0.392; 0.318 
+[22] 
+0.7% SBLOCA 
+RELAP5 
+0.2195 
+21 
+ 
+[23] 
+BETHSY 9.1b 
+RELAP5/MOD3.2 
+0.34 
+21 
+ 
+BETHSY 4.1a TC 
+0.17 
+-- 
+[4] 
+BETHSY 6.2TC 
+RELAP5 
+0.28 
+23 
+ 
+The ATLAS program is closely related with the development of the APR1400 reactors 
+and the SPACE code. The multiple roles of ATLAS testing are emphasized in very close 
+conjunction with the development, licensing and commercial deployment of these reactors and 
+their safety analysis codes (Song et al., 2015). The role of ATLAS for nuclear safety 
+enhancement is also introduced by taking some examples of its contributions to voluntarily lead 
+to multi-body cooperative programs such as domestic and international standard problems. [24] 
+overviewed the ATLAS Standard Problem (ASP) exercises, namely two domestic standard 
+problem (DSP) exercises, with DSP-01 launched in 2008, and one international standard 
+problem (ISP) exercise ISP-50, investigated small break LOCA including the DVI line and cold 
+leg break accidents. Each standard problem had more than 10 participants, and the FFTBM 
+=== PAGE 5 ===
+416.5 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+results of accuracy quantification were presented in Table 3 [25]. Most of the calculations are 
+acceptable with AAtot < 0.4, except 2 cases both calculated by MARS-KS that the AAtot are 
+0.777 and 0.523.  
+Table 3 FFTBM results in ATLAS Standard Problem (ASP) exercises 
+Ref 
+Tests 
+Code 
+AAtot 
+Time 
+window 
+Cut 
+frequency 
+Nvar 
+Notes 
+[26] 
+ATLAS 
+DSP-01 
+MARS-KS 
+0.282 
+0-1000s 
+1.02Hz 
+22 
+100% 
+DVI 
+line 
+break 
+MARS-KS 
+0.333 
+MARS-KS 
+0.278 
+RELAP5-ME 
+0.237 
+RELAP5/MOD3.3 
+0.249 
+RELAP5/MOD3.3 
+0.269 
+MARS-KS 
+0.276 
+MARS-KS 
+0.204 
+MARS-KS 
+0.316 
+MARS-KS 
+0.777 
+[27] 
+ATLAS 
+DSP-02 
+MARS-KS 
+0.280 
+0-1000s 
+1.02Hz 
+22 
+6-in. 
+CL 
+SB-
+LOCA 
+MARS-KS 
+0.268 
+RELAP5/MOD3.3 
+0.290 
+MARS-KS 
+0.523 
+RELAP5/MOD3.3 
+0.303 
+RELAP5-ME 
+0.298 
+MARS-KS 
+0.313 
+MARS-KS 
+0.226 
+MARS-KS 
+0.324 
+MARS-KS 
+0.337 
+MARS-KS 
+0.320 
+[28] 
+ISP-50 
+MARS-KS 
+0.322 
+0-2000s 
+1.02Hz 
+22 
+50% 
+DVI 
+line 
+break 
+MARS-KS 
+0.359 
+TRACE 5.0 p. 02 
+0.353 
+TRACE 5.0 p. 02 
+0.348 
+R5/M3.3 
+0.201 
+R5/M3.3 
+0.302 
+RELAP-ME 
+0.372 
+R5/M3.3 
+0.262 
+R5/M3.3 
+0.278 
+CATHARE2V1.5Bmod3.1 
+0.265 
+KORSAR 
+0.324 
+KORSAR 
+0.379 
+KORSAR 
+0.352 
+ATHLET M2.2 
+0.310 
+ATHLET 
+0.316 
+APROS 
+0.298 
+3.2 
+FFTBM applied to other tests 
+Table 4 presented the investigated tests that used FFTBM for code accuracy 
+quantification. The accidents include MCP trip, natural circulation, loss of heat sink, station 
+black-out (SBO), total loss of feed-water (TLOFW), reflood and burnup calculations. In which 
+the burnup calculations were carried out by WIMSD5 and ORIGEN-2 codes, and the accuracy 
+quantification was between the calculated results. In table 4, RELAP5/MOD3.2.2 had a good 
+prediction in MCP trip in VVER Mochovce VVER 440/213 nuclear power plant (NPP). It 
+=== PAGE 6 ===
+416.6 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+concluded in the paper that the simpler is the transient the higher code accuracy is generally 
+achieved [29]. The AAtots are close to 0 in the cases of natural circulation and LOFT LP-FW-
+1. The number of selected parameters in LOFT LP-FW-1 is far less than the suggested 20. The 
+same is to the unblocked FLECHT SEASET reflood tests that selected 5 parameters for code 
+evaluation. The C2 V2.5_3 code had a good performance in ACHILLES test, while the AAtot 
+are larger than 0.87 by C3 V1.3 3-field code.  
+Fig. 1 presented the AAtots that are less than 0.7. The data are from table Table 2, 3, 4, as 
+well as the review paper by Prošek et al. [4] and ISP comparison reports. Different legends are 
+used to distinguish LOCAs and other accidents. Most AAtots are less than 0.4, representing 
+acceptable code predictions, since the year 1995. The models and codes have better 
+performance (more obvious on SBLOCAs) in 2020s than in 1990s.  
+ 
+Fig. 1 Summary of AAtot over the years 
+Table 4 Application of FFTBM and AAtot 
+Ref. 
+Tests 
+Code 
+AAtot 
+Nvar 
+[29] 
+MCP trip 
+RELAP5/MOD3.2.2 
+0.09 
+19 
+[30] 
+Natural circulation in VVER-1000 
+RELAP5/MOD3 
+0.09 
+-- 
+[31] 
+PKL III E3.1 
+RELAP5/MOD3.3 
+0.4 
+18 
+[32] 
+loss of heat sink transients 
+RELAP5/MOD3.2 
+0.1012; 0.0486 
+11 
+[33, 
+34] 
+Station Black-Out (SBO) test in PSB-
+VVER facility 
+MELCOR 
+0.273 
+28 
+[35] 
+Ingress of coolant event 
+TRACE 
+0.24 
+5 
+[36] 
+LOFT LP-FW-1 (total loss of feed-
+water (TLOFW)) 
+SPACE 
+0.086 
+0.027 
+2 
+[37] 
+PERSEO Test 7 Part 2 
+RELAP5/MOD3.3 
+0.66 
+12 
+RELAP5-3D 
+0.21 
+[38] 
+PERSEO Test 9 
+RELAP5-3D 
+0.39 
+14 
+1990
+2000
+2010
+2020
+0.0
+0.2
+0.4
+0.6
+ SBLOCA
+ LBCOCA
+ IBLOCA
+ others
+AAtot
+Year
+=== PAGE 7 ===
+416.7 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+[39] 
+Unblocked 
+FLECHT SEASET 
+reflood tests 
+FS - 31021 
+SPACE 
+0.205 
+5 
+FS - 31302 
+0.264 
+FS - 31504 
+0.231 
+FS - 33849 
+0.258 
+FS - 34103 
+0.286 
+FS - 34316 
+0.299 
+FS - 34420 
+0.239 
+FS - 34711 
+0.307 
+FS - 35050 
+0.294 
+[40] 
+Reflood FEBA test 214 and 216 
+CATHARE2 
+0.18 
+10 
+ACHILLES test A1R030 
+C2 V2.5_2 
+0.208 
+ 
+C2 V2.5_3 
+0.21 
+C3 V1.3 2-field 
+0.323 
+C3 V1.3 3-field 
+0.992 
+C2 V2.5_3 
+0.112 
+ACHILLES test A1R047 
+C2 V2.5_2 
+0.273 
+C2 V2.5_3 
+0.286 
+C3 V1.3 2-field 
+0.42 
+C3 V1.3 3-field 
+1.026 
+C2 V2.5_3 
+0.101 
+ACHILLES test A1R048 
+C2 V2.5_2 
+0.37 
+C2 V2.5_3 
+0.38 
+C3 V1.3 2-field 
+0.659 
+C3 V1.3 3-field 
+0.883 
+C2 V2.5_3 
+0.095 
+[40] 
+Burnup calculations for BNPP fuel 
+assemblies 
+WIMSD5; ORIGEN-2 
+0.0176-0.0324 
+14 
+3.3 
+FFTBM applications in single variable predictions 
+There are FFTBM applications provided with only average amplitudes of single variable 
+predictions (Table 5) for the evaluation of both the original and newly-proposed models, for 
+example the flashing model [42], subcooled boiling model [43] and reflood model [39]; [44]. 
+Moreover, FFTBM was applied to evaluate the calculation of other types of plant, e.g. 
+suppression tank for fusion plant [45] and in-box LOCA in Water-Cooled Lead Lithium 
+Breeding Blanket [46, 47].  
+Table 5 FFTBM applications in single variable predictions 
+Ref. 
+Code 
+Tests 
+[45] 
+TRACE 
+Suppression tank for fusion plant 
+[46] 
+SIMMER-III (Modified version) 
+In-box LOCA in WCLL-BB 
+[47] 
+SIMMER-III  
+[43] 
+MARS KS-1.4 
+Subcooled boiling 
+[44] 
+SPACE 
+Reflood 
+[42] 
+TRACE 
+flashing 
+Multi-dimensional FFT was proposed to the accuracy quantification for the multi-
+dimensional transient data, such as space and time distributions obtained from CFD calculations 
+and experiments, by directly providing a single scalar quantity to characterize the overall 
+deviation. A 3D FFT approach was applied to the CFD simulation of in-vessel flow. The 3D-
+AAs for selected parameters are larger than 0.6. It was suggested by the authors that the 
+mathematical aspects of multi-dimensional FFT be carefully investigated [48].  
+=== PAGE 8 ===
+416.8 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+4 
+CONCLUSION 
+FFTBM has been applied to code accuracy quantification for more than 30 years. The 
+total average amplitude (AAtot), which is used for acceptability criterion, is decreasing 
+compared to 2000s.  
+The quantitative comparison between thermal–hydraulic code results and experimental 
+measurements with qualitative evaluation may assist the decision whether or not the simulation 
+needs to be improved. The results showed the maturity of the method and its usefulness to the 
+thermal–hydraulic code analysis.  
+REFERENCES 
+[1]. 
+D'Auria, F., N. Debrecin and G.M. Galassi, Outline of the Uncertainty Methodology Based on Accuracy 
+Extrapolation. Nuclear Technology, 1994. 109(1): p. 21-38. 
+[2]. 
+D'Auria, F., M. Leonardi and R. Pochard. Methodology for the Evaluation of Thermalhydraulic Codes 
+Accuracy. 1994. 
+[3]. 
+Ambrosini, W., R. Bovalini and D'Auria, Evaluation of accuracy of thermal hydraulic code calculation. 
+Energia Nucleare (Rome), 1990. 7(2): p. 5-16. 
+[4]. 
+Prošek, A., F. D'Auria and B. Mavko, Review of quantitative accuracy assessments with fast Fourier 
+transform based method (FFTBM). Nuclear Engineering and Design, 2002. 217(1): p. 179-206. 
+[5]. 
+OECD-NEA, Comparison report of the OECD/CSNI international standard problem 21 (Piper-one 
+experiment PO-SB-7) Volume 1 comparison report Volume 2 evaluation of code accuracy in the 
+prediction of ISP 21. 1989: Nuclear Energy Agency of the OECD (NEA). p. (2v)347. 
+[6]. 
+OECD-NEA, Final comparison report for international standard problem n22 (SPES). 1990: Nuclear 
+Energy Agency of the OECD (NEA). p. 262. 
+[7]. 
+OECD-NEA, ISP-27: OECD/NEA/CSNI International Standard Problem N27: Bethsy experiment 9.1B 
+2" cold leg break without HPSI and with delayed ultimate procedure: comparison report. 1992. p. 157. 
+[8]. 
+Purhonen, H., J. Kouhia and H. Holmstrom, ISP 33 OECD/NEA/CSNI International Standard Problem n 
+33 Pactel natural circulation stepwise coolant inventory reduction experiment Comparison report Volume 
+1 + 2. 1994: Nuclear Energy Agency of the OECD (NEA). p. 451. 
+[9]. 
+OECD-NEA, Final comparison report on ISP-35: Nupec hydrogen mixing and distribution test (Test M-
+7-1). 1994: Nuclear Energy Agency of the OECD (NEA). p. 390. 
+[10]. Annunziato, A., et al., FARO test L-14 on fuel coolant interaction and quenching Comparison report, 
+volume 1 + 2, analysis of the results. 1997: Nuclear Energy Agency of the OECD (NEA). p. 951. 
+[11]. Stempniewicz, M.M. Analysis of Isp-42, panda test with the spectra code. in 9 international conference 
+on nuclear engineering. 2001. France. 
+[12]. Giorgio, G., et al., APPLICATION OF FAST FOURIER TRANSFORM METHOD TO EVALUATE 
+THE ACCURACY OF SBLOCA DATA BASE. 1996. 
+[13]. Petruzzi, A, et al., BEMUSE phase II report - Re-Analysis of the ISP-13 Exercise, Post Test Analysis of 
+the LOFT L2-5 Test Calculation. 2005: NEA. 
+[14]. D'Auria, F., et al., State of the art in using best estimate calculation tools in nuclear technology. Nuclear 
+Engineering and Technology, 2006. 38(1): p. 11-32. 
+[15]. Aksan, N., International Standard Problems and Small Break Loss-of-Coolant Accident (SBLOCA). 
+Science and Technology of Nuclear Installations, 2008. 2008: p. 1-22. 
+[16]. Xu, H., A.F. Badea and X. Cheng, Sensitivity analysis of thermal-hydraulic models based on FFTBM-
+MSM two-layer method for PKL IBLOCA experiment. Annals of Nuclear Energy, 2020. 147: p. 107732. 
+[17]. Bolshov, L.A., et al., Results of SOCRAT code development, validation and applications for NPP safety 
+assessment under severe accidents. Nuclear Engineering and Design, 2019. 341: p. 326-345. 
+[18]. Shahedi, S., et al., Development of a qualified nodalization for small-break LOCA transient analysis in 
+PSB-VVER integral test facility by RELAP5 system code. Nuclear Engineering and Design, 2010. 
+240(10): p. 3309-3320. 
+[19]. Prošek, A., et al., Quantitative assessment of thermal–hydraulic codes used for heavy water reactor 
+calculations. Nuclear Engineering and Design, 2006. 236(3): p. 295-308. 
+[20]. Varju, T., et al., Sensitivity analysis of the IAEA SPE-2 small-break LOCA experiment with RELAP5, 
+TRACE and APROS system codes. Nuclear Engineering and Design, 2022. 388: p. 111630. 
+=== PAGE 9 ===
+416.9 
+Proceedings of the International Conference Nuclear Energy for New Europe, Portorož, Slovenia, September 12 – 15, 2022 
+[21]. Varju, T., et al., Analysis of the IAEA SPE-4 small-break LOCA experiment with RELAP5, TRACE and 
+APROS system codes. Nuclear Engineering and Design, 2021. 377: p. 111109. 
+[22]. Muellner, N., et al. Application of the Fast Fourier Transform Based Method (FFTBM) to assist in the 
+qualification process of for the PSB-VVER1000 Relap5. in International Conference Nuclear Energy for 
+New Europe 2005. 2005. 
+[23]. Prošek, A. and B. Mavko, The accuracy quantification of thermal-hydraulic code predictions. Strojniski 
+Vestnik, 2003. 49(4): p. 218-229. 
+[24]. Kim, Y., et al., Overview of the standard problems of the ATLAS facility. 2014, Pergamon Press: New 
+York;Oxford. 
+[25]. Choi, K.Y., et al., ISP-50 Specifications for a Direct Vessel Injection Line Break Test with the ATLAS. 
+2009: Korea, Republic of. p. 62. 
+[26]. Kim, Y., et al., FIRST ATLAS DOMESTIC STANDARD PROBLEM (DSP-01) FOR THE CODE 
+ASSESSMENT. Nuclear Engineering and Technology, 2011. 43(1): p. 25-44. 
+[27]. KIM, Y., et al., SECOND ATLAS DOMESTIC STANDARD PROBLEM (DSP-02) FOR A CODE 
+ASSESSMENT. Nuclear Engineering and Technology, 2013. 45(7): p. 871-894. 
+[28]. Choi, K., et al., A summary of 50 th OECD/NEA/CSNI international standard problem exercise (ISP-50). 
+Nuclear Engineering and Technology, 2012. 44. 
+[29]. Prošek, A., et al., Quantitative assessment of MCP trip transient in a VVER. Nuclear Engineering and 
+Design, 2004. 227(1): p. 85-96. 
+[30]. Mousavian, S.K., F. D'Auria and M.A. Salehi, Analysis of natural circulation phenomena in VVER-1000. 
+Nuclear engineering and design, 2004. 229(1): p. 25-46. 
+[31]. Mascari, F., et al., Post test analysis and accuracy quantification of PKL III E3. 1 Test. 2006. 
+[32]. Abbasi, S. and K. Hadad, Analysis of the loss of heat sink transients in the secondary circuit of a VVER-
+1000 using RELAP5/MOD3.2. Annals of Nuclear Energy, 2012. 47: p. 28-37. 
+[33]. Saghafi, M., A sensitivity study on cut frequency of FFTBM for quantitative assessment of thermal-
+hydraulic modeling by MELCOR code. Progress in Nuclear Energy, 2019. 115: p. 62-73. 
+[34]. Saghafi, M., M.B. Ghofrani and F. D Auria, Application of FFTBM with signal mirroring to improve 
+accuracy assessment of MELCOR code. Nuclear Engineering and Design, 2016. 308: p. 238-251. 
+[35]. Bersano, A., et al., Ingress of Coolant Event simulation with TRACE code with accuracy evaluation and 
+coupled DAKOTA Uncertainty Analysis. Fusion Engineering and Design, 2020. 159: p. 111944. 
+[36]. Choi, C., K. Ha and K.D. Kim, Analyses of LOFT LP-FW-1 using SPACE code. Annals of Nuclear 
+Energy, 2020. 135: p. 107001. 
+[37]. Alcaro, F., et al., BEPU analysis of a passive decay heat removal system with RELAP5/MOD3.3 and 
+RELAP5-3D. Progress in Nuclear Energy, 2021. 136: p. 103724. 
+[38]. Bersano, A., et al., Qualification of RELAP5-3D code condensation model against full-scale PERSEO 
+Test 9. Progress in Nuclear Energy, 2021. 139: p. 103891. 
+[39]. Tiep, N.H., K.D. Kim and J. Heo, Improvement in the accuracy of SPACE prediction for the unblocked 
+FLECHT SEASET reflood tests by data assimilation. Annals of Nuclear Energy, 2021. 161: p. 108462. 
+[40]. Lutsanych, S., F. Moretti and F. D Auria, Validation of the CATHARE 1-D and 3-D reflood models 
+against FEBA and ACHILLES experimental tests. Nuclear engineering and design, 2017. 321: p. 266-
+277. 
+[41]. Hadad, K., N. Ayobian and A. Piroozmand, Quantitative accuracy analysis of burnup calculations for 
+BNPP fuel assemblies using FFTBM method. Progress in Nuclear Energy, 2009. 51(1): p. 170-176. 
+[42]. Mikuž, B., et al., Simulations of flashing experiments in TOPFLOW facility with TRACE code. Nuclear 
+Engineering and Design, 2015. 283: p. 60-70. 
+[43]. Lee, J.J., et al., Application of adjoint based node optimization method to nuclear thermal-hydraulic 
+system analysis code. Annals of Nuclear Energy, 2020. 136: p. 107007. 
+[44]. Yoon, S.H., et al., Effects of newly developed entrainment model for a thermal hydraulic system code 
+(SPACE) based on breakup of large droplets in reflood. Annals of Nuclear Energy, 2020. 144: p. 107582. 
+[45]. Bersano, A., F. Mascari and C. Bertani, Analysis of nodalization strategies to model a suppression tank 
+for fusion plants with TRACE code. Fusion Engineering and Design, 2021. 169: p. 112626. 
+[46]. Eboli, M., N. Forgione and A. Del Nevo, Assessment of SIMMER-III code in predicting Water Cooled 
+Lithium Lead Breeding Blanket “in-box-Loss of Coolant Accident”. Fusion Engineering and Design, 
+2021. 163: p. 112127. 
+[47]. Khani Moghanaki, S., et al., Analysis of Test D1.1 of the LIFUS5/Mod3 facility for In-box LOCA in 
+WCLL-BB. Fusion Engineering and Design, 2020. 160: p. 111832. 
+[48]. Moretti, F. and F. D'Auria, Accuracy quantification metrics for CFD simulation of in-vessel flows. 
+Nuclear Engineering and Design, 2014. 279: p. 200-209. 

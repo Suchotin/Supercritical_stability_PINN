@@ -1,0 +1,27 @@
+{"kind":"deck","id":"pr/oywqcl","name":"Deck"}
+{"kind":"layout","layoutId":"4432c8c3-e806-4458-b296-30a06dd93040","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"b32add3c-e09a-4ac9-b970-1fa1a57f3a7e","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/cfxas3","slide":1,"title":"Cambria Math / default","textShapes":2}
+{"kind":"textbox","id":"sh/25cv61wr","slide":1,"name":"label","text":"Cambria Math / default","textPreview":"Cambria Math / default","textChars":22,"textLines":1,"bbox":[50,20,1180,50]}
+{"kind":"textbox","id":"sh/p83e1gfi","slide":1,"name":"math","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[40,130,1200,450]}
+{"kind":"notes","id":"nt/cfxas3","slide":1,"text":""}
+{"kind":"slide","id":"sl/jvlez6","slide":2,"title":"STIX Two Math / defRPr","textShapes":2}
+{"kind":"textbox","id":"sh/jadc7yl0","slide":2,"name":"label","text":"STIX Two Math / defRPr","textPreview":"STIX Two Math / defRPr","textChars":22,"textLines":1,"bbox":[50,20,1180,50]}
+{"kind":"textbox","id":"sh/kb6dg3ml","slide":2,"name":"math","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[40,130,1200,450]}
+{"kind":"notes","id":"nt/jvlez6","slide":2,"text":""}
+{"kind":"slide","id":"sl/htyv0s","slide":3,"title":"STIX Two Math / all runs","textShapes":2}
+{"kind":"textbox","id":"sh/g7q1srm9","slide":3,"name":"label","text":"STIX Two Math / all runs","textPreview":"STIX Two Math / all runs","textChars":24,"textLines":1,"bbox":[50,20,1180,50]}
+{"kind":"textbox","id":"sh/fmh0zmlo","slide":3,"name":"math","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[40,130,1200,450]}
+{"kind":"notes","id":"nt/htyv0s","slide":3,"text":""}
+{"kind":"slide","id":"sl/ydun7k","slide":4,"title":"STIX Two Math / runs + ctrlPr","textShapes":2}
+{"kind":"textbox","id":"sh/idkjy90n","slide":4,"name":"label","text":"STIX Two Math / runs + ctrlPr","textPreview":"STIX Two Math / runs + ctrlPr","textChars":29,"textLines":1,"bbox":[50,20,1180,50]}
+{"kind":"textbox","id":"sh/5gv2toze","slide":4,"name":"math","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[40,130,1200,450]}
+{"kind":"notes","id":"nt/ydun7k","slide":4,"text":""}
+{"kind":"slide","id":"sl/udpkvx","slide":5,"title":"Times New Roman / runs + ctrlPr","textShapes":2}
+{"kind":"textbox","id":"sh/sjy5grut","slide":5,"name":"label","text":"Times New Roman / runs + ctrlPr","textPreview":"Times New Roman / runs + ctrlPr","textChars":31,"textLines":1,"bbox":[50,20,1180,50]}
+{"kind":"textbox","id":"sh/7ip4nmd8","slide":5,"name":"math","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[40,130,1200,450]}
+{"kind":"notes","id":"nt/udpkvx","slide":5,"text":""}
+{"kind":"slide","id":"sl/9t7cxc","slide":6,"title":"Latin Modern Math / runs + ctrlPr","textShapes":2}
+{"kind":"textbox","id":"sh/wjqd0net","slide":6,"name":"label","text":"Latin Modern Math / runs + ctrlPr","textPreview":"Latin Modern Math / runs + ctrlPr","textChars":33,"textLines":1,"bbox":[50,20,1180,50]}
+{"kind":"textbox","id":"sh/bihcr2d8","slide":6,"name":"math","text":"x","textPreview":"x","textChars":1,"textLines":1,"bbox":[40,130,1200,450]}
+{"kind":"notes","id":"nt/9t7cxc","slide":6,"text":""}

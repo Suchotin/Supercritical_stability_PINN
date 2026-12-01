@@ -1,0 +1,237 @@
+{
+  "render": "render_final_v3",
+  "coverage": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+  ],
+  "pages": [
+    {
+      "page": 32,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 33,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 34,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 35,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 36,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 37,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 38,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 39,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 40,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 41,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 42,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 43,
+      "pixel_identical_to_v2": false,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 44,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 45,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 46,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 47,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original-size v2; exact pixel equality to final_v3 confirmed",
+      "result": "pass"
+    },
+    {
+      "page": 48,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 49,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 50,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 51,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 52,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 53,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 54,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 55,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 56,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 57,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 58,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 59,
+      "pixel_identical_to_v2": false,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 60,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 61,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    },
+    {
+      "page": 62,
+      "pixel_identical_to_v2": true,
+      "method": "visually reviewed original size on final_v3",
+      "result": "pass"
+    }
+  ],
+  "confirmed_fixes": [
+    "Complete architecture figure 2.3 page 59: all blocks/arrows visible",
+    "Formula 2.17 script punctuation renders without parser errors",
+    "Integral terms 2.5 and alignment markers 2.3/2.6 repaired",
+    "Equation 1.29 explanations now use native indices",
+    "Table 1.2 consistent font; no split body rows; header repeats",
+    "Figure 2.2 caption stays on the same page as figure",
+    "Table 2.4/2.5 order corrected",
+    "Removed yellow highlight page 58"
+  ],
+  "blocking_findings": [],
+  "minor_observation": "Page 45 is a short final page of chapter 1 (normal chapter boundary, no content loss).",
+  "architecture_sha256": "7adc315e63b636f309c7c65cb34c5ec1339e17a50661c9ce540cbebba5c24950"
+}

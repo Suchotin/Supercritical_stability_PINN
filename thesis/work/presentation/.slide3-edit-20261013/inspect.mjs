@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { FileBlob, PresentationFile } from '@oai/artifact-tool';
+const dir='/Users/suchotin/pinn/thesis/work/presentation/.slide3-edit-20261013';
+const source='/Users/suchotin/pinn/thesis/work/presentation/Prezentatsiya_VKR.pptx';
+const presentation=await PresentationFile.importPptx(await FileBlob.load(source));
+const snap=await presentation.inspect({kind:'slide,textbox,image',maxChars:40000});
+await fs.writeFile(path.join(dir,'original-inspect.ndjson'),snap.ndjson);
+const rows=snap.ndjson.split('\n').filter(Boolean).map(x=>JSON.parse(x));
+console.log(rows.filter(r=>r.slide===3));
+const sr=rows.find(r=>r.kind==='slide'&&r.slide===3);
+if(!sr) throw new Error('Slide 3 not resolved');
+const slide=presentation.resolve(sr.id);
+const preview=await slide.export({format:'png',scale:1.5});
+await fs.writeFile(path.join(dir,'slide3-before.png'),new Uint8Array(await preview.arrayBuffer()));
+console.log('Before preview saved');

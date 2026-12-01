@@ -1,0 +1,34 @@
+{
+  "status": "physical_failure",
+  "pid": 1149731,
+  "updated_unix": 1791042129.6059005,
+  "accepted_tau_s": 1721.119860649142,
+  "accepted_churkin_s": 1723.119860649142,
+  "target_tau_s": 1848.0,
+  "windows": 659,
+  "new_windows": 1,
+  "acceptance_target": 2e-07,
+  "physical_failure": "forward_flow",
+  "last_audit": {
+    "finite": true,
+    "loss": 1.7084281998746513e-07,
+    "endpoint_loss": 1.6762248317576145e-07,
+    "peak": 1.837866531873712e-07,
+    "inside_tabulated_EOS": true,
+    "forward_flow": false,
+    "min_flow_kg_s": -2.7946297995372254e-05,
+    "hstar_min": -1.8234167801601466,
+    "hstar_max": 1.6640947119687044,
+    "times": 385,
+    "parts": [
+      6.374718471086892e-08,
+      8.663432426000999e-08,
+      1.5644217861129885e-12
+    ],
+    "maximum": [
+      0.0009669961780786689,
+      0.0018577714958279573,
+      1.8099010978884364e-06
+    ]
+  }
+}

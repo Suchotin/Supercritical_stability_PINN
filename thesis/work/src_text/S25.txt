@@ -1,0 +1,1621 @@
+
+=== PAGE 1 ===
+DEEP EIGENSPACE NETWORK FOR PARAMETRIC
+NON-SELF-ADJOINT EIGENVALUE PROBLEMS∗
+HAOQIAN LI†, JIGUANG SUN‡, AND ZHIWEN ZHANG§
+Abstract. We consider operator learning for efficiently solving parametric non-self-adjoint ei-
+genvalue problems. To overcome the spectral instability and mode switching associated with non-
+self-adjoint operators, we choose to learn the eigenspace rather than individual eigenfunctions. In
+particular, we propose a Deep Eigenspace Network (DEN) architecture integrating Fourier Neural
+Operators, geometry-adaptive POD bases, and explicit banded cross-mode mixing mechanism to
+capture complex spectral dependencies. We apply DEN to the non-self-adjoint Steklov eigenvalue
+problem and prove the Lipschitz continuity of the eigenspace with respect to the parameter. Fur-
+thermore, we derive error bounds for the eigenvalues. Numerical experiments validate that DEN is
+highly effective and efficient.
+Key words.
+Neural operator, non-self-adjoint eigenvalue problems, deep eigenspace network
+(DEN), finite element.
+1. Introduction. Deep learning approaches have gained increasing attention for
+solving eigenvalue problems of partial differential equations. Early efforts primarily fo-
+cused on the construction of neural networks to solve a single, often high-dimensional
+problem. Approaches based on the Deep Ritz method, semigroup approaches, Tensor
+Neural Networks, and neural network-based supspace method have been developed to
+approximate eigenpair(s) [15, 20, 17, 32, 3, 12]. In contrast, operator learning enables
+the prediction of spectral properties for a class of parameters [19]. Once trained, the
+neural operator provides real-time inference, a desired property in many-query tasks
+such as inverse problems. We consider operator learning of the parameter-to-solution
+mapping for non-self-adjoint eigenvalue problems. Compared to the self-adjoint case,
+the non-self-adjoint nature leads to a fundamental challenge: direct regression of
+individual eigenfunctions is numerically intractable due to the inherent spectral in-
+stability. According to matrix perturbation theory [30], spectral clustering and mode
+crossings cause individual eigenvectors to rotate rapidly or switch indices, rendering
+the mapping from parameters to eigenfunctions highly non-smooth or discontinuous.
+To overcome this challenge, we pivot to learning the eigenspace, which remains stable
+even when individual eigenfunctions within the cluster fluctuate.
+In this paper, we propose a Deep Eigenspace Network (DEN) to predict
+eigenspaces using a geometry-adaptive basis that naturally handles unstructured data,
+followed by the derivation of a Proper Orthogonal Decomposition (POD) basis from
+the output snapshots. To model the spectral couplings, we propose a spectral convo-
+lution layer with explicit cross-mode connections, parameterized via low-rank banded
+∗Submitted to the editors DATE.
+Funding: JS was partially supported by NSF Grant DMS-2109949 and SIMONS Foundation
+Collaboration Grant 711922. ZZ was partially supported by the National Natural Science Foundation
+of China (Project 92470103), the Hong Kong RGC grant (Projects 17304324 and 17300325), the Seed
+Funding Programme for Basic Research (HKU), and the Hong Kong RGC Research Fellow Scheme
+2025.
+†Department of Mathematics, The University of Hong Kong, Pokfulam Road, Hong Kong SAR,
+China. lihaoqianlhq@connect.hku.hk.
+‡Corresponding author. Department of Mathematical Sciences, Michigan Technological Univer-
+sity, Houghton, MI 49931, U.S.A. jiguangs@mtu.edu.
+§Corresponding author. Department of Mathematics, The University of Hong Kong, Pokfulam
+Road, Hong Kong SAR, China. AND Materials Innovation Institute for Life Sciences and Energy
+(MILES), HKU-SIRI, Shenzhen, P. R. China. zhangzw@hku.hk
+1
+arXiv:2512.20058v2  [math.NA]  12 Mar 2026
+
+=== PAGE 2 ===
+2
+H. LI, J. SUN, AND Z. ZHANG
+matrices. This enables DEN to capture intricate off-diagonal dependence and main-
+tain the computational efficiency. Such inter-modal dependence extends beyond the
+diagonal structure of standard spectral layers. Furthermore, DEN accommodates the
+unstructured discretizations by the Finite Element Methods in the training data while
+retaining global receptive field advantage over local message-passing Graph Neural
+Networks (GNNs) [11]. An essential feature of DEN is its generalization of spectral
+transform beyond the uniform-grid restriction.
+DEN belongs into the burgeoning operator learning paradigms [26, 21, 22, 24, 33,
+10, 25]. There exist few works on operator learning for spectral problems. Li et al. [19]
+utilized Fourier Neural Operators (FNO) and CNNs to predict the eigenvalues and
+eigenfunctions of the Laplacian on variable domains. Chang et al. [9] employed PINNs
+to track the continuous evolution of eigenfunctions with respect to shape deformation.
+However, these works either address only the self-adjoint problems or rely on physics-
+informed loss functions that face challenges in the non-self-adjoint case.
+We implement DEN for the parametric non-self-adjoint Steklov eigenvalue prob-
+lem [18, 7, 8, 18]. Various discretization techniques have been proposed for the Steklov
+eigenvalue problem, including isoparametric finite element methods (FEM) [2], vir-
+tual element methods [27], non-conforming FEM [28], spectral-Galerkin methods [1],
+and advanced adaptive or multilevel schemes [4, 16]. The majority of these contribu-
+tions consider the self-adjoint case. The non-self-adjoint Steklov eigenvalue problem,
+which arises in the modeling of inhomogeneous absorbing media [6], remains under-
+explored numerically. Bramble and Osborn [5] investigated the problem assuming the
+uniform ellipticity, but did not provide numerical realizations. Discretization of non-
+self-adjoint operators leads to non-Hermitian generalized eigenvalue problems (GEPs)
+[23], which are difficult to solve [29].
+The remainder of this paper is organized as follows. In Section 2, we introduce
+the architecture of DEN. Section 3 presents the specific subspace learning framework
+for the parametric Steklov eigenvalue problem, including the loss formulation on the
+Grassmann manifold and the Rayleigh-Ritz procedure. In Section 4, we provide a
+rigorous analysis regarding the stability of the eigenspace with respect to parameter
+perturbations and derive error bounds for the predicted eigenvalues. Section 5 re-
+ports numerical experiments to demonstrate the accuracy, efficiency, and robustness
+of DEN. Finally, Section 6 contains conclusions and future work.
+2. Deep Eigenspace Network. In this section, we present the structure of
+DEN (see Fig. 1), discussing the cross-mode mixing operator, basis selection, and
+banded low-rank parametrization.
+Fig. 1: Structure of Deep Eigenspace Network.
+
+=== PAGE 3 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+3
+2.1. Structure of DEN. Let n ∈RN×din denote the discretized input function
+defined on an unstructured mesh with N nodes (e.g., the variable coefficient n(x)),
+and let y ∈RN×dout denote the target output (e.g., the eigenspace). Building on the
+FNO framework, DEN consists of three components:
+1. Lifting Layer P: A pointwise linear transformation that maps the input
+into a higher-dimensional latent representation:
+(2.1)
+z(0) = P(n) ∈RN×d0.
+2. Iterative Spectral Convolution Layers:
+The latent representation is
+processed through a sequence of L spectral convolution blocks.
+For l =
+0, . . . , L −1:
+(2.2)
+z(l+1) = σ
+
+Ψ MBLR
+
+R · ΨHz(l)
++ Wz(l) + b(l)
+,
+where Ψ ∈RN×K is a geometry-adaptive orthogonal basis, W is a pointwise
+linear operator in the physical space, b(l) is a learnable bias, and σ is a
+nonlinear activation function (e.g., GeLU). The two spectral operators R and
+MBLR act sequentially in the generalized coefficient space.
+• The channel mixing operator R mixes information across input chan-
+nels independently for each mode. Denoting ˆz = ΨHz(l) ∈CK×dl, its
+output is:
+(2.3)
+(R · ˆz)cout,m =
+dl
+X
+cin=1
+Rcin,cout,m ˆzcin,m,
+where R ∈Cdl×dl+1×K is a learnable complex-valued tensor, and mixing
+is performed per mode without cross-mode interaction.
+• The cross-mode mixing operator MBLR then couples different spec-
+tral modes independently for each output channel:
+(2.4)
+(MBLR ˆz)cout = MBLR · ˆzcout,
+where MBLR ∈CK×K is a shared banded low-rank matrix applied uni-
+formly across channels (detailed in Sections 2.2 and 2.4).
+The summation of the spectral branch and the local residual branch (W)
+enables each block to integrate global spectral interactions with local spatial
+features.
+3. Projection Layer Q: A pointwise linear map that projects the latent fea-
+tures back to the target dimension, yielding the output y = Q(z(L)) ∈
+RN×dout.
+The spectral convolution layer of DEN incorporates two key innovations.
+a. Cross-Mode Mixing for Spectral Couplings. Standard FNO treats each Fourier
+mode independently in the spectral convolution layers (cf. Eq. (2.3)), which is ef-
+fective for translation-invariant operators where modes are approximately decoupled.
+Non-self-adjoint operators, however, are characterized by strong interactions between
+different eigenmodes. DEN explicitly models these off-diagonal dependencies by in-
+troducing the cross-mode mixing operator MBLR (cf. Eq. (2.4)), parameterized as
+a banded low-rank matrix to balance representational capacity with computational
+efficiency.
+
+=== PAGE 4 ===
+4
+H. LI, J. SUN, AND Z. ZHANG
+b.
+Geometry-Adaptive Spectral Basis. Standard FNO is built on the discrete
+Fourier transform, which is tailored to structured Cartesian grids. To accommodate
+unstructured meshes arising from finite element discretizations [31], DEN replaces
+the fixed sinusoidal basis with a geometry-adaptive orthogonal basis Ψ, following the
+Generalized Spectral Operator framework [10, 25]. This retains the global receptive
+field of spectral methods while naturally handling arbitrary geometries. As shown
+in Section 2.3, the Proper Orthogonal Decomposition (POD) basis derived from the
+snapshot matrix of the target outputs constitutes the optimal choice for Ψ, effec-
+tively aligning the network’s latent representation with the intrinsic manifold of the
+eigenfunctions.
+2.2. Cross-Mode Mixing. Let Ψ be an orthogonal transformation basis and
+A be the target linear operator acting on the physical domain. The spectral repre-
+sentation is given by a transformation AΨ := Ψ−1AΨ. For PDEs involving variable
+coefficients, complex boundary conditions, or non-translation-invariant phenomena,
+AΨ is generally non-diagonal. Energy spreads across frequencies, inducing non-trivial
+cross-mode coupling.
+To address the limitation of diagonal approximations, we introduce a cross-mode
+mixing operator. Let M ∈CK×K be a matrix that couples different modes. The
+enhanced spectral convolution becomes:
+(2.5)
+y = Ψ M (R · ΨHx).
+This formulation expands the hypothesis space from diagonal operators to the full
+space of linear operators on the span of Ψ. The following proposition claims that,
+for a finite-dimensional non-self-adjoint operator, adding cross-mode interaction is
+necessary to eliminate representation error.
+Proposition 2.1 (Irreducible Error of Diagonal Approximations).
+Let AΨ ∈
+CK×K be the spectral representation of a non-Hermitian A. Let D ⊂CK×K be the
+subspace of diagonal matrices, and let M = CK×K be the space of arbitrary matrices.
+Define the approximation errors for the diagonal and full models as:
+(2.6)
+εD = min
+D∈D ∥AΨ −D∥F ,
+and
+εM = min
+M∈M ∥AΨ −M∥F ,
+where ∥· ∥F denotes Frobenius norm. It holds that
+(2.7)
+εD > 0 = εM.
+The proof is straightforward and thus is omitted. It shows that the diagonal model
+suffers from an irreducible error equal to the energy of the off-diagonal terms.
+2.3. Basis Selection. With a cross-mode mixing layer, we discuss the impact
+of basis selection on model performance. While prior works [10, 25] have employed
+various basis choices for different problems, we find experimentally and theoretically
+that the output-aligned POD basis, POD(Y ), yields the best performance.
+Definition 2.2 (POD(Y )). Let the snapshot matrix of the output eigenspaces
+be Y = [Vn,1, . . . , Vn,Ntrain] ∈CN×nNtrain, where each Vn,i ∈CN×n is the eigenspace (of
+dimension n) corresponding to the i-th training sample, and Ntrain is the number of
+training samples. The basis POD(Y ) is defined as the span of the first K left singular
+vectors of Y (equivalently, the dominant eigenvectors of Y Y H).
+
+=== PAGE 5 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+5
+To understand why POD(Y ) is preferable, we introduce the following framework.
+Any basis Ψ of dimension K induces a decomposition of the spectral feature space
+Z ∼= RK into two orthogonal components:
+• SY
+⊂Z:
+the target subspace (signal manifold) with dim(SY ) = dY ,
+spanned by basis directions aligned with the output, and
+• S⊥⊂Z: the noise subspace with dim(S⊥) = d⊥, such that Z = SY ⊕S⊥.
+A basis is called entangled if its vectors mix signal and noise components, resulting
+in non-negligible ∥z⊥∥for typical inputs; it is called aligned if S⊥≈{0}, i.e., z⊥≈0
+for all z ∈Z. By construction, POD(Y ) is an aligned basis.
+Any entangled basis incurs a capacity penalty on the cross-mode mixing operator
+M ∈RK×K, formalized as follows.
+Theorem 2.3 (Effective Rank Contraction). Let the learning objective be to
+approximate the dynamics D on SY while suppressing the noise from S⊥. That is,
+the learned operator M must satisfy:
+1. Denoising Condition: Mz⊥= 0,
+∀z⊥∈S⊥.
+2. Evolution Condition: MzY ≈DzY ,
+∀zY ∈SY .
+If rank(M) ≤rmax, where rmax is the rank budget for weight matrix M, then the
+effective rank available to approximate the physical dynamics D is bounded by:
+(2.8)
+rank(M|SY ) ≤rmax −d⊥
+Proof. The result follows directly from the Rank-Nullity Theorem: the Denoising
+Condition requires S⊥⊆N(M), which consumes at least d⊥degrees of freedom from
+the rank budget rmax, leaving at most rmax −d⊥for approximating D on SY .
+Following the establishment of the effective rank contraction caused by entangled
+bases, we now identify the optimal basis configuration. To maximize the represen-
+tational capacity of the spectral layer, the basis should be strictly aligned with the
+geometry of the target signal manifold.
+Theorem 2.4 (Optimality of the Output-Aligned Basis). Let Y ∈RN×dh
+be the snapshot matrix of the target physical states (the solution manifold), and let
+CY = E[yy⊤] be the covariance operator of the target signals. Assume the spectral
+mixing layer seeks a rank-K approximation of the operator output. The projection
+error energy:
+(2.9)
+E(Ψ) = Ey∼SY
+
+∥y −ΨΨHy∥2
+2
+
+is minimized if and only if the basis V spans the same subspace as the first K principal
+components of Y (denoted as POD(Y )). Consequently, under this basis, the dimension
+of the irrelevant subspace vanishes (d⊥= 0), and the effective rank is maximized:
+(2.10)
+rank(M|SY ) = rank(M).
+Proof. The proof follows from the variational characterization of the singular
+value decomposition (Eckart-Young-Mirsky theorem [13]).
+This result justifies decoupling the input and output bases. While an entangled
+basis attempts to span both the input condition space and the solution space, the
+operator learning task is strictly directional (X →Y ). By aligning the spectral layer’s
+codomain with POD(Y ), we ensure the matrix M focuses solely on the destination
+manifold.
+
+=== PAGE 6 ===
+6
+H. LI, J. SUN, AND Z. ZHANG
+2.4. Banded Low-Rank Parameterization. While Proposition 2.1 suggests
+that a dense mixing matrix M minimizes representation error, it introduces significant
+optimization difficulties. In practice, operators arising from physical systems exhibit
+specific spectral structures, namely, energy concentration and local spectral coupling.
+Ignoring these structures leads to poor convergence and overfitting. To address this,
+we propose a Banded Low-Rank (BLR) parameterization.
+Low-Rank Property of the Spectral Operator. The first structural prior is the low
+effective rank of the target operator in the POD basis. By construction, the POD
+basis vectors Ψ = {ψk}K
+k=1 are ordered by their energy contribution to the dataset.
+Consequently, the output of the physical operator, y = A(x), resides primarily in the
+subspace spanned by the dominant modes.
+This implies that the spectral representation AΨ = ΨHAΨ is numerically low-
+rank, i.e., its singular values decay rapidly.
+A full-rank parameterization of M is
+therefore over-parameterized, learning noise correlations in the tail of the spectrum
+rather than physical dynamics. We thus propose a low-rank mixing operator:
+(2.11)
+MLR = UW H,
+where U, W ∈CK×r, r ≪K.
+Optimization Stability via Banded Constraints. The second, and critical, struc-
+tural prior concerns the ordering of the spectrum. A standard low-rank factorization
+MLR = UW H is globally coupled; at initialization, it connects every frequency mode
+to every other mode with non-zero probability. This causes two optimization issues.
+1. Spectral Pollution: Random initialization allows high-frequency noise to
+propagate directly into dominant low-frequency modes (from high indices
+to low indices). This disrupts the coarse-grained physical features early in
+training.
+2. Optimization Landscape: The model is forced to expend early training
+iterations “unlearning” these unphysical long-range couplings to restore the
+correct spectral hierarchy, leading to a rugged optimization landscape.
+To stabilize training, we introduce a banded constraint. Physical energy transfer
+typically occurs between spectrally adjacent modes (e.g., energy cascade in fluids)
+rather than arbitrary non-local jumps. We enforce this locality by applying a band
+mask B to the low-rank matrix, ensuring that interactions are restricted to a band-
+width b along the diagonal.
+We define the binary mask matrix B ∈{0, 1}K×K as:
+(2.12)
+Bij =
+(
+1
+if |i −j| ≤b,
+0
+otherwise,
+where b is a hyperparameter controlling the spectral interaction bandwidth. The final
+cross-mode mixing operator M is defined as the Hadamard product of the mask and
+the low-rank component:
+(2.13)
+MBLR = B ⊙(UW H),
+where ⊙denotes the element-wise multiplication, i.e., Hadamard product. The low-
+rank structure UW H captures the dominant subspace of the operator, while the
+banded mask B imposes an inductive bias that respects the spectral ordering, pre-
+venting noise injection and accelerating convergence.
+3. Methodology. In this section, we implement DEN for the parametric Steklov
+eigenvalue problem and analyze the specific challenges introduced by the non-self-
+adjoint nature of the operator. The network structure and the corresponding loss
+
+=== PAGE 7 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+7
+function are specified. Following the prediction of the eigenspace, the Rayleigh-Ritz
+procedure is employed to recover the eigenvalues and eigenfunctions. Finally, the data
+generation process is described.
+3.1. Problem Setup.
+3.1.1. The non-self-adjoint Steklov Eigenvalue Problem. Let Ω⊂R2 be
+a bounded domain with a Lipschitz boundary ∂Ω. The parametric Steklov eigenvalue
+problem is to find the eigenpair (λ, u) such that:
+(3.1)
+
+
+
+∆u + k2n(x)u = 0
+in Ω,
+∂u
+∂ν + λu = 0
+on ∂Ω,
+where ν denotes the outward unit normal vector, k is the wavenumber, and n(x) =
+n1(x) + i n2(x)
+k
+is the refractive index parameter, n1(x) > 0, n2(x) ≥0 are bounded
+smooth functions.
+The variational formulation corresponding to (3.1) is to find λ ∈C and u ∈
+H1(Ω) \ {0} such that
+(3.2)
+a(u, v) = λb(u, v)
+∀v ∈H1(Ω),
+where the sesquilinear forms a(·, ·) and b(·, ·) are defined as:
+(3.3)
+a(u, v) = −
+Z
+Ω
+∇u · ∇¯v dx + k2
+Z
+Ω
+n(x)u¯v dx,
+b(u, v) =
+Z
+∂Ω
+u¯v ds.
+When the parameter n(x) is complex-valued (absorbing medium), the problem
+is non-self-adjoint. This introduces several theoretical and numerical complexities
+compared to the self-adjoint case.
+• Complex Spectrum: The eigenvalues λ are complex-valued (λ ∈C). Sort-
+ing is typically performed based on the modulus |λ| or real part, which is
+susceptible to reordering under perturbation.
+• Non-Orthogonality: The eigenfunctions {ui} are no longer mutually or-
+thogonal with respect to the standard inner product.
+• Invalidity of Min-Max Principles: For self-adjoint eigenvalue problems
+(where n(x) is real), the Rayleigh quotient
+(3.4)
+R(u) = a(u, u)
+b(u, u)
+provides a variational characterization of the spectrum. The eigenvalues can
+be determined via the Courant-Fischer min-max principle:
+(3.5)
+λk =
+min
+Vk⊂H1,dim(Vk)=k
+max
+u∈Vk,u̸=0 R(u).
+This property is instrumental in many physics-informed learning frameworks.
+For instance, Dai et al. [12] leverage this property to construct loss functions
+based on minimizing the Rayleigh quotient, thereby training neural networks
+to find eigenpairs without labeled data. However, in the non-self-adjoint case,
+the above property does not hold.
+
+=== PAGE 8 ===
+8
+H. LI, J. SUN, AND Z. ZHANG
+3.1.2. Discrete Formulation and Mode Crossing. FEM discretization of
+(3.2) leads to the generalized matrix eigenvalue problem:
+(3.6)
+A(n)x = λBx.
+The matrices are defined as A(n) = −S + k2Mn and B = M∂Ω, where S is the
+stiffness matrix, Mn is the domain mass matrix weighted by n(x), and M∂Ωis the
+boundary mass matrix (see [23]).
+Our goal is to learn the operator G : n(x) 7→{(λi, ui)}K
+i=1, mapping the parameter
+n(x) to the first K eigenpairs (sorted by the modulus of the eigenvalues). One might
+try to train neural operators to regress λi and ui directly similar to [19]. However,
+preliminary investigations reveal a fundamental difficulty: while eigenvalues generally
+exhibit continuous dependence on parameters, the eigenfunctions are difficult to pre-
+dict. This stems from the behavior of non-self-adjoint spectra under perturbation.
+Due to the classic perturbation theory in [30], the sensitivity of an eigenvector is in-
+versely proportional to the separation between its associated eigenvalue and the rest
+of the spectrum. When eigenvalues form a cluster or approach a crossing point as
+n(x) varies, the individual eigenvectors become ill-conditioned and can rotate rapidly
+within the invariant subspace. In practical computations, this phenomenon mani-
+fests as ”index switching” or highly non-smooth behavior in the mapping n(x) 7→ui.
+Consequently, these discontinuities pose significant challenges for mode-matching al-
+gorithms and necessitate substantial training data.
+Fig. 2: Demonstration of eigenvalue clusters for the first 14 eigenvalues. Each dot
+represents a sampled eigenvalue of a particular refractive index n(x), colored by ei-
+genvalue index assigned via eigenfunction pattern matching. The dashed boundaries
+delineate five clusters for the first 12 eigenvalues: {λ1, λ2}, {λ3}, {λ4}, {λ5, λ6, λ7, λ8},
+and {λ9, λ10, λ11, λ12}. The modulus of representative eigenfunctions of each cluster
+are shown in the insets. λ13 and beyond are separated from the first 12 by the dashed
+vertical line.
+As illustrated in Fig. 2, the first 12 eigenvalues naturally organize into five well-
+separated clusters in the complex plane: {λ1, λ2}, {λ3}, {λ4}, {λ5, λ6, λ7, λ8}, and
+{λ9, λ10, λ11, λ12}. Eigenvalues belonging to the same cluster share similar eigenfunc-
+tion modal structures, as shown by the inset visualizations.
+Within each cluster,
+the eigenvalues are closely interspersed and their ordering by modulus frequently
+
+=== PAGE 9 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+9
+changes across different realizations of n(x), making magnitude-based indexing unre-
+liable. In contrast, eigenvalues belonging to different clusters remain well separated
+in the complex plane across all samples, enabling unambiguous discrimination be-
+tween clusters. This cluster structure motivates us to learn the mapping from n(x) to
+eigenspace UK = span{u1, . . . , uK}. Then the individual eigenpairs are recovered via
+the Rayleigh-Ritz procedure, which solves a small-scale projected eigenvalue problem
+(see Section 3.3). We shall prove that the eigenspace associated with a cluster of
+eigenvalues is stable, provided the cluster is separated from the rest of the spectrum
+(see Section 4.1 on subspace stability).
+3.2. Subspace Learning Framework. Recently, Fanaskov et al. [14] intro-
+duced a subspace regression using deep learning. Let V ⊂CN be the target eigenspace
+spanned by the first kV eigenfunctions, represented by the matrix V ∈CN×kV . Our
+goal is to train a neural operator to predict a subspace U, represented by U ∈CN×kU ,
+such that V is embedded within U (kV ≤kU). The condition V ⊆U ensures that the
+true eigenvectors can be recovered as linear combinations of the basis vectors of U.
+Ideally, the loss function L(U, V) should satisfy two properties.
+(i) Basis Invariance: The loss should depend only on the subspaces spanned
+by the matrices, not on their specific basis representations. That is, for any
+invertible matrices S ∈CkU×kU and T ∈CkV ×kV :
+(3.7)
+L(US, VT) = L(U, V).
+(ii) Inclusion Monotonicity: The loss should be non-negative, reaching zero if
+and only if the inclusion condition is met:
+(3.8)
+L(U, V) ≥0,
+and
+L(U, V) = 0 ⇐⇒span(V) ⊆span(U).
+Note that when kU > kV , the loss is asymmetric, i.e., L(U, V)̸ = L(V, U).
+A loss function satisfying these criteria is given in [14], which measures the or-
+thogonality defect between the subspaces:
+(3.9)
+L(U, V) = kV −∥QH
+V QU∥2
+F ,
+where QU and QV are the orthonormal bases obtained from U and V (e.g., via QR
+decomposition). Since the eigenspaces associated with spectral clusters are relatively
+stable and low-dimensional. Therefore, L provides a direct and precise gradient signal
+for optimization.
+To handle the complex-valued nature of the Steklov problem within standard deep
+learning frameworks, we adopt a real-valued tensor representation.
+Input Representation: The complex parameter n(x) = nr(x)+ini(x) is stacked
+with the spatial coordinates. For a mesh with N nodes, the input is formatted as a
+tensor of shape [4, N], where the four channels correspond to the real part of n, the
+imaginary part of n, and the x, y coordinates of the mesh nodes. The coordinates
+aids the network in capturing geometry-dependent spectral features.
+Output and Orthogonalization: The network outputs a real tensor ˜Uout of
+shape [2kU, N]. The first kU channels represent the real parts of the basis vectors,
+while the subsequent kU channels represent the imaginary parts. We reconstruct a
+complex matrix U ∈CN×kU via:
+(3.10)
+U:,j = ( ˜Uout)j,: + i( ˜Uout)j+kU,:,
+j = 1, . . . , kU.
+
+=== PAGE 10 ===
+10
+H. LI, J. SUN, AND Z. ZHANG
+To ensure numerical stability and satisfy the input requirements of L, we apply a QR
+decomposition to U during the forward pass:
+(3.11)
+U = QURU.
+The resulting unitary matrix QU is then passed to the loss function (3.9) for training.
+3.3. Eigenpair Prediction via Rayleigh-Ritz Method. Once the predictive
+network DEN provides an approximate eigenspace QU ∈CN×kU (orthonormalized via
+QR decomposition), we employ the Rayleigh-Ritz procedure to extract the specific
+eigenpairs. This step can be viewed as a Galerkin projection of the full fine-scale
+problem onto the low-dimensional subspace spanned by QU.
+Given the parameter-dependent mass matrix Mn (constructed from the input
+n(x)) and the pre-computed constant matrices S and M∂Ω, the full system matrices
+are A(n) = −S + k2Mn and B = M∂Ω.
+The Rayleigh-Ritz method proceeds as
+follows.
+1. Projection (Subspace Assembly): Project the full matrices onto the pre-
+dicted subspace to form the reduced stiffness and mass matrices:
+(3.12)
+ˆA = QH
+U A(n)QU,
+ˆB = QH
+U BQU,
+where ˆA, ˆB ∈CkU×kU are small, dense matrices.
+2. Solving the Reduced Problem: Solve the generalized eigenvalue problem:
+(3.13)
+ˆAwj = µj ˆBwj,
+j = 1, . . . , kU.
+Note that kU ≪N (e.g., kU ∼101 while N ∼104).
+3. Lifting (Reconstruction): The Ritz values µj’s serve as approximations
+for the exact eigenvalues λj’s. The corresponding Ritz vectors are lifted back
+to obtain the approximated eigenfunctions:
+(3.14)
+˜uj = QUwj.
+This procedure ensures that the predicted eigenfunctions ˜uj strictly reside within the
+predicted subspace U.
+The online computational cost of proposed method has three components.
+• Matrix Assembly: The parameter-dependent matrix A(n) is constructed
+via an update of Mn followed by a sparse addition. This involves only basic
+sparse matrix arithmetic (e.g., two matrix multiplications and one addition
+in our implementation).
+• Projection Cost: The formation of the reduced matrices ˆA and ˆB requires
+the projection of the sparse full matrices onto the predicted basis QU. This
+operation involves sparse-dense matrix multiplications, with a complexity of
+approximately O(N · k2
+U).
+• Solving Cost: Solving the reduced GEP involves dense matrices of size
+kU × kU, entailing a cost of O(k3
+U).
+Given that the subspace dimension kU is a small constant, the total online com-
+plexity scales linearly, O(N).
+DEN can be viewed as “Data-Driven Subspace
+Prediction”. It predicts a subspace directly from the input in a single forward pass.
+The Rayleigh-Ritz step then acts as a final “polishing” mechanism.
+The training and evaluation procedures of DEN are summarized in Algorithms 3.1
+and 3.2, respectively.
+Algorithm 3.1 iterates over individual training samples.
+In
+practice, the training loop processes inputs and outputs in mini-batches, with the
+gradient update performed once per batch.
+
+=== PAGE 11 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+11
+Algorithm 3.1 Training of DEN
+Input: Training samples {ni(x), V (ni(x))}Ntrain
+i=1
+, hyperparameters (learning rate
+η, epochs Nep, rank K)
+Output: Trained network DENθ
+// Offline: basis construction
+Assemble snapshot matrix Y =
+
+V (n1(x)), . . . , V (nNtrain(x))
+
+Compute Φ ←POD(Y )
+// first K left singular vectors of Y
+Initialize DENθ with fixed basis Φ
+// Online: network training
+for ep = 1, . . . , Nep do
+for i = 1, . . . , Ntrain do
+ˆUi ←DENθ(ni(x))
+θ ←θ −η ∇θ L
+
+ˆUi, V (ni(x))
+
+end for
+end for
+Algorithm 3.2 Evaluation of DEN
+Input: n(x), sparse matrices A(n(x)) and B, trained DENθ, target number of
+eigenpairs kV
+Output: Eigenvalues {ˆλj}kV
+j=1 and eigenspace ˆV
+U ←DENθ(n(x))
+// U ∈CN×kU
+QU, RU ←QR(U)
+// economy QR decomposition
+// Rayleigh–Ritz projection
+AU ←QH
+U A(n(x)) QU,
+BU ←QH
+U B QU
+Solve AU u = λ BU u for all kU eigenpairs {(ˆλj, uj)}kU
+j=1
+// Select target eigenpairs
+if kU > kV then
+Sort {(ˆλj, uj)}kU
+j=1 by |ˆλj| in ascending order
+{ˆλj}kV
+j=1 ←first kV eigenvalues
+ˆV ←QU [u1, . . . , ukV ]
+else
+{ˆλj}kV
+j=1 ←{ˆλj}kU
+j=1
+ˆV ←QU
+end if
+3.4. Dataset Generation. We generate a diverse dataset of complex-valued
+refractive-index profiles n(x). The complex parameter is defined as n(x) = nr(x) +
+ini(x). We synthesize the spatial variability of n(x) by superposing random sinusoidal
+modes. To ensure independence between the real and imaginary components, we gen-
+erate two distinct random fields, gr(x) and gi(x). A random field g(x) is constructed
+
+=== PAGE 12 ===
+12
+H. LI, J. SUN, AND Z. ZHANG
+as follows. For integers m ≤j ≤M,
+(3.15)
+g(x) =
+M
+X
+j=m
+β−j
+aj sin
+ 2πfj u(x; αj) + θj
+
++ bj sin
+ 2πfj v(x; αj) + φj
+
+,
+where x = (x1, x2), and the coordinate rotation is given by:
+(3.16)
+u(x; α) = x1 cos α + x2 sin α
+2
+,
+v(x; α) = x1 sin α + x2 cos α
+2
+.
+For each mode j, the parameters are sampled as:
+(3.17)
+aj, bj ∼N(0, 1),
+θj, φj, αj ∼U(0, 2π)
+with the spatial frequency fj = j. The scalar β ∈(0, 1) controls the spectral decay,
+favoring low-frequency structures to mimic smooth background media perturbed by
+fine local variations.
+The final complex parameter n(x) is obtained by independently sampling coeffi-
+cients for gr and gi, followed by a min-max normalization:
+(3.18)
+n(x) = T[nmin
+r
+,nmax
+r
+](gr(x)) + i · T[nmin
+i
+,nmax
+i
+](gi(x)),
+where T[a,b](·) denotes the linear scaling operator. In our experiments, we fix both
+the real range and the imaginary range to [1.0, 5.0].
+Unlike methods that rely on rasterized images (pixels), our problem is defined
+on a fixed unstructured triangular mesh for Ωwith N nodes, which better capture
+complex geometries and conform to data generation by FEM. Each realization of n(x)
+is represented as a complex vector n ∈CN. Similarly, the target eigenfunctions are
+stored as vectors u ∈CN.
+We generate a total of 2000 samples (1600 for training and 400 for testing). To
+balance computational efficiency with approximation accuracy, the mesh resolution is
+chosen such that N ≈1500 nodes. This resolution is sufficient to resolve the target
+eigenfunctions while keeping the training cost of the graph-based neural operators
+manageable.
+4. Learnability and Error Analysis.
+4.1. Stability of Eigenspace. We consider the generalized eigenvalue problem
+(4.1)
+Ax = λBx.
+Let Γ be a simple closed contour Γ ⊂C enclosing a cluster Λ0 consisting of K
+eigenvalues such that Γ ∩σ(A, B) = ∅. Then there exists a δ > 0 such that
+(4.2)
+dist
+ Γ, σ(A, B) \ Λ0
+
+= δ > 0.
+Consequently, The resolvent along Γ is such that
+(4.3)
+RΓ := sup
+z∈Γ
+∥(Bz −A)−1∥< ∞.
+Let M be a perturbation matrix of A.
+
+=== PAGE 13 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+13
+Assumption 4.1. The perturbation matrix M satisfies the smallness condition
+(4.4)
+max{∥M∥, ∥M∥· RΓ} < 1.
+Lemma 4.2 (Resolvent Stability).
+Under Assumption 4.1, the following hold.
+1. For every perturbation matrix M satisfying Assumption 4.1, Bz −A −M is
+invertible for all z ∈Γ, and
+(4.5)
+sup
+z∈Γ
+∥(Bz −A −M)−1∥≤
+RΓ
+1 −RΓ∥M∥.
+2. The resolvent difference satisfies
+(4.6) ∥(Bz −A)−1 −(Bz −A −M)−1∥≤R2
+Γ∥M∥+ O(∥M∥2),
+z ∈Γ.
+Proof. Let T(z) = Bz −A. T(z) is invertible for all z ∈Γ, and ∥T(z)−1∥≤RΓ.
+1. We write the perturbed matrix as
+(4.7)
+Bz −A −M = T(z) −M = T(z)
+ I −T(z)−1M
+
+.
+Let E = T(z)−1M. By Assumption 4.1, we have
+(4.8)
+∥E∥≤∥T(z)−1∥∥M∥≤RΓ∥M∥< 1.
+Since ∥E∥< 1, the matrix I −E is invertible, and its inverse can be expressed
+via the Neumann series (I −E)−1 = P∞
+j=0 Ej. Consequently, Bz −A −M is
+invertible, and its inverse is given by
+(4.9)
+(Bz −A −M)−1 = (I −E)−1T(z)−1.
+Therefore,
+(4.10)
+∥(Bz −A −M)−1∥≤∥(I −E)−1∥∥T(z)−1∥
+≤
+1
+1 −∥E∥RΓ
+≤
+RΓ
+1 −RΓ∥M∥.
+2. From Part 1 and the Neumann expansion for (I −E)−1, we have
+(4.11)
+(Bz −A −M)−1 =
+
+I + E +
+∞
+X
+j=2
+Ej
+
+T(z)−1
+= T(z)−1 + ET(z)−1 +
+
+
+∞
+X
+j=2
+Ej
+
+T(z)−1.
+Recall that (Bz −A)−1 = T(z)−1. The difference is
+(4.12)
+(Bz −A −M)−1 −(Bz −A)−1 = T(z)−1MT(z)−1 + R(z),
+
+=== PAGE 14 ===
+14
+H. LI, J. SUN, AND Z. ZHANG
+where R(z) = P∞
+j=2(T(z)−1M)jT(z)−1. The norm of the first-order term is
+bounded by:
+(4.13)
+∥T(z)−1MT(z)−1∥≤∥T(z)−1∥2∥M∥≤R2
+Γ∥M∥.
+The remainder term R(z) is of O(∥M∥2) because
+(4.14)
+∥R(z)∥≤
+∞
+X
+j=2
+(RΓ∥M∥)jRΓ = (RΓ∥M∥)2RΓ
+1 −RΓ∥M∥
+= O(∥M∥2),
+provided that RΓ∥M∥is sufficiently small. Thus
+(4.15)
+∥(Bz −A)−1 −(Bz −A −M)−1∥≤R2
+Γ∥M∥+ O(∥M∥2).
+Remark 4.3. The importance of Lemma 4.2 in numerical experiments is threefold.
+1. Configuration: In our study, the reference operator is defined as A = −S +
+M¯n, where ¯n represents the statistical mean of the refractive index samples
+in the dataset.
+The target spectral set Λ0 = {λ1, . . . , λ12} comprises the
+smallest 12 eigenvalues, which constitute the first five eigenvalue clusters.
+2. Spectral Isolation: The samples in the dataset satisfy the smallness con-
+dition (Assumption 4.1). Lemma 4.2 guarantees that the contour Γ remains
+strictly within the resolvent set for the perturbed operator A(n). This implies
+that no eigenvalues from outside Λ0 (i.e., λ13, . . . ) can cross Γ to mix with
+the target cluster. Thus, the dimensionality of the eigenspace enclosed by Γ
+remains invariant across the entire dataset.
+3. Uniform Stability: Equation (4.5) establishes a uniform bound on the
+resolvent norm along the fixed contour Γ for all admissible perturbations.
+It serves as a necessary condition for Theorem 4.4, showing the Lipschitz
+continuity of the mapping from the parameter n(x) to the eigenspace.
+Recall the Riesz spectral projection Pn associated with the pair (A + Mn, B)
+corresponding to the eigenvalues inside Γ is given by
+(4.16)
+Pn =
+1
+2πi
+I
+Γ
+(Bz −A −Mn)−1B dz.
+Theorem 4.4 (Stability of Riesz Projections). Let Mn1 be a perturbation matrix
+satisfying Assumption 4.1. Define
+(4.17)
+RΓ,n1 := sup
+z∈Γ
+∥(Bz −A −Mn1)−1∥.
+Let Mn2 be another perturbation matrix and ∆M := Mn2 −Mn1. Assume that
+(4.18)
+∥∆M∥· RΓ,n1 < 1.
+Then the stability estimate holds
+(4.19)
+∥Pn1 −Pn2∥≤|Γ|
+2π R2
+Γ,n1∥∆M∥+ O(∥∆M∥2).
+Furthermore, if Mn1 and Mn2 arise from material parameters n1(x), n2(x) ∈C(Ω),
+then
+(4.20)
+∥Pn1 −Pn2∥≤C∥n1 −n2∥.
+Proof. We proceed in two steps: first, establishing the stability bound with respect
+to the matrix perturbation ∆M, and second, relating this to the material parameter
+difference n1 −n2.
+
+=== PAGE 15 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+15
+1. Stability with respect to matrix perturbation. Let T1(z) = Bz −A −Mn1 and
+T2(z) = Bz −A −Mn2. We are interested in estimating the norm of the difference:
+(4.21)
+Pn1 −Pn2 =
+1
+2πi
+I
+Γ
+ T1(z)−1 −T2(z)−1
+B dz.
+We view T2(z) as a perturbation of T1(z):
+(4.22)
+T2(z) = (Bz −A −Mn1) −(Mn2 −Mn1) = T1(z) −∆M.
+By Assumption 4.1 and Lemma 4.2, T1(z) is invertible for z ∈Γ with
+(4.23)
+sup
+z∈Γ
+∥T1(z)−1∥= RΓ,n1.
+Factoring out T1(z), we write
+(4.24)
+T2(z) = T1(z)
+ I −T1(z)−1∆M
+
+.
+Due to (4.18), the inverse T2(z)−1 can be expanded using the Neumann series:
+(4.25)
+T2(z)−1 =
+ I −T1(z)−1∆M
+−1 T1(z)−1
+=
+
+I + T1(z)−1∆M +
+∞
+X
+j=2
+(T1(z)−1∆M)j
+
+T1(z)−1
+= T1(z)−1 + T1(z)−1∆MT1(z)−1 + R(z),
+where the remainder term satisfies ∥R(z)∥= O(∥∆M∥2). Substituting this expansion
+into the integral for the projection difference, we obtain
+(4.26)
+Pn1 −Pn2 = −1
+2πi
+I
+Γ
+ T1(z)−1∆MT1(z)−1 + R(z)
+
+B dz.
+Taking the norm and using the boundedness of B, we have
+(4.27)
+∥Pn1 −Pn2∥≤|Γ|
+2π sup
+z∈Γ
+T1(z)−1∆MT1(z)−1 ∥B∥+ O(∥∆M∥2)
+≤|Γ|
+2π
+
+sup
+z∈Γ
+∥T1(z)−1∥
+2
+∥∆M∥∥B∥+ O(∥∆M∥2)
+≤CB
+|Γ|
+2π R2
+Γ,n1∥∆M∥+ O(∥∆M∥2).
+This confirms the first estimate.
+2.
+Relation to material parameters. We now establish the bound in terms of
+∥n1 −n2∥. For FEM using linear Lagrange elements, the matrix Mn is assembled
+from local element contributions. Let Th = {Ke}Me
+e=1 be the triangulation.
+The local mass matrix M (e)
+ni , i = 1, 2 is obtained by
+(4.28)
+M (e)
+ni = mat
+
+(wT · n(e)
+i )|K(e)|
+3
+
+,
+
+=== PAGE 16 ===
+16
+H. LI, J. SUN, AND Z. ZHANG
+where n(e)
+i
+∈R3 collects the values of n(x) at the midpoints of the three edges of
+triangle e, wT is a fixed weight matrix of size 9× 3, and mat(·) reshapes the resulting
+vector into a local 3 × 3 element matrix. The global matrix Mni is given by
+(4.29)
+Mni =
+Me
+X
+e=1
+Ae(M (e)
+ni ),
+where Ae is the assembly operator. Since the mapping from the parameter vector
+n to the local matrix entries is linear (multiplication by constant weights yyT and
+area factors), and the global assembly is linear, the mapping Φ : n 7→Mn is a linear
+operator between finite-dimensional vector spaces.
+Consequently, Φ is Lipschitz continuous. There exists a constant Cmesh depending
+on the mesh (via element areas and weights) such that
+(4.30) ∥∆M∥= ∥Mn1 −Mn2∥= ∥Φ(n1)−Φ(n2)∥= ∥Φ(n1−n2)∥≤Cmesh∥n1−n2∥.
+Substitution of this into the stability estimate derived in Part 1 yields
+(4.31)
+∥Pn1 −Pn2∥≤C′R2
+Γ,n1Cmesh∥n1 −n2∥+ O(∥n1 −n2∥2),
+which implies
+(4.32)
+∥Pn1 −Pn2∥≤C∥n1 −n2∥,
+for a constant C > 0.
+The above results justify the learnability of the proposed mapping. First, Lemma
+4.2 guarantees Uniform Spectral Isolation across the entire dataset. It ensures that
+the contour Γ separates the target cluster from the rest of the spectrum for all ad-
+missible samples, preventing any external eigenfunctions from ”polluting” the target
+subspace. This establishes the consistency of the learning target. Second, Theorem
+4.4 establishes the Lipschitz continuous dependence of the eigenspace on the refractive
+index n. Combining these findings with the fact that the admissible parameters n(x)
+is defined on a compact set (see Section 3.4), we conclude that the mapping from
+the parameter space to the Grassmann manifold is both well-defined and continuous.
+According to the Universal Approximation Theorems for neural operators, such con-
+tinuous mappings on compact domains are intrinsically learnable, thereby providing
+the theoretical guarantee for DEN.
+4.2. Eigenvalue Prediction Error Bound. Let A, B ∈Cn×n define a gener-
+alized eigenvalue problem. Let V be a K-dimensional space (eigenspace) and U be an
+approximation space of dimension K. Let V ∈Cn×K and U ∈Cn×K be orthonormal
+bases for V and U, respectively (V HV = U HU = IK). The misalignment between the
+subspaces is quantified by the sine of the canonical angles:
+(4.33)
+sin Θ(U, V) := ∥(I −PV )PU∥2 = ∥(I −PU)PV ∥2,
+where PV = V V H and PU = UU H are the orthogonal projectors onto V and U.
+Since AV = V HAV and AU = U HAU are representations in different bases, a
+direct comparison AU −AV is not meaningful without first aligning the two bases.
+We introduce the optimal alignment unitary Π ∈CK×K obtained from the polar
+decomposition of V HU: if V HU = WΣZH is the SVD, then
+(4.34)
+Π := WZH.
+
+=== PAGE 17 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+17
+This is the unique unitary matrix that solves the orthogonal Procrustes problem
+(4.35)
+Π = arg
+min
+Q∈CK×K, QHQ=I ∥UQ −V ∥F .
+With this alignment, the residual E := V −UΠ satisfies
+(4.36)
+∥V −UΠ∥2 ≤
+√
+2 sin Θ(U, V),
+which follows from the theory of canonical angles (see, e.g., [30]).
+Lemma 4.5 (Matrix Projection Error Bound). Let AV = V HAV , AU = U HAU,
+and let Π be the optimal alignment unitary defined in (4.34). Then
+∥AV −ΠHAUΠ∥2 ≤2
+√
+2 ∥A∥2 sin Θ(U, V),
+(4.37)
+∥BV −ΠHBUΠ∥2 ≤2
+√
+2 ∥B∥2 sin Θ(U, V).
+(4.38)
+Proof. Define ˜U := UΠ, so that ˜U is the optimally aligned orthonormal basis for
+U, and note that
+(4.39)
+ΠHAUΠ = ΠH(U HAU)Π = (UΠ)HA(UΠ) = ˜U HA ˜U.
+Hence, with E = V −˜U,
+(4.40)
+AV −ΠHAUΠ = V HAV −˜U HA ˜U
+= V HA(V −˜U) + (V H −˜U H)A ˜U
+= V HAE + EHA ˜U.
+Taking the spectral norm and applying the triangle inequality:
+(4.41)
+∥AV −ΠHAUΠ∥2 ≤∥V ∥2 ∥A∥2 ∥E∥2 + ∥E∥2 ∥A∥2 ∥˜U∥2.
+Since V and ˜U = UΠ are orthonormal (∥V ∥2 = ∥˜U∥2 = 1), we obtain
+(4.42)
+∥AV −ΠHAUΠ∥2 ≤2 ∥A∥2 ∥E∥2 = 2 ∥A∥2 ∥V −UΠ∥2.
+Substituting the bound (4.36) yields
+(4.43)
+∥AV −ΠHAUΠ∥2 ≤2
+√
+2 ∥A∥2 sin Θ(U, V).
+The derivation for B is identical.
+Let (M, N) be a regular matrix pair of size K × K that is diagonalizable. That
+is, there exist nonsingular matrices X, Y such that Y HMX = Λ and Y HNX = Ωare
+diagonal. Let {λi = Λii/Ωii} be the generalized eigenvalues. Define the eigenvalue
+condition number for the i-th mode as:
+(4.44)
+νi :=
+∥xi∥2∥yi∥2
+p
+|Λii|2 + |Ωii|2 ,
+where xi, yi are the i-th columns of X and Y .
+Lemma 4.6 (Spectral Variation for Diagonalizable Pencils).
+Consider a per-
+turbed pair ( ˜
+M, ˜N) = (M +E, N +F). The spectral variation, defined as the maximum
+distance from a true eigenvalue to the set of perturbed eigenvalues {˜λj}, satisfies
+(4.45)
+sv(M,N)[( ˜
+M, ˜N)] := max
+i
+min
+j
+|˜λj −λi| ≤
+
+max
+i
+νi
+ q
+∥E∥2
+2 + ∥F∥2
+2.
+
+=== PAGE 18 ===
+18
+H. LI, J. SUN, AND Z. ZHANG
+Proof. Corollary 2.8 of [30] gives
+(4.46)
+sv(M,N)[( ˜
+M, ˜N)] ≤
+
+max
+i
+νi
+
+∥[E F]∥2.
+The bound follows by
+(4.47)
+∥[E F]∥2
+2 = ∥EEH + FF H∥2 ≤∥EEH∥2 + ∥FF H∥2 = ∥E∥2
+2 + ∥F∥2
+2.
+Lemma 4.7 (Unitary Invariance of Spectral Variation).
+For any unitary matrix
+Π ∈CK×K and any matrix pairs (M, N) and ( ˜
+M, ˜N) of size K × K,
+(4.48)
+sv(M,N)[( ˜
+M, ˜N)] = sv(M,N)[(ΠH ˜
+MΠ, ΠH ˜NΠ)].
+Proof. The generalized eigenvalues of the pair (ΠH ˜
+MΠ, ΠH ˜NΠ) are the same
+as those of ( ˜
+M, ˜N), since if ˜
+Mv = ˜λ ˜Nv, then (ΠH ˜
+MΠ)(ΠHv) = ˜λ (ΠH ˜NΠ)(ΠHv).
+Because the spectral variation depends only on the eigenvalues of the two pairs, the
+identity follows.
+Theorem 4.8 (Linear Convergence of Ritz Values).
+Consider the generalized
+eigenvalue problem Ax = λBx. Suppose the target eigenspace V corresponds to a
+cluster of K eigenvalues that is separated from the rest of the spectrum. Let (AV , BV )
+be the exact restriction and (AU, BU) be the Rayleigh–Ritz approximation on U. As-
+sume (AV , BV ) is diagonalizable with maximal condition number νmax = maxi νi.
+Then, the error in the Ritz values {µj}K
+j=1 relative to the exact eigenvalues {λi}K
+i=1 is
+controlled linearly by the subspace misalignment:
+(4.49)
+sv(AV ,BV )[(AU, BU)] ≤2
+√
+2 νmax · sin Θ(U, V) ·
+q
+∥A∥2
+2 + ∥B∥2
+2.
+Proof. Let Π be the optimal alignment unitary from (4.34). By Lemma 4.7, the
+spectral variation is invariant under unitary congruence of the approximating pair:
+(4.50)
+sv(AV ,BV )[(AU, BU)] = sv(AV ,BV )[(ΠHAUΠ, ΠHBUΠ)].
+We now interpret the aligned pair (ΠHAUΠ, ΠHBUΠ) as a perturbation of the exact
+pair (AV , BV ). Define the perturbation matrices
+(4.51)
+E = ΠHAUΠ −AV ,
+F = ΠHBUΠ −BV .
+By Lemma 4.6, the spectral variation is bounded by
+(4.52)
+sv(AV ,BV )[(ΠHAUΠ, ΠHBUΠ)] ≤νmax
+q
+∥E∥2
+2 + ∥F∥2
+2.
+Applying Lemma 4.5, we have
+(4.53)
+∥E∥2 = ∥ΠHAUΠ −AV ∥2 ≤2
+√
+2 ∥A∥2 sin Θ,
+∥F∥2 ≤2
+√
+2 ∥B∥2 sin Θ.
+Substituting into the spectral variation bound:
+(4.54)
+sv(AV ,BV )[(AU, BU)] ≤νmax
+q
+(2
+√
+2 ∥A∥2 sin Θ)2 + (2
+√
+2 ∥B∥2 sin Θ)2
+= 2
+√
+2 νmax sin Θ
+q
+∥A∥2
+2 + ∥B∥2
+2.
+Thus, the error in the generalized Ritz values is O(sin Θ), i.e., of the same order as
+the subspace approximation error.
+
+=== PAGE 19 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+19
+Parameter
+Value
+Network settings
+Number of spectral convolution layers
+4
+Number of hidden channels
+32
+Dimension of POD basis
+240
+Rank of mode-mixing matrix
+32
+Bandwith of mode-mixng matrix
+5
+Activation function
+GeLU
+Training settings
+Batch size
+32
+Initial learning rate
+0.01
+Number of epochs
+201
+Learning rate decay step and rate
+(20, 0.8)
+Optimizer
+Adam
+Weight decay
+1e-6
+Table 1: Network and training settings.
+5. Numerical Experiments. In this section, we present a comprehensive eval-
+uation of DEN. We begin by detailing the experimental setup, training hyperparam-
+eters, and the evaluation metrics.
+Subsequently, we report the numerical results,
+demonstrating that DEN achieves high accuracy in predicting both eigenspaces and
+eigenpairs. We extend the evaluation to investigate the robustness of DEN under
+varying magnitudes of the wavenumber k, demonstrating that DEN has exceptional
+performance in low-frequency regimes and maintains competitive accuracy for larger
+wavenumbers through the adoption of a subspace embedding strategy. Finally, we
+conducted an ablation study.
+5.1. Settings and Evaluation Metrics. We implemented DEN using the Py-
+Torch. The specific hyperparameters for the network architecture and the training
+procedure are summarized in Table 5.1.
+The experiments were conducted with a
+single NVIDIA GeForce RTX 3090 GPU (24GB VRAM). The training process for
+the entire dataset converges rapidly, requiring approximately 3 to 4 minutes for 201
+epochs. On a test set of 400 samples, the total inference time is 3.9851s, of which
+0.1468s is spent on DEN forward passes and 3.8383s on the Rayleigh–Ritz procedure,
+yielding an overall throughput of 100.3739 samples/s.
+To provide a comprehensive assessment of DEN, we evaluate the spectral accu-
+racy (eigenvalues), the geometric accuracy (eigenspaces), and the basis representation
+accuracy (eigenfunctions).
+1. Eigenvalue Metrics. For the k-th eigenvalue across the test dataset (of size
+Ntest), we employ the following metric:
+• Mean Absolute Error (MAE):
+(5.1)
+MAEk =
+1
+Ntest
+Ntest
+X
+i=1
+|λ(i)
+k −ˆλ(i)
+k |,
+where λ(i)
+k
+and ˆλ(i)
+k
+are the ground truth and predicted eigenvalues for the
+i-th sample, respectively.
+2. Eigenfunction Metrics. Directly comparing a predicted eigenfunction ˜uk with
+the ground truth uk is problematic for non-self-adjoint problems due to mode switch-
+ing and index shifting near eigenvalue crossings. The indices of eigenvalues sorted
+
+=== PAGE 20 ===
+20
+H. LI, J. SUN, AND Z. ZHANG
+by modulus may swap due to small perturbations, making index-to-index comparison
+unreliable.
+Instead, we adopt a projection-based evaluation strategy. We assess how well
+the true eigenfunction uk can be represented by the predicted subspace U. If uk lies
+almost entirely within U, then the Rayleigh-Ritz procedure will accurately recover
+it, regardless of its index. Let uk be the ground truth eigenfunction and PUuk =
+QUQH
+U uk be its projection onto U. We use:
+• Relative L1 Error (RelL1):
+(5.2)
+RelL1k = ∥uk −PUuk∥1
+∥uk∥1
+.
+3. Eigenspace Metrics.
+• Subspace Loss (L): As defined in (3.9), this metric serves as the training
+objective and quantifies the alignment of the orthonormal bases.
+• Projection Distance (dpr):
+(5.3)
+dpr(U, V) = ∥PU −PV ∥2 = sin(θmax),
+where θmax is the largest principal angle between the subspaces.
+• Chordal Distance (dch):
+(5.4)
+dch(U, V) =
+1
+√
+2∥PU −PV ∥F =
+sX
+j
+sin2(θj).
+5.2. Numerical Results. We present the results for Ω= [0, 1]2. The target
+output consists of the eigenspace spanned by the first 12 eigenfunctions. Note that
+other domains including a disk, a triangular domain and a L-shaped domain were
+tested and the results are similar.
+Table 5.2 summarizes the prediction errors on the test set. The test loss L con-
+verges to a magnitude of 10−5, indicating effective generalization to unseen refractive
+indices. Geometrically, the projection distance dpr ≈0.0020 corresponds to a max-
+imum principal angle of merely 0.11◦, rendering the predicted subspace U nearly
+indistinguishable from the true invariant subspace V in orientation. The low chordal
+distance dch ≈0.0040 further indicates negligible projection errors for the subsequent
+Rayleigh-Ritz procedure.
+The results confirms that, while individual eigenvectors
+may be numerically unstable due to non-self-adjointness, the underlying eigenspace is
+stable and learnable with high precision.
+The predicted eigenvalues and projected eigenfunctions also exhibit high accuracy.
+The eigenvalue MAE remains consistently small (∼10−4) with no significant degra-
+dation for higher modes, except for a mild outlier at Index 4 (MAE = 7.36 × 10−3)
+attributable to the intrinsically large spread of λ4 across different refractive index
+profiles, as evidenced by the scattered distribution of the corresponding cluster in
+Fig. 2. For the dense clusters {5, . . . , 8} and {9, . . . , 12}, the Rayleigh-Ritz procedure
+effectively resolves the intra-cluster fine structure, benefiting from the accuracy of the
+predicted invariant subspace. The eigenfunction RelL1 errors remain uniformly below
+0.002 across all modes, confirming that the global structural integrity of the projected
+eigenfunctions is well preserved throughout the spectrum.
+Figure 3 provides a qualitative assessment of the subspace prediction quality. We
+visualize the eigenfunctions corresponding to indices 1, 3, 4, 5, and 9, which serve as
+representatives for the five distinct eigenvalue clusters identified in the spectrum.
+
+=== PAGE 21 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+21
+Index
+MAE (×10−3)
+RelL1 (×10−3)
+L
+dpr
+dch
+1
+0.9044
+1.1648
+1.65×10−5
+1.97×10−3
+4.03×10−3
+2
+0.8942
+1.0954
+3
+0.2758
+1.0797
+4
+7.3634
+1.1048
+5
+0.6809
+1.2536
+6
+0.6883
+1.2546
+7
+0.3966
+1.2630
+8
+0.4256
+1.2707
+9
+0.2067
+1.7668
+10
+0.1820
+1.8457
+11
+0.1750
+1.5992
+12
+0.1952
+1.9085
+Table 2: Prediction error of eigenvalues, eigenfunctions and eigenspace.
+Visual Inspection: As illustrated in the top two rows, the projected eigenfunc-
+tions (PUuk) are visually indistinguishable from the ground truth (uk) for both real
+and imaginary components. This confirms that the predicted subspace U success-
+fully captures the dominant geometric features and oscillating patterns of the true
+eigenfunctions.
+Error Distribution: The pointwise relative error maps (bottom row) quantify
+this similarity, revealing that the discrepancy is strictly controlled, with maximum
+error magnitudes remaining on the order of 10−3.
+5.3. Robustness Analysis. In the preceding experiments, the wavenumber was
+fixed at k = 1. However, the spectral properties of the Steklov problem depends on k.
+When k is small, the problem can be viewed as a perturbation of the Laplace-Steklov
+problem, where symmetries in the domain (e.g., the square domain) lead to degenerate
+eigenvalues that split into tight clusters under the perturbation of k2n(x).
+As k
+increases, these clusters tend to dissolve as the spectrum spreads. More critically, the
+increase of wavenumber leads to a densification of the spectrum, causing the uniform
+spectral isolation assumption (Assumption 4.1) to fail. In this larger frequency regime,
+it might not exist a contour that encloses exactly the first K eigenvalues for all samples
+without modes crossing the boundary. Consequently, the mapping from parameters to
+the exact K-dimensional eigenspace is discontinuous due to frequent mode switching.
+To address this challenge, we leverage the concept of subspace embedding [14].
+Instead of attempting to predict the exact, potentially discontinuous K-dimensional
+target space, we train the network to predict a subspace UKout such that Kout :=
+dim(UKout) > K. The rationale is that this larger ”ansatz space” can encompass the
+union of all dominant eigenfunctions that might fluctuate into the range of interest
+across the parameter distribution.
+The subsequent Rayleigh-Ritz procedure then
+serves as a robust filter to extract the desired K eigenpairs.
+We evaluate the model’s robustness for k2 ∈{0.25, 1, 4, 10}. For the lower fre-
+quencies (k2 = 0.25, 1) we set the output dimension equal to the target dimension
+(Kout = K = 12). For the larger frequencies (k2 = 4, 10), when mode mixing is
+expected, we employ the embedding strategy with increased output dimensions of
+Kout = 24 and Kout = 48, respectively.
+Figure 4 illustrates the performance trends of representative metrics (Eigenvalue
+
+=== PAGE 22 ===
+22
+H. LI, J. SUN, AND Z. ZHANG
+(a) Real part of eigenfunctions (top), their projection onto the predicted eigenspace (middle),
+and relative errors (bottom).
+(b) Imaginary part of eigenfunctions (top), their projection onto the predicted eigenspace
+(middle), and relative errors (bottom).
+Fig. 3: Visualization of predicted eigenspace.
+MAE, Eigenfunction RelL1, and Subspace Chordal Distance) as the wavenumber
+increases. We observe a general trend of performance degradation across all metrics
+as k2 grows. This is anticipated, as larger wavenumbers correspond to more oscillatory
+behavior, which naturally pose greater challenges for both the neural operator and
+the finite element ground truth generation. However, despite the relative degradation,
+the absolute errors remain satisfactory even for the challenging k2 = 10 case, with
+the eigenvalue MAE maintained around 10−2.
+To further validate the necessity of the embedding strategy, Figure 5 details the
+impact of the output subspace dimension Kout on model performance for k2 = 10.
+The results show a clear monotonic improvement in accuracy as Kout increases from
+
+=== PAGE 23 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+23
+12 to 48. This empirical evidence confirms that a larger predicted subspace effectively
+accommodates the ”mode switching” phenomenon, capturing necessary spectral in-
+formation that would otherwise be lost if the network were constrained to a fixed
+K-dimensional output. We note that experiments for significantly larger wavenum-
+bers (k2 ≫10) are currently omitted, as the standard FEM ground truth generation
+begins to suffer from non-negligible numerical dispersion errors.
+Fig. 4: Performance trends of DEN across varying wavenumbers k2 ∈{0.25, 1, 4, 10}.
+Metrics shown are Eigenvalue MAE (averaged over top 12), Eigenfunction RelL1
+(averaged), and Subspace Chordal Distance dch. Subspace embedding (Kout > 12) is
+employed for k2 ≥4.
+Fig. 5: Impact of output subspace dimension Kout on model performance for the high-
+frequency case k2 = 10. Increasing the embedding dimension effectively mitigates
+errors caused by spectral crossing.
+5.4. Ablation Study. To rigorously validate the effectiveness of the proposed
+architectural components, specifically the geometry-adaptive POD basis and the low-
+rank banded cross-mode mixing, we conduct a series of ablation studies. We compare
+the full DEN model against several variants and baselines. The results are summa-
+rized in Table 3.
+Impact of Basis Selection. We first evaluate the influence of the spectral basis
+Ψ on the accuracy of the prediction.
+The results demonstrate that the proposed
+
+=== PAGE 24 ===
+24
+H. LI, J. SUN, AND Z. ZHANG
+Table 3: Ablation study and baseline comparison. DEN denotes the proposed model
+using POD(Y) basis and Low-Rank Banded mixing. DEN-BFR: Banded mixing
+without low-rank constraint. DEN-Dense: Global mixing without banded or low-
+rank constraints. DEN-Diag: No cross-mode mixing (diagonal only). DEN-XY:
+Uses joint POD basis of inputs and outputs(equivalent to PODNO with mixing).
+DEN-Lap: Uses Graph Laplacian eigenfunctions as basis (equivalent to G-FuNK
+with mixing). PODNO/G-FuNK: Standard baselines without mixing mechanisms.
+FNO: Standard Fourier Neural Operator with interpolation.
+Model
+MAE (×10−3)
+RelL1 (×10−3)
+dch (×10−3)
+Params
+DEN
+1.0324
+1.3839
+4.0260
+2,200,536
+DEN-BFR
+1.8937
+1.5522
+4.5110
+2,488,536
+DEN-Dense
+1.0514
+1.8356
+5.5449
+2,488,536
+DEN-Diag
+2.1927
+2.2502
+6.5927
+2,027,736
+DEN-XY
+1.0334
+1.5946
+4.6279
+2,200,536
+DEN-Lap
+2.2530
+2.3331
+6.8763
+2,200,536
+PODNO
+2.7347
+2.7719
+8.1112
+2,200,536
+G-FuNK
+3.7542
+3.1976
+9.3496
+2,200,536
+FNO
+7.4960
+4.7606
+14.0322
+7,135,305
+target-derived basis, POD(Y), significantly outperforms the geometry-driven graph
+Laplacian basis (DEN-Lap), reducing the MAE from 2.25 to 1.03. While the Lapla-
+cian basis generalizes well to the domain geometry, the POD basis optimally encodes
+the specific energy spectrum of the Steklov eigenfunctions, confirming the theoretical
+optimality discussed in Section 2.3. We also experimented with a basis derived from
+the joint input-output snapshot matrix (DEN-XY), which yielded slightly inferior
+performance compared to using POD(Y) alone. This indicates that incorporating
+input features (refractive index) into the basis construction likely introduces unneces-
+sary noise to the output space representation, as the primary objective is to span the
+solution manifold rather than the parameter manifold. Furthermore, the standard
+FNO, which necessitates interpolation onto a uniform grid, exhibits the highest error
+(7.49). This sharp contrast underscores the superiority of our mesh-agnostic spectral
+approach over methods constrained by FFT requirements and interpolation artifacts.
+Importance of Cross-Mode Mixing. Next, we investigate the necessity of the pro-
+posed cross-mode mixing mechanism. The variant without mixing (DEN-Diag) ex-
+hibits a substantial increase in error compared to the full DEN (MAE: 2.19 vs. 1.03).
+Similarly, standard spectral baselines lacking explicit mixing, such as PODNO and
+G-FuNK, perform significantly worse. These results confirm that the diagonal assump-
+tion inherent in standard spectral layers is insufficient for non-self-adjoint operators,
+for which strong spectral coupling exists.
+Regarding the efficiency of the mixing strategy, we compared our Low-Rank
+Banded approach against two denser alternatives: full-rank banded mixing (DEN-
+BFR) and unconstrained global mixing (DEN-Dense).
+Interestingly, the proposed
+DEN outperforms both heavier variants. The unconstrained DEN-Dense likely suf-
+fers from optimization difficulties or overfitting due to the excessive parameterization
+of spectral interactions. By enforcing a banded low-rank structure, DEN not only
+
+=== PAGE 25 ===
+DEN FOR PARAMETRIC NON-SELF-ADJOINT EIGENVALUE PROBLEMS
+25
+reduces the parameter count (saving ∼0.3 million parameters compared to the full
+rank settings) but also imposes a beneficial inductive bias that focuses on physically
+relevant, local spectral interactions. In summary, the proposed DEN achieves the best
+trade-off between accuracy and model complexity.
+6. Conclusions and Discusions. In this work, we considered the spectral in-
+ference for parametric non-self-adjoint eigenvalue problems. We proposed DEN, an
+architecture focusing on mesh adaptability, optimal basis selection in the frequency
+domain, and explicit cross-mode interactions. To overcome the discontinuity of indi-
+vidual eigenfunctions caused by spectral crossings and non-self-adjointness, we pro-
+pose subspace learning other than direct eigenfunction regression.
+By predicting
+the eigenspace associated to the target eigenvalues and subsequently employing the
+Rayleigh-Ritz procedure, we robustly recover the eigenvalues and eigenfunctions with
+high fidelity.
+For a specified spectral range (e.g., the first k = 12 eigenvalues), we prove that
+a contour exists such that the resolvent remains bounded for admissible parameters.
+In addition, we show that the Lipschitz continuous dependence of the eigenspace on
+the parameters and derive explicit upper bounds for the eigenvalue prediction er-
+ror. Numerical experiments demonstrate that DEN achieves exceptional accuracy in
+eigenspace prediction. These results characterize DEN as a fast, accurate, and flexible
+surrogate solver. A study of the impact of the wavenumber k on the model’s perfor-
+mance is carried out, indicating that the proposed method yields highly accurate
+predictions for small wavenumbers. For larger wavenumbers with increasing spec-
+tral instability, satisfactory prediction fidelity is preserved by employing a subspace
+embedding strategy to accommodate the expanded spectral content.
+The proposed framework holds significant promise for downstream applications,
+including the construction of enrichment basis functions for Generalized Finite Ele-
+ment Methods (GFEM), Model Order Reduction (MOR) for large-scale PDE systems,
+and fast forward solvers for inverse spectral problems.
+REFERENCES
+[1] J. An, H. Bi, and Z. Luo, A highly efficient spectral-galerkin method based on tensor product
+for fourth-order steklov equation with boundary eigenvalue, Journal of Inequalities and
+Applications, 2016 (2016), p. 211.
+[2] A. B. Andreev and T. D. Todorov, Isoparametric finite-element approximation of a steklov
+eigenvalue problem, IMA journal of numerical analysis, 24 (2004), pp. 309–322.
+[3] I. Ben-Shaul, L. Bar, D. Fishelov, and N. Sochen, Deep learning solution of the eigenvalue
+problem for differential operators, Neural Computation, 35 (2023), pp. 1100–1134.
+[4] H. Bi, H. Li, and Y. Yang, An adaptive algorithm based on the shifted inverse iteration for
+the steklov eigenvalue problem, Applied Numerical Mathematics, 105 (2016), pp. 64–81.
+[5] J. H. Bramble and J. Osborn, Approximation of steklov eigenvalues of non-selfadjoint second
+order elliptic operators, in The mathematical foundations of the finite element method with
+applications to partial differential equations, Elsevier, 1972, pp. 387–408.
+[6] F. Cakoni, D. Colton, S. Meng, and P. Monk, Stekloff eigenvalues in inverse scattering,
+SIAM journal on applied mathematics, 76 (2016), pp. 1737–1763.
+[7] J. Canavati and A. A. Minzoni, A discontinuous steklov problem with an application to water
+waves, Journal of Mathematical Analysis and Applications, 69 (1979), pp. 540–558.
+[8] L. Cao, L. Zhang, W. Allegretto, and Y. Lin, Multiscale asymptotic method for steklov
+eigenvalue equations in composite media, SIAM Journal on Numerical Analysis, 51 (2013),
+pp. 273–296.
+[9] Y. Chang, O. Benchekroun, M. M. Chiaramonte, P. Yichen Chen, and E. Grinspun,
+Neural representation of shape-dependent laplacian eigenfunctions, arXiv e-prints, (2024),
+pp. arXiv–2408.
+[10] Z. Cheng, Z. Wang, L.-L. Wang, and M. Azaiez, Podno: Proper orthogonal decomposition
+
+=== PAGE 26 ===
+26
+H. LI, J. SUN, AND Z. ZHANG
+neural operators, arXiv preprint arXiv:2504.18513, (2025).
+[11] G. Corso, H. Stark, S. Jegelka, T. Jaakkola, and R. Barzilay, Graph neural networks,
+Nature Reviews Methods Primers, 4 (2024), p. 17.
+[12] X. Dai, Y. Fan, and Z. Sheng, Subspace method based on neural networks for eigenvalue
+problems, arXiv preprint arXiv:2410.13358, (2024).
+[13] C. Eckart and G. Young, The approximation of one matrix by another of lower rank, Psy-
+chometrika, 1 (1936), pp. 211–218.
+[14] V. Fanaskov, V. Trifonov, A. Rudikov, E. Muravleva, and I. Oseledets, Deep learning
+for subspace regression, arXiv preprint arXiv:2509.23249, (2025).
+[15] J. Han, J. Lu, and M. Zhou, Solving high-dimensional eigenvalue problems using deep neural
+networks: A diffusion Monte Carlo like approach, Journal of Computational Physics, 423
+(2020), p. 109792.
+[16] X. Han, Y. Li, and H. Xie, A multilevel correction method for steklov eigenvalue problem
+by nonconforming finite element methods, Numerical Mathematics: Theory, Methods and
+Applications, 8 (2015), pp. 383–405.
+[17] X. Ji, Y. Jiao, X. Lu, P. Song, and F. Wang, Deep Ritz method for elliptical multiple
+eigenvalue problems, Journal of Scientific Computing, 98 (2024), p. 48.
+[18] N. Kuznetsov, T. Kulczycki, M. Kwasnicki, A. Nazarov, S. Poborchi, I. Polterovich,
+and B. Siudeja, The legacy of vladimir andreevich steklov, Notices of the AMS, 61 (2014),
+p. 190.
+[19] H. Li, J. Sun, and Z. Zhang, Operator inference for elliptic eigenvalue problems, Commun.
+Comput. Phys. accepted, (2025).
+[20] H. Li and L. Ying, A semigroup method for high dimensional elliptic PDEs and eigen-
+value problems based on neural networks, Journal of Computational Physics, 453 (2022),
+p. 110939.
+[21] Z. Li, N. Kovachki, K. Azizzadenesheli, B. Liu, K. Bhattacharya, A. Stuart, and
+A. Anandkumar, Neural operator: Graph kernel network for partial differential equa-
+tions, arXiv preprint arXiv:2003.03485, (2020).
+[22] Z. Li, N. Kovachki, K. Azizzadenesheli, B. Liu, A. Stuart, K. Bhattacharya, and
+A. Anandkumar, Multipole graph neural operator for parametric partial differential equa-
+tions, Advances in Neural Information Processing Systems, 33 (2020), pp. 6755–6766.
+[23] J. Liu, J. Sun, and T. Turner, Spectral indicator method for a non-selfadjoint steklov eigen-
+value problem, Journal of Scientific Computing, 79 (2019), pp. 1814–1831.
+[24] Z. Liu, H. Wang, H. Zhang, K. Bao, X. Qian, and S. Song, Render unto numerics: Or-
+thogonal polynomial neural operator for pdes with nonperiodic boundary conditions, SIAM
+Journal on Scientific Computing, 46 (2024), pp. C323–C348.
+[25] S. E. Loeffler, Z. Ahmad, S. Y. Ali, C. Yamamoto, D. M. Popescu, A. Yee, Y. Lal,
+N. Trayanova, and M. Maggioni, Graph fourier neural kernels (g-funk):
+Learning
+solutions of nonlinear diffusive parametric pdes on multiple domains, arXiv preprint
+arXiv:2410.04655, (2024).
+[26] L. Lu, P. Jin, and G. E. Karniadakis, Deeponet: Learning nonlinear operators for identifying
+differential equations based on the universal approximation theorem of operators, arXiv
+preprint arXiv:1910.03193, (2019).
+[27] D. Mora, G. Rivera, and R. Rodr´ıguez, A virtual element method for the steklov eigenvalue
+problem, Mathematical Models and Methods in Applied Sciences, 25 (2015), pp. 1421–1445.
+[28] A. D. Russo and A. E. Alonso, A posteriori error estimates for nonconforming approxi-
+mations of steklov eigenvalue problems, Computers & Mathematics with Applications, 62
+(2011), pp. 4100–4117.
+[29] Y. Saad, Numerical methods for large eigenvalue problems: revised edition, SIAM, 2011.
+[30] G. W. Stewart and J.-g. Sun, Matrix Perturbation Theory, Computer Science and Scientific
+Computing, Academic Press, Boston, 1990.
+[31] J. Sun and A. Zhou, Finite element methods for eigenvalue problems, CRC Press, Boca Raton,
+FL, 2016.
+[32] Y. Wang and H. Xie, Computing multi-eigenpairs of high-dimensional eigenvalue problems
+using tensor neural networks, Journal of Computational Physics, 506 (2024), p. 112928.
+[33] Z. Wang, J. Xin, and Z. Zhang, DeepParticle: learning invariant measure by a deep neural
+network minimizing wasserstein distance on data generated from an interacting particle
+method, Journal of Computational Physics, 464 (2022), p. 111309.

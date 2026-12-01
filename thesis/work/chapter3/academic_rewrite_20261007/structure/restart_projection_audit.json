@@ -1,0 +1,172 @@
+[
+  {
+    "case": "K05_N1p5",
+    "t0": 1241.8499999997,
+    "t1": 1246.8499999997,
+    "projection_rms_kg_s": 1.1623771991664034e-05,
+    "dynamic_local_rms_kg_s": 2.7824657898206575e-05,
+    "actual_local_rms_kg_s": 3.1298106490914025e-05,
+    "total_actual_rms_kg_s": 0.0016753673824212573,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K05_N1p5",
+    "t0": 1256.8499999997,
+    "t1": 1261.8499999997,
+    "projection_rms_kg_s": 3.6792490950375763e-06,
+    "dynamic_local_rms_kg_s": 1.2141557005930296e-05,
+    "actual_local_rms_kg_s": 1.356168013445597e-05,
+    "total_actual_rms_kg_s": 0.005957839427662178,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K10_N1p5",
+    "t0": 950.4499999997,
+    "t1": 955.4499999997,
+    "projection_rms_kg_s": 7.296092317961691e-06,
+    "dynamic_local_rms_kg_s": 1.4061056966608656e-05,
+    "actual_local_rms_kg_s": 1.650522066344843e-05,
+    "total_actual_rms_kg_s": 0.002036337648484385,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K10_N1p5",
+    "t0": 965.4499999997,
+    "t1": 970.4499999997,
+    "projection_rms_kg_s": 2.107216364268058e-06,
+    "dynamic_local_rms_kg_s": 1.4294822666446706e-05,
+    "actual_local_rms_kg_s": 1.4510434797984494e-05,
+    "total_actual_rms_kg_s": 0.008767799031317202,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N0p5",
+    "t0": 2476.0000000015,
+    "t1": 2481.0000000016,
+    "projection_rms_kg_s": 4.775077482012776e-07,
+    "dynamic_local_rms_kg_s": 2.0878408858695222e-06,
+    "actual_local_rms_kg_s": 2.025360965944837e-06,
+    "total_actual_rms_kg_s": 0.00019920887739451634,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N0p5",
+    "t0": 2491.0000000016,
+    "t1": 2496.0000000016,
+    "projection_rms_kg_s": 1.1594297574474567e-06,
+    "dynamic_local_rms_kg_s": 3.4420453510592513e-06,
+    "actual_local_rms_kg_s": 3.6936201780252524e-06,
+    "total_actual_rms_kg_s": 0.005657467162879458,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N1p0",
+    "t0": 1509.3999999998,
+    "t1": 1514.3999999998,
+    "projection_rms_kg_s": 1.3169223561388235e-05,
+    "dynamic_local_rms_kg_s": 2.347550550728851e-05,
+    "actual_local_rms_kg_s": 3.179827956083162e-05,
+    "total_actual_rms_kg_s": 0.003296204870235979,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N1p0",
+    "t0": 1524.3999999997,
+    "t1": 1529.3999999997,
+    "projection_rms_kg_s": 1.4322523817928766e-06,
+    "dynamic_local_rms_kg_s": 7.95594593097659e-06,
+    "actual_local_rms_kg_s": 7.941640462971695e-06,
+    "total_actual_rms_kg_s": 0.011700326322387905,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N1p5",
+    "t0": 1058.0499999998,
+    "t1": 1063.0499999998,
+    "projection_rms_kg_s": 8.179651135408688e-06,
+    "dynamic_local_rms_kg_s": 1.329498651264129e-05,
+    "actual_local_rms_kg_s": 1.6465949880417363e-05,
+    "total_actual_rms_kg_s": 0.0037728000789083245,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N1p5",
+    "t0": 1073.0499999997,
+    "t1": 1078.0499999997,
+    "projection_rms_kg_s": 1.4581417760530867e-06,
+    "dynamic_local_rms_kg_s": 7.656518281523244e-06,
+    "actual_local_rms_kg_s": 8.110304379377753e-06,
+    "total_actual_rms_kg_s": 0.01626544713121871,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N2p0",
+    "t0": 1732.4499999998,
+    "t1": 1737.4499999998,
+    "projection_rms_kg_s": 4.487420639605151e-06,
+    "dynamic_local_rms_kg_s": 1.856318088819335e-05,
+    "actual_local_rms_kg_s": 1.8836088005292036e-05,
+    "total_actual_rms_kg_s": 0.0034081016216159173,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N2p0",
+    "t0": 1747.4499999998,
+    "t1": 1752.4499999998,
+    "projection_rms_kg_s": 1.096842749636192e-06,
+    "dynamic_local_rms_kg_s": 1.2547558614152341e-05,
+    "actual_local_rms_kg_s": 1.2756680763091436e-05,
+    "total_actual_rms_kg_s": 0.019425177596461708,
+    "three_term_identity_max": 6.938893903907228e-18
+  },
+  {
+    "case": "K20_N2p5",
+    "t0": 1399.9999999998,
+    "t1": 1404.9999999998,
+    "projection_rms_kg_s": 4.447268768953955e-07,
+    "dynamic_local_rms_kg_s": 9.554655370590693e-06,
+    "actual_local_rms_kg_s": 9.636064456718609e-06,
+    "total_actual_rms_kg_s": 1.4077787225351768e-05,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N2p5",
+    "t0": 1419.9999999998,
+    "t1": 1424.9999999998,
+    "projection_rms_kg_s": 8.677945071634933e-07,
+    "dynamic_local_rms_kg_s": 2.5427864159129873e-05,
+    "actual_local_rms_kg_s": 2.5482385769682973e-05,
+    "total_actual_rms_kg_s": 0.00010425427982526259,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N2p5",
+    "t0": 1429.9999999998,
+    "t1": 1434.9999999998,
+    "projection_rms_kg_s": 9.290682422324676e-07,
+    "dynamic_local_rms_kg_s": 6.0124377423367525e-06,
+    "actual_local_rms_kg_s": 6.471456801053387e-06,
+    "total_actual_rms_kg_s": 0.0005942259005300999,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N2p5",
+    "t0": 1439.9999999998,
+    "t1": 1444.9999999998,
+    "projection_rms_kg_s": 2.3281750052524428e-06,
+    "dynamic_local_rms_kg_s": 1.543177828564241e-05,
+    "actual_local_rms_kg_s": 1.5538787963676613e-05,
+    "total_actual_rms_kg_s": 0.004145674660650122,
+    "three_term_identity_max": 0.0
+  },
+  {
+    "case": "K20_N2p5",
+    "t0": 1443.9999999998,
+    "t1": 1448.7999999998,
+    "projection_rms_kg_s": 5.543740531608009e-07,
+    "dynamic_local_rms_kg_s": 5.945430803389744e-06,
+    "actual_local_rms_kg_s": 6.0674397591865485e-06,
+    "total_actual_rms_kg_s": 0.005573275575488696,
+    "three_term_identity_max": 0.0
+  }
+]

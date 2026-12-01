@@ -1,0 +1,623 @@
+=== p1 ===
+1
+An Overview of ASME V&V 20:  Standard for 
+Verification and Validation in Computational 
+Fluid Dynamics and Heat Transfer
+Hugh W. Coleman
+Department of Mechanical and Aerospace Engineering
+University of Alabama in Huntsville
+Huntsville, AL, USA 35899
+hughcoleman@uncertainty-analysis.com
+www.uncertainty-analysis.com
+
+=== p2 ===
+2
+OUTLINE
+• Origin of the approach; background
+• ASME V&V 20 -- Overview
+2
+
+=== p3 ===
+3
+• US Office of Naval Research Program 1996-2000 – Produce a 
+“documented solution”
+• Could unsteady RANS research codes be implemented with confidence in 
+the design of the next generation of naval vessels?
+• Experiments on models in 3 towing tanks in U.S. (David Taylor, IIHR) and 
+Italy (INSEAN)
+• Two RANS codes used by (a) code developers and (b) other groups
+• Classified program 
+• A quantitative V&V approach was proposed based on error and 
+uncertainty concepts in experimental uncertainty analysis (ISO GUM, 
+1993, international standard).
+•Hugh Coleman (UAHuntsville) and Fred Stern (Iowa) published initial 
+version in ASME Journal of Fluids Engineering, Dec 1997.
+Origin of this V&V Approach
+
+=== p4 ===
+4
+ASME Performance Test Codes Committee PTC 61:  
+V&V 20:  Standard for Verification and Validation in Computational Fluid 
+Dynamics and Heat Transfer
+Approach is based on experimental uncertainty analysis concepts of error and 
+uncertainty.  Committee formed in 2004; Draft document completed; peer review 
+comments received early June 2008; publication probable in late 2008.
+Hugh Coleman, UAHuntsville, Chair
+Chris Freitas, SwRI, Vice-Chair
+Glenn Steele, Miss. State Univ.
+Patrick Roache, Consultant 
+Urmila Ghia, Univ. Cincinnati
+Ben Blackwell, Consultant (retired Sandia-ABQ)
+Kevin Dowding (Sandia-ABQ) 
+Richard Hills, New Mexico State Univ. 
+Roger Logan, Lawrence Livermore Nat'l Lab. 
+V&V 20 Development
+
+=== p5 ===
+5
+•AIAA CFD Standards Committee: AIAA Guide G-077-1998 “Guide for the 
+Verification and Validation of Computational Fluid Dynamics Simulations”
+•ASME PTC 60:  V&V 10 (2006) “Guide for Verification and Validation in 
+Computational Solid Mechanics”
+•ASME PTC 61:  V&V 20 (2008) “Standard for Verification and Validation in 
+Computational Fluid Dynamics and Heat Transfer”
+How Does V&V 20 Fit With Previously-Published V&V Guides ?
+
+=== p6 ===
+6
+•AIAA CFD Standards Committee: AIAA 
+Guide G-077-1998 “Guide for the Verification 
+and Validation of Computational Fluid 
+Dynamics Simulations”
+–Error:  A recognizable deficiency in any 
+phase or activity of modeling and 
+simulation that is not due to lack of 
+knowledge.  
+–Uncertainty:  A potential deficiency in 
+any phase or activity of the modeling 
+process that is due to lack of knowledge.
+
+=== p7 ===
+7
+•ASME PTC 60:  V&V 10 (2006) “Guide for 
+Verification and Validation in Computational 
+Solid Mechanics”
+–Error:  A recognizable deficiency in 
+any phase or activity of modeling or 
+experimentation that is not due to lack 
+of knowledge.  
+–Uncertainty:  A potential deficiency in 
+any phase or activity of the modeling or 
+experimentation process that is due to 
+inherent variability or lack of knowledge.
+
+=== p8 ===
+8
+ASME V&V 20-2008
+Standard for
+Verification and Validation
+in
+Computational Fluid 
+Dynamics
+and
+Heat Transfer
+(to appear, 2008)
+• The objective of V&V 20: 
+the specification of an approach 
+that 
+quantifies 
+the 
+degree 
+of 
+accuracy 
+inferred 
+from 
+the 
+comparison of solution and data for 
+a specified variable at a specified 
+validation point. 
+• The scope of V&V 20:
+the quantification of the degree 
+of accuracy for cases in which the 
+conditions of the actual experiment 
+are simulated. 
+“How good is the prediction?  What 
+is the modeling error?”
+--- at the 
+validation 
+point 
+---
+when 
+the 
+experiment itself is simulated.
+
+=== p9 ===
+9
+0
+ud
+ud
+δd
+Experimental Uncertainty Concepts:  Error and Uncertainty
+An error δ is a quantity with a sign and magnitude.  A specific error δi is 
+the difference (caused by error source i) between a quantity (measured or 
+simulated) and its true value. (We assume there has been a correction made for any 
+error whose sign and magnitude is known, so the errors that remain are of unknown sign and 
+magnitude.)
+An uncertainty ui is an estimate of an interval ±ui that should contain δi. 
+(A standard uncertainty u is an estimate of the standard deviation of the parent distribution of δ: 
+ISO GUM)
+For example, for an (unknown) error δd in the data, ud would be the 
+standard uncertainty estimate.
+
+=== p10 ===
+10
+OUTLINE
+• Origin of the approach; background
+• ASME V&V 20 -- Overview
+10
+
+=== p11 ===
+11
+11
+Example for V&V 20 Nomenclature and Approach
+Validation 
+variables of 
+interest are To
+and 
+q = ρQ(Ti – To)
+
+=== p12 ===
+12
+12
+A Validation Comparison
+Outlet Bulk Fluid Temperature, To
+Τ
+
+=== p13 ===
+13
+13
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Reality of Interest (Truth):  Experiment “as run” 
+ 
+Simulation 
+Simulation Inputs 
+(Properties, etc.) 
+Modeling 
+Assumptions 
+Numerical Solution 
+of Equations 
+ 
+Simulation Result, S 
+ 
+Experimental Data, D 
+Experimental 
+Errors
+δmodel 
+ 
+δinput 
+δnum
+δD
+Comparison Error, 
+E = S - D 
+ 
+Validation Uncertainty, 
+ 
+uval 
+E = (δmodel) + (δinput+ δnum - δD) 
+V&V Overview – Sources of Error Shown in Ovals
+
+=== p14 ===
+14
+14
+• Isolate the modeling error, having a value or uncertainty for 
+everything else
+E = δmodel +  (δinput +δnum - δD)
+δmodel = E - (δinput +δnum - δD)
+• If ± uval is an interval that includes (δinput +δnum - δD)
+then δmodel lies within the interval
+E ± uval
+Strategy of the Approach
+E
+± uval
+
+=== p15 ===
+15
+15
+Uncertainty Estimates Necessary to Obtain the 
+Validation Uncertainty uval
+• Uncertainty in simulation result due to numerical solution of the 
+equations, unum (code and solution verification)
+• Uncertainty in experimental result, uD
+• Uncertainty in simulation result due to 
+uncertainties in code inputs, uinput
+(
+)
+1/ 2
+2
+2
+2
+val
+D
+num
+input
+u
+u
+u
+u
+=
++
++
+Propagation by
+(A) Taylor Series
+(B) Monte Carlo
+
+=== p16 ===
+16
+16
+Uncertainty Estimates Necessary to Obtain the 
+Validation Uncertainty uval
+• Code verification:  establishes that the code accurately solves 
+the conceptual model incorporated in the code, i.e. that the code is 
+free of mistakes for the simulations of interest. (MMS, ….)
+• Solution verification:  estimates the numerical accuracy of a 
+particular calculation, i.e., unum.   (RE, GCI, ….)
+• Eça, L., Hoekstra, M., and Roache, P. J. (2007), “Verification of 
+Calculations: an Overview of the Second Lisbon Workshop,” AIAA 
+Paper 2007-4089.
+(
+)
+1/ 2
+2
+2
+2
+num
+val
+D
+input
+u
+u
+u
+u
+=
++
++
+
+=== p17 ===
+17
+17
+Uncertainty Estimates Necessary to Obtain the 
+Validation Uncertainty uval
+(
+)
+1/
+2
+2
+2
+2
+val
+num
+input
+D
+u
+u
+u
+u
+=
++
++
+• uD can be estimated using experimental uncertainty analysis techniques
+
+=== p18 ===
+18
+3rd Edition in 2009
+
+=== p19 ===
+19
+19
+Uncertainty Estimates Necessary to Obtain the 
+Validation Uncertainty uval
+(
+)
+1/ 2
+2
+2
+2
+val
+D
+num
+input
+u
+u
+u
+u
+=
++
++
+Taylor Series propagation approach to estimating uinput
+(
+)
+∑
+=
+
+
+
+
+
+
+∂
+∂
+=
+m
+1
+i
+2
+i
+X
+2
+i
+2
+input
+u
+X
+S
+u
+and the        are the uncertainties in the m simulation inputs Xi
+(This expression for uinput is strictly true only when there are no shared variables in S 
+and D.  A more complex form is necessary if S and D contain shared variables, and is 
+presented in detail in V&V 20)
+i
+X
+u
+
+=== p20 ===
+20
+Taylor Series approach for estimating uval when the validation variable To is 
+directly-measured (To,D) and predicted with the simulation (To,S) as
+,
+,
+1
+2,
+1
+2
+( ,
+, , , ,
+, ,
+,
+,
+, ,
+,
+, , ,
+,
+)
+o S
+o S
+i
+P
+f
+c
+f
+t
+f
+nf
+T
+T
+T T Q
+C h h h h k k d d L a w w
+∞
+=
+ρ µ
+Case 1
+
+=== p21 ===
+21
+Monte Carlo approach for estimating uval when the validation variable To is 
+directly-measured (To,D) and predicted with the simulation (To,S) as
+,
+,
+1
+2,
+1
+2
+( ,
+, , , ,
+, ,
+,
+,
+, ,
+,
+, , ,
+,
+)
+o S
+o S
+i
+P
+f
+c
+f
+t
+f
+nf
+T
+T
+T T Q
+C h h h h k k d d L a w w
+∞
+=
+ρ µ
+Case 1
+
+=== p22 ===
+22
+Additional Cases Covered in V&V 20
+•
+The experimental value D of the validation variable is determined 
+from a data reduction equation
+and the simulation value predicted as
+V&V 20 Case 2:  Ti,D and To,D share no error sources, so there are no 
+correlated systematic errors
+V&V 20 Case 3:  Ti,D and To,D are measured with transducers 
+calibrated against the same standard, so there are correlated 
+systematic errors
+(
+)
+,
+,
+D
+P
+i D
+o D
+q
+QC
+T
+T
+= ρ
+−
+,
+,
+1
+2,
+1
+2
+( ,
+, , , ,
+,
+,
+,
+,
+,
+,
+,
+, , ,
+,
+)
+S
+P
+i D
+o S
+i
+P
+f
+c
+f
+t
+f
+nf
+q
+QC
+T
+T
+T T Q
+C h h h h k k d d L a w w
+∞
+
+
+= ρ
+−
+ρ µ
+
+
+
+=== p23 ===
+23
+Additional Cases Covered in V&V 20
+V&V 20 Case 4
+Case 4 considers a combustion flow with the validation variable 
+being duct wall heat flux q at a given location.  The experimental q is 
+inferred from temperature-time measurements at the outside 
+combustor duct wall using a data reduction equation that is itself a 
+model.  The predicted q is from a simulation using a turbulent 
+chemically-reacting flow code to model the flow through the duct.
+combustion 
+gases 
+q, heat flux 
+y 
+0 
+L 
+thermocouple 
+duct wall 
+with ρ, cp, k 
+
+=== p24 ===
+24
+24
+Interpretation of Validation Results with No Assumptions 
+Made about the Error Distributions
+δmodel = E - (δinput +δnum - δD)
+If  E>>
+>>
+>>
+>> uval
+then probably δmodel ≈E.
+If  E≤uval
+then probably δmodel is of the same order as or less than (δnum + δinput - δD).
+
+=== p25 ===
+25
+25
+Interpretation of Validation Results with Assumptions Made 
+about the Error Distributions
+δmodel = E - (δinput +δnum - δD)
+In order to estimate an interval within which δmodel falls with a given 
+probability or degree of confidence, an assumption about the probability 
+distribution of the error combination (δinput +δnum - δD) must be made.  This 
+then allows the choice of a coverage factor k such that
+One can say, for instance, that (E ± k95uval) then defines an interval within 
+which δmodel falls about 95 times out of 100 (i.e., with 95% confidence) 
+when the coverage factor has been chosen for a level of confidence of 
+95%.
+%
+%
+val
+U =k u
+
+=== p26 ===
+26
+26
+ASME V&V 20-2008
+Standard for
+Verification and Validation
+in
+Computational Fluid 
+Dynamics
+and
+Heat Transfer
+(to appear, 2008)
+Questions?

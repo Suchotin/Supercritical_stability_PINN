@@ -1,0 +1,102 @@
+[
+  {
+    "code": "S15",
+    "original_path": "/Users/suchotin/Downloads/ht_143_06_060801.pdf",
+    "file": "S15_Cai_2021_Heat_Transfer_Journal.pdf",
+    "description": "Журнальная версия: Journal of Heat Transfer 143(6), 060801, 2021; DOI 10.1115/1.4050542",
+    "pdf_pages": 15,
+    "sha256": "edc76076fb775f66e8c88df339dd2f431e871f6ba9ac805333852c6b2b3a326e",
+    "bytes": 4338940,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "S27",
+    "original_path": "/Users/suchotin/Downloads/1-s2.0-S0952197625010991-main.pdf",
+    "file": "S27_Zhao_2025_Heat_Transfer_Review_Journal.pdf",
+    "description": "Журнальная версия: Engineering Applications of Artificial Intelligence 157, 111098, 2025; DOI 10.1016/j.engappai.2025.111098",
+    "pdf_pages": 30,
+    "sha256": "3ff2d09fa171132833cb2d0e9e15187929a5189458cc06988328e2730e81c75b",
+    "bytes": 16462301,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T01",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/Deev_Baisov_Teploperedacha.pdf",
+    "file": "T01_Deev_Baisov_2021_Teploperedacha.pdf",
+    "description": "Деев В. И., Баисов А. М. Теплопередача в ЯЭУ. 2-е изд., перераб. и доп. М.: НИЯУ МИФИ, 2021. 292 с. ISBN 978-5-7262-2748-1. В переданном PDF 290 страниц.",
+    "pdf_pages": 290,
+    "sha256": "e45a9b20f5c740992d454206b2d999d952225e6d76b8ef8c1ec50391746aee14",
+    "bytes": 5544439,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T02",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/Kruglov_Termodinamika.pdf",
+    "file": "T02_Kruglov_2021_Termodinamika.pdf",
+    "description": "Круглов А. Б., Харитонов В. С., Писаревский М. И. Руководство по технической термодинамике с примерами и задачами. 2-е изд., перераб. и доп. М.: НИЯУ МИФИ, 2021. 168 с. ISBN 978-5-7262-2770-2. В выходных данных файла остались незаполненные производственные поля; их не переносить в библиографию.",
+    "pdf_pages": 168,
+    "sha256": "9fb77e5fef377744e719fda13590a8d5f74cd55e089565cf3081d7f09ef1b2ac",
+    "bytes": 2859311,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T03",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/KPD.pdf",
+    "file": "T03_Kiselev_2021_KPD.pdf",
+    "description": "Киселев Н. П., Радовский И. С., Литвинцова Ю. Е., Куценко К. В., Делов М. И. Термический КПД паротурбинных установок. 2-е изд., доп. М.: НИЯУ МИФИ, 2021. 48 с. ISBN 978-5-7262-2834-1.",
+    "pdf_pages": 48,
+    "sha256": "be7e09358b41ae564f7345608e7daa8d65f698429f2b7d4b2c872cc9077e4508",
+    "bytes": 872736,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T04",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/Skhemy_i_tsikly.pdf",
+    "file": "T04_Novikov_2021_Skhemy_i_tsikly.pdf",
+    "description": "Новиков В. Н., Радовский И. С., Литвинцова Ю. Е., Куценко К. В., Делов М. И., Кузьменков Д. М. Тепловые схемы и циклы атомных электростанций. 2-е изд., доп. М.: НИЯУ МИФИ, 2021. 40 с. В переданном PDF 38 страниц.",
+    "pdf_pages": 38,
+    "sha256": "19c21d5d293e33ba6c169121f0ab900c30e55d4c1060bee37b11f1912fc32c51",
+    "bytes": 2102332,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T05",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/Turbomashiny.pdf",
+    "file": "T05_Turbomashiny_2023_Notes.pdf",
+    "description": "Турбомашины АЭС. Конспект лекций, Москва, 2023. На титуле указан лектор Дмитриенко А. В.; авторство конспекта и издательский статус не подтверждены.",
+    "pdf_pages": 133,
+    "sha256": "9a08513835980fbef5c8ac1d543d31fe7bad53294ec0ff73faec085d35ed8444",
+    "bytes": 6147242,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T06",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/Energoustanovki.pdf",
+    "file": "T06_Energoustanovki_2023_Notes.pdf",
+    "description": "Энергооборудование ядерных энергетических установок. Конспект, 09.11.2023. На титуле: Клоуненко Артур Владимирович; статус учебного издания не подтверждён.",
+    "pdf_pages": 69,
+    "sha256": "4f28ce8788b99ad402c9e12a23450fb055630a96f201990c7d833bd4c132bbac",
+    "bytes": 11510089,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T07",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/Raschet_AZ_VVER1200.pdf",
+    "file": "T07_Mamleev_2024_Raschet_AZ_VVER1200.pdf",
+    "description": "Мамлеев А. А. Теплогидравлический и нейтронно-физический расчет активной зоны реактора ВВЭР-1200. Отчёт о курсовом проекте. Москва, 2024. Не учебник и не первичный источник физических закономерностей.",
+    "pdf_pages": 23,
+    "sha256": "69128e2ed1251cff76e22fe940fa61ca1b63a870623f8c3fe78b4b349f7632c5",
+    "bytes": 1471124,
+    "imported_on": "2026-09-27"
+  },
+  {
+    "code": "T08",
+    "original_path": "/Users/suchotin/Documents/MEPhI Exam/Raschet_PG_BN1600.pdf",
+    "file": "T08_Mamleev_2021_Raschet_PG_BN1600.pdf",
+    "description": "Мамлеев А. А. Расчет парогенератора ядерного реактора БН-1600. Учебный отчёт. Москва, 2021. Не учебник и не первичный источник физических закономерностей.",
+    "pdf_pages": 25,
+    "sha256": "5235c73e75605053b3ff645ddab5af3c0944ab277fbf36d7bdc805e49edf39cc",
+    "bytes": 608519,
+    "imported_on": "2026-09-27"
+  }
+]

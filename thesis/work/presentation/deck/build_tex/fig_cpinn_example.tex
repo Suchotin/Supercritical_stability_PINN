@@ -1,0 +1,43 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc,shapes.geometric}
+\begin{document}
+
+\begin{tikzpicture}[>={Stealth[length=1.8mm]}, font=\small, color=ink,
+    ipt/.style={diamond, fill=Goldenrod, draw=ink, line width=0.3pt, inner sep=1.3pt},
+    tpt/.style={font=\scriptsize, inner sep=0pt}]
+\def\W{12.0}\def\H{3.4}\def\za{3.8}\def\zb{8.0}
+\fill[accent!6] (0,0) rectangle (\za,\H);
+\fill[OliveGreen!16] (\za,0) rectangle (\zb,\H);
+\fill[Peach!18] (\zb,0) rectangle (\W,\H);
+\draw (0,0) rectangle (\W,\H);
+\pgfmathsetseed{4}
+\foreach \i in {1,...,85} {\fill[accent] ({0.3+rnd*(\W-0.6)},{0.3+rnd*(\H-1.0)}) circle (1.1pt);}
+\node[anchor=north] at ({\za/2},\H-0.08) {$\Omega_1$: сеть $u_1$};
+\node[anchor=north] at ({(\za+\zb)/2},\H-0.08) {$\Omega_2$: сеть $u_2$};
+\node[anchor=north] at ({(\zb+\W)/2},\H-0.08) {$\Omega_3$: сеть $u_3$};
+\foreach \x in {\za,\zb} {
+    \draw[thick, dashed] (\x,0) -- (\x,\H);
+    \foreach \t in {0.35,0.85,1.35,1.85,2.35} {\node[ipt] at (\x,\t) {};}
+}
+\draw[OliveGreen!60!black, very thick] (\za,0) rectangle (\zb,\H);
+\foreach \z in {0.6,1.4,...,11.5} {\node[tpt] at (\z,0) {$\times$};}
+\foreach \t in {0.45,1.0,1.55,2.1} {\node[tpt] at (0,\t) {$\times$}; \node[tpt] at (\W,\t) {$\times$};}
+\draw[->] (0,-0.3) -- (\W+0.35,-0.3) node[right] {$z$};
+\draw[->] (-0.3,0) -- (-0.3,\H+0.3) node[above] {$t$};
+\foreach \x/\l in {0/0, \za/z_1, \zb/z_2, \W/L} {\draw (\x,-0.36) -- (\x,-0.24); \node[below] at (\x,-0.36) {$\l$};}
+\node[anchor=north, font=\footnotesize] at (\za,-0.82) {граница $\Omega_1|\Omega_2$};
+\node[anchor=north, font=\footnotesize] at (\zb,-0.82) {граница $\Omega_2|\Omega_3$};
+\node[anchor=north west, font=\footnotesize] at (0,-1.35)
+    {{\color{accent}$\bullet$} невязка\qquad $\times$ начальные и граничные данные\qquad
+     \tikz[baseline=-0.6ex]\node[ipt]{}; точки на границах $(z_1,t^i)$, $(z_2,t^i)$};
+\end{tikzpicture}
+
+\end{document}

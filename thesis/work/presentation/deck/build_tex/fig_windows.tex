@@ -1,0 +1,30 @@
+\documentclass[12pt,border=1.5pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[main=russian,english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{1E1E1E}
+\definecolor{accent}{HTML}{0055BB}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning,calc}
+\begin{document}
+
+\begin{tikzpicture}[>={Stealth[length=2mm]}, font=\small, color=ink,
+    win/.style={draw=ink, fill=accent!8, minimum height=9mm, inner sep=2pt, align=center}]
+\def\w{2.6}
+\foreach \k/\lab in {0/{окно 1}, 1/{окно 2}, 2/{\dots}, 3/{окно $k$}, 4/{окно $k{+}1$}} {
+    \node[win, minimum width=\w cm-1.5pt, anchor=south west] (w\k) at (\k*\w, 0) {\lab};
+}
+\draw[->] (-0.9,-0.25) -- (5*\w+0.7,-0.25) node[right] {$t$};
+\foreach \k/\t in {0/t_1, 1/t_2, 2/t_3, 3/t_k, 4/t_{k+1}, 5/t_{k+2}} {
+    \draw (\k*\w,-0.33) -- (\k*\w,-0.17); \node[below, font=\footnotesize] at (\k*\w,-0.3) {$\t$};
+}
+\draw[->, accent, thick] (-0.85,0.45) -- node[above, font=\footnotesize, text=accent, pos=0.35] {$u_0(z)$} (w0.west);
+\foreach \k/\u in {0/u_1(z), 1/u_2(z), 2/u_{k-1}(z), 3/u_k(z)} {
+    \draw[->, accent, thick] ($(w\k.north east)+(-0.35,0)$) to[out=60, in=120]
+        node[above, font=\footnotesize, text=accent] {$\u$} ($(w\k.north east)+(0.35,0)$);
+}
+\end{tikzpicture}
+
+\end{document}

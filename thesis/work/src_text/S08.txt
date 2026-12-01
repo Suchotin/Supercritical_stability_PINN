@@ -1,0 +1,1847 @@
+
+=== PAGE 1 ===
+Assessment of ﬂow stability boundaries in a heated channel with different ﬂuids
+at supercritical pressure
+Walter Ambrosini ⇑
+Dipartimento di Ingegneria Meccanica Nucleare e della Produzione, Università di Pisa, Via Diotisalvi 2, 56126 Pisa, Italy
+a r t i c l e
+i n f o
+Article history:
+Received 16 May 2010
+Received in revised form 3 September 2010
+Accepted 6 September 2010
+Available online 13 October 2010
+Keywords:
+Supercritical pressure
+Stability
+Fluid-to-ﬂuid comparison
+Dimensionless numbers
+Throttling
+a b s t r a c t
+This paper presents results on the stability of a simple heated channel containing ﬂuids at supercritical
+pressure with an external imposed pressure drop. Basing on a recent work that discussed stability char-
+acteristics in a ﬂuid-to-ﬂuid comparison perspective, additional data are presented in order to discuss rel-
+evant parametric effects, also including a more accurate ﬂuid-to-ﬂuid comparison.
+Three different analysis tools, including a system code and in-house linear and transient analysis pro-
+grams, were adopted to evaluate stability thresholds at different channel throttling conditions and orien-
+tations; four different supercritical ﬂuids were considered. The diversity of the adopted tools and the
+good level of agreement observed in the comparison of their results provide adequate conﬁdence on
+the general reliability of the obtained information.
+Among the addressed phenomena, both Ledinegg and density-wave oscillations are considered, point-
+ing out a fundamental continuity between the two phenomena that occur in adjoining regions of the
+parameter space. Numerical effects are also highlighted, quantifying the impact of truncation error occur-
+ring in the use of system codes in the analysis of ﬂow instabilities. The results obtained by different ﬂuids
+provide further support to the conclusion that, when an appropriate dimensionless formalism is used, the
+differences obtained in the stability behaviour at imposed heat ﬂux are relatively small for a number of
+ﬂuids of interest for experimental analyses.
+ 2010 Elsevier Ltd. All rights reserved.
+1. Introduction
+A basic understanding of the fundamental phenomena occur-
+ring when heated channels operate in conditions close to ﬂow sta-
+bility thresholds is necessary for addressing the complex behaviour
+occurring in nuclear reactor cores where the ﬂuid undergoes con-
+siderable expansion. As known, this situation is common to sub-
+critical and supercritical pressure systems when the saturation or
+the pseudo-critical temperature values are crossed by the bulk
+ﬂuid along the channel, giving rise to considerable axial density
+gradients. The occurrence of an apparently negative internal pres-
+sure drop characteristic, either in static conditions or at some fre-
+quency of the inlet ﬂow perturbation, results in ﬂow excursions or
+self-sustained oscillations, recognised respectively as the classical
+Ledinegg or density-wave oscillation instability mechanisms (see
+e.g., Lahey and Moody, 1993).
+In past decades, these phenomena were investigated at a con-
+siderable level of detail and complexity in the case of boiling chan-
+nels.
+The
+related
+understanding
+was
+summarised
+in
+works
+appeared at different steps of the researches (Bourè et al., 1973;
+March-Leuba and Rey, 1993; D’Auria et al., 1997); these works tes-
+tiﬁed for an increasing insight into the related physical details and
+for the production of codes and models capable to address even full
+core simulations with a considerable degree of realism. This useful
+background of knowledge and simulation tools is available to be
+used for the case of reactor cores cooled by supercritical water, that
+are predicted to be possibly susceptible to similar instability
+mechanisms.
+As known, at supercritical pressures ﬂuids show remarkable
+changes in properties in a narrow temperature range across the
+‘‘pseudo-critical” conditions, being deﬁned by the temperature at
+which the speciﬁc heat reaches a sharp maximum at a given pres-
+sure above the critical one. Besides sharp changes observed in
+transport properties, density also shows a steep change, similar
+to that observed in boiling systems as a consequence of voiding.
+This is the main reason for expecting that instability effects similar
+to the ones observed in boiling systems may also occur at super-
+critical pressures.
+The issue of stability is therefore of great importance in the
+design of the proposed Generation IV Supercritical Water Reactors
+(SCWRs) as pointed out in works devoted to address this issue in
+proposed plant conﬁgurations (see, e.g., Yi et al., 2004a,b; Churkin
+et al., 2010). In similarity with the case of Boiling Water Reactors
+0306-4549/$ - see front matter  2010 Elsevier Ltd. All rights reserved.
+doi:10.1016/j.anucene.2010.09.008
+⇑Tel.: +39 050 2218073; fax: +39 050 2218065.
+E-mail address: walter.ambrosini@ing.unipi.it
+Annals of Nuclear Energy 38 (2011) 615–627
+Contents lists available at ScienceDirect
+Annals of Nuclear Energy
+journal homepage: www.elsevier.com/locate/anucene
+
+=== PAGE 2 ===
+(BWRs), it can be foreseen that the interplay of intrinsic thermal–
+hydraulic instabilities with the neutronic feedback might lead to
+possible unstable conditions to be carefully avoided in plant oper-
+ation. Appropriate models must be therefore developed for pre-
+dicting the fundamental ﬂow phenomena on the basis of the
+experience gained in the ﬁeld of BWR stability, waiting for applica-
+ble experimental data to come in support to model development as
+the presently available experimental information is scarce (see the
+extensive account on this aspect reported in Chapter 14 of the text-
+book by Pioro and Duffey (2007)).
+In order to update the predictive tools for the application to
+supercritical water reactors, it is useful to try benchmarking them
+in a code-to-code comparison perspective. In this aim, reverting to
+the simple situation of the single heated channel with well deﬁned
+imposed boundary conditions is helpful to reﬂect on the basic
+instability mechanisms operating in supercritical pressure ﬂow
+conditions and on their possible differences and similarities with
+respect to the case of boiling channels.
+Several papers were recently published in this regard address-
+ing simple systems, in order to acquire a greater understanding
+of the related mechanisms (see e.g., Chatoorgoon 2001, 2006; Cha-
+toorgoon et al., 2007; Jain and Rizwan-uddin, 2008; Ortega Gómez
+et al., 2008; Rohde and van der Hagen, 2009; Zhao et al., 2005).
+Among the issues discussed in these papers, the following are
+given particular attention:
+ static and dynamic nature of the instabilities predicted to be
+observed in systems with ﬂuids at supercritical pressure;
+ dimensionless parameters to be adopted in a dynamic similarity
+perspective to propose stability thresholds from calculations
+and future experiments in a compact and relatively universal
+way;
+ effects related to single and multiple parallel channels as well as
+to systems in natural circulation.
+Though a complete consensus on some of these aspects is not
+yet reached, as it is expected when different proposals are made
+for dealing with new situations, a convergence towards common
+views should be not too far. This objective is one of the aims of
+ongoing international projects in the ﬁeld that also involve the
+comparison between the predictions of different models and tools
+in order to get consensus at least on the basic modelling assump-
+tions, while waiting for relevant experimental tests to say a ﬁnal
+word about their adequacy.
+In this respect, the work proposed in this paper represents a fur-
+ther step of an attempt to make use of previous concepts applica-
+ble to boiling channels in the case of ﬂuids at supercritical
+pressure. Previously accomplished steps in this research can be
+synthesised as follows:
+ particular deﬁnitions of dimensionless parameters were identi-
+ﬁed providing a rather surprising degree of generality to conclu-
+sions obtained by dimensionless equations on static and
+dynamic instabilities at imposed heat ﬂux, nearly irrespectively
+of the value of the supercritical pressure and of the adopted
+ﬂuid (Ambrosini and Sharabi, 2006, 2008);
+ using these deﬁnitions, many similarities can be highlighted
+between boiling and supercritical ﬂuid instabilities in heated
+channels, resulting in a very intuitive correspondence between
+phenomena observed in the former and the latter systems
+(Ambrosini, 2007);
+ an independent assessment of the conclusions obtained by in-
+house models making use of the above dimensionless deﬁni-
+tions was achieved by adopting system codes and comparing
+their results, obtained in the space of practically feasible oper-
+ating conditions, with the hypothetical ones provided in dimen-
+sional form (Ambrosini and Sharabi, 2007);
+ unlike in the case of boiling channels, available CFD codes were
+found to be enough well developed to be immediately used to
+address stability phenomena in heated channels with supercrit-
+ical water both in axi-symmetric and in 3D geometrical condi-
+tions (Sharabi et al., 2008, 2009); the substantial agreement
+observed between the phenomena shown by 1D models and
+CFD codes, to be considered as very diverse computational tools,
+Nomenclature
+Roman letters
+A
+cross section area [m2]
+Cp
+speciﬁc heat at constant pressure [J/(kg K)]
+Cmax
+maximum Courant number
+Dh
+hydraulic diameter [m]
+f
+friction factor
+fq(z)
+normalized distribution of heat ﬂux
+Fr
+Froude number
+g
+gravity [m/s2]
+G
+junction mass ﬂux [kg/(m2s)]
+h
+ﬂuid speciﬁc enthalpy [J/kg]
+j
+volumetric ﬂux [m/s]
+Kin
+localized pressure drop coefﬁcient at the channel inlet
+Kout
+localized pressure drop coefﬁcient at the channel outlet
+L
+channel length [m]
+NSPC
+sub-pseudo-critical number
+N0
+TPC; NTPC
+apparent and true trans-pseudo-critical numbers
+p
+pressure [Pa]
+q00
+heat ﬂux [W/m2]
+t
+time [s]
+T
+temperature [K] or period of oscillations [s]
+Ttrans
+transit time along the channel = R L
+0
+dx
+w
+v
+speciﬁc volume [m3/kg]
+w
+velocity [m/s]
+z
+axial coordinate along the channel [m]
+zI
+imaginary part of a complex exponent
+zR
+real part of a complex exponent
+Greek letters
+b
+isobaric thermal expansion coefﬁcient [K1]
+dd
+dimensional Dirac delta function [m1]
+d
+dimensionless Dirac delta function
+K
+friction dimensionless group (Euler number)
+Ph
+heated perimeter [m]
+q
+density [kg/m3]
+Subscripts
+f
+saturated liquid
+g
+saturated vapour (steam)
+fg
+difference between saturated vapour and saturated li-
+quid
+in
+inlet
+out
+outlet
+p
+constant pressure
+pc
+pseudo-critical
+0
+reference value
+Superscript
+
+starred variables indicate dimensionless values
+616
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+
+=== PAGE 3 ===
+strongly supports the idea that system codes might be able to
+grasp the fundamental features of the considered instability
+mechanisms, something to be conﬁrmed only by comparison
+with experiments.
+In these developments, a speciﬁc effort is needed to demon-
+strate the assumption that the proposed dimensionless parameters
+are general enough to be applicable to different ﬂuids, at least in
+the assumption of imposed channel heating that rules out possible
+differences in the heat input provided to the ﬂuid as a consequence
+of the difference in heat transport properties. This assumption was
+somehow evident from the very beginning considering that the
+adopted dimensionless deﬁnitions provided similar trends of
+dimensionless density as a function of dimensionless enthalpy
+for different ﬂuids; in the light of this observation, based on the
+experimental data on which current ﬂuid property packages are
+developed (see, e.g., NIST, 2002), it was clear from the very begin-
+ning that such an assumption had enough sound bases to be at
+least proposed to the scientiﬁc community for the due indepen-
+dent assessment. On the other hand, whenever fully conﬁrmed,
+this assumption could have an impact on the rationale for selecting
+ﬂuids for experimental facilities, making eligible for the study of
+instabilities at imposed heat ﬂux a broader class of ﬂuids than
+presently believed possible.
+A ﬁrst computational conﬁrmation of this assumption came
+from an unpublished work performed at the University of Pisa in
+cooperation with Tsinghua University (Zhang, 2009) analysing by
+a CFD code carbon dioxide in conditions that, in dimensionless
+form, were similar to those addressed by Sharabi et al. (2008) with
+water; the good match obtained between the observed stability
+thresholds reassured that the assumption could be more accurately
+conﬁrmed by further investigation.
+Recently, further results of the investigation were published
+(Ambrosini, 2009) making use of a purposely developed in-house
+transient code adopting the properties of four different ﬂuids
+(water, carbon dioxide, ammonia and refrigerant R23); these re-
+sults showed a qualitative agreement with the stability maps ob-
+tained in dimensionless form by a linear stability program: in
+particular, it was shown that excursive or oscillatory behaviours
+were observed exactly at the same inlet conditions at which they
+were predicted by the maps.
+In the present paper, a more convincing presentation of similar
+results, obtained for a slightly different system, will be presented.
+In particular, after an accurate comparison of RELAP5 predictions
+for water at 25 MPa at different outlet throttling with the stability
+boundaries obtained in dimensionless form by the in-house linear
+stability code, the ﬂuid-to-ﬂuid comparison will be given greater
+attention considering the same ﬂuids addressed in the previous
+work. Other aspects that will be given attention are:
+ the effect of vertical and horizontal channel orientations;
+ the problem of numerical diffusion and of its impact on the
+obtained stability analysis;
+ the effect of channel pressure drop on stability;
+ the continuity existing between the static and dynamic instabil-
+ity regions in both boiling and supercritical pressure systems.
+2. Addressed system and boundary conditions
+The addressed geometrical conﬁguration is represented in
+Fig. 1. As in Ambrosini (2009), it consists of a circular pipe with
+uniform heating along the axis. The length is assumed to be
+4.2672 m (14 ft) and the ID is 8.36 mm. This diameter was selected
+in a previous work (Sharabi et al., 2008) in order to keep the same
+cross section and the same length of a previously addressed SCWR
+subchannel, though the geometry was simpliﬁed in order to allow
+for 2D axi-symmetric CFD calculations, performed in previous
+works (Sharabi et al., 2008; Zhang, 2009).
+Inlet and outlet pressure drops represented by (irreversible)
+singular pressure drop coefﬁcients (Kin = 20 and Kout variable from
+2 to 20) are imposed and a uniform value of the roughness param-
+eter, e = 2.5  105 m, is assigned for the pipe wall; in this respect,
+the considered system is different from the one proposed in
+Ambrosini (2009). The existence of inlet and outlet plena of com-
+paratively very large area is assumed at both sides of the channel.
+Both vertical upward ﬂow and horizontal channel are assumed in
+the calculations.
+As in the above mentioned work, the addressed ﬂuids are those
+reported with their pseudo-critical properties in Table 1. Inlet tem-
+perature conditions for water and the other different ﬂuids are
+speciﬁed making use of the sub-pseudo-critical number deﬁned as:
+NSPC ¼ bpc
+Cp;pc
+ðhpc  hinÞ
+ð1Þ
+In particular, values of NSPC from 0.5 to 3 in steps of 0.5 are con-
+sidered for water, while for the other ﬂuids smaller sets of calcula-
+tion cases were considered. In order to represent different heat
+input conditions, the trans-pseudo-critical number was instead
+used:
+NTPC ¼
+_Q heating
+Win
+bpc
+Cp;pc
+ð2Þ
+This allows expressing the stability threshold for any addressed
+condition in terms of a threshold value of NTPC as a function of NSPC.
+The proposed problem must be regarded as an investigation
+about stability thresholds involving conditions that may be
+reached or not in practical applications. It is in fact predicted that
+instabilities can be observed only at relatively large power-to-ﬂow
+ratios, involving in some cases high ﬂuid temperatures, that should
+be hopefully far from normal operating conditions. In this respect,
+it must be explicitly noted that some of the identiﬁed unstable
+operating conditions could be predicted in dimensional form only
+owing to the forgiving nature of the adopted codes, that allowed
+to calculate even very high ﬂuid temperature conditions without
+excessive numerical difﬁculties.
+In relation to the particular choice for the adopted dimension-
+less formalism, it is here recalled that NSPC and NTPC represent the
+supercritical pressure counterpart of the subcooling and the
+phase-change numbers classically adopted for boiling systems in
+the so-called Ishii-Zuber plane (as shown in Ambrosini and Sharabi
+(2006, 2008)); a relevant difference is that the pseudo-critical
+Imposed
+Outlet
+Pressure
+Imposed
+Inlet Pressure
+and
+Temperature
+CIRCULAR PIPE
+I.D. = 8.36 mm
+Length = 4.2672 m
+Uniform Heating
+Rough Wall:
+ε=2.5×10-5 m
+g = 9.81 m/s2
+or
+g = 0 m/s2
+Kin=20
+Kout=2 or 5 or 10 or 20
+2
+1
+2
+singular
+p
+K
+w
+ρ
+Δ
+=
+Fig. 1. Sketch of the addressed system.
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+617
+
+=== PAGE 4 ===
+temperature now takes the place of the saturation range in deﬁn-
+ing the reference conditions. In this respect, many of the properties
+possessed by the subcooling and the phase-change numbers are
+also possessed by NSPC and NTPC, though the different equations of
+state and other details of the adopted deﬁnitions do not allow to
+immediately translate practical stability criteria applicable to
+boiling systems into corresponding ones for supercritical pressure
+systems. An account of similarities and differences between
+stability
+phenomena
+predicted
+for
+boiling
+and
+supercritical
+pressure systems is reported in Ambrosini (2007).
+3. Adopted models
+As in previous published work (Ambrosini, 2009), the adopted
+codes and models are:
+ an in-house code making use of linearised and dimensionless
+forms of the space and time discretised governing equations,
+adopted to set up stability maps;
+ an in-house transient code, used for dealing with the cases of
+different ﬂuids in dimensional form (TRANSDIM);
+ the RELAP5/MOD3.3 code (SCIENTECH Inc., 1999), used in tran-
+sient mode only in the case of water.
+All these models have in common the assumption of 1D ﬂow,
+obtained by space and time averaging the local and instantaneous
+balance equations for mass, momentum and energy. The balance
+equations are therefore similar, though the diversity of the adopted
+tools makes the obtained results relatively independent from each
+other. The use of the 1D formulation represents the main limitation
+in the scope of the present work; nevertheless, it must be consid-
+ered that the purpose is here to provide reference data for the dis-
+cussion of the behaviour of system codes, having mostly 1D
+capabilities. The comparison of the results obtained by 1D models
+with those produced by 3D CFD models has been the subject of
+previous work (Sharabi et al., 2008, 2009).
+3.1. Linear stability model
+The linearised program (named ISHII-SUP) is based on dimen-
+sionless deﬁnitions introduced in previous works (Ambrosini
+and Sharabi, 2006, 2008) in which the model is described in detail.
+Here it is only recalled that the dimensionless deﬁnitions are as
+follows:
+q ¼ q
+qpc
+h
+ ¼ bpc
+Cp;pc
+ðh  hpcÞ
+w ¼ w
+w0
+t ¼ tw0
+L
+ð3Þ
+z ¼ z
+L
+p ¼
+p
+qpcw2
+0
+G ¼ qw
+Fr ¼ w2
+0
+gL
+ð4Þ
+K ¼ fL
+2Dh
+N0
+TPC ¼ q00
+0PhL
+qpcw0A
+bpc
+Cp;pc
+NSPC ¼ bpc
+Cp;pc
+ðhpc  hinÞ
+ð5Þ
+NTPC ¼
+_Qchannel
+Wchannel
+bpc
+Cp;pc
+¼ N0
+TPC=q
+in
+ð6Þ
+The dimensionless mass, momentum and energy balance equa-
+tions on which the model is based are:
+@q
+@t þ @qw
+@z
+¼ 0
+ð7Þ
+@G
+@t þ @
+@z
+G2
+q
+ 
+!
+þ @p
+@z
+¼ q
+Fr  K þ 1
+2 KindðzÞ þ 1
+2 Koutdðz  1Þ
+
+ G2
+q
+ð8Þ
+@qh
+
+@t
+þ @qwh
+
+@z
+¼ N0
+TPCf 
+q ðzÞ
+ð9Þ
+In the development of these equations, it was assumed that:
+ the ﬂow is one-dimensional;
+ the ﬂuid expands because of heating, but it can be considered
+incompressible;
+ the ﬂow work can be neglected;
+ heating because of viscous dissipation can be neglected.
+The boundary conditions imposed to evaluate the steady-
+state conditions whose stability is the objective of the study
+are:
+h
+
+in ¼ NSPC
+ð10Þ
+G ¼ q
+in
+ð11Þ
+The latter condition follows from the fact that w0 is assumed to
+be the inlet velocity, win, so that w
+in ¼ 1 and G
+in ¼ q
+inw
+in ¼ q
+in. As a
+consequence of these boundary conditions, also considering that a
+unique relationship qðhÞ is applicable for different supercritical
+pressures and ﬂuids, given any set of parameters K, Kin, Kout, Fr,
+NSPC and NTPC the overall dimensionless pressure drop across the
+channel in steady-state conditions, Dp
+channel, is completely speci-
+ﬁed. Also the distribution of dimensionless ﬂuid density along
+the channel will be therefore completely speciﬁed since the dimen-
+sionless enthalpy distribution is speciﬁed.
+In the stability analyses, the value of the pressure drop obtained
+by the steady-state calculation is imposed across the channel, let-
+ting ﬂow rate to freely oscillate. The dynamics of the system is in
+fact fully deﬁned and the threshold value of NTPC leading to unsta-
+ble behaviour can be identiﬁed as a function of NSPC, when all the
+other parameters are assumed constant.
+The above balance equations are discretised in space and time
+by a classical semi-implicit numerical scheme, in similarity with
+what made in previous work related to boiling channels (Ambro-
+sini et al., 2000). The linearisation by perturbation of the obtained
+algebraic equations is followed by the evaluation of the eigen-
+values of a matrix representing at each steady-state condition
+the linearised dynamics of the system, providing the following
+parameters:
+ zR, being a dimensionless ampliﬁcation parameter that is
+negative for stable conditions and positive for unstable ones;
+ zI, being a dimensionless angular frequency of oscillations.
+Table 1
+Pseudocritical parameters evaluated according to NIST for the selected ﬂuids at the considered operating pressures.
+Fluid
+p [MPa]
+Tpc [K]
+qpc [kg/m3]
+hpc [J/kg]
+bpc [1/K]
+Cp,pc [J/(kg K)]
+Water
+25.0
+658.04
+317.03
+21,52,539
+0.129
+76,445
+CO2
+8.0
+307.82
+459.49
+341,448
+0.299
+35,267
+R23
+5.7
+306.37
+537.01
+288,279
+0.127
+9941
+Ammonia
+15.0
+422.55
+239.29
+13,14,996
+0.055
+24,292
+618
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+
+=== PAGE 5 ===
+While zR is used to set up contour plots used as quantitative sta-
+bility maps, allowing for identifying the stability boundary in the
+NSPC  NTPC plane, zI is used to evaluate the dimensionless period
+of oscillations that can be conveniently compared with the dimen-
+sionless transit time, producing interesting contour plots of their
+ratio.
+The discretisation method adopted for the balance equations,
+making use of staggered meshes and of a classical donor cell prin-
+ciple (upwind differencing), has a ﬁrst order truncation error. A
+reasonable compromise between computational efﬁciency and
+accuracy is to run the program making use of 48 nodes in the
+heated channel and a maximum Courant number as large as 0.9;
+however, stability maps obtained with 96 and 24 nodes will be also
+presented, in order to clearly point out the level of convergence
+reached in the addressed conditions.
+The dimensionless equation of state adopted in the code repre-
+sents an approximation of the mentioned unique relationship
+between
+dimensionless
+density
+and
+dimensionless
+enthalpy,
+qðhÞ, that was observed to hold for water at different supercriti-
+cal pressures and, at a reasonable extent, also for different ﬂuids.
+3.2. Transient program in dimensional form (TRANSDIM)
+The program, already used in Ambrosini (2009), is based on the
+semi-implicit discretisation of the original mass, momentum and
+energy balance equations, whose dimensionless form is at the basis
+of the previous described program. The equations are:
+@q
+@t þ @qw
+@z ¼ 0
+ð12Þ
+@qw
+@t þ @qw2
+@z
+þ @p
+@z ¼ qg 
+f
+Dh
+þ KinddðzÞ þ Koutddðz  LÞ
+
+qw2
+2
+ð13Þ
+@qh
+@t þ @qhw
+@z
+¼ q00
+0
+Ph
+A fqðzÞ
+ð14Þ
+The adopted numerical discretisation method is just the same
+as the one adopted for the linearised code, except for the fact that
+in this case a transient solution is obtained and stability is checked
+by simply running the code with a constant pressure drop at con-
+stant operating conditions (namely, pressure drop across the chan-
+nel and inlet enthalpy) except for a continuous increase in the
+imposed heating power. This increase, kept very slow to avoid
+introducing unwanted transient effects, brings eventually the sys-
+tem to show oscillations, thus allowing to identify the correspond-
+ing stability threshold.
+The critical value of the power-to-ﬂow ratio observed at the
+threshold of instability is then translated into dimensionless form
+obtaining a corresponding value of NTPC. With due caution in rela-
+tion to the differences in the adopted boundary conditions, this va-
+lue can be directly compared to the stability boundary obtained by
+the dimensionless program.
+The equation of state required for closing the balance equations
+is introduced in the program in the form of very detailed tables of
+values of density as a function of enthalpy; a technique of direct ac-
+cess to the tables and a linear interpolation allow obtaining at the
+same time a reasonable computational effort in running the calcu-
+lations and a good accuracy. Four different tables were generated
+from the NIST (2002) package for the ﬂuids addressed in the prob-
+lem (water, carbon dioxide, refrigerant R23 and ammonia) at the
+speciﬁc operating pressures listed in Table 1. As a consequence,
+in the calculations the variation of ﬂuid properties as a function
+of the local value of pressure is not accounted for.
+Also this code was used with 48 nodes, providing the basis for a
+direct comparison with the stability maps generated by the dimen-
+sionless code.
+3.3. RELAP5/MOD3.3
+RELAP5 (SCIENTECH Inc., 1999) is a well known system code
+adopted for the safety analysis of LWRs. In the previously men-
+tioned works by the author, it was noted that the code does not
+show numerical problems when used for water at supercritical
+pressures, at least if no trans-critical condition is considered. On
+the contrary, it always showed reasonable agreement with the sta-
+bility maps obtained by the dimensionless linearised code.
+The main reason for using the code in this frame is to adopt a
+completely ‘‘diverse”, independent and veriﬁed tool whose results
+can be compared with those of the in-house codes. In fact, both
+these codes are derived by a similar root in terms of balance equa-
+tions and discretization methods: an independent check was con-
+sidered necessary.
+Obviously, the use of the RELAP5 code is limited to water, since
+this is the single ﬂuid of the ones addressed in this work to be
+available in RELAP5. The nodalization adopted in this case is also
+very simple, including two ‘‘time-dependent volumes”, used to im-
+pose the pressure drop, connected by two single-junctions to a
+pipe with 48 nodes. A very thin and highly conductive heat struc-
+ture is introduced to simulate the conditions of imposed heat ﬂux.
+A maximum time step of 0.1 s was used in all the calculations,
+in which, anyway, the built-in Courant number limitation of the
+code is automatically applied to put an upper bound to the actually
+adopted time step. Also in the case of RELAP5, the strategy for
+achieving the stability threshold consisted in running calculations
+at constant boundary conditions with increasing the heating power
+up to the point in which ﬂow oscillations are observed. The value of
+the power-to-ﬂow ratio at the threshold of stability was then
+converted into a corresponding value of NTPC, as in the case of
+the in-house transient program, to be compared with the stability
+boundary generated by the linearised code.
+4. Obtained results
+4.1. Stability thresholds for the vertical channel with water
+Figs. 2 and 3 report the results obtained by the linear stability
+program for the vertical channel cases. In particular, Figs. 2 and 3
+report information on the distributions of zR and of the ratio be-
+tween the ﬂuid transit time and the period of oscillations, Ttrans/T.
+It must be explicitly noted that in these analyses the value of
+the friction parameter, K, that must be explicitly speciﬁed in the
+linearised program, is assumed constant and equal to the value
+that it is assumed to approximately hold in the addressed condi-
+tions; since the friction factor is a function of the Reynolds number,
+this represents an approximation introduced in the calculation,
+though the Reynolds number in the addressed cases is large en-
+ough to be in a region in which the friction factor mostly depends
+on pipe roughness. Moreover, the adopted value 0.03 for the Fro-
+ude number for vertical channel corresponds to an inlet velocity
+equal to win ¼
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+FrgL
+p
+ 1:12 m=s with the geometrical data of the
+present problem, which is not exactly the case in the transient cal-
+culations to be compared with the map.
+Anyway, as shown in Figs. 4 and 5, the latter aspect is not ex-
+pected to pose relevant problems in establishing the stability
+threshold in terms of NTPC, though it may change the value of the
+ratio Ttrans/T; this has the consequence that while the comparison
+of the stability margin from the maps with the data of the transient
+programs is fully meaningful, the comparison of the values of
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+619
+
+=== PAGE 6 ===
+Ttrans/T will be affected by some degree of indeterminacy. In fact, as
+noted in the ﬁgures, the effect of changing the Froude number in
+the considered range (105 stands for a nearly horizontal channel)
+is mainly to shift the region where the period of oscillations
+becomes inﬁnite, identifying the occurrence of an excursive type
+of instability, i.e. the Ledinegg one. The discussion will go further
+in depth on these aspects later on.
+Fig. 6 presents some of the time trends obtained by RELAP5/
+MOD3.3 for NTPC, basing on the calculated values of heating power
+and ﬂow rate. As it can be noted, the threshold values of NTPC at the
+onset of instability are identiﬁed by a visual criterion that is reli-
+able enough when the rate of channel power increase is slow. In
+this respect, an effort was made in this work to reduce as feasible
+as possible this rate in order to approach instabilities in a quasi-
+steady situation; in fact, part of the general inaccuracy already ob-
+served in the comparison between stability maps and RELAP5 sta-
+bility thresholds was due
+to the methodology adopted for
+threshold detection (compare with the results in Ambrosini and
+Sharabi (2007)).
+Fig. 7 presents an overall view of the results obtained for water
+at 25 MPa and different outlet throttling by RELAP5 and by the lin-
+earised dimensionless in-house code. Some features appearing in
+the ﬁgure are worth to be pointed out; in particular:
+ a very good agreement is obtained between the continuous sta-
+bility boundaries and the discrete threshold conditions evalu-
+ated by RELAP5;
+ the effect of outlet throttling on stability is clearly observed and
+is at a very good extent predicted to be the same by both
+models;
+ the slight difference between the solid lines, obtained by the
+linearised program with 48 nodes, and the dashed lines,
+obtained with 96 nodes, points out some effect of numerical dif-
+fusion: this aspect will be addressed in greater detail later on;
+ taking into account the nearly exponential excursion in the
+curve reported in Fig. 6 at NSPC = 3.0, it can be clearly understood
+that in such case it is rather difﬁcult to identify the threshold
+value of NTPC at which the excursion really start; this is not
+the case of the oscillatory behaviour observed at lower
+pseudo-subcooling, that is more easily discriminated from the
+slower drift of NTPC occurring during channel power increase.
+In summary, the obtained results show a very good agreement
+between RELAP5 and the linearised in-house code in terms of the
+threshold value of NTPC. On the other hand, comparing the corre-
+sponding results obtained for Ttrans/T reported in Table 2 with the
+values of the contour plots of this variable reported in the previous
+Figs. 2b and 3b it can be noted that:
+ the two models agree in predicting the range of variation of this
+parameter from roughly 0.6–0.7 down to zero at increasing
+pseudo-subcooling;
+ the quantitative agreement is only approximate, though quite
+good in many instances.
+(a) stability map 
+10
+0
+1
+2
+3
+4
+5
+NTPC
+NSPC
+NSPC
+(b) contour plot of Ttrans/T
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0
+1
+2
+3
+4
+5
+NTPC
+Ledinegg Instability
+Density wave oscillations
+Extrapolated fluid property region
+Extrapolated fluid property region
+Fig. 2. Reference stability map and contour plot of Ttrans/T for the case of vertical channel with Kin = Kout = 20 (K = 7, Fr = 0.03, Cmax = 0.9, Nnodes = 48).
+620
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+
+=== PAGE 7 ===
+Among
+the
+possible
+items
+contributing
+to
+the
+limited
+accuracy of the latter comparison, the following ones can be
+mentioned:
+ the ratio Ttrans/T was evaluated by computing the ﬂuid transit
+time through the channel on the basis of the nodal velocities
+and the period of oscillations was guessed by graphical means
+counting the oscillations observed in NTPC during time: both
+these techniques are obviously affected by some uncertainty;
+ as clearly seen from Figs. 2b and 3b, the region for excursive
+behaviour is bounding from above the region of density-wave
+oscillations, where Ttrans/T is non-zero; on the other hand, since
+Figs. 4 and 5 have shown that a change in the Froude number
+has mainly the effect to shift the location of the region of Ledin-
+egg instability, the variation of the Froude number in RELAP5
+calculations makes only qualitative the comparison of the
+related values of Ttrans/T with the ones obtained in the map at
+Fr = 0.03.
+10
+0
+1
+2
+3
+4
+5
+NTPC
+NSPC
+(a) stability map 
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0
+1
+2
+3
+4
+5
+NTPC
+NSPC
+(b) contour plot of Ttrans/T
+Extrapolated fluid property region
+Extrapolated fluid property region
+Ledinegg Instability
+Density wave oscillations
+Fig. 3. Reference stability map and contour plot of Ttrans/T for the case of vertical channel with Kin = 20 and Kout = 2 (K = 7, Fr = 0.03, Cmax = 0.9, Nnodes = 48).
+0
+1
+2
+3
+4
+5
+N TPC
+NSPC
+Fr = 0.01
+Fr = 1.e5
+Fr = 0.03
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Fig. 4. Effect of the Froude number on the stability boundary in the case with
+Kin = Kout = 20 (K = 7, Cmax = 0.9, Nnodes = 48).
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0
+1
+2
+3
+4
+5
+N TPC
+NSPC
+Fr = 0.01
+Fr = 0.03
+Fig. 5. Effect of the Froude number on the stability boundary in the case with
+Kin = 20 and Kout = 2 (K = 7, Cmax = 0.9, Nnodes = 48).
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+621
+
+=== PAGE 8 ===
+4.2. Stability thresholds for vertical and horizontal channels with
+different ﬂuids
+The TRANSDIM program was then applied to the cases of the
+vertical and horizontal channel with Kin = Kout = 20 at different val-
+ues of the pseudo-subcooling. As already mentioned, only a subset
+of conditions was explored with carbon dioxide, ammonia and
+refrigerant R23 with respect to the set of conditions considered
+for water, partly due to the different ﬁeld of existence of the ﬂuids.
+The stability thresholds in terms of NTPC were determined as al-
+ready shown in the case of RELAP5 in Fig. 6, i.e., by detecting the
+onset of instability by visual means in the time trend of NTPC. Again,
+while in the case of oscillatory behaviour this threshold could be
+detected rather accurately, in the case of excursive behaviour the
+already mentioned indeterminacy comes into play; as a conse-
+quence, the discrepancies observed in this regard can be quite eas-
+ily explained.
+Figs. 8 and 9 show that the stability thresholds obtained for the
+different ﬂuids are reasonably crowded along the same boundary
+stability lines obtained by the linearised dimensionless program;
+Table 3 allows to compare more quantitatively the obtained data.
+This result can be considered a trivial consequence of the already
+observed relative independence of the dimensionless density as a
+function of dimensionless enthalpy in the presently adopted for-
+mulations; however, performing independent calculations by solv-
+ing the balance equation in dimensional form for the different
+ﬂuids provides a conﬁrmation that other aspects (e.g., the limited
+differences in friction factors due to the differences in the Reynolds
+numbers) play a minor role. With respect to the ﬁndings previously
+obtained in this regard for the smooth pipe without throttling con-
+sidered in Ambrosini (2009), the present data represent a more
+convincing demonstration of the considerable degree of universal-
+ity that can be obtained by the dimensionless deﬁnitions proposed
+at the beginning of this research.
+It is also interesting noting that the comparison of vertical ver-
+sus horizontal channel data shows a substantial coherence be-
+tween the linear stability boundaries and the thresholds obtained
+2.94
+2.71
+2.89
+3.27
+3.76
+3.01
+0.0
+1.0
+2.0
+3.0
+4.0
+5.0
+6.0
+7.0
+0
+500
+1000
+1500
+2000
+2500
+3000
+Time [s]
+NTPC
+Nspc = 0.5
+Nspc = 1.0
+Nspc = 1.5
+Nspc = 2.0
+Nspc = 2.5
+Nspc = 3.0
+RELAP5/MOD3.3
+Vertical Channel, Kin = Kout = 20
+Fig. 6. RELAP5/MOD3.3: time trends of NTPC for the cases with vertical channel and Kin = Kout = 20 at different inlet enthalpies.
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+4.5
+5.0
+0.0
+1.0
+2.0
+3.0
+4.0
+5.0
+6.0
+7.0
+8.0
+9.0
+10.0
+NTPC
+NSPC
+Kout = 20
+Kout = 10
+Kout = 5
+Kout = 2
+Difficult to define
+Extrapolated fluid property region
+Stability boundaries:
+continuous lines 48 Nodes,
+dashed lines 96 Nodes
+Fig. 7. Comparison of RELAP5/MOD3.3 data for vertical channel and water with the stability boundaries obtained with K = 7, Fr = 0.03, Cmax = 0.9.
+Table 2
+Ratio of the ﬂuid transit time in the channel to the period of oscillations at the onset
+of instability as evaluated by RELAP5/MOD3.3 for the vertical channel cases with
+water.
+NSPC
+Kout = 20
+Kout = 10
+Kout = 5
+Kout = 2
+0.51
+0.63
+–
+–
+0.71
+1.00
+0.53
+–
+–
+0.60
+1.49
+0.47
+0.48
+0.51
+0.52
+1.99
+0.35
+–
+–
+0.46
+2.50
+0.22
+–
+–
+0.40
+3.01
+0.00
+–
+–
+0.34
+622
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+
+=== PAGE 9 ===
+at variable pseudo-subcooling by the TRANSDIM program; in par-
+ticular, it is evident that the linearised program and the transient
+one show the same behaviour in relation to the change in the char-
+acter of instability observed for the points at NSPC = 2.5, being oscil-
+latory for the vertical channel and excursive for the horizontal
+channel.
+Finally, the comparison of the data obtained by TRANSDIM for
+the ratio of the transit time to the period of oscillations at the onset
+of instability, reported in Table 4, with the contour plots shown in
+Figs. 2b and 10b leads to conclusions similar to those already dis-
+cussed for the cases of the vertical channel with water. In particu-
+lar, the general trends are conﬁrmed, while the quantitative
+comparison seems to be affected by different sources of inaccuracy
+owing to the different boundary conditions used in the calcula-
+tions, mainly in terms of the Froude number.
+4.3. Effect of numerical diffusion
+Fig. 11 shows the stability boundaries obtained by the linear-
+ised model with different numbers of nodes, with a maximum
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+4.5
+5.0
+0.0
+1.0
+2.0
+3.0
+4.0
+5.0
+6.0
+7.0
+8.0
+9.0
+10.0
+NTPC
+NSPC
+H2O
+CO2
+R23
+NH3
+Stability boundary obtained 
+with 48 Nodes
+Extrapolated fluid property region
+Fig. 8. Comparison of TRANSDIM data for vertical channel and the ﬂuid-to-ﬂuid comparison with the stability boundaries obtained with K = 7, Fr = 0.03, Cmax = 0.9.
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+4.5
+5.0
+0.0
+1.0
+2.0
+3.0
+4.0
+5.0
+6.0
+7.0
+8.0
+9.0
+10.0
+NTPC
+NSPC
+H2O
+CO2
+R23
+NH3
+Stability boundary obtained 
+with 48 Nodes
+Extrapolated fluid property region
+Fig. 9. Comparison of TRANSDIM data for horizontal channel and the ﬂuid-to-ﬂuid comparison with the stability boundaries obtained with K = 7, Fr = 105, Cmax = 0.9.
+Table 3
+Values of the stability threshold in terms of NTPC at the onset of instability as
+evaluated by TRANSDIM for Kin = Kout = 20 with different ﬂuids.
+Channel
+orientation
+NSPC
+Water
+CO2
+R23
+NH3
+NTPC,threshold
+NTPC,threshold
+NTPC,threshold
+NTPC,threshold
+Vertical
+0.5
+2.99
+2.92
+3.28
+–
+Vertical
+1
+2.69
+2.55
+2.62
+2.57
+Vertical
+1.5
+2.86
+2.78
+2.81
+2.78
+Vertical
+2
+3.3
+3.19
+3.17
+3.15
+Vertical
+2.5
+3.72
+–
+3.59
+–
+Vertical
+3
+3.1
+–
+3.18
+–
+Horizontal
+0.5
+2.98
+2.91
+3.28
+–
+Horizontal
+1
+2.68
+2.54
+2.62
+2.57
+Horizontal
+1.5
+2.89
+2.78
+2.79
+2.76
+Horizontal
+2
+3.36
+3.17
+3.16
+3.16
+Horizontal
+2.5
+2.72
+–
+2.77
+–
+Horizontal
+3
+2.81
+–
+2.94
+–
+Table 4
+Ratio of the ﬂuid transit time in the channel to the period of oscillations at the onset
+of instability as evaluated by TRANSDIM for Kin = Kout = 20 with different ﬂuids.
+Channel orientation
+NSPC
+Water
+CO2
+R23
+NH3
+Vertical
+0.5
+0.61
+0.64
+0.68
+–
+Vertical
+1
+0.52
+0.53
+0.56
+0.53
+Vertical
+1.5
+0.48
+0.44
+0.48
+0.43
+Vertical
+2
+0.35
+0.34
+0.40
+0.32
+Vertical
+2.5
+0.21
+–
+0.31
+–
+Vertical
+3
+0.00
+–
+0.00
+–
+Horizontal
+0.5
+0.61
+0.63
+0.68
+–
+Horizontal
+1
+0.51
+0.52
+0.55
+0.53
+Horizontal
+1.5
+0.40
+0.41
+0.45
+0.42
+Horizontal
+2
+0.28
+0.30
+0.35
+0.38
+Horizontal
+2.5
+0.00
+–
+0.00
+–
+Horizontal
+3
+0.00
+–
+0.00
+–
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+623
+
+=== PAGE 10 ===
+Courant number equal to 0.9. The results obtained for the stability
+threshold by RELAP5 for the case with NSPC = 1.5 code are also rep-
+resented by markers. As it can be noted, the two programs, being
+both affected by a ﬁrst order truncation error, show that using
+24, 48 or 96 nodes affects the stability thresholds as expected from
+basic considerations about the effects of discretisation. The behav-
+iour of the system code and the in-house one in this respect is sim-
+ilar, though not exactly equal also because of the different
+maximum time steps adopted, being 0.1 s for RELAP5 and adapted
+to the maximum Courant in the case of the linearised code. In this
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0
+1
+2
+3
+4
+5
+NTPC
+NSPC
+(a) stability map
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0
+1
+2
+3
+4
+5
+NTPC
+NSPC
+(b) contour plot of Ttrans/T
+Extrapolated fluid property region
+Extrapolated fluid property region
+Ledinegg Instability
+Density wave oscillations
+Fig. 10. Reference stability map and contour plot of Ttrans/T for the case of horizontal channel with Kin = Kout = 20 (K = 7, Fr = 105, Cmax = 0.9, Nnodes = 48).
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0
+1
+2
+3
+4
+5
+N TPC
+NSPC
+48 nodes
+96 nodes
+24 Nodes
+RELAP5 Nnodes = 96
+RELAP5 Nnodes = 48
+RELAP5 Nnodes = 24
+Fig. 11. Effect of the number of axial nodes on stability prediction for the vertical channel with Kin = 20, Kout = 2 and water (K = 7, Fr = 0.03, Cmax = 0.9).
+624
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+
+=== PAGE 11 ===
+regard, an additional difference that must be taken into account is
+also the possibly different upper limits imposed in the two pro-
+grams on the maximum Courant numbers.
+Additional information on this aspect can be drawn by observ-
+ing the difference between the solid and the dashed stability
+boundaries reported in Fig. 7, obtained respectively with 48 and
+96 nodes. As it can be noted, the effect of numerical diffusion is
+seen to increase with NTPC and decrease with NSPC. A possible rea-
+son for this behaviour may be related to the larger differences in
+local velocities along the channel occurring at high power-to-ﬂow
+ratio and low pseudo-subcooling, that makes the Courant number
+to strongly vary along the channel; as a consequence, imposing a
+large maximum value of the Courant number results anyway in
+having also nodes in which the Courant number will be small en-
+ough to enhance diffusion.
+The above conﬁrms that it is always worth checking the level of
+convergence in the calculations, whenever it is necessary to
+achieve a high level of accuracy in predicting stability thresholds.
+Indeed, the variability of ﬂuid velocity along the channel does
+not allow assuring high accuracy by just imposing a large maxi-
+mum value of the Courant number.
+4.4. Effect of pressure drop across the channel on stability
+The calculations performed with water and the other ﬂuids by
+the TRANSDIM program were performed initialising the steady-
+state conditions at some reasonable but arbitrary value of ﬂow rate
+and then increasing the heating power up to the point at which
+unstable behaviour was observed. This procedure introduces some
+degree of indeterminacy in the pressure drop across the channel in
+the different operating conditions and, as a consequence, on the
+Froude number whose value, w2
+in=gL, is obtained by varying inlet
+velocity. On the other hand, in the case of RELAP5, a constant value
+of the pressure drop was mostly used (around 0.12 MPa) in the
+analyses at different pseudo-subcooling and outlet throttling: this
+has obviously again an impact on the value of Froude number
+which varies in each transient calculation, while it is instead kept
+constant in the stability maps obtained by the linearised code.
+The good comparison obtained between the stability thresholds
+evaluated by the transient programs (RELAP5 and TRANSDIM) and
+the stability boundaries obtained by the linearised code suggests
+that the parameters inﬂuencing the Froude number (inlet velocity
+and, as a consequence, the channel overall pressure drop) have a
+limited effect on the stability prediction in the addressed range
+of the other parameters. This aspect was checked by running RE-
+LAP5 calculations at different values of the overall channel pres-
+sure drop for two relevant cases at different outlet throttling; the
+considered values of the overall pressure drop were 0.12 MPa
+and 0.22 MPa respectively; the results of these calculations are
+shown in Figs. 12 and 13 showing that, notwithstanding the differ-
+ent power and ﬂow rate levels obtained with the different pressure
+drops, the thresholds values of NTPC at the onset of stability are
+nearly the same. This conﬁrms the observation of a minor role of
+the Froude number in these operating conditions, already noted
+considering Figs. 4 and 5.
+4.5. Density-wave and Ledinegg instability mechanisms
+The contour plots reported for the ratio of the transit time to the
+period of oscillations as a function of NTPC and NSPC (see e.g., Figs.
+2b, 3b and 10b) show that this ratio has a continuous variation
+in the region of density-wave oscillations approaching zero where
+the Ledinegg instability region is reached. This continuity between
+the two instability phenomena, already observed in the case of
+boiling channels (Ambrosini et al., 2000), is presently conﬁrmed
+also by the results obtained by RELAP5 and TRANSDIM for water
+and the other considered ﬂuids (Tables 2 and 4).
+Fig. 14 helps in understanding the reason for the increase in the
+period of oscillations observed at increasing values of NSPC for a
+particular case; in fact, it can be seen that the two maximum eigen-
+values characterising the dynamics of the system, as predicted by
+the linearised program, slowly drift from a complex conjugated
+pair with decreasing imaginary part to a couple of real roots, part-
+ing from each other along the real axis. Since the imaginary part of
+the complex eigenvalues is directly related to the frequency of
+oscillations, it is understood that, with increasing NSPC along the ar-
+row reported in the contour plot on the right of Fig. 14, longer and
+longer periods of oscillations are obtained, until the oscillations
+degenerate into an excursive behaviour (i.e., with inﬁnite period).
+In this respect, it is interesting to mention that this picture, ob-
+tained by the analysis of computed results, is fully coherent with
+the basic understanding about density-wave and Ledinegg instabil-
+ity. Both of them, in fact, refer to situations in which the channel
+shows a response to ﬂow perturbations opposite than in usual
+cases, i.e. characterised by a decrease in the internal pressure drop
+for increasing ﬂow rate and vice versa. When this occurs for some
+non-zero frequency of the ﬂow perturbations, i.e. in dynamic con-
+ditions, density-wave oscillations are observed; on the other hand,
+0.0
+1.0
+2.0
+3.0
+4.0
+5.0
+6.0
+7.0
+0
+500
+1000
+1500
+2000
+2500
+Time [s]
+NTPC
+RELAP5/MOD3.3
+Vertical Channel, Kin = Kout = 20, NSPC = 1.0
+Δp = 2.2 bar
+Δp = 1.2 bar
+Fig. 12. Effect of pressure drop on RELAP5 stability prediction for the vertical channel with water and Kin = 20, Kout = 20, NSPC = 1.0.
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+625
+
+=== PAGE 12 ===
+when this occurs at zero frequency, i.e. in static conditions, the
+Ledinegg instability occurs.
+5. Conclusions
+The additional results presented in this paper about the simple
+heated channel containing ﬂuids at supercritical pressure demon-
+strated more clearly some facts, already implied in what suggested
+by Ambrosini and Sharabi (2006, 2008), that were given speciﬁc
+attention in further analyses developed up to now.
+In particular:
+ the stability maps obtained in dimensionless form by the
+adopted in-house linearised program are conﬁrmed by the pre-
+diction of rather different tools and can be helpful in under-
+standing the behaviour obtained by system codes;
+ the fact that a speciﬁc channel with arbitrary geometrical fea-
+tures can be predicted by completely diverse codes to behave
+in close agreement with these stability maps conﬁrms the gen-
+erality of the adopted dimensionless groups;
+ in addition, the fact that the use of rather different ﬂuids, as
+those considered in the present work, provides nearly the same
+stability thresholds for the addressed system represents a dem-
+onstration of the reasonable degree of universality that the pro-
+posed set of dimensionless numbers possesses; this conclusion
+is presently limited to conditions of imposed heating rate,
+which are anyway of overwhelming importance for nuclear
+reactor core cooling;
+ the methodology adopted in the analysis, as shown in previous
+works related to the stability of different ﬂow systems, has the
+interesting by-product of clearly pointing out the effects of
+numerical discretization, thus representing a useful tool to pro-
+vide guidelines in the use of system codes;
+ the combination of linear stability and transient calculations
+allowed understanding the effect of the overall pressure drop
+-0.020
+-0.015
+-0.010
+-0.005
+0.000
+0.005
+0.010
+0.015
+0.020
+0.980
+0.990
+1.000
+1.010
+1.020
+Real 
+Imaginary
+Nspc=2.0
+Nspc=2.2
+Nspc=2.4
+Nspc=2.6
+Nspc=2.7
+Nspc=2.8
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+0
+1
+2
+3
+4
+5
+N TPC
+N SPC
+Fig.
+14. Change
+in
+the
+two
+largest
+magnitude
+eigenvalues
+with
+increasing
+NSPC
+at
+NTPC = 4.0
+in
+the
+case
+of
+the
+vertical
+channel
+with
+Kin = Kout = 20
+(K = 7, Fr = 0.03, Cmax = 0.9, Nnodes = 48).
+0.0
+1.0
+2.0
+3.0
+4.0
+5.0
+6.0
+7.0
+0
+500
+1000
+1500
+2000
+2500
+Time [s]
+NTPC
+RELAP5/MOD3.3
+Vertical Channel, Kin =20, Kout = 2, NSPC = 1.0
+Δp = 2.2 bar
+Δp = 1.2 bar
+Fig. 13. Effect of pressure drop on RELAP5 stability prediction for the vertical channel with water and Kin = 20, Kout = 2, NSPC = 1.0.
+626
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+
+=== PAGE 13 ===
+across the channel on the stability boundary, showing a very
+weak effect of this parameter in some of the considered operat-
+ing conditions;
+ a basic continuity between the static Ledinegg instability and
+the dynamic density-wave oscillation mechanisms is observed
+by the contour plots of the ratio between the ﬂuid transit time
+and the period of oscillations.
+On the basis of the understanding gained in relation to the sim-
+ple heated channel with imposed heat ﬂux and forced ﬂow, work is
+presently in progress to extend the above considerations to sys-
+tems in which heating is controlled by temperature and ﬂow is
+due to natural circulation; the results of this work will be reported
+in forthcoming papers.
+Acknowledgements
+The International Atomic Energy Agency (IAEA) is acknowl-
+edged for including the research performed at the University of
+Pisa in the Co-ordinated Research Project in ‘Heat transfer behav-
+iour and thermo-hydraulics code testing for super-critical water
+cooled reactors (SCWRs)’, through the Research Agreement No.
+14272.
+References
+Ambrosini, W., 2007. On the analogies in the dynamic behaviour of heated channels
+with boiling and supercritical ﬂuids. Nuclear Engineering and Design 237
+(2007), 1164–1174.
+Ambrosini, W., 2009. Discussion on the stability of heated channels with different
+ﬂuids at supercritical pressures. Nuclear Engineering and Design 239, 2952–
+2963.
+Ambrosini, W., Sharabi, M., 2006. Dimensionless parameters in stability analysis of
+heated channels with ﬂuids at supercritical pressures. In: Proceedings of ICONE
+14, 14th International Conference on Nuclear Engineering, July 17–20, 2006,
+Miami, Florida, USA.
+Ambrosini, W., Sharabi, M., 2007. Assessment of stability maps for heated channels
+with supercritical ﬂuids versus the predictions of a system code. Nuclear
+Engineering and Technology 39 (5).
+Ambrosini, W., Sharabi, M., 2008. Dimensionless parameters in stability analysis of
+heated channels with ﬂuids at supercritical pressures. Nuclear Engineering and
+Design 238, 1917–1929.
+Ambrosini, W., Di Marco, P., Ferreri, J.C., 2000. Linear and non-linear analysis of
+density-wave
+instability
+phenomena.
+International
+Journal
+of
+Heat
+and
+Technology 18 (1), 27–36.
+Bourè, J.A., Bergles, A.E., Tong, L.S., 1973. Review of two-phase ﬂow instability.
+Nuclear Engineering and Design 25, 165–192.
+Chatoorgoon, V., 2001. Stability of supercritical ﬂuid ﬂow in a single-channel
+natural-convection loop. International Journal of Heat and Mass Transfer 44,
+1963–1972.
+Chatoorgoon, V., 2006. Supercritical ﬂow stability in two parallel channels. In:
+Proceedings of ICONE14, International Conference on Nuclear Engineering, July
+17–20, 2006, Miami, Florida, USA.
+Chatoorgoon, V., Shah, M., Duffey, R., 2007. Linear predictions of supercritical ﬂow
+instability in parallel channels. In: 3rd International Symposium on SCWR –
+Design and Technology, March 12–15, Shanghai, China.
+Churkin, A.N., Yagov, P.V., Mokhova, O.V., 2010. Thermal–hydraulics of VVER-SCP
+core with single-pass coolant ﬂow. Hydroproﬁling and stability. In: IAEA
+Technical Meeting on ‘‘Heat Transfer, Thermal–Hydraulics and System Design
+for Supercritical Water Cooled Reactors”, July 5–8. University of Pisa, Italy.
+D’Auria, F. et al. (Eds.), 1997. State of the Art Report on Boiling Water Reactor
+Stability, OCDE/GD(97)13. Committee on the Safety of Nuclear Installations,
+OECD Nuclear Energy Agency.
+Jain, P.K., Rizwan-uddin, 2008. Numerical analysis of supercritical ﬂow instabilities
+in a natural circulation loop. Nuclear Engineering and Design 238, 1947–1957.
+Lahey Jr., R.T., Moody, F.J., 1993. The Thermal–Hydraulics of a Boiling Water Nuclear
+Reactor, second ed. American Nuclear Society.
+March-Leuba, J., Rey, J.M., 1993. Coupled thermal–hydraulic–neutronic instabilities
+in boiling water nuclear reactors: a review of the state-of-the-art. Nuclear
+Engineering and Design 145, 97–111.
+NIST, 2002. Reference ﬂuid thermodynamic and transport properties – REFPROP,
+Aug. (2002). In: Lemmon, E.W., McLinden, M.O., Hurber, M.L. (Eds.), NIST
+Standard Reference Database 23 (Software and Source), V. 7.0. US Department
+of Commerce.
+Ortega Gómez, T., Class, A., Lahey Jr., R.T., Schulenberg, T., 2008. Stability analysis of
+a uniformly heated channel with supercritical water. Nuclear Engineering and
+Design 238, 1930–1939.
+Pioro, I.L., Duffey, R.B., 2007. Heat Transfer and Hydraulic Resistance at Supercritical
+Pressures in Power Engineering Applications. ASME Press, New York.
+Rohde,
+M.,
+van
+der
+Hagen,
+T.H.J.J.,
+2009.
+Downscaling
+the
+HPLWR
+to
+an
+experimental
+facility
+by
+using
+a
+scaling
+ﬂuid.
+In:
+4th
+International
+Symposium
+on
+Supercritical
+Water-cooled
+Reactors,
+March
+8–11,
+2009,
+Heidelberg, Germany, Paper No. 09.
+SCIENTECH Inc., 1999. RELAP5/Mod3 Code Manual. Code Structure, System Models
+and Solution Methods, vol. I. The Thermal Hydraulics Group, Idaho.
+Sharabi, M.B., Ambrosini, W., He, S., 2008. Prediction of unstable behaviour in a
+heated channel with water at supercritical pressure by CFD models. Annals of
+Nuclear Energy 35, 767–782.
+Sharabi, M., Ambrosini, W., He, S., Jiang, P.-X., Zhao, C.R., 2009. Transient three-
+dimensional stability analysis of supercritical water reactor rod bundle
+subchannels by a computational ﬂuid dynamics code. Journal of Engineering
+for Gas Turbines and Power 131 (2), 022903. doi:10.1115/1.3032437.
+Yi, T.T., Koshizuka, S., Oka, Y., 2004a. A linear stability analysis of supercritical water
+reactors. (I) Thermal–hydraulic stability. Journal of Nuclear Science and
+Technology 41 (12), 1166–1175.
+Yi, T.T., Koshizuka, S., Oka, Y., 2004b. A linear stability analysis of supercritical water
+reactors. (II) Coupled neutronic thermal–hydraulic stability. Journal of Nuclear
+Science and Technology 41 (12), 1166–1175.
+Zhang, You-wei, 2009. Unpublished work on the analysis of ﬂow instabilities in
+supercritical carbon dioxide by a CFD code. Researcher exchange funded by the
+Italian and
+Chinese
+Governments
+in
+the
+frame
+of
+a
+speciﬁc
+scientiﬁc
+cooperation agreement (April 15th–May 14th 2009).
+Zhao, J., Saha, P., Kazimi, M.S., 2005. Stability of supercritical water-cooled reactor
+during steady-state and sliding pressure start-up. In: Proceedings of NURETH-
+11, Avignon, France.
+W. Ambrosini / Annals of Nuclear Energy 38 (2011) 615–627
+627
